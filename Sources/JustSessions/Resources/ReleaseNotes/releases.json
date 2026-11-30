@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.4.5",
+    "publishedOn": "2026-11-30",
+    "title": {
+      "en": "Redesigned Settings",
+      "zh-Hans": "重新设计的设置"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "Settings lists its pages in a sidebar, and Tabs, Sidebar, Notifications, Terminal, and About get their own.",
+            "zh-Hans": "设置改为从左侧列表切换页面，标签、侧栏、通知、终端和关于各占一页。"
+          },
+          {
+            "en": "On and off settings are switches instead of checkboxes.",
+            "zh-Hans": "开关类设置由复选框改为开关。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.4.4",
     "publishedOn": "2026-11-25",
     "title": {
