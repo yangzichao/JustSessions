@@ -392,10 +392,6 @@
 	<string>选择</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>在侧边栏底部选择 **添加 SSH 主机…**，然后输入 `user@hostname` 或 `~/.ssh/config` 中的别名。代码和 CLI 在主机上运行，它的历史记录会缓存到这台 Mac。</string>
-	<key>Choose a project</key>
-	<string>选择项目</string>
-	<key>Choose a project above to see its files.</key>
-	<string>在上方选择一个项目以查看其文件。</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>在侧栏中选择一个会话，阅读其对话内容。</string>
 	<key>Choose a tab</key>
@@ -424,6 +420,8 @@
 	<string>这台 Mac 或 SSH 主机上的 Claude Code、Codex、Antigravity、Pi、OpenCode 和 Kiro CLI，完成一轮回复或需要你输入时会通知你，正在查看其标签页时除外。可在 设置 → 通知 中选择通知哪些情况。侧边栏顶部的铃铛会一直列出等你处理的会话。</string>
 	<key>Clear filters</key>
 	<string>清除筛选</string>
+	<key>Clear search</key>
+	<string>清除搜索</string>
 	<key>Clear the selection, or close search</key>
 	<string>取消选择，或关闭搜索</string>
 	<key>Click a project's label in the tab bar to fold away its tabs.</key>
@@ -480,6 +478,8 @@
 	<string>关闭查找（查找框有键盘焦点时）</string>
 	<key>Close left view</key>
 	<string>关闭左侧视图</string>
+	<key>Close preview</key>
+	<string>关闭预览</string>
 	<key>Close right view</key>
 	<string>关闭右侧视图</string>
 	<key>Close search</key>
@@ -762,8 +762,12 @@
 	<string>文件</string>
 	<key>File links</key>
 	<string>文件链接</string>
+	<key>File list height</key>
+	<string>文件列表高度</string>
 	<key>Files</key>
 	<string>文件</string>
+	<key>Files panel width</key>
+	<string>文件面板宽度</string>
 	<key>Filter project sessions</key>
 	<string>筛选项目中的会话</string>
 	<key>Filters active</key>
@@ -868,8 +872,12 @@
 	<string>隐藏 %lld 个子代理会话</string>
 	<key>Hide Conversation Map</key>
 	<string>隐藏对话地图</string>
+	<key>Hide Files</key>
+	<string>隐藏文件</string>
 	<key>Hide Sidebar</key>
 	<string>隐藏侧栏</string>
+	<key>Hide files</key>
+	<string>隐藏文件</string>
 	<key>Hide or show the sidebar</key>
 	<string>隐藏或显示侧栏</string>
 	<key>Hide sidebar</key>
@@ -1310,8 +1318,6 @@
 	<string>项目文件夹</string>
 	<key>Project folder on %@</key>
 	<string>%@ 上的项目文件夹</string>
-	<key>Project whose files show</key>
-	<string>显示其文件的项目</string>
 	<key>Projects</key>
 	<string>项目</string>
 	<key>Prompt</key>
@@ -1518,6 +1524,8 @@
 	<string>全选</string>
 	<key>Select a range</key>
 	<string>选择一个范围</string>
+	<key>Select a tab or a session to see its project's files.</key>
+	<string>选择一个标签页或会话，查看其项目的文件。</string>
 	<key>Select several sessions or projects</key>
 	<string>选择多个会话或项目</string>
 	<key>Select the text in a CLI's prompt, to copy, delete, or replace it. Again, select all of the terminal.</key>
@@ -1576,6 +1584,8 @@
 	<string>显示所有书签…</string>
 	<key>Show Conversation Map</key>
 	<string>显示对话地图</string>
+	<key>Show Files</key>
+	<string>显示文件</string>
 	<key>Show Sidebar</key>
 	<string>显示侧栏</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
@@ -1586,6 +1596,8 @@
 	<string>显示已归档</string>
 	<key>Show explanation</key>
 	<string>查看说明</string>
+	<key>Show files</key>
+	<string>显示文件</string>
 	<key>Show in Other Window</key>
 	<string>在另一个窗口中显示</string>
 	<key>Show sessions from</key>

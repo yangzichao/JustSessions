@@ -3,6 +3,7 @@ import SwiftUI
 struct WorkspaceTabBar: View {
     let store: ConversationStore
     let leadingClearance: CGFloat
+    var trailingClearance: CGFloat = 0
     let onRenameConversation: (Conversation) -> Void
     let onNewSession: () -> Void
     let onCloseTerminal: (UUID) -> Void
@@ -98,6 +99,7 @@ struct WorkspaceTabBar: View {
             .onChange(of: store.selectedTerminal.map(store.tabGroupKey(of:))) { revealSelectedTab(scrollProxy) }
         }
         .padding(.leading, leadingClearance)
+        .padding(.trailing, trailingClearance)
         .background {
             ZStack(alignment: .bottom) {
                 Rectangle().fill(ThemePalette.sidebarSurface)

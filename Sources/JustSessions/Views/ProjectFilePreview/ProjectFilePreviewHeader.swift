@@ -6,59 +6,39 @@ struct ProjectFilePreviewHeader: View {
     let preview: ProjectFilePreviewModel
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 6) {
             Image(systemName: ProjectFileIcon.systemImage(forFileNamed: file.name))
-                .font(ThemeFont.glyph(.badge, weight: .medium))
+                .font(ThemeFont.glyph(.control))
                 .foregroundStyle(ThemePalette.secondaryText)
-                .frame(width: InterfaceScale.points(34), height: InterfaceScale.points(34))
-                .background(ThemePalette.trackFill, in: RoundedRectangle(.card))
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: file.name)
-                    .font(ThemeFont.title)
+                    .font(ThemeFont.callout.weight(.semibold))
                     .lineLimit(1)
                     .truncationMode(.middle)
-                    .textSelection(.enabled)
-                HStack(spacing: 5) {
-                    Text(verbatim: store.projectDisplayName(forProjectPath: ProjectLocation(host: file.host, path: file.projectPath).key))
-                    Text(verbatim: "·")
-                    Text(verbatim: file.relativePath)
-                        .truncationMode(.head)
-                    if let destination = file.host.sshDestination {
-                        Text(verbatim: "·")
-                        Text(verbatim: destination)
-                    }
-                }
-                .font(ThemeFont.callout)
-                .foregroundStyle(ThemePalette.secondaryText)
-                .lineLimit(1)
+                Text(verbatim: file.relativePath)
+                    .font(ThemeFont.detail)
+                    .foregroundStyle(ThemePalette.secondaryText)
+                    .lineLimit(1)
+                    .truncationMode(.head)
             }
-            Spacer(minLength: 8)
+            .help(Text(verbatim: file.copyablePath))
+            Spacer(minLength: 4)
             actions
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
+        .padding(.leading, 12)
+        .padding(.trailing, 6)
+        .padding(.vertical, 6)
     }
 
     private var actions: some View {
-        HStack(spacing: 4) {
-            Button {
-                preview.reload()
-            } label: {
-                Image(systemName: "arrow.clockwise")
-                    .frame(width: InterfaceScale.points(26), height: InterfaceScale.points(26))
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(ThemePlainButtonStyle())
-            .disabled(preview.isLoading)
-            .help("Reload file")
-            .accessibilityLabel("Reload file")
+        HStack(spacing: 0) {
+            iconButton("arrow.clockwise", label: "Reload file", action: preview.reload)
+                .disabled(preview.isLoading)
 
             Menu {
                 ProjectFileMenuItems(item: file, isFolder: false, onError: store.showError)
             } label: {
-                Image(systemName: "ellipsis")
-                    .frame(width: InterfaceScale.points(26), height: InterfaceScale.points(26))
-                    .contentShape(Rectangle())
+                iconLabel("ellipsis")
             }
             .menuStyle(.button)
             .menuIndicator(.hidden)
@@ -66,7 +46,25 @@ struct ProjectFilePreviewHeader: View {
             .fixedSize()
             .help("More actions")
             .accessibilityLabel("More actions")
+
+            iconButton("xmark", label: "Close preview", action: preview.clear)
         }
         .foregroundStyle(ThemePalette.secondaryText)
+    }
+
+    private func iconButton(_ systemImage: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            iconLabel(systemImage)
+        }
+        .buttonStyle(ThemePlainButtonStyle())
+        .help(label)
+        .accessibilityLabel(label)
+    }
+
+    private func iconLabel(_ systemImage: String) -> some View {
+        Image(systemName: systemImage)
+            .font(ThemeFont.glyph(.control))
+            .frame(width: InterfaceScale.points(24), height: InterfaceScale.points(24))
+            .contentShape(Rectangle())
     }
 }

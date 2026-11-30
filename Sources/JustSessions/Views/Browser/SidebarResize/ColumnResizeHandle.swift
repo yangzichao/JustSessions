@@ -1,10 +1,17 @@
 import AppKit
 import SwiftUI
 
-struct SidebarResizeHandle: View {
-    private static let grabAreaWidth: CGFloat = 8
+struct ColumnResizeHandle: View {
+    enum ResizedColumn {
+        case leading
+        case trailing
+    }
+
+    static let grabAreaWidth: CGFloat = 8
     private static var coordinateSpaceThatDoesNotMoveWithTheHandle: some CoordinateSpaceProtocol { .global }
 
+    let resizedColumn: ResizedColumn
+    let accessibilityLabel: LocalizedStringKey
     let width: CGFloat
     let minimumWidth: CGFloat
     let maximumWidth: CGFloat
@@ -22,22 +29,23 @@ struct SidebarResizeHandle: View {
             .frame(width: Self.grabAreaWidth)
             .ignoresSafeArea(edges: .top)
             .contentShape(Rectangle())
-            .columnResizeCursor(canShrink: width > minimumWidth, canGrow: width < maximumWidth)
+            .columnResizeCursor(canShrink: canMoveLeft, canGrow: canMoveRight)
             .onHover { isHovering = $0 }
             .gesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: Self.coordinateSpaceThatDoesNotMoveWithTheHandle)
                     .onChanged { gesture in
                         let startingWidth = dragStartWidth ?? width
                         if dragStartWidth == nil { dragStartWidth = startingWidth }
-                        onChange(wholePointWidthInRange(startingWidth + gesture.translation.width))
+                        onChange(wholePointWidthInRange(startingWidth + widthChange(forDragBy: gesture.translation.width)))
                     }
                     .onEnded { gesture in
-                        onCommit(wholePointWidthInRange((dragStartWidth ?? width) + gesture.translation.width))
+                        onCommit(
+                            wholePointWidthInRange((dragStartWidth ?? width) + widthChange(forDragBy: gesture.translation.width)))
                         dragStartWidth = nil
                     }
             )
             .accessibilityElement()
-            .accessibilityLabel("Sidebar width")
+            .accessibilityLabel(accessibilityLabel)
             .accessibilityValue("\(Int(width)) points")
             .accessibilityAdjustableAction { direction in
                 switch direction {
@@ -46,6 +54,18 @@ struct SidebarResizeHandle: View {
                 @unknown default: break
                 }
             }
+    }
+
+    private var canMoveLeft: Bool {
+        resizedColumn == .leading ? width > minimumWidth : width < maximumWidth
+    }
+
+    private var canMoveRight: Bool {
+        resizedColumn == .leading ? width < maximumWidth : width > minimumWidth
+    }
+
+    private func widthChange(forDragBy horizontalTranslation: CGFloat) -> CGFloat {
+        resizedColumn == .leading ? horizontalTranslation : -horizontalTranslation
     }
 
     private func wholePointWidthInRange(_ proposedWidth: CGFloat) -> CGFloat {

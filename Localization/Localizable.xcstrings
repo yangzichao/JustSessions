@@ -2218,26 +2218,6 @@
         }
       }
     },
-    "Choose a project": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择项目"
-          }
-        }
-      }
-    },
-    "Choose a project above to see its files.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在上方选择一个项目以查看其文件。"
-          }
-        }
-      }
-    },
     "Choose a session in the sidebar to read its conversation.": {
       "localizations": {
         "zh-Hans": {
@@ -2374,6 +2354,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除筛选"
+          }
+        }
+      }
+    },
+    "Clear search": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜索"
           }
         }
       }
@@ -2708,6 +2698,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭左侧视图"
+          }
+        }
+      }
+    },
+    "Close preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭预览"
           }
         }
       }
@@ -4236,12 +4236,32 @@
         }
       }
     },
+    "File list height": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件列表高度"
+          }
+        }
+      }
+    },
     "Files": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "文件"
+          }
+        }
+      }
+    },
+    "Files panel width": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件面板宽度"
           }
         }
       }
@@ -4787,12 +4807,32 @@
         }
       }
     },
+    "Hide Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏文件"
+          }
+        }
+      }
+    },
     "Hide Sidebar": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "隐藏侧栏"
+          }
+        }
+      }
+    },
+    "Hide files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏文件"
           }
         }
       }
@@ -7015,16 +7055,6 @@
         }
       }
     },
-    "Project whose files show": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示其文件的项目"
-          }
-        }
-      }
-    },
     "Projects": {
       "localizations": {
         "zh-Hans": {
@@ -8079,6 +8109,16 @@
         }
       }
     },
+    "Select a tab or a session to see its project's files.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个标签页或会话，查看其项目的文件。"
+          }
+        }
+      }
+    },
     "Select several sessions or projects": {
       "localizations": {
         "zh-Hans": {
@@ -8393,6 +8433,16 @@
         }
       }
     },
+    "Show Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示文件"
+          }
+        }
+      }
+    },
     "Show Sidebar": {
       "localizations": {
         "zh-Hans": {
@@ -8439,6 +8489,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看说明"
+          }
+        }
+      }
+    },
+    "Show files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示文件"
           }
         }
       }

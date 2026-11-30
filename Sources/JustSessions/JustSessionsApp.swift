@@ -28,6 +28,7 @@ struct JustSessionsApp: App {
             TranscriptBookmarkCommands()
             WorkspaceTabCommands()
             SidebarToggleCommands()
+            FilesPanelCommands()
             ConversationMapCommands()
             TextZoomCommands()
             AppWideSheetCommands()

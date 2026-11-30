@@ -1,0 +1,66 @@
+import SwiftUI
+
+struct FilesPanelHeader: View {
+    let store: ConversationStore
+    let browser: ProjectFileBrowser
+
+    @Environment(\.titleBarRow) private var titleBarRow
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let project = browser.project {
+                projectLabel(project)
+                Spacer(minLength: 4)
+                Button {
+                    browser.refresh()
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .frame(width: InterfaceScale.points(24), height: InterfaceScale.points(22))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(ThemePlainButtonStyle())
+                .foregroundStyle(ThemePalette.secondaryText)
+                .disabled(browser.isHostDisconnected)
+                .help("Refresh files")
+                .accessibilityLabel("Refresh files")
+            } else {
+                Text("Files")
+                    .font(ThemeFont.callout.weight(.semibold))
+                    .foregroundStyle(ThemePalette.secondaryText)
+                Spacer(minLength: 4)
+            }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, titleBarRow.trailingControlsWidth)
+        .frame(height: titleBarRow.height)
+        .padding(.bottom, WorkspaceTabMetrics.topInset)
+        .background {
+            ZStack(alignment: .bottom) {
+                Rectangle().fill(ThemePalette.sidebarSurface)
+                ThemeDivider()
+            }
+        }
+        .windowMoveZone()
+    }
+
+    private func projectLabel(_ project: ProjectLocation) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: "folder")
+                .font(ThemeFont.glyph(.control))
+                .foregroundStyle(ThemePalette.secondaryText)
+            Text(verbatim: store.projectDisplayName(forProjectPath: project.key))
+                .font(ThemeFont.callout.weight(.semibold))
+                .lineLimit(1)
+                .truncationMode(.middle)
+            if let destination = project.host.sshDestination {
+                Text(verbatim: destination)
+                    .font(ThemeFont.detail)
+                    .foregroundStyle(ThemePalette.secondaryText)
+                    .lineLimit(1)
+            }
+        }
+        .help(Text(verbatim: project.copyablePath))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("filesPanel.project")
+    }
+}

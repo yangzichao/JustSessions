@@ -3,9 +3,9 @@ import SwiftUI
 struct WorkspaceDetailView: View {
     let store: ConversationStore
     let sessionSelection: SessionMultiSelection
-    let projectFilePreview: ProjectFilePreviewModel
     var transcriptMatchReveal: TranscriptMatchReveal? = nil
     let isSidebarHidden: Bool
+    var isFilesPanelShown = false
     let onRename: (Conversation) -> Void
     let onNewSession: () -> Void
     let onNewSessionInSplitChooser: (UUID) -> Void
@@ -25,6 +25,7 @@ struct WorkspaceDetailView: View {
                 WorkspaceTabBar(
                     store: store,
                     leadingClearance: isSidebarHidden ? titleBarRow.controlsTrailingEdge : 0,
+                    trailingClearance: isFilesPanelShown ? 0 : titleBarRow.trailingControlsWidth,
                     onRenameConversation: onRename,
                     onNewSession: onNewSession,
                     onCloseTerminal: onCloseTerminal,
@@ -48,12 +49,7 @@ struct WorkspaceDetailView: View {
                         onRename: onRename,
                         onDelete: onDelete
                     )
-                    .shown(store.selectedTerminalID == nil && projectFilePreview.file == nil)
-
-                    if projectFilePreview.file != nil {
-                        ProjectFilePreviewPane(store: store, preview: projectFilePreview)
-                            .shown(store.selectedTerminalID == nil)
-                    }
+                    .shown(store.selectedTerminalID == nil)
 
                     WorkspaceSplitAreaBackground()
                         .shown(shownSplitViewID != nil)

@@ -19,9 +19,10 @@ struct ConversationBrowserView: View {
     @State private var appWideSheet: AppWideSheet?
     @State private var closingTerminalID: UUID?
     @State private var closingSeveralTabs: SeveralTabsClosingRequest?
-    @State private var projectFileBrowser = ProjectFileBrowser()
-    @State private var projectFilePreview = ProjectFilePreviewModel()
+    @State private var projectFilesPanel = ProjectFilesPanelModel()
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
+    @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
+    @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
     @StateObject private var updateManager = SparkleUpdateManager()
     @StateObject private var onboardingTour = OnboardingTour()
@@ -115,32 +116,29 @@ struct ConversationBrowserView: View {
                 onRequestDeletion: onRequestDeletion,
                 onCloseTerminal: { requestClosingTerminal($0) },
                 onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) },
-                onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) },
-                projectFiles: SidebarProjectFilesPanel(
-                    store: store,
-                    browser: projectFileBrowser,
-                    shownFile: store.selectedTerminalID == nil ? projectFilePreview.file : nil,
-                    onChooseProject: { projectFileBrowser.show($0, hostIsDisconnected: store.isDisconnected($0.host)) },
-                    onShowFile: showProjectFile
-                )
+                onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) }
             )
         } detail: {
-            WorkspaceDetailView(
-                store: store,
-                sessionSelection: sessionSelection,
-                projectFilePreview: projectFilePreview,
-                transcriptMatchReveal: transcriptMatchReveal,
-                isSidebarHidden: isSidebarHidden,
-                onRename: onRename,
-                onNewSession: { newSessionSheetHost = defaultNewSessionHost },
-                onNewSessionInSplitChooser: { chooserID in
-                    store.awaitNewTab(inSplitChooser: chooserID)
-                    newSessionSheetHost = defaultNewSessionHost
-                },
-                onCloseTerminal: { requestClosingTerminal($0) },
-                onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) },
-                onDelete: { onRequestDeletion(.conversation($0)) }
-            )
+            ResizableFilesPanelLayout(isPanelShown: isFilesPanelShown) {
+                WorkspaceDetailView(
+                    store: store,
+                    sessionSelection: sessionSelection,
+                    transcriptMatchReveal: transcriptMatchReveal,
+                    isSidebarHidden: isSidebarHidden,
+                    isFilesPanelShown: isFilesPanelShown,
+                    onRename: onRename,
+                    onNewSession: { newSessionSheetHost = defaultNewSessionHost },
+                    onNewSessionInSplitChooser: { chooserID in
+                        store.awaitNewTab(inSplitChooser: chooserID)
+                        newSessionSheetHost = defaultNewSessionHost
+                    },
+                    onCloseTerminal: { requestClosingTerminal($0) },
+                    onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) },
+                    onDelete: { onRequestDeletion(.conversation($0)) }
+                )
+            } panel: {
+                FilesPanel(store: store, model: projectFilesPanel, searchText: $filesPanelSearchText)
+            }
         }
         .background(
             SidebarMessageSearchDriver(
@@ -164,11 +162,13 @@ struct ConversationBrowserView: View {
                 history: $navigationHistory,
                 sessionSelection: $sessionSelection,
                 isSidebarHidden: $isSidebarHidden,
+                isFilesPanelShown: $isFilesPanelShown,
                 listedConversationIDs: filteredProjection.listedConversationIDs,
                 isEnabled: workspaceTabCommandsEnabled
             )
         )
         .focusedSceneValue(\.isSidebarHidden, $isSidebarHidden)
+        .focusedSceneValue(\.isFilesPanelShown, $isFilesPanelShown)
         .background(SelectedTabTextZoomTarget(store: store))
         .sheet(item: $newSessionSheetHost) { host in
             let startableProjects = startableProjects
@@ -228,8 +228,7 @@ struct ConversationBrowserView: View {
         .modifier(SeveralTabsCloseConfirmation(store: store, request: $closingSeveralTabs))
         .modifier(
             ProjectFilesFollowing(
-                store: store, browser: projectFileBrowser, preview: projectFilePreview, sessionSelection: sessionSelection,
-                previewedConversation: focusedConversation)
+                store: store, panel: projectFilesPanel, isPanelShown: isFilesPanelShown, previewedConversation: focusedConversation)
         )
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(
@@ -243,12 +242,6 @@ struct ConversationBrowserView: View {
                 isReadyForTips: workspaceTabCommandsEnabled,
                 onStartTour: { isSidebarHidden = false }
             ))
-    }
-
-    private func showProjectFile(_ file: ProjectFileReference) {
-        sessionSelection.clear()
-        store.selectTerminal(nil)
-        projectFilePreview.show(file)
     }
 
     private func requestClosingTerminal(_ id: UUID?) {
