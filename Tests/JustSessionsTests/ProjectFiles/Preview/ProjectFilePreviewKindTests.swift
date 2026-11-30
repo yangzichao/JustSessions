@@ -16,8 +16,14 @@ struct ProjectFilePreviewKindTests {
         #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: someText) == .text)
     }
 
-    @Test(arguments: ["logo.png", "photo.JPG", "icon.svg", "paper.pdf", "letter.rtf"])
-    func imagesDocumentsAndRichTextGoToQuickLook(name: String) {
+    @Test(arguments: ["logo.png", "photo.JPG", "icon.svg", "scan.tiff", "anim.gif"])
+    func imagesShowAsImagesWhateverTheirBytes(name: String) {
+        #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: someText) == .image)
+        #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: Data([0x89, 0x50, 0, 0])) == .image)
+    }
+
+    @Test(arguments: ["paper.pdf", "letter.rtf"])
+    func documentsAndRichTextGoToQuickLook(name: String) {
         #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: someText) == .quickLook)
     }
 

@@ -90,10 +90,14 @@ struct WorkspaceTabBar: View {
                 .padding(.horizontal, WorkspaceTabMetrics.horizontalInset)
                 .padding(.top, WorkspaceTabMetrics.topInset)
                 .animation(ThemeMotion.slide, value: shownTabCount)
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { _ in keepSelectedTabInSight(scrollProxy) }
             }
             .scrollIndicators(.never)
             .contextMenu { TabGroupsBackgroundMenuItems(onNewSession: onNewSession, allGroups: allGroups) }
-            .onGeometryChange(for: CGFloat.self, of: \.size.width) { barWidth = $0 }
+            .onGeometryChange(for: CGFloat.self, of: \.size.width) { width in
+                barWidth = width
+                keepSelectedTabInSight(scrollProxy)
+            }
             .windowMoveZone()
             .onChange(of: store.selectedTerminalID) { revealSelectedTab(scrollProxy) }
             .onChange(of: store.selectedTerminal.map(store.tabGroupKey(of:))) { revealSelectedTab(scrollProxy) }
@@ -166,6 +170,11 @@ struct WorkspaceTabBar: View {
             expandGroup(groupKey)
         }
         scrollProxy.scrollTo(selectedTerminal.id, anchor: .center)
+    }
+
+    private func keepSelectedTabInSight(_ scrollProxy: ScrollViewProxy) {
+        guard let selectedTerminalID = store.selectedTerminalID else { return }
+        scrollProxy.scrollTo(selectedTerminalID)
     }
 
     private func expandGroup(_ projectKey: String) {

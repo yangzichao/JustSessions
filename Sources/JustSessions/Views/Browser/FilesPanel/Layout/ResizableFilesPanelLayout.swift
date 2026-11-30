@@ -5,7 +5,7 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
     let content: Content
     let panel: Panel
 
-    private let minimumContentWidth: CGFloat = 360
+    private let minimumContentWidth: CGFloat = 400
     private let dividerWidth: CGFloat = 1
     private let minimumPanelWidthAtDefaultInterfaceSize: CGFloat = 260
     private let maximumPanelWidthAtDefaultInterfaceSize: CGFloat = 760

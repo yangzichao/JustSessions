@@ -1,7 +1,7 @@
 import Foundation
 
-/// An SSH host's file for Quick Look is copied into a folder of its own, keeping its name: Quick Look tells a file's
-/// type by its extension.
+/// An SSH host's image or file for Quick Look is copied into a folder of its own, keeping its name: Quick Look tells a
+/// file's type by its extension.
 struct ProjectFilePreviewLoader: Sendable {
     let content: @Sendable (_ file: ProjectFileReference) async throws -> ProjectFilePreviewContent
 
@@ -36,20 +36,26 @@ struct ProjectFilePreviewLoader: Sendable {
         readBytes: (_ path: String, _ byteLimit: Int) throws -> ProjectFileBytes
     ) throws -> ProjectFilePreviewContent {
         let leadingBytes = try readBytes(file.path, ProjectFilePreviewContent.textByteLimit)
-        switch ProjectFilePreviewKind.kind(ofFileNamed: file.name, leadingBytes: leadingBytes.data) {
+        let kind = ProjectFilePreviewKind.kind(ofFileNamed: file.name, leadingBytes: leadingBytes.data)
+        switch kind {
         case .markdown:
             let text = String(decoding: leadingBytes.data, as: UTF8.self)
             return .markdown(PreparedTranscriptMarkdown(text: text), isTruncated: !leadingBytes.isWhole)
         case .text:
             return .text(String(decoding: leadingBytes.data, as: UTF8.self), isTruncated: !leadingBytes.isWhole)
-        case .quickLook:
-            if let fileURL = file.fileURLOnThisMac { return .quickLook(fileURL) }
-            guard leadingBytes.byteCount <= ProjectFilePreviewContent.remoteQuickLookByteLimit else {
-                return .tooLargeToCopy(byteCount: leadingBytes.byteCount)
+        case .image, .quickLook:
+            let fileURL: URL
+            if let fileURLOnThisMac = file.fileURLOnThisMac {
+                fileURL = fileURLOnThisMac
+            } else {
+                guard leadingBytes.byteCount <= ProjectFilePreviewContent.remoteCopyByteLimit else {
+                    return .tooLargeToCopy(byteCount: leadingBytes.byteCount)
+                }
+                let wholeFile =
+                    leadingBytes.isWhole ? leadingBytes : try readBytes(file.path, ProjectFilePreviewContent.remoteCopyByteLimit)
+                fileURL = try copy(wholeFile.data, named: file.name, into: copiesFolder)
             }
-            let wholeFile =
-                leadingBytes.isWhole ? leadingBytes : try readBytes(file.path, ProjectFilePreviewContent.remoteQuickLookByteLimit)
-            return .quickLook(try copy(wholeFile.data, named: file.name, into: copiesFolder))
+            return kind == .image ? .image(fileURL) : .quickLook(fileURL)
         }
     }
 
@@ -62,7 +68,7 @@ struct ProjectFilePreviewLoader: Sendable {
     }
 
     static func removeCopy(_ content: ProjectFilePreviewContent?, copiesFolder: URL = remoteCopiesFolder) {
-        guard case .quickLook(let url) = content else { return }
+        guard let url = content?.wholeFileURL else { return }
         let folder = url.deletingLastPathComponent()
         guard folder.deletingLastPathComponent().standardizedFileURL == copiesFolder.standardizedFileURL else { return }
         try? FileManager.default.removeItem(at: folder)

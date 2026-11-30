@@ -26,6 +26,9 @@ struct ProjectFilePreviewPane: View {
             ProjectFileMarkdownPreview(markdown: markdown)
         case .text(let text, _):
             ProjectFileTextPreview(text: text)
+        case .image(let fileURL):
+            ProjectFileImagePreview(fileURL: fileURL, readCount: preview.readCount)
+                .id(fileURL)
         case .quickLook(let fileURL):
             ProjectFileQuickLookPreview(fileURL: fileURL, readCount: preview.readCount)
         case .tooLargeToCopy(let byteCount):
@@ -33,7 +36,7 @@ struct ProjectFilePreviewPane: View {
                 Label("Too large to preview", systemImage: "doc")
             } description: {
                 Text(
-                    "This file is \(byteCount.formatted(.byteCount(style: .file))). Files on an SSH host preview up to \(Int64(ProjectFilePreviewContent.remoteQuickLookByteLimit).formatted(.byteCount(style: .file)))."
+                    "This file is \(byteCount.formatted(.byteCount(style: .file))). Files on an SSH host preview up to \(Int64(ProjectFilePreviewContent.remoteCopyByteLimit).formatted(.byteCount(style: .file)))."
                 )
             }
         case nil:

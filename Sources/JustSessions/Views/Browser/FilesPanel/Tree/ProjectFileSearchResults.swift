@@ -39,6 +39,7 @@ struct ProjectFileSearchResults: View {
             .padding(.top, 4)
             .padding(.bottom, 12)
         }
+        .revealsShownFile(shownFile?.path)
         .overlay { emptyState }
         .task(id: SearchKey(query: trimmedQuery, project: project)) { await search() }
         .accessibilityIdentifier("filesPanel.searchResults")
@@ -50,7 +51,6 @@ struct ProjectFileSearchResults: View {
 
     private func row(for match: ProjectFileEntry) -> some View {
         let file = ProjectFileReference(host: project.host, path: match.path, projectPath: project.path)
-        let folder = ProjectFilePath.parent(of: file.relativePath)
         return Button {
             onShowFile(file)
         } label: {
@@ -64,7 +64,7 @@ struct ProjectFileSearchResults: View {
                         .font(ThemeFont.callout.weight(shownFile == file ? .medium : .regular))
                         .lineLimit(1)
                         .truncationMode(.middle)
-                    if folder != "/" {
+                    if let folder = file.relativeFolder {
                         Text(verbatim: folder)
                             .font(ThemeFont.detail)
                             .foregroundStyle(ThemePalette.secondaryText)

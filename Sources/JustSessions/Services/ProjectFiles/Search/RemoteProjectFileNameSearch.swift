@@ -22,8 +22,9 @@ enum RemoteProjectFileNameSearch {
         return ProjectFileNameSearchResults(query: query, foundMatches: matches)
     }
 
-    /// A POSIX `sh` script around `find`, whose `-iname` and `-prune` GNU and BSD `find` share. `head` ends the search
-    /// once it has one match more than the reader lists.
+    /// A POSIX `sh` script around `find`, whose `-iname` and `-prune` GNU and BSD `find` share. `find` walks depth
+    /// first, so `awk` prefixes each match with its count of `/` and `sort` puts the files nearest the top first;
+    /// `head` keeps one match more than the reader lists.
     static func command(searchingFor query: String, in projectPath: String) -> String {
         let prunedNames = ProjectFileNameSearchResults.skippedFolderNames.sorted()
             .map { "-name \(ShellQuoting.quoted($0))" }
@@ -31,7 +32,8 @@ enum RemoteProjectFileNameSearch {
         let script = """
             cd -- "$1" || exit \(RemoteProjectFolderListing.missingFolderExitStatus)
             printf '%s\\n' \(outputStartMarker)
-            find . \\( \(prunedNames) \\) -prune -o ! -type d -iname "$2" -print 2>/dev/null | head -n \(ProjectFileNameSearchResults.matchLimit + 1)
+            find . \\( \(prunedNames) \\) -prune -o ! -type d -iname "$2" -print 2>/dev/null \\
+              | awk -F/ '{ print NF "\\t" $0 }' | LC_ALL=C sort -k1,1n | head -n \(ProjectFileNameSearchResults.matchLimit + 1) | cut -f2-
             """
         return "sh -c \(ShellQuoting.quoted(script)) sh \(ShellQuoting.quoted(projectPath)) \(ShellQuoting.quoted(namePattern(for: query)))"
     }

@@ -78,6 +78,7 @@ struct ProjectFileTreeView: View {
             .padding(.top, 4)
             .padding(.bottom, 12)
         }
+        .revealsShownFile(shownFile?.path)
     }
 
     private func click(_ entry: ProjectFileEntry, file: ProjectFileReference) {

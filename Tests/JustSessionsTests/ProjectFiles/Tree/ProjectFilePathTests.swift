@@ -20,6 +20,14 @@ struct ProjectFilePathTests {
         #expect(ProjectFilePath.relative("/project/a.md", toProject: "/p") == "/project/a.md")
     }
 
+    @Test func aFileNamesItsFolderInTheProjectButNotTheProjectsTop() {
+        let nestedFile = ProjectFileReference(host: .thisMac, path: "/p/Sources/App/main.swift", projectPath: "/p")
+        let topFile = ProjectFileReference(host: .thisMac, path: "/p/AGENTS.md", projectPath: "/p")
+
+        #expect(nestedFile.relativeFolder == "Sources/App")
+        #expect(topFile.relativeFolder == nil)
+    }
+
     @Test func aFileOnAnSSHHostIsCopiedAsHostColonPath() {
         let remoteFile = ProjectFileReference(host: .ssh("devbox"), path: "/home/me/api/README.md", projectPath: "/home/me/api")
         let localFile = ProjectFileReference(host: .thisMac, path: "/Users/me/api/README.md", projectPath: "/Users/me/api")
