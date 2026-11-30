@@ -48,6 +48,8 @@
 	<string>%@ 是 %@ 登录 shell 中的 alias 或函数。标签页运行它的效果与在那里输入 %@ 相同。</string>
 	<key>%@ is disconnected</key>
 	<string>%@ 已断开连接</string>
+	<key>%@ is disconnected. Connect to see its files.</key>
+	<string>%@ 已断开连接。连接后即可查看其文件。</string>
 	<key>%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.</key>
 	<string>%@ 不是 %@ 上的文件夹，因此会话无法在那里启动。它可能已被移动或删除。</string>
 	<key>%@ isn't on the PATH of %@'s login shell, so its sessions listed here can't resume. If it's installed, add its folder to PATH in a startup file that shell reads.</key>
@@ -390,6 +392,10 @@
 	<string>选择</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>在侧边栏底部选择 **添加 SSH 主机…**，然后输入 `user@hostname` 或 `~/.ssh/config` 中的别名。代码和 CLI 在主机上运行，它的历史记录会缓存到这台 Mac。</string>
+	<key>Choose a project</key>
+	<string>选择项目</string>
+	<key>Choose a project above to see its files.</key>
+	<string>在上方选择一个项目以查看其文件。</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>在侧栏中选择一个会话，阅读其对话内容。</string>
 	<key>Choose a tab</key>
@@ -510,6 +516,8 @@
 	<string>折叠标签组</string>
 	<key>Collapse project</key>
 	<string>折叠项目</string>
+	<key>Collapsed folder</key>
+	<string>已折叠的文件夹</string>
 	<key>Color intensity</key>
 	<string>颜色浓淡</string>
 	<key>Color scheme</key>
@@ -570,8 +578,12 @@
 	<string>复制代码</string>
 	<key>Copy conversation</key>
 	<string>复制对话</string>
+	<key>Copy path</key>
+	<string>复制路径</string>
 	<key>Copy project path</key>
 	<string>复制项目路径</string>
+	<key>Copy relative path</key>
+	<string>复制相对路径</string>
 	<key>Copy report</key>
 	<string>复制报告</string>
 	<key>Copy saved messages and tool-call summaries as Markdown</key>
@@ -594,14 +606,22 @@
 	<string>正在复制到 %@…</string>
 	<key>Could not change launch at login: %@</key>
 	<string>无法更改开机启动设置：%@</string>
+	<key>Could not connect to %@. Check that `ssh %@` works in Terminal.</key>
+	<string>无法连接到 %1$@。请检查 `ssh %2$@` 在终端中能否正常使用。</string>
 	<key>Could not copy conversation</key>
 	<string>无法复制对话</string>
 	<key>Could not export conversation</key>
 	<string>无法导出对话</string>
+	<key>Could not list the folder on %@: %@</key>
+	<string>无法列出 %1$@ 上的文件夹：%2$@</string>
 	<key>Could not open %@ in %@: %@</key>
 	<string>无法在 %2$@ 中打开 %1$@：%3$@</string>
 	<key>Could not open terminal</key>
 	<string>无法打开终端</string>
+	<key>Could not read the file on %@: %@</key>
+	<string>无法读取 %1$@ 上的文件：%2$@</string>
+	<key>Could not read this file</key>
+	<string>无法读取此文件</string>
 	<key>Could not read this session</key>
 	<string>无法读取此会话</string>
 	<key>Could not start session</key>
@@ -724,6 +744,8 @@
 	<string>展开标签组</string>
 	<key>Expand project</key>
 	<string>展开项目</string>
+	<key>Expanded folder</key>
+	<string>已展开的文件夹</string>
 	<key>Export</key>
 	<string>导出</string>
 	<key>Export %lld conversations</key>
@@ -736,8 +758,12 @@
 	<string>反馈和问题报告会自动附上以上版本信息。</string>
 	<key>Fields and buttons</key>
 	<string>输入框和按钮</string>
+	<key>File</key>
+	<string>文件</string>
 	<key>File links</key>
 	<string>文件链接</string>
+	<key>Files</key>
+	<string>文件</string>
 	<key>Filter project sessions</key>
 	<string>筛选项目中的会话</string>
 	<key>Filters active</key>
@@ -922,6 +948,8 @@
 	<string>JustSessions 及其终端中的 CLI 需要它来访问你所在网络中的设备，例如本地地址上的 SSH 主机。macOS 不允许应用检查这项权限，请在「隐私与安全性 &gt; 本地网络」中找到 JustSessions。</string>
 	<key>JustSessions host check: %@</key>
 	<string>JustSessions 主机检查：%@</string>
+	<key>JustSessions isn't allowed to read %@.</key>
+	<string>JustSessions 无权读取 %@。</string>
 	<key>JustSessions quit unexpectedly</key>
 	<string>JustSessions 意外退出了</string>
 	<key>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</key>
@@ -972,6 +1000,8 @@
 	<string>列出可通过 SSH 连接的另一台机器上的会话</string>
 	<key>Listening on %@</key>
 	<string>%@ 上正在监听的端口</string>
+	<key>Listing the folder on %@ did not finish within 30 seconds.</key>
+	<string>列出 %@ 上的文件夹未能在 30 秒内完成。</string>
 	<key>Lists the monospaced fonts installed on this Mac.</key>
 	<string>列出此 Mac 上安装的等宽字体。</string>
 	<key>Load earlier messages</key>
@@ -1094,6 +1124,8 @@
 	<string>没有匹配的书签。</string>
 	<key>No bookmarks yet. Press ⌘D to bookmark a message.</key>
 	<string>还没有书签。按 ⌘D 为消息添加书签。</string>
+	<key>No file names match.</key>
+	<string>没有匹配的文件名。</string>
 	<key>No matches</key>
 	<string>无匹配项</string>
 	<key>No matching open tabs</key>
@@ -1152,6 +1184,8 @@
 	<string>Claude Code、Codex 或其他支持的 CLI 保存对话后，它会按项目出现在这里。</string>
 	<key>Only renames it in JustSessions. Leave empty to use the folder name (%@).</key>
 	<string>仅在 JustSessions 中重命名。留空可使用文件夹名称（%@）。</string>
+	<key>Only the first %@ of this file shows.</key>
+	<string>仅显示此文件的前 %@。</string>
 	<key>Only your messages and the CLI's replies can be bookmarked.</key>
 	<string>只能为你的消息和 CLI 的回复添加书签。</string>
 	<key>Open</key>
@@ -1276,6 +1310,8 @@
 	<string>项目文件夹</string>
 	<key>Project folder on %@</key>
 	<string>%@ 上的项目文件夹</string>
+	<key>Project whose files show</key>
+	<string>显示其文件的项目</string>
 	<key>Projects</key>
 	<string>项目</string>
 	<key>Prompt</key>
@@ -1300,6 +1336,8 @@
 	<string>适合阅读</string>
 	<key>Reading a session</key>
 	<string>阅读会话</string>
+	<key>Reading the file on %@ did not finish in time.</key>
+	<string>读取 %@ 上的文件未能按时完成。</string>
 	<key>Reading width</key>
 	<string>阅读宽度</string>
 	<key>Recent projects</key>
@@ -1310,6 +1348,8 @@
 	<string>正在重新连接…</string>
 	<key>Refresh</key>
 	<string>刷新</string>
+	<key>Refresh files</key>
+	<string>刷新文件</string>
 	<key>Refresh sessions on %@</key>
 	<string>刷新 %@ 的会话</string>
 	<key>Refresh sessions on this Mac</key>
@@ -1322,6 +1362,8 @@
 	<string>无法加载更新历史。请在网站查看最新说明。</string>
 	<key>Release notes</key>
 	<string>更新说明</string>
+	<key>Reload file</key>
+	<string>重新载入文件</string>
 	<key>Remove</key>
 	<string>移除</string>
 	<key>Remove all</key>
@@ -1440,6 +1482,8 @@
 	<string>搜索书签</string>
 	<key>Search covers the entries shown in this preview.</key>
 	<string>搜索范围为此预览中显示的记录。</string>
+	<key>Search file names</key>
+	<string>搜索文件名</string>
 	<key>Search in</key>
 	<string>搜索范围</string>
 	<key>Search labels, tags, and messages, or type #tag. Choose a bookmark to read it.</key>
@@ -1458,6 +1502,8 @@
 	<string>按名称或路径搜索项目，按标题、ID 或消息内容搜索会话</string>
 	<key>Search projects by name or path, and sessions by title, ID, or message text.</key>
 	<string>按名称或路径搜索项目，按标题、ID 或消息内容搜索会话。</string>
+	<key>Search the project's file names</key>
+	<string>搜索项目的文件名</string>
 	<key>Search the text of the conversation you are reading. ⌘F does the same.</key>
 	<string>在正在阅读的对话中搜索文字。⌘F 也可以。</string>
 	<key>Searching messages… %lld of %lld</key>
@@ -1552,6 +1598,8 @@
 	<string>显示 %@ 的子代理会话</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>在启动子代理的会话下显示子代理</string>
+	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>
+	<string>显示前 %lld 个匹配项。输入更多文件名可缩小范围。</string>
 	<key>Shows what the check found</key>
 	<string>显示检查结果</string>
 	<key>Sidebar</key>
@@ -1726,6 +1774,10 @@
 	<string>检查命令未能在 %@ 的登录 shell 中运行，因此无法检查其他项目。App 的命令以同样方式启动，所以那里的会话也无法启动。</string>
 	<key>The conversation itself isn't changed.</key>
 	<string>对话本身不会改变。</string>
+	<key>The file %@ no longer exists.</key>
+	<string>文件 %@ 已不存在。</string>
+	<key>The folder %@ no longer exists.</key>
+	<string>文件夹 %@ 已不存在。</string>
 	<key>The folder is listed under %@ in the sidebar, ready for new sessions.</key>
 	<string>该文件夹会列在侧边栏的 %@ 下，可直接在其中新建会话。</string>
 	<key>The host needs:</key>
@@ -1784,8 +1836,12 @@
 	<string>此书签已在另一个窗口中移除。</string>
 	<key>This changes the display name in JustSessions.</key>
 	<string>仅修改 JustSessions 中的显示名称。</string>
+	<key>This file is %@. Files on an SSH host preview up to %@.</key>
+	<string>此文件大小为 %1$@。SSH 主机上的文件最多可预览 %2$@。</string>
 	<key>This file isn't an iTerm2 color preset.</key>
 	<string>此文件不是 iTerm2 配色预设。</string>
+	<key>This folder is empty.</key>
+	<string>此文件夹为空。</string>
 	<key>This session is open in another window.</key>
 	<string>这个会话已在另一个窗口中打开。</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -1798,6 +1854,8 @@
 	<string>提示</string>
 	<key>Tips</key>
 	<string>提示</string>
+	<key>Too large to preview</key>
+	<string>文件过大，无法预览</string>
 	<key>Tool</key>
 	<string>工具</string>
 	<key>Top view</key>

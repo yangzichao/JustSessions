@@ -32,6 +32,7 @@ Each requirement states the current behavior, not its history. When a later comm
 | Deletion and archiving (`DEL`) | [sessions/deletion-and-archive.md](sessions/deletion-and-archive.md) |
 | Sidebar layout, hosts, menus (`SBL`) | [sidebar/layout-and-menus.md](sidebar/layout-and-menus.md) |
 | Sidebar search, filters, pins, selection (`SBF`) | [sidebar/search-filters-pins.md](sidebar/search-filters-pins.md) |
+| Project files: browsing and preview (`FIL`) | [sidebar/project-files.md](sidebar/project-files.md) |
 | Conversation reader (`RDR`) | [reader/conversation-reader.md](reader/conversation-reader.md) |
 | Tab bar, groups, windows (`TAB`) | [terminal/tabs-and-windows.md](terminal/tabs-and-windows.md) |
 | Split view (`SPL`) | [terminal/split-view.md](terminal/split-view.md) |

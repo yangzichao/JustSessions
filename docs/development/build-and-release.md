@@ -114,6 +114,14 @@ JUSTSESSIONS_TEST_TMUX_RUNTIME="$(./Scripts/Tmux/build-runtime.sh)" swift test -
 
 Add `JUSTSESSIONS_LIVE_SSH_HOST=<host>` to also open a tab on an SSH host, such as the [test VM](ssh-testing.md): a login shell, and Claude Code if the host has it, with a settings folder of its own that the test removes afterwards.
 
+## Live FSEvents check
+
+The Files view's tests report folder changes through a stand-in. The one test that waits for real FSEvents is opt-in, because `fseventsd` reports late on a busy Mac: with it at full CPU, a change took 15 seconds to arrive, and during a full `make test` more than 60. Run it after changing `FolderChangeWatcher`:
+
+```sh
+JUSTSESSIONS_LIVE_FSEVENTS=1 swift test --filter FolderChangeWatcherTests
+```
+
 ## Performance measurements
 
 Run these opt-in suites separately, with a release build, so their visible test windows do not compete for the main thread:

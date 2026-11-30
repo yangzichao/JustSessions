@@ -3,6 +3,7 @@ import SwiftUI
 struct WorkspaceDetailView: View {
     let store: ConversationStore
     let sessionSelection: SessionMultiSelection
+    let projectFilePreview: ProjectFilePreviewModel
     var transcriptMatchReveal: TranscriptMatchReveal? = nil
     let isSidebarHidden: Bool
     let onRename: (Conversation) -> Void
@@ -47,7 +48,12 @@ struct WorkspaceDetailView: View {
                         onRename: onRename,
                         onDelete: onDelete
                     )
-                    .shown(store.selectedTerminalID == nil)
+                    .shown(store.selectedTerminalID == nil && projectFilePreview.file == nil)
+
+                    if projectFilePreview.file != nil {
+                        ProjectFilePreviewPane(store: store, preview: projectFilePreview)
+                            .shown(store.selectedTerminalID == nil)
+                    }
 
                     WorkspaceSplitAreaBackground()
                         .shown(shownSplitViewID != nil)

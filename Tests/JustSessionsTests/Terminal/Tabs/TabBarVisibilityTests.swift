@@ -46,7 +46,7 @@ struct TabBarVisibilityTests {
         func barColor(selecting selection: SessionMultiSelection) async throws -> NSColor {
             hostingView.rootView = AnyView(
                 WorkspaceDetailView(
-                    store: store, sessionSelection: selection, isSidebarHidden: false,
+                    store: store, sessionSelection: selection, projectFilePreview: ProjectFilePreviewModel(), isSidebarHidden: false,
                     onRename: { _ in }, onNewSession: {}, onNewSessionInSplitChooser: { _ in }, onCloseTerminal: { _ in },
                     onCloseTabGroup: { _, _ in },
                     onDelete: { _ in }
