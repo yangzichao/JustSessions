@@ -15,11 +15,13 @@ struct ProjectFilePreviewHeader: View {
                     .font(ThemeFont.callout.weight(.semibold))
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Text(verbatim: file.relativePath)
-                    .font(ThemeFont.detail)
-                    .foregroundStyle(ThemePalette.secondaryText)
-                    .lineLimit(1)
-                    .truncationMode(.head)
+                if let folder = file.relativeFolder {
+                    Text(verbatim: folder)
+                        .font(ThemeFont.detail)
+                        .foregroundStyle(ThemePalette.secondaryText)
+                        .lineLimit(1)
+                        .truncationMode(.head)
+                }
             }
             .help(Text(verbatim: file.copyablePath))
             Spacer(minLength: 4)

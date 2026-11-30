@@ -9,6 +9,11 @@ struct ProjectFileReference: Hashable, Sendable {
 
     var relativePath: String { ProjectFilePath.relative(path, toProject: projectPath) }
 
+    var relativeFolder: String? {
+        let folder = ProjectFilePath.parent(of: relativePath)
+        return folder == "/" ? nil : folder
+    }
+
     /// `host:/path` on an SSH host, the form `scp` and `rsync` accept; the plain path on this Mac.
     var copyablePath: String { ProjectLocation(host: host, path: path).copyablePath }
 

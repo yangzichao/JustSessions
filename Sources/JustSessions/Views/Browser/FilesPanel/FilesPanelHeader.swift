@@ -19,6 +19,7 @@ struct FilesPanelHeader: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(ThemePlainButtonStyle())
+                .windowMoveZoneExclusion()
                 .foregroundStyle(ThemePalette.secondaryText)
                 .disabled(browser.isHostDisconnected)
                 .help("Refresh files")

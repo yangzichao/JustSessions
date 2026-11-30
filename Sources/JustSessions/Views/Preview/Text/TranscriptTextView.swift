@@ -112,9 +112,7 @@ final class TranscriptTextView: NSTextView {
     }
 
     private func layOut(atWidth width: CGFloat, textContainer: NSTextContainer, layoutManager: NSLayoutManager) -> CGSize {
-        if textContainer.size.width != width {
-            textContainer.size = NSSize(width: width, height: .greatestFiniteMagnitude)
-        }
+        if textContainer.size.width != width { resize(textContainer, toWidth: width) }
         layoutManager.ensureLayout(for: textContainer)
         var usedSize = layoutManager.usedRect(for: textContainer).size
         // The container's used rect spans a finite container's whole width; the longest line is the text's width.
@@ -130,8 +128,25 @@ final class TranscriptTextView: NSTextView {
         return usedSize
     }
 
+    /// An `NSTextView` widens the container it holds back to its own width, so measuring narrower than the view takes
+    /// the container off it for the moment. `layout()` widens it again if the view isn't placed at that width.
+    private func resize(_ textContainer: NSTextContainer, toWidth width: CGFloat) {
+        let size = NSSize(width: width, height: .greatestFiniteMagnitude)
+        guard width < frame.width else {
+            textContainer.size = size
+            return
+        }
+        textContainer.textView = nil
+        textContainer.size = size
+        textContainer.textView = self
+        needsLayout = true
+    }
+
     override func layout() {
         super.layout()
+        if let textContainer, let layoutManager, textContainer.size.width < bounds.width {
+            _ = layOut(atWidth: bounds.width, textContainer: textContainer, layoutManager: layoutManager)
+        }
         scheduleReveal()
     }
 

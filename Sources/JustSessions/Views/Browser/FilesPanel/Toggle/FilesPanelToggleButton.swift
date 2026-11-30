@@ -20,6 +20,7 @@ struct FilesPanelToggleButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle())
+        .windowMoveZoneExclusion()
         .help(actionName)
         .accessibilityLabel(actionName)
         .accessibilityIdentifier("filesPanel.toggle")

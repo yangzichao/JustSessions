@@ -60,7 +60,7 @@ struct ProjectFilePreviewLoaderTests {
         }
         ProjectFilePreviewLoader.removeCopy(content, copiesFolder: copies)
 
-        #expect(content == .quickLook(imageURL))
+        #expect(content == .image(imageURL))
         #expect(FileManager.default.fileExists(atPath: imageURL.path))
         #expect(try FileManager.default.contentsOfDirectory(atPath: copies.path).isEmpty)
     }
@@ -76,11 +76,11 @@ struct ProjectFilePreviewLoaderTests {
             return ProjectFileBytes(data: wholeImage.prefix(limit), byteCount: Int64(wholeImage.count))
         }
 
-        guard case .quickLook(let copyURL) = content else {
-            Issue.record("Expected a Quick Look copy, got \(content)")
+        guard case .image(let copyURL) = content else {
+            Issue.record("Expected an image copy, got \(content)")
             return
         }
-        #expect(readLimits.limits == [ProjectFilePreviewContent.textByteLimit, ProjectFilePreviewContent.remoteQuickLookByteLimit])
+        #expect(readLimits.limits == [ProjectFilePreviewContent.textByteLimit, ProjectFilePreviewContent.remoteCopyByteLimit])
         #expect(copyURL.lastPathComponent == "logo.png")
         #expect(copyURL.deletingLastPathComponent().deletingLastPathComponent().standardizedFileURL == copies.standardizedFileURL)
         #expect(try Data(contentsOf: copyURL) == wholeImage)
@@ -94,7 +94,7 @@ struct ProjectFilePreviewLoaderTests {
         let copies = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: copies) }
         let readLimits = ReadLimits()
-        let byteCount = Int64(ProjectFilePreviewContent.remoteQuickLookByteLimit) + 1
+        let byteCount = Int64(ProjectFilePreviewContent.remoteCopyByteLimit) + 1
 
         let content = try ProjectFilePreviewLoader.content(of: remoteFile("movie.mov"), copiesFolder: copies) { _, limit in
             readLimits.note(limit)

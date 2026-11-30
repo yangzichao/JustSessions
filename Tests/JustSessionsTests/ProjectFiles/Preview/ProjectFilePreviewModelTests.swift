@@ -42,8 +42,8 @@ struct ProjectFilePreviewModelTests {
         let preview = ProjectFilePreviewModel(loader: loader, folderWatching: .off)
         preview.show(ProjectFileReference(host: .ssh("devbox"), path: "/srv/logo.png", projectPath: "/srv"))
         try await waitForRead(preview)
-        guard case .quickLook(let copyURL) = preview.content else {
-            Issue.record("Expected a Quick Look copy, got \(String(describing: preview.content))")
+        guard case .image(let copyURL) = preview.content else {
+            Issue.record("Expected an image copy, got \(String(describing: preview.content))")
             return
         }
         #expect(FileManager.default.fileExists(atPath: copyURL.path))

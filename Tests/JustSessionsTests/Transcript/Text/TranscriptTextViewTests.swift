@@ -58,6 +58,31 @@ struct TranscriptTextViewTests {
         #expect(try #require(view.textContainer).size.width == 200)
     }
 
+    @Test func measuresNarrowerThanTheWidthItWasPlacedAt() {
+        let placedWide = TranscriptTextView()
+        placedWide.setContent(Self.content(String(repeating: "word ", count: 60)))
+        placedWide.setFrameSize(placedWide.measuredSize(width: 700))
+        let neverPlaced = TranscriptTextView()
+        neverPlaced.setContent(Self.content(String(repeating: "word ", count: 60)))
+
+        #expect(placedWide.measuredSize(width: 300) == neverPlaced.measuredSize(width: 300))
+    }
+
+    @Test func linesFillItsWidthAgainWhenANarrowerMeasureIsNotWhereItIsPlaced() throws {
+        let view = TranscriptTextView()
+        view.setContent(Self.content(String(repeating: "word ", count: 60)))
+        let wide = view.measuredSize(width: 700)
+        view.setFrameSize(wide)
+        _ = view.measuredSize(width: 300)
+
+        view.layoutSubtreeIfNeeded()
+
+        let textContainer = try #require(view.textContainer)
+        let usedHeight = try #require(view.layoutManager).usedRect(for: textContainer).height
+        #expect(textContainer.size.width == wide.width)
+        #expect(usedHeight == wide.height)
+    }
+
     /// Blocks are as tall as SwiftUI's text was before the reader drew text with AppKit: SwiftUI sets the system font's
     /// lines taller than TextKit at some sizes, such as 15 pt, and counts the empty line after code's final line break.
     @Test(arguments: [
