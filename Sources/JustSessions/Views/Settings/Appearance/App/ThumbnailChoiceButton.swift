@@ -3,14 +3,6 @@ import SwiftUI
 enum ThumbnailChoiceMetrics {
     static let thumbnailSize = CGSize(width: 112, height: 72)
     static let ringInset: CGFloat = 3
-    static let buttonWidth = thumbnailSize.width + 2 * ringInset
-    static let thumbnailMidY = ringInset + thumbnailSize.height / 2
-}
-
-extension View {
-    func levelWithThumbnails() -> some View {
-        alignmentGuide(.top) { dimensions in dimensions[VerticalAlignment.center] - ThumbnailChoiceMetrics.thumbnailMidY }
-    }
 }
 
 struct ThumbnailChoiceButton<Thumbnail: View>: View {

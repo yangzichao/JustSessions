@@ -12,8 +12,8 @@ struct TerminalAppearancePreviewEngineTests {
         defer { settings.removeSuite() }
         let engineStore = TerminalEngineStore(userDefaults: settings.userDefaults)
         let hostingView = NSHostingView(
-            rootView: Grid {
-                TerminalAppearanceSection(
+            rootView: ScrollView {
+                TerminalSettingsView(
                     appearanceStore: TerminalAppearanceStore(userDefaults: settings.userDefaults),
                     engineStore: engineStore,
                     optionKeyStore: TerminalOptionKeyStore(userDefaults: settings.userDefaults),

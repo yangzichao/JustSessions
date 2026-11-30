@@ -3,12 +3,12 @@ import Testing
 @testable import JustSessions
 
 struct SettingsTabSwitcherTests {
-    @Test func theSwitcherLeavesOutReleaseNotesAndKeepsGeneralSelectedForIt() {
-        #expect(!SettingsTab.switcherTabs.contains(.releaseNotes))
-        #expect(SettingsTab.switcherTabs == SettingsTab.allCases.filter { $0 != .releaseNotes })
-        #expect(SettingsTab.releaseNotes.switcherTab == .general)
-        for tab in SettingsTab.switcherTabs {
-            #expect(tab.switcherTab == tab)
+    @Test func theSidebarLeavesOutReleaseNotesAndKeepsAboutSelectedForIt() {
+        #expect(!SettingsTab.sidebarTabs.contains(.releaseNotes))
+        #expect(SettingsTab.sidebarTabs == SettingsTab.allCases.filter { $0 != .releaseNotes })
+        #expect(SettingsTab.releaseNotes.sidebarTab == .about)
+        for tab in SettingsTab.sidebarTabs {
+            #expect(tab.sidebarTab == tab)
         }
     }
 }

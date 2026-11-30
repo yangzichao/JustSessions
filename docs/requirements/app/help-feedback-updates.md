@@ -17,7 +17,7 @@
 | ID | Requirement | Origin | Related tests |
 | --- | --- | --- | --- |
 | HLP-20 | Settings → Help (also Help → JustSessions Help) covers the tour, how the window works, what an SSH host needs, what to check when a session is missing, and every keyboard shortcut grouped by where it applies. It links to the online Guide, not the GitHub repository. | `52b82b9`, `603eec3`, `c911be4`, `b20f964` | Manual |
-| HLP-21 | **Send feedback** (Settings → General, Help → Send Feedback) opens the website Guide's feedback form in the browser with the app and macOS versions in the address. **Report an issue** opens a GitHub issue with the versions filled in. There is no in-app feedback form. | `30f1b46`, `322b03d` | `FeedbackLinksTests` |
+| HLP-21 | **Send feedback** (Settings → About, Help → Send Feedback) opens the website Guide's feedback form in the browser with the app and macOS versions in the address. **Report an issue** opens a GitHub issue with the versions filled in. There is no in-app feedback form. | `30f1b46`, `322b03d` | `FeedbackLinksTests` |
 
 ## Crash reports
 

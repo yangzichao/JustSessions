@@ -5,8 +5,9 @@ struct HostTabCloseChoiceRow: View {
     @ObservedObject var tabCloseChoiceSettingsStore: TabCloseChoiceSettingsStore
 
     var body: some View {
-        GridRow {
-            hostName
+        SettingsRow {
+            SettingsRowLabel(title: hostName)
+        } control: {
             Picker(
                 selection: Binding(
                     get: { tabCloseChoiceSettingsStore.choice(for: host) },
@@ -25,9 +26,8 @@ struct HostTabCloseChoiceRow: View {
         }
     }
 
-    @ViewBuilder
-    private var hostName: some View {
-        if host == .thisMac { Text("This Mac") } else { Text(verbatim: host.displayName) }
+    private var hostName: Text {
+        host == .thisMac ? Text("This Mac") : Text(verbatim: host.displayName)
     }
 
     private var accessibilityIdentifier: String {

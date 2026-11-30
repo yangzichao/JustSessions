@@ -1,16 +1,16 @@
 import SwiftUI
 
 struct ReleaseNotesSettingsView: View {
-    let onShowGeneral: () -> Void
+    let onShowAbout: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             VStack(alignment: .leading, spacing: 8) {
-                Button(action: onShowGeneral) {
-                    Label("General", systemImage: "chevron.left")
+                Button(action: onShowAbout) {
+                    Label("About", systemImage: "chevron.left")
                 }
                 .buttonStyle(ThemePlainButtonStyle(verticalPadding: 2))
-                .accessibilityIdentifier("releaseNotes.backToGeneral")
+                .accessibilityIdentifier("releaseNotes.backToAbout")
                 Text("Release notes").font(ThemeFont.title)
                 Link("Latest release notes ↗", destination: AppLinks.releaseNotesURL)
                     .buttonStyle(ThemePlainButtonStyle(verticalPadding: 2))

@@ -11,7 +11,7 @@ The rules cover every Swift file under `Sources/JustSessions/Views/`, with two e
 - `Theme/` itself, where the tokens are defined.
 - Miniature drawings: the theme thumbnails in `Settings/Appearance/App/Sketch/` and the app mark in `Branding/`. They scale the window down and do not follow the spec.
 
-The transcript's conversation text follows the reading text size, so it sets its size from a variable. The terminal is drawn by SwiftTerm and follows **Settings → Appearance → Terminal**.
+The transcript's conversation text follows the reading text size, so it sets its size from a variable. The terminal is drawn by SwiftTerm and follows **Settings → Terminal**.
 
 ## Colors
 

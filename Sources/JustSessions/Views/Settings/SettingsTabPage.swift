@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 enum SettingsTabPageMetrics {
-    static var size: CGSize { CGSize(width: InterfaceScale.points(540), height: 755) }
+    static var size: CGSize { CGSize(width: InterfaceScale.points(540), height: 640) }
     nonisolated static let contentPadding: CGFloat = 24
 }
 

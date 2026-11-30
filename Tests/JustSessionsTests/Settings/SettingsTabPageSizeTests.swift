@@ -6,7 +6,7 @@ import Testing
 
 @MainActor
 struct SettingsTabPageSizeTests {
-    @Test func generalAndPermissionsTabsFitTheSharedPageWithoutScrolling() throws {
+    @Test func everySettingsPageButHelpAndTheLookPagesFitsWithoutScrolling() throws {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
 
@@ -15,20 +15,34 @@ struct SettingsTabPageSizeTests {
                 "General",
                 AnyView(
                     GeneralSettingsView(
-                        hosts: [.thisMac, .ssh("devbox")],
-                        conversationStore: ConversationStore(
-                            adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false),
                         languageStore: AppLanguageStore(userDefaults: settings.userDefaults),
                         tabReopeningSettingsStore: TabReopeningSettingsStore(userDefaults: settings.userDefaults),
-                        launchAtLoginSettingsStore: LaunchAtLoginSettingsStore(),
+                        launchAtLoginSettingsStore: LaunchAtLoginSettingsStore()
+                    ))
+            ),
+            (
+                "Tabs",
+                AnyView(
+                    TabSettingsView(
+                        hosts: [.thisMac, .ssh("devbox")],
                         tabCloseChoiceSettingsStore: TabCloseChoiceSettingsStore(userDefaults: settings.userDefaults),
                         plainTerminalCloseChoiceSettingsStore: PlainTerminalCloseChoiceSettingsStore(userDefaults: settings.userDefaults),
                         fileLinkClickSettingsStore: FileLinkClickSettingsStore(userDefaults: settings.userDefaults),
-                        editorStore: ExternalEditorStore { _ in nil },
-                        notificationSettingsStore: SessionNotificationSettingsStore(userDefaults: settings.userDefaults),
-                        onCheckForUpdates: {}
+                        editorStore: ExternalEditorStore { _ in nil }
                     ))
             ),
+            (
+                "Sidebar",
+                AnyView(
+                    SidebarSettingsView(
+                        store: ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
+                    ))
+            ),
+            (
+                "Notifications",
+                AnyView(NotificationSettingsView(settingsStore: SessionNotificationSettingsStore(userDefaults: settings.userDefaults)))
+            ),
+            ("About", AnyView(AboutSettingsView(onCheckForUpdates: {}))),
             ("Permissions", AnyView(PermissionsSettingsView())),
         ]
 

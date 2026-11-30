@@ -4,19 +4,16 @@ struct AppAppearanceModePicker: View {
     @ObservedObject var appAppearanceStore: AppAppearanceStore
 
     var body: some View {
-        HStack(spacing: 14) {
-            ForEach(AppAppearanceMode.allCases) { mode in
-                ThumbnailChoiceButton(
-                    title: mode.localizedDisplayName,
-                    isSelected: appAppearanceStore.mode == mode,
-                    onSelect: { appAppearanceStore.setMode(mode) }
-                ) {
-                    AppAppearanceThumbnail(mode: mode)
-                }
+        ThemeSegmentedPicker(
+            "Appearance",
+            selection: Binding(
+                get: { appAppearanceStore.mode },
+                set: { appAppearanceStore.setMode($0) }
+            ),
+            segments: AppAppearanceMode.allCases.map { mode in
+                ThemeSegment(value: mode, title: Text(mode.localizedDisplayName))
             }
-        }
+        )
         .fixedSize()
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Appearance")
     }
 }
