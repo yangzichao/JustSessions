@@ -60,7 +60,9 @@ struct ResizableSidebarLayout<Sidebar: View, Detail: View>: View {
             .frame(width: geometry.size.width, height: geometry.size.height)
             .overlay(alignment: .topLeading) {
                 if !isSidebarHidden {
-                    SidebarResizeHandle(
+                    ColumnResizeHandle(
+                        resizedColumn: .leading,
+                        accessibilityLabel: "Sidebar width",
                         width: sidebarWidth,
                         minimumWidth: minimumSidebarWidth,
                         maximumWidth: maximumSidebarWidth,

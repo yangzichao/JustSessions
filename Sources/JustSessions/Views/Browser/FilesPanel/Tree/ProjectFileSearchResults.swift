@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct SidebarProjectFileSearchResults: View {
+struct ProjectFileSearchResults: View {
     private struct SearchKey: Equatable {
         let query: String
         let project: ProjectLocation
@@ -41,7 +41,7 @@ struct SidebarProjectFileSearchResults: View {
         }
         .overlay { emptyState }
         .task(id: SearchKey(query: trimmedQuery, project: project)) { await search() }
-        .accessibilityIdentifier("sidebar.files.searchResults")
+        .accessibilityIdentifier("filesPanel.searchResults")
     }
 
     private var trimmedQuery: String {

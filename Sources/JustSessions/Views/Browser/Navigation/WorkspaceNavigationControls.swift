@@ -5,6 +5,7 @@ struct WorkspaceNavigationControls: ViewModifier {
     @Binding var history: WorkspaceNavigationHistory
     @Binding var sessionSelection: SessionMultiSelection
     @Binding var isSidebarHidden: Bool
+    @Binding var isFilesPanelShown: Bool
     let listedConversationIDs: Set<String>
     let isEnabled: Bool
 
@@ -18,7 +19,7 @@ struct WorkspaceNavigationControls: ViewModifier {
     func body(content: Content) -> some View {
         let navigation = navigation
         content
-            .titleBarControls(isSidebarHidden: $isSidebarHidden, navigation: navigation)
+            .titleBarControls(isSidebarHidden: $isSidebarHidden, isFilesPanelShown: $isFilesPanelShown, navigation: navigation)
             .focusedSceneValue(\.workspaceNavigation, navigation)
             .onChange(of: shownLocation, initial: true) { previous, location in
                 recordShownLocation(location, after: previous)

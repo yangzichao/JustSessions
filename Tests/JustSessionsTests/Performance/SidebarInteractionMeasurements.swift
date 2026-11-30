@@ -469,8 +469,6 @@ final class SidebarPerfControls: ObservableObject {
 private struct SidebarPerfBrowserLayoutWithoutSparkleUpdater: View {
     let store: ConversationStore
     @ObservedObject var controls: SidebarPerfControls
-    @State private var projectFileBrowser = ProjectFileBrowser()
-    @State private var projectFilePreview = ProjectFilePreviewModel()
 
     var body: some View {
         let filteredProjection = store.filteredSidebarProjection(
@@ -508,15 +506,12 @@ private struct SidebarPerfBrowserLayoutWithoutSparkleUpdater: View {
                 onRequestDeletion: { _ in },
                 onCloseTerminal: { _ in },
                 onCloseTabGroup: { _, _ in },
-                onCloseSelectedTabs: { _ in },
-                projectFiles: SidebarProjectFilesPanel(
-                    store: store, browser: projectFileBrowser, shownFile: nil, onChooseProject: { _ in }, onShowFile: { _ in })
+                onCloseSelectedTabs: { _ in }
             )
         } detail: {
             WorkspaceDetailView(
                 store: store,
                 sessionSelection: controls.sessionSelection,
-                projectFilePreview: projectFilePreview,
                 isSidebarHidden: false,
                 onRename: { _ in },
                 onNewSession: {},

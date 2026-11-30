@@ -368,10 +368,6 @@
 	<string>Choose</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</string>
-	<key>Choose a project</key>
-	<string>Choose a project</string>
-	<key>Choose a project above to see its files.</key>
-	<string>Choose a project above to see its files.</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>Choose a session in the sidebar to read its conversation.</string>
 	<key>Choose a tab</key>
@@ -400,6 +396,8 @@
 	<string>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in Settings → Notifications. The bell at the top of the sidebar always lists the sessions waiting for you.</string>
 	<key>Clear filters</key>
 	<string>Clear filters</string>
+	<key>Clear search</key>
+	<string>Clear search</string>
 	<key>Clear the selection, or close search</key>
 	<string>Clear the selection, or close search</string>
 	<key>Click a project's label in the tab bar to fold away its tabs.</key>
@@ -450,6 +448,8 @@
 	<string>Close find, while its field has the keyboard</string>
 	<key>Close left view</key>
 	<string>Close left view</string>
+	<key>Close preview</key>
+	<string>Close preview</string>
 	<key>Close right view</key>
 	<string>Close right view</string>
 	<key>Close search</key>
@@ -714,8 +714,12 @@
 	<string>File</string>
 	<key>File links</key>
 	<string>File links</string>
+	<key>File list height</key>
+	<string>File list height</string>
 	<key>Files</key>
 	<string>Files</string>
+	<key>Files panel width</key>
+	<string>Files panel width</string>
 	<key>Filter project sessions</key>
 	<string>Filter project sessions</string>
 	<key>Filters active</key>
@@ -820,8 +824,12 @@
 	<string>Hidden CLIs</string>
 	<key>Hide Conversation Map</key>
 	<string>Hide Conversation Map</string>
+	<key>Hide Files</key>
+	<string>Hide Files</string>
 	<key>Hide Sidebar</key>
 	<string>Hide Sidebar</string>
+	<key>Hide files</key>
+	<string>Hide files</string>
 	<key>Hide or show the sidebar</key>
 	<string>Hide or show the sidebar</string>
 	<key>Hide sidebar</key>
@@ -1262,8 +1270,6 @@
 	<string>Project folder</string>
 	<key>Project folder on %@</key>
 	<string>Project folder on %@</string>
-	<key>Project whose files show</key>
-	<string>Project whose files show</string>
 	<key>Projects</key>
 	<string>Projects</string>
 	<key>Prompt</key>
@@ -1466,6 +1472,8 @@
 	<string>Select All</string>
 	<key>Select a range</key>
 	<string>Select a range</string>
+	<key>Select a tab or a session to see its project's files.</key>
+	<string>Select a tab or a session to see its project's files.</string>
 	<key>Select several sessions or projects</key>
 	<string>Select several sessions or projects</string>
 	<key>Select the text in a CLI's prompt, to copy, delete, or replace it. Again, select all of the terminal.</key>
@@ -1520,6 +1528,8 @@
 	<string>Show All Bookmarks…</string>
 	<key>Show Conversation Map</key>
 	<string>Show Conversation Map</string>
+	<key>Show Files</key>
+	<string>Show Files</string>
 	<key>Show Sidebar</key>
 	<string>Show Sidebar</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
@@ -1530,6 +1540,8 @@
 	<string>Show archived</string>
 	<key>Show explanation</key>
 	<string>Show explanation</string>
+	<key>Show files</key>
+	<string>Show files</string>
 	<key>Show in Other Window</key>
 	<string>Show in Other Window</string>
 	<key>Show sessions from</key>

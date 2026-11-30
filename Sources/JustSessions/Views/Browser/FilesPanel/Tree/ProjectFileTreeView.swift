@@ -1,11 +1,10 @@
 import SwiftUI
 
-struct SidebarProjectFilesView: View {
+struct ProjectFileTreeView: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
     let shownFile: ProjectFileReference?
     let searchText: String
-    let onChooseProject: (ProjectLocation) -> Void
     let onShowFile: (ProjectFileReference) -> Void
 
     var searcher = ProjectFileNameSearcher()
@@ -16,12 +15,9 @@ struct SidebarProjectFilesView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SidebarProjectFilesHeader(store: store, browser: browser, onChooseProject: onChooseProject)
-            content
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .accessibilityIdentifier("sidebar.files")
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier("filesPanel.tree")
     }
 
     @ViewBuilder
@@ -30,14 +26,14 @@ struct SidebarProjectFilesView: View {
             if let destination = project.host.sshDestination, browser.isHostDisconnected {
                 disconnectedNote(destination)
             } else if isSearching {
-                SidebarProjectFileSearchResults(
+                ProjectFileSearchResults(
                     project: project, query: searchText, shownFile: shownFile, searcher: searcher, onShowFile: onShowFile,
                     onError: store.showError)
             } else {
                 tree(of: project)
             }
         } else {
-            note(systemImage: "folder", Text("Choose a project above to see its files."))
+            note(systemImage: "folder", Text("Select a tab or a session to see its project's files."))
         }
     }
 
@@ -65,7 +61,7 @@ struct SidebarProjectFilesView: View {
             LazyVStack(spacing: SidebarIndentGuide.rowSpacing) {
                 ForEach(tree.rows) { row in
                     let file = ProjectFileReference(host: project.host, path: row.entry.path, projectPath: project.path)
-                    SidebarProjectFileRow(
+                    ProjectFileRow(
                         entry: row.entry,
                         depth: row.depth,
                         isExpanded: row.isExpanded,

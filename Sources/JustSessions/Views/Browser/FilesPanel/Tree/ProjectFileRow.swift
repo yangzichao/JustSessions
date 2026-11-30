@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct SidebarProjectFileRow<MenuItems: View>: View {
+struct ProjectFileRow<MenuItems: View>: View {
     let entry: ProjectFileEntry
     let depth: Int
     let isExpanded: Bool

@@ -116,7 +116,7 @@ Add `JUSTSESSIONS_LIVE_SSH_HOST=<host>` to also open a tab on an SSH host, such 
 
 ## Live FSEvents check
 
-The Files view's tests report folder changes through a stand-in. The one test that waits for real FSEvents is opt-in, because `fseventsd` reports late on a busy Mac: with it at full CPU, a change took 15 seconds to arrive, and during a full `make test` more than 60. Run it after changing `FolderChangeWatcher`:
+The Files panel's tests report folder changes through a stand-in. The one test that waits for real FSEvents is opt-in, because `fseventsd` reports late on a busy Mac: with it at full CPU, a change took 15 seconds to arrive, and during a full `make test` more than 60. Run it after changing `FolderChangeWatcher`:
 
 ```sh
 JUSTSESSIONS_LIVE_FSEVENTS=1 swift test --filter FolderChangeWatcherTests

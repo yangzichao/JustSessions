@@ -58,8 +58,8 @@ struct ProjectFilePreviewPane: View {
         .font(ThemeFont.callout)
         .foregroundStyle(ThemePalette.secondaryText)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 24)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
         .background(ThemePalette.trackFill)
     }
 }
