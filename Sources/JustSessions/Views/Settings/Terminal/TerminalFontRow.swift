@@ -1,19 +1,21 @@
 import SwiftUI
 
-struct TerminalFontPicker: View {
+struct TerminalFontRow: View {
     @ObservedObject var appearanceStore: TerminalAppearanceStore
     @State private var installedFamilies: InstalledMonospacedFontFamilies?
 
     var body: some View {
-        HStack(spacing: 4) {
-            picker
-            // macOS gives its system fonts no fallback fonts; see TerminalFontFamily.
-            HelpPopoverButton(
+        // macOS gives its system fonts no fallback fonts; see TerminalFontFamily.
+        SettingsRow(
+            "Font",
+            help: SettingsRowHelp(
                 title: "Nerd Font icons",
                 explanation:
-                    "System Monospaced can't show the included Nerd Font icons. To see them, as in shell prompts, choose another font, such as Menlo."
+                    "System Monospaced can't show the included Nerd Font icons. To see them, as in shell prompts, choose another font, such as Menlo.",
+                accessibilityIdentifier: "settings.help.terminalFont"
             )
-            .accessibilityIdentifier("settings.help.terminalFont")
+        ) {
+            picker
         }
     }
 
@@ -39,6 +41,7 @@ struct TerminalFontPicker: View {
             }
         }
         .labelsHidden()
+        .fixedSize()
         .help("Lists the monospaced fonts installed on this Mac.")
         .task {
             installedFamilies = await Task.detached(priority: .userInitiated) { InstalledMonospacedFontFamilies.load() }.value

@@ -38,9 +38,10 @@ struct ThemeSurfaceRenderingTests {
         }
         let generalView = settingsView(selectedTab: .general)
         let helpView = settingsView(selectedTab: .help)
-        let views: [(String, AnyView, CGSize)] = [
-            ("help", helpView, fittingSize(of: helpView)),
-            ("settings", generalView, fittingSize(of: generalView)),
+        let settingsPageLeading = SettingsSidebarMetrics.width
+        let views: [(String, AnyView, CGSize, CGFloat)] = [
+            ("help", helpView, fittingSize(of: helpView), settingsPageLeading),
+            ("settings", generalView, fittingSize(of: generalView), settingsPageLeading),
             (
                 "new-session",
                 AnyView(
@@ -48,10 +49,10 @@ struct ThemeSurfaceRenderingTests {
                         initialKind: .cli(.codex), initialHost: .thisMac, initialProjectPath: "/tmp/theme-check",
                         hosts: [.thisMac], providersByHost: [.thisMac: [.codex]], recentProjects: [],
                         startCommands: CLIStartCommands(), onSaveStartCommand: { _, _, _ in }, onStart: { _ in }
-                    )), CGSize(width: 520, height: 260)
+                    )), CGSize(width: 520, height: 260), 0
             ),
         ]
-        for (name, content, size) in views {
+        for (name, content, size, pageLeading) in views {
             for colorScheme in [ColorScheme.light, .dark] {
                 let fixture = ThemeSurfaceRenderingFixture(
                     content: AnyView(
@@ -68,31 +69,35 @@ struct ThemeSurfaceRenderingTests {
                     let renderingScale = Double(bitmap.pixelsWide) / size.width
                     let pixel = try #require(
                         bitmap.colorAt(
-                            x: Int(10 * renderingScale),
+                            x: Int((pageLeading + 10) * renderingScale),
                             y: bitmap.pixelsHigh - Int(10 * renderingScale)
                         ))
                     let actualColor = hexValue(of: pixel)
                     #expect(actualColor == expectedColor, "\(name) \(theme) \(colorScheme): surface \(String(actualColor, radix: 16))")
                     if name.hasPrefix("help") {
-                        try checkHelpLinks(bitmap, viewWidth: size.width, description: "\(name) \(theme) \(colorScheme)")
+                        try checkHelpActions(
+                            bitmap, viewWidth: size.width, pageLeading: pageLeading, description: "\(name) \(theme) \(colorScheme)")
                     }
                 }
             }
         }
     }
 
-    private func checkHelpLinks(_ bitmap: NSBitmapImageRep, viewWidth: CGFloat, description: String) throws {
+    private func checkHelpActions(
+        _ bitmap: NSBitmapImageRep, viewWidth: CGFloat, pageLeading: CGFloat, description: String
+    ) throws {
         let referenceRow = bitmap.pixelsHigh - 2
         let ink = hexValue(of: try #require(bitmap.colorAt(x: bitmap.pixelsWide * 5 / 6, y: referenceRow)))
         let renderingScale = Double(bitmap.pixelsWide) / viewWidth
-        let edgeInset = Int(20 * renderingScale)
-        let actionRows = Int(70 * renderingScale)..<Int(100 * renderingScale)
+        func pixelColumns(fromPoint start: CGFloat, toPoint end: CGFloat) -> Range<Int> {
+            Int((pageLeading + start) * renderingScale)..<Int((pageLeading + end) * renderingScale)
+        }
+        let actionRows = Int(120 * renderingScale)..<Int(152 * renderingScale)
         let minimumInkPixels = Int(23 * renderingScale * renderingScale)
-        let linkPixels = matchingPixelCount(ink, in: bitmap, columns: edgeInset..<(bitmap.pixelsWide / 4), rows: actionRows)
-        #expect(linkPixels > minimumInkPixels, "\(description) guide link uses theme ink")
-        let feedbackLinkPixels = matchingPixelCount(
-            ink, in: bitmap, columns: (bitmap.pixelsWide / 4)..<(bitmap.pixelsWide * 2 / 3), rows: actionRows)
-        #expect(feedbackLinkPixels > minimumInkPixels, "\(description) feedback links use theme ink")
+        let tourButtonPixels = matchingPixelCount(ink, in: bitmap, columns: pixelColumns(fromPoint: 20, toPoint: 150), rows: actionRows)
+        #expect(tourButtonPixels > minimumInkPixels, "\(description) tour button uses theme ink")
+        let guideLinkPixels = matchingPixelCount(ink, in: bitmap, columns: pixelColumns(fromPoint: 150, toPoint: 360), rows: actionRows)
+        #expect(guideLinkPixels > minimumInkPixels, "\(description) user guide link uses theme ink")
     }
 
     private func matchingPixelCount(_ color: UInt32, in bitmap: NSBitmapImageRep, columns: Range<Int>, rows: Range<Int>) -> Int {

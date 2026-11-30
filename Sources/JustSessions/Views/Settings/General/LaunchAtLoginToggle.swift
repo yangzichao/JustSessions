@@ -6,32 +6,40 @@ struct LaunchAtLoginToggle: View {
     @ObservedObject var settingsStore: LaunchAtLoginSettingsStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Toggle(
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsSwitchRow(
                 "Launch JustSessions at login",
+                accessibilityIdentifier: "settings.launchAtLogin",
                 isOn: Binding(
                     get: { settingsStore.launchesAtLogin },
                     set: { settingsStore.setLaunchesAtLogin($0) }
                 )
             )
-            .accessibilityIdentifier("settings.launchAtLogin")
 
             if settingsStore.status == .requiresApproval {
-                Text("Allow JustSessions in macOS Login Items to finish enabling automatic launch.")
-                    .font(ThemeFont.caption)
-                    .foregroundStyle(ThemePalette.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button("Open Login Items Settings") {
-                    settingsStore.openSystemSettings()
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Text("Allow JustSessions in macOS Login Items to finish enabling automatic launch.")
+                        .font(ThemeFont.detail)
+                        .foregroundStyle(ThemePalette.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button("Open Login Items Settings") {
+                        settingsStore.openSystemSettings()
+                    }
+                    .buttonStyle(QuietBorderedButtonStyle())
+                    .controlSize(.small)
                 }
-                .buttonStyle(QuietBorderedButtonStyle())
+                .padding(.horizontal, SettingsRowMetrics.horizontalPadding)
+                .padding(.bottom, SettingsRowMetrics.verticalPadding)
             }
 
             if let errorDescription = settingsStore.errorDescription {
                 Text("Could not change launch at login: \(errorDescription)")
-                    .font(ThemeFont.caption)
+                    .font(ThemeFont.detail)
                     .foregroundStyle(ThemePalette.errorText)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, SettingsRowMetrics.horizontalPadding)
+                    .padding(.bottom, SettingsRowMetrics.verticalPadding)
             }
         }
         .onAppear { settingsStore.refreshStatus() }

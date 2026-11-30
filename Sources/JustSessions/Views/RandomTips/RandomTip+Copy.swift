@@ -30,7 +30,7 @@ extension RandomTip {
         case .waitingForYouFilter:
             "See which sessions are waiting on you: filter by **Waiting for you**."
         case .notifications:
-            "Get notified when a CLI finishes a turn or needs you. Choose which in Settings → General."
+            "Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications."
         case .readingWindow:
             "Read a conversation in its own window with **Open in new window**."
         case .pin:
@@ -40,7 +40,7 @@ extension RandomTip {
         case .archiveProject:
             "Archive projects you're done with; restore them anytime from the host's **+** menu."
         case .showSubagents:
-            "See the sessions a session's subagents ran: turn them on in Settings → General."
+            "See the sessions a session's subagents ran: turn them on in Settings → Sidebar."
         case .dragTabToNewWindow:
             "Drag a tab out of the tab bar to give it its own window."
         case .collapseTabGroup:
@@ -56,7 +56,7 @@ extension RandomTip {
         case .dropFiles:
             "Drop files from Finder onto a terminal on this Mac to paste their paths."
         case .ghosttyEngine:
-            "Prefer Ghostty's renderer? Pick it in Settings → Appearance → Terminal → Engine. New tabs use it."
+            "Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it."
         case .computerUse:
             "Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions."
         }

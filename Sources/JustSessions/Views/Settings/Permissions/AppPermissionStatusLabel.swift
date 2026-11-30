@@ -5,12 +5,11 @@ struct AppPermissionStatusLabel: View {
     let isOptional: Bool
 
     var body: some View {
-        let label = Label {
-            Text(title)
-        } icon: {
+        let label = HStack(spacing: 4) {
             Image(systemName: symbolName).foregroundStyle(symbolColor)
+            Text(title).foregroundStyle(ThemePalette.secondaryText)
         }
-        .font(ThemeFont.callout)
+        .font(ThemeFont.detail)
         if let help {
             label.help(help)
         } else {

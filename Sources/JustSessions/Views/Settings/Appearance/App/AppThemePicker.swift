@@ -4,10 +4,10 @@ struct AppThemePicker: View {
     @ObservedObject var appThemeStore: AppThemeStore
     let terminalAppearanceStore: TerminalAppearanceStore
 
-    private let columns = Array(repeating: GridItem(.fixed(ThumbnailChoiceMetrics.buttonWidth), spacing: 14), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3)
 
     var body: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+        LazyVGrid(columns: columns, alignment: .center, spacing: 14) {
             ForEach(AppTheme.allCases) { theme in
                 let resolvedTheme = appThemeStore.resolvedTheme(for: theme)
                 ThumbnailChoiceButton(
@@ -23,7 +23,6 @@ struct AppThemePicker: View {
                 }
             }
         }
-        .fixedSize()
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Theme")
     }

@@ -13,7 +13,7 @@ extension AppPermission {
     var explanation: LocalizedStringKey {
         switch self {
         case .notifications:
-            "Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in General."
+            "Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications."
         case .fullDiskAccess:
             "Optional. Without it, macOS asks about each protected folder, such as Documents or an external drive, the first time a CLI in a terminal opens files there."
         case .accessibility:

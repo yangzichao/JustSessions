@@ -1,11 +1,19 @@
 import SwiftUI
 
-struct FileLinkClickChoicePicker: View {
+struct FileLinkClickChoiceRow: View {
     @ObservedObject var fileLinkClickSettingsStore: FileLinkClickSettingsStore
     @ObservedObject var editorStore: ExternalEditorStore
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        SettingsRow(
+            "When you ⌘-click a file",
+            help: SettingsRowHelp(
+                title: "File links",
+                explanation:
+                    "A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.",
+                accessibilityIdentifier: "settings.help.fileLinks"
+            )
+        ) {
             Picker(
                 "When you ⌘-click a file",
                 selection: Binding(
@@ -22,14 +30,9 @@ struct FileLinkClickChoicePicker: View {
                     }
                 }
             }
+            .labelsHidden()
             .fixedSize()
             .accessibilityIdentifier("settings.fileLinkClickChoice")
-            HelpPopoverButton(
-                title: "File links",
-                explanation:
-                    "A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice."
-            )
-            .accessibilityIdentifier("settings.help.fileLinks")
         }
     }
 

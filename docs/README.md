@@ -30,4 +30,4 @@
 
 ## Help
 
-Use the [Guide](https://yangzichao.github.io/JustSessions/guide.html) for features, SSH setup, and feedback, including installing tmux on the remote host. In the app, open **Settings → Help** or **Help → JustSessions Help**. For feedback, choose **Send feedback** at the bottom of **Settings → General** to open the Guide's feedback form in your browser, or **Report an issue** to open one on GitHub. Both start with your app and macOS versions filled in.
+Use the [Guide](https://yangzichao.github.io/JustSessions/guide.html) for features, SSH setup, and feedback, including installing tmux on the remote host. In the app, open **Settings → Help** or **Help → JustSessions Help**. For feedback, choose **Send feedback** in **Settings → About** to open the Guide's feedback form in your browser, or **Report an issue** to open one on GitHub. Both start with your app and macOS versions filled in.

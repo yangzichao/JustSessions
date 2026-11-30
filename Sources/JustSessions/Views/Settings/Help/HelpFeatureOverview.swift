@@ -44,7 +44,7 @@ struct HelpFeatureOverview: View {
                 HelpFeatureRow(
                     title: "Notifications", systemImage: "bell",
                     detail:
-                        "Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in General. The bell at the top of the sidebar always lists the sessions waiting for you."
+                        "Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in Settings → Notifications. The bell at the top of the sidebar always lists the sessions waiting for you."
                 )
             }
         }

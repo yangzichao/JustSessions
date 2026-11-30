@@ -56,7 +56,7 @@
           <li>Launch the app. Existing sessions appear under <strong>This Mac</strong>, grouped by project.</li>
         </ol>
         <p>On first launch, a short tour points out your sessions, <strong>New session</strong>, and SSH hosts beside the controls themselves. Later tips show the first time you need them, such as <strong>Resume</strong> when you first read a session and tab groups when you first open a tab. Skip any of them, or see the tour and its tips again from <strong>Help → Take the Tour</strong>.</p>
-        <p class="fine-print">App updates arrive through Sparkle; check manually in <strong>Settings → General</strong>. Read the <a href="./release-notes.html">release notes</a> for what changed. JustSessions is free; your CLI provider's charges still apply.</p>
+        <p class="fine-print">App updates arrive through Sparkle; check manually in <strong>Settings → About</strong>. Read the <a href="./release-notes.html">release notes</a> for what changed. JustSessions is free; your CLI provider's charges still apply.</p>
       </section>
 
       <section id="resume" aria-labelledby="resume-title">
@@ -129,7 +129,7 @@
 
       <section id="terminal" aria-labelledby="terminal-title">
         <h2 id="terminal-title">Use the native terminal.</h2>
-        <p>Agent sessions and plain shells run in an embedded SwiftTerm AppKit terminal, grouped by project. Choose <strong>Open tabs</strong> to switch terminals. Under <strong>Settings → Appearance → Terminal</strong>, choose a color scheme or import your iTerm2 colors, or choose <strong>Ghostty</strong> as the <strong>Engine</strong> to open new tabs in Ghostty's GPU-drawn terminal instead. Choose <strong>View → Show Conversation Map</strong> to see each agent tab's whole conversation in a column beside it; click a message to read it. Over SSH it shows the app's copy, which can be a few minutes behind.</p>
+        <p>Agent sessions and plain shells run in an embedded SwiftTerm AppKit terminal, grouped by project. Choose <strong>Open tabs</strong> to switch terminals. Under <strong>Settings → Terminal</strong>, choose a color scheme or import your iTerm2 colors, or choose <strong>Ghostty</strong> as the <strong>Engine</strong> to open new tabs in Ghostty's GPU-drawn terminal instead. Choose <strong>View → Show Conversation Map</strong> to see each agent tab's whole conversation in a column beside it; click a message to read it. Over SSH it shows the app's copy, which can be a few minutes behind.</p>
         <h3 id="split-view">Work in split view</h3>
         <p>Right-click another tab and choose <strong>New split view with current tab</strong> to show two terminals side by side. Keep an agent next to your shell, or compare two sessions. Click either pane to focus it; drag the divider to resize, or double-click it to reverse the views. Each pane has its own close button. Right-click a split tab to separate the views or replace a pane with another tab. Tabs reopen individually after quitting.</p>
       </section>
@@ -146,7 +146,7 @@
         <ul>
           <li>In <strong>Projects</strong>, clear the filters, then click the affected host's refresh button.</li>
           <li>Confirm the CLI runs in your usual terminal. New session menus offer only installed tools.</li>
-          <li>Start one conversation so the CLI creates history. Kiro sessions need a message; archived OpenCode sessions are excluded. Subagents' sessions are hidden until you turn them on in <strong>Settings &gt; General</strong>; then expand the session that started them with the chevron before its icon.</li>
+          <li>Start one conversation so the CLI creates history. Kiro sessions need a message; archived OpenCode sessions are excluded. Subagents' sessions are hidden until you turn them on in <strong>Settings &gt; Sidebar</strong>; then expand the session that started them with the chevron before its icon.</li>
           <li>For SSH, check that <code>ssh</code> to the host works in Terminal, and check <code>rsync</code> and the remote CLI. A host that asks for a password or a code needs <strong>Connect…</strong> on its heading. Remote history follows folder settings such as <code>CLAUDE_CONFIG_DIR</code> in the host's login shell; Antigravity always uses its standard folder.</li>
         </ul>
       </section>
@@ -167,7 +167,7 @@
 
       <section id="feedback" aria-labelledby="feedback-title">
         <h2 id="feedback-title">Feedback</h2>
-        <p>Tell us what works, what doesn't, and what you'd like next. In the app, <strong>Send feedback</strong> at the bottom of <strong>Settings → General</strong> opens this form with your app and macOS versions.</p>
+        <p>Tell us what works, what doesn't, and what you'd like next. In the app, <strong>Send feedback</strong> in <strong>Settings → About</strong> opens this form with your app and macOS versions.</p>
         <form class="feedback-form" data-feedback-form hidden>
           <label for="feedback-message">Message</label>
           <textarea id="feedback-message" name="message" rows="6" maxlength="5000" required></textarea>

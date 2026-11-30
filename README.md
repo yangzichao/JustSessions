@@ -98,7 +98,7 @@ Choose system, English, or Chinese for the interface. Set app themes, the interf
 2. Drag **JustSessions** into **Applications** and launch it.
 3. Choose a session in **Projects**, then double-click or press **Resume**.
 
-Updates arrive through Sparkle; check manually in **Settings → General**. [Getting started](docs/guides/getting-started.md).
+Updates arrive through Sparkle; check manually in **Settings → About**. [Getting started](docs/guides/getting-started.md).
 
 ## Supported CLIs
 
@@ -129,7 +129,7 @@ See [Contributing](CONTRIBUTING.md) for setup and pull requests. Run `make verif
 
 [Security reports](SECURITY.md) · [Accessibility](ACCESSIBILITY.md) · [Report a bug or suggest a feature](https://github.com/yangzichao/JustSessions/issues/new/choose)
 
-For in-app help, open **Settings → Help**. Send feedback or report an issue from **Settings → General**, or the [website Guide](https://yangzichao.github.io/JustSessions/guide.html#feedback).
+For in-app help, open **Settings → Help**. Send feedback or report an issue from **Settings → About**, or the [website Guide](https://yangzichao.github.io/JustSessions/guide.html#feedback).
 
 ## License
 

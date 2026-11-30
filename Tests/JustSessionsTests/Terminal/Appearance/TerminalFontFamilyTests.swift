@@ -127,25 +127,25 @@ struct TerminalFontFamilyTests {
     }
 
     @Test func thePickerAlwaysListsTheChosenFamilyAndMarksOneItDoesntOffer() {
-        typealias Choice = TerminalFontPicker.Choice
+        typealias Choice = TerminalFontRow.Choice
         let installed = InstalledMonospacedFontFamilies(fillingCells: ["Menlo", "Monaco"], notFillingCells: ["Osaka"])
 
         #expect(
-            TerminalFontPicker.choices(installed: installed, chosen: .named("Menlo"))
+            TerminalFontRow.choices(installed: installed, chosen: .named("Menlo"))
                 == [Choice(family: "Menlo", unavailability: nil), Choice(family: "Monaco", unavailability: nil)])
         #expect(
-            TerminalFontPicker.choices(installed: installed, chosen: .named("Hack"))
+            TerminalFontRow.choices(installed: installed, chosen: .named("Hack"))
                 == [
                     Choice(family: "Hack", unavailability: .notInstalled), Choice(family: "Menlo", unavailability: nil),
                     Choice(family: "Monaco", unavailability: nil),
                 ])
         #expect(
-            TerminalFontPicker.choices(installed: installed, chosen: .named("Osaka"))
+            TerminalFontRow.choices(installed: installed, chosen: .named("Osaka"))
                 == [
                     Choice(family: "Menlo", unavailability: nil), Choice(family: "Monaco", unavailability: nil),
                     Choice(family: "Osaka", unavailability: .notFillingCells),
                 ])
-        #expect(TerminalFontPicker.choices(installed: nil, chosen: .named("Hack")) == [Choice(family: "Hack", unavailability: nil)])
-        #expect(TerminalFontPicker.choices(installed: nil, chosen: .system).isEmpty)
+        #expect(TerminalFontRow.choices(installed: nil, chosen: .named("Hack")) == [Choice(family: "Hack", unavailability: nil)])
+        #expect(TerminalFontRow.choices(installed: nil, chosen: .system).isEmpty)
     }
 }

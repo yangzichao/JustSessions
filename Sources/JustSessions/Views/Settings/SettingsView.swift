@@ -20,56 +20,58 @@ struct SettingsView: View {
     let onCheckForUpdates: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ThemeSegmentedPicker(
-                "Settings",
-                selection: Binding(
-                    get: { selectedTab.switcherTab },
-                    set: { selectedTab = $0 }
-                ),
-                segments: SettingsTab.switcherTabs.map { tab in
-                    ThemeSegment(value: tab, title: Text(tab.title))
-                }
-            )
-            .fixedSize()
-            .padding(.vertical, 12)
-
-            ThemeDivider()
-
+        HStack(spacing: 0) {
+            SettingsSidebar(selectedTab: $selectedTab)
             SettingsTabPage {
-                switch selectedTab {
-                case .general:
-                    GeneralSettingsView(
-                        hosts: hosts,
-                        conversationStore: conversationStore,
-                        languageStore: languageStore,
-                        tabReopeningSettingsStore: tabReopeningSettingsStore,
-                        launchAtLoginSettingsStore: launchAtLoginSettingsStore,
-                        tabCloseChoiceSettingsStore: tabCloseChoiceSettingsStore,
-                        plainTerminalCloseChoiceSettingsStore: plainTerminalCloseChoiceSettingsStore,
-                        fileLinkClickSettingsStore: fileLinkClickSettingsStore,
-                        editorStore: editorStore,
-                        notificationSettingsStore: notificationSettingsStore,
-                        onCheckForUpdates: onCheckForUpdates
-                    )
-                case .appearance:
-                    AppearanceSettingsView(
-                        appAppearanceStore: appAppearanceStore,
-                        appThemeStore: appThemeStore,
-                        terminalAppearanceStore: terminalAppearanceStore,
-                        terminalEngineStore: terminalEngineStore,
-                        terminalOptionKeyStore: terminalOptionKeyStore
-                    )
-                case .permissions:
-                    PermissionsSettingsView()
-                case .help:
-                    HelpSettingsView()
-                case .releaseNotes:
-                    ReleaseNotesSettingsView(onShowGeneral: { selectedTab = .general })
-                }
+                page
             }
             .id(selectedTab)
         }
         .background(ThemePalette.contentSurface)
+    }
+
+    @ViewBuilder
+    private var page: some View {
+        switch selectedTab {
+        case .general:
+            GeneralSettingsView(
+                languageStore: languageStore,
+                tabReopeningSettingsStore: tabReopeningSettingsStore,
+                launchAtLoginSettingsStore: launchAtLoginSettingsStore
+            )
+        case .tabs:
+            TabSettingsView(
+                hosts: hosts,
+                tabCloseChoiceSettingsStore: tabCloseChoiceSettingsStore,
+                plainTerminalCloseChoiceSettingsStore: plainTerminalCloseChoiceSettingsStore,
+                fileLinkClickSettingsStore: fileLinkClickSettingsStore,
+                editorStore: editorStore
+            )
+        case .sidebar:
+            SidebarSettingsView(store: conversationStore)
+        case .notifications:
+            NotificationSettingsView(settingsStore: notificationSettingsStore)
+        case .appearance:
+            AppearanceSettingsView(
+                appAppearanceStore: appAppearanceStore,
+                appThemeStore: appThemeStore,
+                terminalAppearanceStore: terminalAppearanceStore
+            )
+        case .terminal:
+            TerminalSettingsView(
+                appearanceStore: terminalAppearanceStore,
+                engineStore: terminalEngineStore,
+                optionKeyStore: terminalOptionKeyStore,
+                themeStore: appThemeStore
+            )
+        case .permissions:
+            PermissionsSettingsView()
+        case .help:
+            HelpSettingsView()
+        case .about:
+            AboutSettingsView(onCheckForUpdates: onCheckForUpdates)
+        case .releaseNotes:
+            ReleaseNotesSettingsView(onShowAbout: { selectedTab = .about })
+        }
     }
 }

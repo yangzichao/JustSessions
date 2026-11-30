@@ -154,8 +154,8 @@
 	<string>A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</string>
 	<key>A+</key>
 	<string>A+</string>
-	<key>About JustSessions</key>
-	<string>About JustSessions</string>
+	<key>About</key>
+	<string>About</string>
 	<key>Accessibility</key>
 	<string>Accessibility</string>
 	<key>Actual Size</key>
@@ -226,16 +226,12 @@
 	<string>Also resumes %@ sessions on this Mac. JustSessions adds its own arguments after it.</string>
 	<key>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</key>
 	<string>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</string>
-	<key>An unticked CLI's sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>
-	<string>An unticked CLI's sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</string>
 	<key>Another program on this Mac uses port %@. Choose another port on this Mac.</key>
 	<string>Another program on this Mac uses port %@. Choose another port on this Mac.</string>
 	<key>Answer</key>
 	<string>Answer</string>
 	<key>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</key>
 	<string>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</string>
-	<key>App</key>
-	<string>App</string>
 	<key>Appearance</key>
 	<string>Appearance</string>
 	<key>Applies immediately to all terminals. Some CLI apps use their own colors.</key>
@@ -394,8 +390,8 @@
 	<string>Claude Code, Antigravity, and Pi sessions move to the Trash; Codex, Kiro CLI, and OpenCode sessions are permanently deleted.</string>
 	<key>Claude Code, Antigravity, and Pi sessions on this Mac move to the Trash. Codex, Kiro CLI, and OpenCode sessions and all sessions on SSH hosts are permanently deleted.</key>
 	<string>Claude Code, Antigravity, and Pi sessions on this Mac move to the Trash. Codex, Kiro CLI, and OpenCode sessions and all sessions on SSH hosts are permanently deleted.</string>
-	<key>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in General. The bell at the top of the sidebar always lists the sessions waiting for you.</key>
-	<string>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in General. The bell at the top of the sidebar always lists the sessions waiting for you.</string>
+	<key>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in Settings → Notifications. The bell at the top of the sidebar always lists the sessions waiting for you.</key>
+	<string>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in Settings → Notifications. The bell at the top of the sidebar always lists the sessions waiting for you.</string>
 	<key>Clear filters</key>
 	<string>Clear filters</string>
 	<key>Clear the selection, or close search</key>
@@ -486,6 +482,8 @@
 	<string>Collapse project</string>
 	<key>Color intensity</key>
 	<string>Color intensity</string>
+	<key>Color scheme</key>
+	<string>Color scheme</string>
 	<key>Colors</key>
 	<string>Colors</string>
 	<key>Command</key>
@@ -692,8 +690,6 @@
 	<string>Export conversation</string>
 	<key>Export conversations</key>
 	<string>Export conversations</string>
-	<key>Feedback</key>
-	<string>Feedback</string>
 	<key>Feedback and issues start with these versions filled in.</key>
 	<string>Feedback and issues start with these versions filled in.</string>
 	<key>Fields and buttons</key>
@@ -778,10 +774,10 @@
 	<string>Full Disk Access</string>
 	<key>General</key>
 	<string>General</string>
-	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → General.</key>
-	<string>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → General.</string>
-	<key>GitHub ↗</key>
-	<string>GitHub ↗</string>
+	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</key>
+	<string>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</string>
+	<key>GitHub</key>
+	<string>GitHub</string>
 	<key>Give the terminal the whole window: ⌘B hides the sidebar.</key>
 	<string>Give the terminal the whole window: ⌘B hides the sidebar.</string>
 	<key>Gives the theme back its own colors, light and dark.</key>
@@ -900,6 +896,8 @@
 	<string>Keep running leaves their CLIs running in tmux; click a session to reattach. End sessions stops them. The other tabs' CLIs and shells stop either way.</string>
 	<key>Keep session</key>
 	<string>Keep session</string>
+	<key>Keyboard and engine</key>
+	<string>Keyboard and engine</string>
 	<key>Keyboard shortcuts</key>
 	<string>Keyboard shortcuts</string>
 	<key>Label</key>
@@ -924,8 +922,8 @@
 	<string>Launch JustSessions at login</string>
 	<key>Left view</key>
 	<string>Left view</string>
-	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in General.</key>
-	<string>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in General.</string>
+	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
+	<string>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</string>
 	<key>Light</key>
 	<string>Light</string>
 	<key>Light or dark</key>
@@ -1214,10 +1212,8 @@
 	<string>Port on the host</string>
 	<key>Port on this Mac</key>
 	<string>Port on this Mac</string>
-	<key>Prefer Ghostty's renderer? Pick it in Settings → Appearance → Terminal → Engine. New tabs use it.</key>
-	<string>Prefer Ghostty's renderer? Pick it in Settings → Appearance → Terminal → Engine. New tabs use it.</string>
-	<key>Preview</key>
-	<string>Preview</string>
+	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
+	<string>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</string>
 	<key>Previous Bookmark</key>
 	<string>Previous Bookmark</string>
 	<key>Previous Tab</key>
@@ -1314,8 +1310,8 @@
 	<string>Reopen the tabs that were open when JustSessions quit</string>
 	<key>Reopening tabs</key>
 	<string>Reopening tabs</string>
-	<key>Report an issue ↗</key>
-	<string>Report an issue ↗</string>
+	<key>Report an issue</key>
+	<string>Report an issue</string>
 	<key>Report by Email</key>
 	<string>Report by Email</string>
 	<key>Report on GitHub</key>
@@ -1422,8 +1418,8 @@
 	<string>Search the text of the conversation you are reading. ⌘F does the same.</string>
 	<key>Searching…</key>
 	<string>Searching…</string>
-	<key>See the sessions a session's subagents ran: turn them on in Settings → General.</key>
-	<string>See the sessions a session's subagents ran: turn them on in Settings → General.</string>
+	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
+	<string>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
 	<string>See which sessions are waiting on you: filter by **Waiting for you**.</string>
 	<key>Select All</key>
@@ -1436,8 +1432,8 @@
 	<string>Select the text in a CLI's prompt, to copy, delete, or replace it. Again, select all of the terminal.</string>
 	<key>Send Feedback</key>
 	<string>Send Feedback</string>
-	<key>Send feedback ↗</key>
-	<string>Send feedback ↗</string>
+	<key>Send feedback</key>
+	<string>Send feedback</string>
 	<key>Separate Views</key>
 	<string>Separate Views</string>
 	<key>Separate tags with spaces or commas. Search for #tag in the sidebar or in All Bookmarks.</key>
@@ -1796,10 +1792,12 @@
 	<string>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</string>
 	<key>Warning</key>
 	<string>Warning</string>
-	<key>Website ↗</key>
-	<string>Website ↗</string>
+	<key>Website</key>
+	<string>Website</string>
 	<key>What the tab showed when it ended:</key>
 	<string>What the tab showed when it ended:</string>
+	<key>When a CLI is off, its sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>
+	<string>When a CLI is off, its sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</string>
 	<key>When you close a CLI tab</key>
 	<string>When you close a CLI tab</string>
 	<key>When you close a terminal</key>

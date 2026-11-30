@@ -6,22 +6,26 @@ struct PermissionRow: View {
     let onAskForNotifications: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(permission.title)
-                    .font(ThemeFont.heading)
-                if permission.isOptional {
-                    Text("Optional")
-                        .font(ThemeFont.caption)
-                        .foregroundStyle(ThemePalette.secondaryText)
+        SettingsRow {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(permission.title)
+                        .font(ThemeFont.body)
+                        .foregroundStyle(ThemePalette.ink)
+                    if permission.isOptional {
+                        Text("Optional")
+                            .font(ThemeFont.detail)
+                            .foregroundStyle(ThemePalette.secondaryText)
+                    }
+                    HelpPopoverButton(title: permission.title, explanation: permission.explanation)
+                        .accessibilityIdentifier("settings.help.permission.\(permission.id)")
+                        .padding(.vertical, -4)
                 }
-                HelpPopoverButton(title: permission.title, explanation: permission.explanation)
-                    .accessibilityIdentifier("settings.help.permission.\(permission.id)")
-                Spacer(minLength: 12)
                 if let status {
                     AppPermissionStatusLabel(status: status, isOptional: permission.isOptional)
                 }
             }
+        } control: {
             HStack(spacing: 8) {
                 if permission == .notifications, status == .notAskedYet {
                     Button("Ask Now", action: onAskForNotifications)
@@ -30,7 +34,6 @@ struct PermissionRow: View {
             }
             .buttonStyle(QuietBorderedButtonStyle())
             .controlSize(.small)
-            .padding(.top, 2)
         }
         .accessibilityElement(children: .contain)
     }

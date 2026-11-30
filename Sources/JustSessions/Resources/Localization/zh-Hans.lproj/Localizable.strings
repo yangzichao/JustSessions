@@ -164,8 +164,8 @@
 	<string>子代理为启动它的会话运行了此会话。可以在这里阅读，但不能单独继续或删除。</string>
 	<key>A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
 	<string>网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。</string>
-	<key>About JustSessions</key>
-	<string>关于 JustSessions</string>
+	<key>About</key>
+	<string>关于</string>
 	<key>Accessibility</key>
 	<string>辅助功能</string>
 	<key>Actual Size</key>
@@ -238,16 +238,12 @@
 	<string>在这台 Mac 上恢复 %@ 会话时也会用它。JustSessions 会在它后面加上自己的参数。</string>
 	<key>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</key>
 	<string>已归档的项目会从侧栏中隐藏。其文件夹和会话仍保留在磁盘上，恢复后会重新列出。在其文件夹中新建会话也会恢复该项目。</string>
-	<key>An unticked CLI's sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>
-	<string>取消勾选的 CLI，它的会话不再出现在侧栏、搜索和筛选菜单中，新建会话时也不再提供它。它已打开的标签页会保留，会话文件也不会删除。</string>
 	<key>Another program on this Mac uses port %@. Choose another port on this Mac.</key>
 	<string>此 Mac 上的另一个程序正在使用端口 %@。请为此 Mac 选择其他端口。</string>
 	<key>Answer</key>
 	<string>回答</string>
 	<key>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</key>
 	<string>Antigravity 和 OpenCode 需要 `python3`；删除 Antigravity 会话还需要 `lsof`。</string>
-	<key>App</key>
-	<string>应用</string>
 	<key>Appearance</key>
 	<string>外观</string>
 	<key>Applies immediately to all terminals. Some CLI apps use their own colors.</key>
@@ -418,8 +414,8 @@
 	<string>Claude Code、Antigravity 和 Pi 会话将移到废纸篓；Codex、Kiro CLI 和 OpenCode 会话将被永久删除。</string>
 	<key>Claude Code, Antigravity, and Pi sessions on this Mac move to the Trash. Codex, Kiro CLI, and OpenCode sessions and all sessions on SSH hosts are permanently deleted.</key>
 	<string>本机的 Claude Code、Antigravity 和 Pi 会话将移到废纸篓。Codex、Kiro CLI、OpenCode 会话和 SSH 主机上的所有会话将被永久删除。</string>
-	<key>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in General. The bell at the top of the sidebar always lists the sessions waiting for you.</key>
-	<string>这台 Mac 或 SSH 主机上的 Claude Code、Codex、Antigravity、Pi、OpenCode 和 Kiro CLI，完成一轮回复或需要你输入时会通知你，正在查看其标签页时除外。可在通用设置中选择通知哪些情况。侧边栏顶部的铃铛会一直列出等你处理的会话。</string>
+	<key>Claude Code, Codex, Antigravity, Pi, OpenCode, and Kiro CLI, on this Mac or an SSH host, notify you when they finish a turn or need your input, unless you are looking at their tab. Choose which in Settings → Notifications. The bell at the top of the sidebar always lists the sessions waiting for you.</key>
+	<string>这台 Mac 或 SSH 主机上的 Claude Code、Codex、Antigravity、Pi、OpenCode 和 Kiro CLI，完成一轮回复或需要你输入时会通知你，正在查看其标签页时除外。可在 设置 → 通知 中选择通知哪些情况。侧边栏顶部的铃铛会一直列出等你处理的会话。</string>
 	<key>Clear filters</key>
 	<string>清除筛选</string>
 	<key>Clear the selection, or close search</key>
@@ -516,6 +512,8 @@
 	<string>折叠项目</string>
 	<key>Color intensity</key>
 	<string>颜色浓淡</string>
+	<key>Color scheme</key>
+	<string>配色方案</string>
 	<key>Colors</key>
 	<string>配色</string>
 	<key>Command</key>
@@ -734,8 +732,6 @@
 	<string>导出对话</string>
 	<key>Export conversations</key>
 	<string>导出对话</string>
-	<key>Feedback</key>
-	<string>反馈</string>
 	<key>Feedback and issues start with these versions filled in.</key>
 	<string>反馈和问题报告会自动附上以上版本信息。</string>
 	<key>Fields and buttons</key>
@@ -820,8 +816,8 @@
 	<string>完全磁盘访问权限</string>
 	<key>General</key>
 	<string>通用</string>
-	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → General.</key>
-	<string>CLI 完成一轮或需要你时会发通知，可在 设置 → 通用 中选择。</string>
+	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</key>
+	<string>CLI 完成一轮或需要你时会发通知，可在 设置 → 通知 中选择。</string>
 	<key>Give the terminal the whole window: ⌘B hides the sidebar.</key>
 	<string>⌘B 隐藏侧栏，让终端占满整个窗口。</string>
 	<key>Gives the theme back its own colors, light and dark.</key>
@@ -940,6 +936,8 @@
 	<string>保持运行会让这些 CLI 继续在 tmux 中运行；点击会话即可重新连接。结束会话会停止这些 CLI。其他标签的 CLI 和 shell 无论如何都会停止。</string>
 	<key>Keep session</key>
 	<string>保留会话</string>
+	<key>Keyboard and engine</key>
+	<string>键盘与引擎</string>
 	<key>Keyboard shortcuts</key>
 	<string>键盘快捷键</string>
 	<key>Label</key>
@@ -964,8 +962,8 @@
 	<string>开机启动 JustSessions</string>
 	<key>Left view</key>
 	<string>左侧视图</string>
-	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in General.</key>
-	<string>让 JustSessions 在会话需要你的输入或完成本轮回复时通知你。在「通用」中选择通知哪些情况。</string>
+	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
+	<string>让 JustSessions 在会话需要你的输入或完成本轮回复时通知你。在 设置 → 通知 中选择通知哪些情况。</string>
 	<key>Light</key>
 	<string>浅色</string>
 	<key>Light or dark</key>
@@ -1256,10 +1254,8 @@
 	<string>主机上的端口</string>
 	<key>Port on this Mac</key>
 	<string>此 Mac 上的端口</string>
-	<key>Prefer Ghostty's renderer? Pick it in Settings → Appearance → Terminal → Engine. New tabs use it.</key>
-	<string>想用 Ghostty 渲染终端？在 设置 → 外观 → 终端 → 引擎 里选择，之后新开的标签页生效。</string>
-	<key>Preview</key>
-	<string>预览</string>
+	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
+	<string>想用 Ghostty 渲染终端？在 设置 → 终端 → 引擎 里选择，之后新开的标签页生效。</string>
 	<key>Previous Bookmark</key>
 	<string>上一个书签</string>
 	<key>Previous Tab</key>
@@ -1356,8 +1352,8 @@
 	<string>重新打开上次退出 JustSessions 时的标签</string>
 	<key>Reopening tabs</key>
 	<string>恢复标签</string>
-	<key>Report an issue ↗</key>
-	<string>报告问题 ↗</string>
+	<key>Report an issue</key>
+	<string>报告问题</string>
 	<key>Report by Email</key>
 	<string>通过邮件报告</string>
 	<key>Report on GitHub</key>
@@ -1468,8 +1464,8 @@
 	<string>正在搜索消息… %1$lld / %2$lld</string>
 	<key>Searching…</key>
 	<string>正在搜索…</string>
-	<key>See the sessions a session's subagents ran: turn them on in Settings → General.</key>
-	<string>想看子代理跑出的会话？在 设置 → 通用 中打开。</string>
+	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
+	<string>想看子代理跑出的会话？在 设置 → 侧栏 中打开。</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
 	<string>筛选 **等待我处理**，一眼看到哪些会话在等你。</string>
 	<key>Select All</key>
@@ -1482,8 +1478,8 @@
 	<string>选中 CLI 输入框里的文字，以便复制、删除或替换。再按一次，全选整个终端。</string>
 	<key>Send Feedback</key>
 	<string>发送反馈</string>
-	<key>Send feedback ↗</key>
-	<string>发送反馈 ↗</string>
+	<key>Send feedback</key>
+	<string>发送反馈</string>
 	<key>Separate Views</key>
 	<string>取消拆分视图</string>
 	<key>Separate tags with spaces or commas. Search for #tag in the sidebar or in All Bookmarks.</key>
@@ -1856,10 +1852,12 @@
 	<string>想用 computer use？给 CLI 加一个 computer-use MCP，再在 设置 → 权限 里允许辅助功能。</string>
 	<key>Warning</key>
 	<string>警告</string>
-	<key>Website ↗</key>
-	<string>网站 ↗</string>
+	<key>Website</key>
+	<string>网站</string>
 	<key>What the tab showed when it ended:</key>
 	<string>标签页结束时显示的内容：</string>
+	<key>When a CLI is off, its sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>
+	<string>关闭的 CLI，它的会话不再出现在侧栏、搜索和筛选菜单中，新建会话时也不再提供它。它已打开的标签页会保留，会话文件也不会删除。</string>
 	<key>When you close a CLI tab</key>
 	<string>关闭 CLI 标签时</string>
 	<key>When you close a terminal</key>

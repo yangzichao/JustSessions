@@ -4,25 +4,24 @@ struct AppearanceSettingsView: View {
     let appAppearanceStore: AppAppearanceStore
     let appThemeStore: AppThemeStore
     let terminalAppearanceStore: TerminalAppearanceStore
-    let terminalEngineStore: TerminalEngineStore
-    let terminalOptionKeyStore: TerminalOptionKeyStore
 
     var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 16) {
-            AppAppearanceSection(
-                appAppearanceStore: appAppearanceStore,
-                appThemeStore: appThemeStore,
-                terminalAppearanceStore: terminalAppearanceStore
-            )
-            GridRow {
-                ThemeDivider().gridCellColumns(2)
+        SettingsPageLayout(title: "Appearance") {
+            SettingsGroup {
+                SettingsRow("Appearance") {
+                    AppAppearanceModePicker(appAppearanceStore: appAppearanceStore)
+                }
+                SettingsRowDivider()
+                InterfaceSizeRow()
             }
-            TerminalAppearanceSection(
-                appearanceStore: terminalAppearanceStore,
-                engineStore: terminalEngineStore,
-                optionKeyStore: terminalOptionKeyStore,
-                themeStore: appThemeStore
-            )
+            SettingsGroup("Theme") {
+                AppThemePicker(appThemeStore: appThemeStore, terminalAppearanceStore: terminalAppearanceStore)
+                    .padding(SettingsRowMetrics.horizontalPadding)
+                SettingsRowDivider()
+                AppThemeColorsEditor(appThemeStore: appThemeStore)
+                    .padding(.horizontal, SettingsRowMetrics.horizontalPadding)
+                    .padding(.vertical, SettingsRowMetrics.verticalPadding)
+            }
         }
     }
 }
