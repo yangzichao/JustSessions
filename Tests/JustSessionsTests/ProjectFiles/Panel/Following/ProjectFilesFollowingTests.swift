@@ -1,0 +1,88 @@
+import Foundation
+import Testing
+
+@testable import JustSessions
+
+@MainActor
+struct ProjectFilesFollowingTests {
+    private let appPath = "/work/app"
+    private let toolsPath = "/work/tools"
+    private let remotePath = "/home/me/api"
+
+    private func makeFolders() -> FakeProjectFolders {
+        FakeProjectFolders([
+            appPath: [ProjectFileEntry(name: "App.swift", path: appPath + "/App.swift", isFolder: false)],
+            toolsPath: [ProjectFileEntry(name: "tool.sh", path: toolsPath + "/tool.sh", isFolder: false)],
+            remotePath: [ProjectFileEntry(name: "main.go", path: remotePath + "/main.go", isFolder: false)],
+        ])
+    }
+
+    @Test func thePanelFollowsTheSelectedTabsProject() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        let appTab = fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+        try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["App.swift"] }
+
+        fixture.openTab(in: toolsPath)
+        try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["tool.sh"] }
+
+        fixture.store.selectTerminal(appTab.id)
+        try await fixture.waitUntil { fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: appPath) }
+    }
+
+    @Test func aHiddenPanelListsNothingUntilItShows() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        fixture.inputs.isPanelShown = false
+        fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+
+        #expect(fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: appPath))
+        #expect(fixture.folders.requests.isEmpty)
+
+        fixture.inputs.isPanelShown = true
+        try await fixture.waitUntil { fixture.folders.requests == [appPath] }
+    }
+
+    @Test func withNoTabSelectedThePanelFollowsThePreviewedSession() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        try await fixture.showPanelFollowing()
+        #expect(fixture.panel.browser.project == nil)
+
+        fixture.inputs.previewedConversation = Conversation.fixture(projectPath: appPath)
+        try await fixture.waitUntil { fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: appPath) }
+
+        fixture.inputs.previewedConversation = Conversation.fixture(projectPath: toolsPath)
+        try await fixture.waitUntil { fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: toolsPath) }
+    }
+
+    @Test func aPreviewedSessionDoesNotMoveThePanelOffTheSelectedTab() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+
+        fixture.inputs.previewedConversation = Conversation.fixture(projectPath: toolsPath)
+        try await fixture.settle()
+
+        #expect(fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: appPath))
+    }
+
+    @Test func aDisconnectedHostIsListedOnlyAfterItConnects() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        fixture.store.disconnectedRemoteHosts.setDisconnected(true, for: "devbox")
+        fixture.inputs.previewedConversation = Conversation.fixture(projectPath: remotePath, host: .ssh("devbox"))
+        try await fixture.showPanelFollowing()
+
+        #expect(fixture.panel.browser.project == ProjectLocation(host: .ssh("devbox"), path: remotePath))
+        #expect(fixture.panel.browser.isHostDisconnected)
+        #expect(fixture.folders.requests.isEmpty)
+
+        fixture.store.forgetDisconnection(from: "devbox")
+        try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["main.go"] }
+        #expect(!fixture.panel.browser.isHostDisconnected)
+    }
+}

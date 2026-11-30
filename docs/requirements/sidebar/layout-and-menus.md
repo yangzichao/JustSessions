@@ -6,7 +6,7 @@
 
 | ID | Requirement | Origin | Related tests |
 | --- | --- | --- | --- |
-| SBL-01 | The sidebar's width is draggable and remembered. A drag is measured in window coordinates so the panes never shake, widths round to whole points, and resizing triggers no conversation work. | `6332593`, `9e6c11c`, `8c199d4` | `SidebarResizeHandleTests` |
+| SBL-01 | The sidebar's width is draggable and remembered. A drag is measured in window coordinates so the panes never shake, widths round to whole points, and resizing triggers no conversation work. | `6332593`, `9e6c11c`, `8c199d4` | `SidebarResizeHandleTests`, `ColumnResizeDirectionTests` |
 | SBL-02 | The divider shows the column-resize cursor (SwiftUI's pointer style on macOS 15 and later, pointing one way at either limit; a cursor rect on macOS 14). | `694b8fa`, `539aefe` | `SidebarResizeHandleTests` |
 | SBL-03 | The divider is a one-point line. Its grab area lies over the line and the detail's leading margin and draws nothing until hovered, so the tab bar and a dark terminal run right up to it. | `825e41c` | Manual |
 | SBL-04 | The header is one line: the app mark and name, then search, the notification bell, and a **+** for New session. A sidebar too narrow for the whole name shows the mark alone. The **+** sits on the same soft chip as the filter; sidebar icons are outline glyphs. | `cb9c604`, `462bcf6`, `f1aab74`, `43b52f2`, `b20f964`, `3e0b7b1`, `72be7d9` | Manual |

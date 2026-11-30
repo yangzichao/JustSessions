@@ -5,6 +5,10 @@ struct ColumnResizeHandle: View {
     enum ResizedColumn {
         case leading
         case trailing
+
+        func widthChange(forDragBy horizontalTranslation: CGFloat) -> CGFloat {
+            self == .leading ? horizontalTranslation : -horizontalTranslation
+        }
     }
 
     static let grabAreaWidth: CGFloat = 8
@@ -36,11 +40,10 @@ struct ColumnResizeHandle: View {
                     .onChanged { gesture in
                         let startingWidth = dragStartWidth ?? width
                         if dragStartWidth == nil { dragStartWidth = startingWidth }
-                        onChange(wholePointWidthInRange(startingWidth + widthChange(forDragBy: gesture.translation.width)))
+                        onChange(width(draggedFrom: startingWidth, by: gesture.translation.width))
                     }
                     .onEnded { gesture in
-                        onCommit(
-                            wholePointWidthInRange((dragStartWidth ?? width) + widthChange(forDragBy: gesture.translation.width)))
+                        onCommit(width(draggedFrom: dragStartWidth ?? width, by: gesture.translation.width))
                         dragStartWidth = nil
                     }
             )
@@ -64,8 +67,8 @@ struct ColumnResizeHandle: View {
         resizedColumn == .leading ? width < maximumWidth : width > minimumWidth
     }
 
-    private func widthChange(forDragBy horizontalTranslation: CGFloat) -> CGFloat {
-        resizedColumn == .leading ? horizontalTranslation : -horizontalTranslation
+    private func width(draggedFrom startingWidth: CGFloat, by horizontalTranslation: CGFloat) -> CGFloat {
+        wholePointWidthInRange(startingWidth + resizedColumn.widthChange(forDragBy: horizontalTranslation))
     }
 
     private func wholePointWidthInRange(_ proposedWidth: CGFloat) -> CGFloat {
