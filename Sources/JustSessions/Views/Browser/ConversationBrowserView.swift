@@ -19,6 +19,8 @@ struct ConversationBrowserView: View {
     @State private var appWideSheet: AppWideSheet?
     @State private var closingTerminalID: UUID?
     @State private var closingSeveralTabs: SeveralTabsClosingRequest?
+    @State private var projectFileBrowser = ProjectFileBrowser()
+    @State private var projectFilePreview = ProjectFilePreviewModel()
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
     @StateObject private var updateManager = SparkleUpdateManager()
@@ -113,12 +115,20 @@ struct ConversationBrowserView: View {
                 onRequestDeletion: onRequestDeletion,
                 onCloseTerminal: { requestClosingTerminal($0) },
                 onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) },
-                onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) }
+                onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) },
+                projectFiles: SidebarProjectFilesPanel(
+                    store: store,
+                    browser: projectFileBrowser,
+                    shownFile: store.selectedTerminalID == nil ? projectFilePreview.file : nil,
+                    onChooseProject: { projectFileBrowser.show($0, hostIsDisconnected: store.isDisconnected($0.host)) },
+                    onShowFile: showProjectFile
+                )
             )
         } detail: {
             WorkspaceDetailView(
                 store: store,
                 sessionSelection: sessionSelection,
+                projectFilePreview: projectFilePreview,
                 transcriptMatchReveal: transcriptMatchReveal,
                 isSidebarHidden: isSidebarHidden,
                 onRename: onRename,
@@ -216,6 +226,11 @@ struct ConversationBrowserView: View {
             )
         )
         .modifier(SeveralTabsCloseConfirmation(store: store, request: $closingSeveralTabs))
+        .modifier(
+            ProjectFilesFollowing(
+                store: store, browser: projectFileBrowser, preview: projectFilePreview, sessionSelection: sessionSelection,
+                previewedConversation: focusedConversation)
+        )
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(
             OnboardingTipsPresenter(
@@ -228,6 +243,12 @@ struct ConversationBrowserView: View {
                 isReadyForTips: workspaceTabCommandsEnabled,
                 onStartTour: { isSidebarHidden = false }
             ))
+    }
+
+    private func showProjectFile(_ file: ProjectFileReference) {
+        sessionSelection.clear()
+        store.selectTerminal(nil)
+        projectFilePreview.show(file)
     }
 
     private func requestClosingTerminal(_ id: UUID?) {

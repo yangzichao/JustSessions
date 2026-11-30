@@ -25,9 +25,11 @@ struct ConversationSidebarView: View {
     let onCloseTerminal: (UUID) -> Void
     let onCloseTabGroup: ([UUID], _ projectName: String) -> Void
     let onCloseSelectedTabs: ([UUID]) -> Void
+    let projectFiles: SidebarProjectFilesPanel
 
     @SceneStorage("sidebarContentMode") private var contentMode: SidebarContentMode = .projects
     @SceneStorage("sidebarOpenTabSearch") private var openTabSearchText = ""
+    @SceneStorage("sidebarFileSearch") private var fileSearchText = ""
     @State var projectExpansion = ProjectExpansion()
     @State var sessionRowLimits = ProjectSessionRowLimits()
     @AppStorage(SidebarSubagentRows.showsSubagentsUserDefaultsKey) var showsSubagents = false
@@ -97,7 +99,7 @@ struct ConversationSidebarView: View {
         VStack(alignment: .leading, spacing: 0) {
             SidebarHeader(
                 store: store,
-                searchText: contentMode == .projects ? $searchText : $openTabSearchText,
+                searchText: headerSearchText,
                 searchScope: contentMode == .projects ? $searchScope : nil,
                 contentMode: contentMode,
                 onNewSession: onNewSession
@@ -139,6 +141,8 @@ struct ConversationSidebarView: View {
                     onCloseSelectedTabs: onCloseSelectedTabs,
                     onNewSession: onNewSession
                 )
+            } files: {
+                projectFiles.view(searchText: fileSearchText)
             }
 
             SidebarRandomTip()
@@ -214,6 +218,7 @@ struct ConversationSidebarView: View {
             isSidebarListFocused = false
             dismissSidebarSelection()
         }
+        .onChange(of: contentMode, initial: true) { _, mode in projectFiles.browser.setShown(mode == .files) }
         .onChange(of: store.terminalSessions.map(\.id)) { _, _ in
             expandProjectsWithOpenTerminals()
         }
@@ -232,6 +237,14 @@ struct ConversationSidebarView: View {
             do { try await Task.sleep(for: Self.deletionProgressBarDelay) } catch { return }
             guard !Task.isCancelled, store.isDeletingSeveralSessions else { return }
             isDeletionProgressBarShown = true
+        }
+    }
+
+    private var headerSearchText: Binding<String> {
+        switch contentMode {
+        case .projects: $searchText
+        case .openTabs: $openTabSearchText
+        case .files: $fileSearchText
         }
     }
 

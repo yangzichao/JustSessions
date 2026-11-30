@@ -46,6 +46,8 @@
 	<string>%@ is already added.</string>
 	<key>%@ is disconnected</key>
 	<string>%@ is disconnected</string>
+	<key>%@ is disconnected. Connect to see its files.</key>
+	<string>%@ is disconnected. Connect to see its files.</string>
 	<key>%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.</key>
 	<string>%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.</string>
 	<key>%@ isn't on the PATH of %@'s login shell, so its sessions listed here can't resume. If it's installed, add its folder to PATH in a startup file that shell reads.</key>
@@ -366,6 +368,10 @@
 	<string>Choose</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</string>
+	<key>Choose a project</key>
+	<string>Choose a project</string>
+	<key>Choose a project above to see its files.</key>
+	<string>Choose a project above to see its files.</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>Choose a session in the sidebar to read its conversation.</string>
 	<key>Choose a tab</key>
@@ -480,6 +486,8 @@
 	<string>Collapse group</string>
 	<key>Collapse project</key>
 	<string>Collapse project</string>
+	<key>Collapsed folder</key>
+	<string>Collapsed folder</string>
 	<key>Color intensity</key>
 	<string>Color intensity</string>
 	<key>Color scheme</key>
@@ -538,8 +546,12 @@
 	<string>Copy code</string>
 	<key>Copy conversation</key>
 	<string>Copy conversation</string>
+	<key>Copy path</key>
+	<string>Copy path</string>
 	<key>Copy project path</key>
 	<string>Copy project path</string>
+	<key>Copy relative path</key>
+	<string>Copy relative path</string>
 	<key>Copy report</key>
 	<string>Copy report</string>
 	<key>Copy saved messages and tool-call summaries as Markdown</key>
@@ -568,6 +580,8 @@
 	<string>Could not export conversation</string>
 	<key>Could not open terminal</key>
 	<string>Could not open terminal</string>
+	<key>Could not read this file</key>
+	<string>Could not read this file</string>
 	<key>Could not read this session</key>
 	<string>Could not read this session</string>
 	<key>Could not start session</key>
@@ -684,6 +698,8 @@
 	<string>Expand group</string>
 	<key>Expand project</key>
 	<string>Expand project</string>
+	<key>Expanded folder</key>
+	<string>Expanded folder</string>
 	<key>Export</key>
 	<string>Export</string>
 	<key>Export conversation</key>
@@ -694,8 +710,12 @@
 	<string>Feedback and issues start with these versions filled in.</string>
 	<key>Fields and buttons</key>
 	<string>Fields and buttons</string>
+	<key>File</key>
+	<string>File</string>
 	<key>File links</key>
 	<string>File links</string>
+	<key>Files</key>
+	<string>Files</string>
 	<key>Filter project sessions</key>
 	<string>Filter project sessions</string>
 	<key>Filters active</key>
@@ -882,6 +902,8 @@
 	<string>JustSessions and the CLIs in its terminals need it to reach a device on your network, such as an SSH host at a local address. macOS doesn't let apps check it, so look for JustSessions in Privacy &amp; Security &gt; Local Network.</string>
 	<key>JustSessions host check: %@</key>
 	<string>JustSessions host check: %@</string>
+	<key>JustSessions isn't allowed to read %@.</key>
+	<string>JustSessions isn't allowed to read %@.</string>
 	<key>JustSessions quit unexpectedly</key>
 	<string>JustSessions quit unexpectedly</string>
 	<key>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</key>
@@ -932,6 +954,8 @@
 	<string>List the sessions on another machine you reach with ssh</string>
 	<key>Listening on %@</key>
 	<string>Listening on %@</string>
+	<key>Listing the folder on %@ did not finish within 30 seconds.</key>
+	<string>Listing the folder on %@ did not finish within 30 seconds.</string>
 	<key>Lists the monospaced fonts installed on this Mac.</key>
 	<string>Lists the monospaced fonts installed on this Mac.</string>
 	<key>Load earlier messages</key>
@@ -1056,6 +1080,8 @@
 	<string>No bookmarks match.</string>
 	<key>No bookmarks yet. Press ⌘D to bookmark a message.</key>
 	<string>No bookmarks yet. Press ⌘D to bookmark a message.</string>
+	<key>No file names match.</key>
+	<string>No file names match.</string>
 	<key>No matches</key>
 	<string>No matches</string>
 	<key>No matching open tabs</key>
@@ -1112,6 +1138,8 @@
 	<string>Once Claude Code, Codex, or another supported CLI saves a conversation, it shows up here, grouped by project.</string>
 	<key>Only renames it in JustSessions. Leave empty to use the folder name (%@).</key>
 	<string>Only renames it in JustSessions. Leave empty to use the folder name (%@).</string>
+	<key>Only the first %@ of this file shows.</key>
+	<string>Only the first %@ of this file shows.</string>
 	<key>Only your messages and the CLI's replies can be bookmarked.</key>
 	<string>Only your messages and the CLI's replies can be bookmarked.</string>
 	<key>Open</key>
@@ -1234,6 +1262,8 @@
 	<string>Project folder</string>
 	<key>Project folder on %@</key>
 	<string>Project folder on %@</string>
+	<key>Project whose files show</key>
+	<string>Project whose files show</string>
 	<key>Projects</key>
 	<string>Projects</string>
 	<key>Prompt</key>
@@ -1258,6 +1288,8 @@
 	<string>Readable</string>
 	<key>Reading a session</key>
 	<string>Reading a session</string>
+	<key>Reading the file on %@ did not finish in time.</key>
+	<string>Reading the file on %@ did not finish in time.</string>
 	<key>Reading width</key>
 	<string>Reading width</string>
 	<key>Recent projects</key>
@@ -1268,6 +1300,8 @@
 	<string>Reconnecting…</string>
 	<key>Refresh</key>
 	<string>Refresh</string>
+	<key>Refresh files</key>
+	<string>Refresh files</string>
 	<key>Refresh sessions on %@</key>
 	<string>Refresh sessions on %@</string>
 	<key>Refresh sessions on this Mac</key>
@@ -1280,6 +1314,8 @@
 	<string>Release history could not be loaded. Read the latest notes on the website.</string>
 	<key>Release notes</key>
 	<string>Release notes</string>
+	<key>Reload file</key>
+	<string>Reload file</string>
 	<key>Remove</key>
 	<string>Remove</string>
 	<key>Remove all</key>
@@ -1396,6 +1432,8 @@
 	<string>Search bookmarks</string>
 	<key>Search covers the entries shown in this preview.</key>
 	<string>Search covers the entries shown in this preview.</string>
+	<key>Search file names</key>
+	<string>Search file names</string>
 	<key>Search in</key>
 	<string>Search in</string>
 	<key>Search labels, tags, and messages, or type #tag. Choose a bookmark to read it.</key>
@@ -1414,6 +1452,8 @@
 	<string>Search projects by name or path and sessions by title, ID, or message text</string>
 	<key>Search projects by name or path, and sessions by title, ID, or message text.</key>
 	<string>Search projects by name or path, and sessions by title, ID, or message text.</string>
+	<key>Search the project's file names</key>
+	<string>Search the project's file names</string>
 	<key>Search the text of the conversation you are reading. ⌘F does the same.</key>
 	<string>Search the text of the conversation you are reading. ⌘F does the same.</string>
 	<key>Searching…</key>
@@ -1502,6 +1542,8 @@
 	<string>Show subagent sessions of %@</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>Show subagents under the sessions that started them</string>
+	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>
+	<string>Showing the first %lld matches. Type more of the name to narrow them.</string>
 	<key>Shows what the check found</key>
 	<string>Shows what the check found</string>
 	<key>Sidebar</key>
@@ -1672,6 +1714,10 @@
 	<string>The check's commands didn't run in %@'s login shell, so nothing else could be checked. The app's commands start the same way, so sessions there can't start either.</string>
 	<key>The conversation itself isn't changed.</key>
 	<string>The conversation itself isn't changed.</string>
+	<key>The file %@ no longer exists.</key>
+	<string>The file %@ no longer exists.</string>
+	<key>The folder %@ no longer exists.</key>
+	<string>The folder %@ no longer exists.</string>
 	<key>The folder is listed under %@ in the sidebar, ready for new sessions.</key>
 	<string>The folder is listed under %@ in the sidebar, ready for new sessions.</string>
 	<key>The host needs:</key>
@@ -1728,6 +1774,8 @@
 	<string>This changes the display name in JustSessions.</string>
 	<key>This file isn't an iTerm2 color preset.</key>
 	<string>This file isn't an iTerm2 color preset.</string>
+	<key>This folder is empty.</key>
+	<string>This folder is empty.</string>
 	<key>This session is open in another window.</key>
 	<string>This session is open in another window.</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -1740,6 +1788,8 @@
 	<string>Tip</string>
 	<key>Tips</key>
 	<string>Tips</string>
+	<key>Too large to preview</key>
+	<string>Too large to preview</string>
 	<key>Tool</key>
 	<string>Tool</string>
 	<key>Top view</key>

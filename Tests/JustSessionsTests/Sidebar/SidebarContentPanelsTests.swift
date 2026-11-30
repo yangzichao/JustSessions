@@ -6,7 +6,7 @@ import Testing
 
 @MainActor
 struct SidebarContentPanelsTests {
-    @Test func switchingListsPreservesBothNativeScrollPositions() async throws {
+    @Test func switchingListsPreservesEveryNativeScrollPosition() async throws {
         _ = NSApplication.shared
         let selection = Selection()
         let hostingView = NSHostingView(rootView: Lists(selection: selection))
@@ -20,8 +20,8 @@ struct SidebarContentPanelsTests {
         try await settle(hostingView)
 
         let originalScrollViews = scrollViews(in: hostingView)
-        #expect(originalScrollViews.count == 2)
-        guard originalScrollViews.count == 2 else { return }
+        #expect(originalScrollViews.count == 3)
+        guard originalScrollViews.count == 3 else { return }
         for (index, scrollView) in originalScrollViews.enumerated() {
             scrollView.contentView.scroll(to: NSPoint(x: 0, y: CGFloat(160 + index * 120)))
             scrollView.reflectScrolledClipView(scrollView.contentView)
@@ -29,7 +29,7 @@ struct SidebarContentPanelsTests {
         let originalOffsets = originalScrollViews.map { $0.contentView.bounds.origin.y }
         #expect(originalOffsets.allSatisfy { $0 > 0 })
 
-        for mode in [SidebarContentMode.openTabs, .projects, .openTabs] {
+        for mode in [SidebarContentMode.openTabs, .files, .projects, .openTabs] {
             selection.mode = mode
             try await settle(hostingView)
             let currentScrollViews = scrollViews(in: hostingView)
@@ -61,6 +61,8 @@ struct SidebarContentPanelsTests {
                 list(prefix: "Project")
             } openTabs: {
                 list(prefix: "Tab")
+            } files: {
+                list(prefix: "File")
             }
         }
 

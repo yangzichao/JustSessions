@@ -73,6 +73,7 @@ private final class ShownWorkspace {
             WorkspaceDetailView(
                 store: store,
                 sessionSelection: SessionMultiSelection(),
+                projectFilePreview: ProjectFilePreviewModel(),
                 isSidebarHidden: false,
                 onRename: { _ in },
                 onNewSession: {},

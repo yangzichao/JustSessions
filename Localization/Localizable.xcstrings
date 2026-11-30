@@ -264,6 +264,16 @@
         }
       }
     },
+    "%@ is disconnected. Connect to see its files.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已断开连接。连接后即可查看其文件。"
+          }
+        }
+      }
+    },
     "%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.": {
       "localizations": {
         "zh-Hans": {
@@ -2208,6 +2218,26 @@
         }
       }
     },
+    "Choose a project": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择项目"
+          }
+        }
+      }
+    },
+    "Choose a project above to see its files.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在上方选择一个项目以查看其文件。"
+          }
+        }
+      }
+    },
     "Choose a session in the sidebar to read its conversation.": {
       "localizations": {
         "zh-Hans": {
@@ -2862,6 +2892,16 @@
         }
       }
     },
+    "Collapsed folder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已折叠的文件夹"
+          }
+        }
+      }
+    },
     "Color intensity": {
       "localizations": {
         "zh-Hans": {
@@ -3180,12 +3220,32 @@
         }
       }
     },
+    "Copy path": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制路径"
+          }
+        }
+      }
+    },
     "Copy project path": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "复制项目路径"
+          }
+        }
+      }
+    },
+    "Copy relative path": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制相对路径"
           }
         }
       }
@@ -3300,6 +3360,22 @@
         }
       }
     },
+    "Could not connect to %@. Check that `ssh %@` works in Terminal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not connect to %1$@. Check that `ssh %2$@` works in Terminal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 %1$@。请检查 `ssh %2$@` 在终端中能否正常使用。"
+          }
+        }
+      }
+    },
     "Could not copy conversation": {
       "localizations": {
         "zh-Hans": {
@@ -3316,6 +3392,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法导出对话"
+          }
+        }
+      }
+    },
+    "Could not list the folder on %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not list the folder on %1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法列出 %1$@ 上的文件夹：%2$@"
           }
         }
       }
@@ -3342,6 +3434,32 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法打开终端"
+          }
+        }
+      }
+    },
+    "Could not read the file on %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not read the file on %1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 %1$@ 上的文件：%2$@"
+          }
+        }
+      }
+    },
+    "Could not read this file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取此文件"
           }
         }
       }
@@ -4010,6 +4128,16 @@
         }
       }
     },
+    "Expanded folder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已展开的文件夹"
+          }
+        }
+      }
+    },
     "Export": {
       "localizations": {
         "zh-Hans": {
@@ -4088,12 +4216,32 @@
         }
       }
     },
+    "File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
+          }
+        }
+      }
+    },
     "File links": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "文件链接"
+          }
+        }
+      }
+    },
+    "Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
           }
         }
       }
@@ -5042,6 +5190,16 @@
         }
       }
     },
+    "JustSessions isn't allowed to read %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JustSessions 无权读取 %@。"
+          }
+        }
+      }
+    },
     "JustSessions quit unexpectedly": {
       "localizations": {
         "zh-Hans": {
@@ -5288,6 +5446,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 上正在监听的端口"
+          }
+        }
+      }
+    },
+    "Listing the folder on %@ did not finish within 30 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列出 %@ 上的文件夹未能在 30 秒内完成。"
           }
         }
       }
@@ -5905,6 +6073,16 @@
         }
       }
     },
+    "No file names match.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有匹配的文件名。"
+          }
+        }
+      }
+    },
     "No matches": {
       "localizations": {
         "zh-Hans": {
@@ -6197,6 +6375,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅在 JustSessions 中重命名。留空可使用文件夹名称（%@）。"
+          }
+        }
+      }
+    },
+    "Only the first %@ of this file shows.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅显示此文件的前 %@。"
           }
         }
       }
@@ -6827,6 +7015,16 @@
         }
       }
     },
+    "Project whose files show": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示其文件的项目"
+          }
+        }
+      }
+    },
     "Projects": {
       "localizations": {
         "zh-Hans": {
@@ -6947,6 +7145,16 @@
         }
       }
     },
+    "Reading the file on %@ did not finish in time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取 %@ 上的文件未能按时完成。"
+          }
+        }
+      }
+    },
     "Reading width": {
       "localizations": {
         "zh-Hans": {
@@ -6993,6 +7201,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "刷新"
+          }
+        }
+      }
+    },
+    "Refresh files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新文件"
           }
         }
       }
@@ -7053,6 +7271,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新说明"
+          }
+        }
+      }
+    },
+    "Reload file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新载入文件"
           }
         }
       }
@@ -7665,6 +7893,16 @@
         }
       }
     },
+    "Search file names": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索文件名"
+          }
+        }
+      }
+    },
     "Search in": {
       "localizations": {
         "zh-Hans": {
@@ -7751,6 +7989,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "按名称或路径搜索项目，按标题、ID 或消息内容搜索会话。"
+          }
+        }
+      }
+    },
+    "Search the project's file names": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索项目的文件名"
           }
         }
       }
@@ -8251,6 +8499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "在启动子代理的会话下显示子代理"
+          }
+        }
+      }
+    },
+    "Showing the first %lld matches. Type more of the name to narrow them.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示前 %lld 个匹配项。输入更多文件名可缩小范围。"
           }
         }
       }
@@ -9137,6 +9395,26 @@
         }
       }
     },
+    "The file %@ no longer exists.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件 %@ 已不存在。"
+          }
+        }
+      }
+    },
+    "The folder %@ no longer exists.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹 %@ 已不存在。"
+          }
+        }
+      }
+    },
     "The folder is listed under %@ in the sidebar, ready for new sessions.": {
       "localizations": {
         "zh-Hans": {
@@ -9439,12 +9717,38 @@
         }
       }
     },
+    "This file is %@. Files on an SSH host preview up to %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This file is %1$@. Files on an SSH host preview up to %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件大小为 %1$@。SSH 主机上的文件最多可预览 %2$@。"
+          }
+        }
+      }
+    },
     "This file isn't an iTerm2 color preset.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "此文件不是 iTerm2 配色预设。"
+          }
+        }
+      }
+    },
+    "This folder is empty.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件夹为空。"
           }
         }
       }
@@ -9505,6 +9809,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "提示"
+          }
+        }
+      }
+    },
+    "Too large to preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件过大，无法预览"
           }
         }
       }

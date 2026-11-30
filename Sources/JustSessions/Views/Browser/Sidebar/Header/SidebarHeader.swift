@@ -44,6 +44,7 @@ struct SidebarHeader: View {
     private var searchFieldAccessibilityLabel: LocalizedStringKey {
         switch (contentMode, searchScope?.wrappedValue) {
         case (.openTabs, _): "Search open tabs by title, project, or host"
+        case (.files, _): "Search the project's file names"
         case (.projects, .namesOnly): "Search projects by name or path and sessions by title or ID"
         case (.projects, _): "Search projects by name or path and sessions by title, ID, or message text"
         }
@@ -99,6 +100,7 @@ struct SidebarHeader: View {
     private var searchLabel: LocalizedStringKey {
         switch (contentMode, searchScope?.wrappedValue) {
         case (.openTabs, _): "Search open tabs"
+        case (.files, _): "Search file names"
         case (.projects, .namesOnly): "Search project and session names"
         case (.projects, _): "Search projects and sessions"
         }
