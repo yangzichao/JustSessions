@@ -1036,16 +1036,6 @@
         }
       }
     },
-    "A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。"
-          }
-        }
-      }
-    },
     "A+": {
       "shouldTranslate": false
     },
@@ -7191,6 +7181,26 @@
         }
       }
     },
+    "Preview in Files Panel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在文件面板中预览"
+          }
+        }
+      }
+    },
+    "Preview in the Files panel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在文件面板中预览"
+          }
+        }
+      }
+    },
     "Previous Bookmark": {
       "localizations": {
         "zh-Hans": {
@@ -9677,6 +9687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code 会话文件及其关联文件夹将移到 macOS 废纸篓，并从 Claude Code 本地索引中移除。"
+          }
+        }
+      }
+    },
+    "The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件面板可以显示代码和文本、Markdown、图片、PDF 以及快速查看能显示的其他文件，也能播放音频和视频。网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。"
           }
         }
       }

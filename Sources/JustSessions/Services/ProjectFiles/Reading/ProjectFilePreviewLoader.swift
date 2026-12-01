@@ -1,7 +1,8 @@
 import Foundation
+import UniformTypeIdentifiers
 
-/// An SSH host's image or file for Quick Look is copied into a folder of its own, keeping its name: Quick Look tells a
-/// file's type by its extension.
+/// An SSH host's image, audio, video, or file for Quick Look is copied into a folder of its own, keeping its name: Quick
+/// Look tells a file's type by its extension.
 struct ProjectFilePreviewLoader: Sendable {
     let content: @Sendable (_ file: ProjectFileReference) async throws -> ProjectFilePreviewContent
 
@@ -43,7 +44,7 @@ struct ProjectFilePreviewLoader: Sendable {
             return .markdown(PreparedTranscriptMarkdown(text: text), isTruncated: !leadingBytes.isWhole)
         case .text:
             return .text(String(decoding: leadingBytes.data, as: UTF8.self), isTruncated: !leadingBytes.isWhole)
-        case .image, .quickLook:
+        case .image, .media, .quickLook:
             let fileURL: URL
             if let fileURLOnThisMac = file.fileURLOnThisMac {
                 fileURL = fileURLOnThisMac
@@ -55,8 +56,21 @@ struct ProjectFilePreviewLoader: Sendable {
                     leadingBytes.isWhole ? leadingBytes : try readBytes(file.path, ProjectFilePreviewContent.remoteCopyByteLimit)
                 fileURL = try copy(wholeFile.data, named: file.name, into: copiesFolder)
             }
-            return kind == .image ? .image(fileURL) : .quickLook(fileURL)
+            switch kind {
+            case .image: return .image(fileURL)
+            case .media:
+                let modificationDate = file.fileURLOnThisMac.flatMap {
+                    try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+                }
+                return .media(
+                    ProjectFileMedia(fileURL: fileURL, isAudioOnly: Self.isAudioOnly(file.name), modificationDate: modificationDate))
+            default: return .quickLook(fileURL)
+            }
         }
+    }
+
+    private static func isAudioOnly(_ name: String) -> Bool {
+        UTType(filenameExtension: (name as NSString).pathExtension)?.conforms(to: .audio) == true
     }
 
     private static func copy(_ data: Data, named name: String, into copiesFolder: URL) throws -> URL {

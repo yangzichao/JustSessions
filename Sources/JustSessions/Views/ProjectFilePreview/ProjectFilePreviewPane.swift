@@ -29,6 +29,9 @@ struct ProjectFilePreviewPane: View {
         case .image(let fileURL):
             ProjectFileImagePreview(fileURL: fileURL, readCount: preview.readCount)
                 .id(fileURL)
+        case .media(let media):
+            ProjectFileMediaPreview(fileURL: media.fileURL, isAudioOnly: media.isAudioOnly)
+                .id(media)
         case .quickLook(let fileURL):
             ProjectFileQuickLookPreview(fileURL: fileURL, readCount: preview.readCount)
         case .tooLargeToCopy(let byteCount):

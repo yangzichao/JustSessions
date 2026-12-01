@@ -7,28 +7,82 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct TerminalTabLinkOpeningTests {
-    @Test func byDefaultAFileOpensInItsDefaultAppWithoutItsLine() throws {
-        let scenario = try Scenario(files: ["plan.md"])
+    @Test func byDefaultAFilePreviewsInTheTabsFilesPanel() throws {
+        let scenario = try Scenario(files: ["plan.md", "Sources/main.swift"])
         defer { scenario.tearDown() }
 
         scenario.click("plan.md:12")
+        let request = try #require(scenario.fixture.store.filesPanelPreviewRequest)
+        scenario.click("Sources/")
         scenario.click("https://example.com/docs")
 
-        #expect(scenario.openedURLs == [scenario.url("plan.md"), URL(string: "https://example.com/docs")!])
+        #expect(
+            request.file == ProjectFileReference(host: .thisMac, path: scenario.url("plan.md").path, projectPath: scenario.folder.path))
+        #expect(request.project == ProjectLocation(host: .thisMac, path: scenario.folder.path))
+        #expect(scenario.openedURLs.map(\.path) == [scenario.url("Sources").path, "/docs"])
         #expect(scenario.editorOpenings.isEmpty)
     }
 
-    @Test func aTabOnAnSSHHostOpensWebPagesButNoPathsWhateverTheChoice() throws {
-        let scenario = try Scenario(files: ["plan.md"], host: .ssh("devbox"), choice: .editor(name: "Zed"))
+    @Test func clickingTheSameFileAgainAsksAgain() throws {
+        let scenario = try Scenario(files: ["plan.md"])
         defer { scenario.tearDown() }
 
         scenario.click("plan.md")
-        scenario.click(scenario.url("plan.md").path)
+        let firstRequest = try #require(scenario.fixture.store.filesPanelPreviewRequest)
+        scenario.click("plan.md")
+
+        #expect(scenario.fixture.store.filesPanelPreviewRequest?.file == firstRequest.file)
+        #expect(scenario.fixture.store.filesPanelPreviewRequest != firstRequest)
+    }
+
+    @Test func aPackageOpensInItsDefaultAppInsteadOfThePanel() throws {
+        let scenario = try Scenario(files: ["Notes.rtfd/TXT.rtf"])
+        defer { scenario.tearDown() }
+
+        scenario.click("Notes.rtfd")
+
+        #expect(scenario.openedURLs.map(\.path) == [scenario.url("Notes.rtfd").path])
+        #expect(scenario.fixture.store.filesPanelPreviewRequest == nil)
+    }
+
+    @Test func openingInTheDefaultAppLeavesOutTheLine() throws {
+        let scenario = try Scenario(files: ["plan.md"], choice: .defaultApp)
+        defer { scenario.tearDown() }
+
+        scenario.click("plan.md:12")
+
+        #expect(scenario.openedURLs == [scenario.url("plan.md")])
+        #expect(scenario.fixture.store.filesPanelPreviewRequest == nil)
+    }
+
+    @Test func aTabOnAnSSHHostPreviewsPathsInTheFilesPanelWhateverTheChoice() throws {
+        let scenario = try Scenario(files: [], host: .ssh("devbox"), choice: .editor(name: "Zed"))
+        defer { scenario.tearDown() }
+        var previewedPaths: [String] = []
+
+        for link in ["plan.md:12", "/etc/hosts", "~/notes/today.md", "file:///srv/app/log.txt"] {
+            scenario.click(link)
+            let request = try #require(scenario.fixture.store.filesPanelPreviewRequest)
+            #expect(request.file.host == .ssh("devbox"))
+            #expect(request.file.projectPath == scenario.folder.path)
+            #expect(request.project == ProjectLocation(host: .ssh("devbox"), path: scenario.folder.path))
+            previewedPaths.append(request.file.path)
+        }
         scenario.click("https://example.com/docs")
 
+        #expect(previewedPaths == [scenario.folder.path + "/plan.md", "/etc/hosts", "~/notes/today.md", "/srv/app/log.txt"])
         #expect(scenario.openedURLs == [URL(string: "https://example.com/docs")!])
         #expect(scenario.editorOpenings.isEmpty)
         #expect(scenario.shownMenus.isEmpty)
+    }
+
+    @Test func aPathOnAnSSHHostOffersAPreviewAndItsPath() throws {
+        let scenario = try Scenario(files: [], host: .ssh("devbox"))
+        defer { scenario.tearDown() }
+
+        let titles = scenario.menuItems(for: "src/app.py").map(\.title)
+
+        #expect(titles == ["Preview in Files Panel", "Copy Path"])
     }
 
     @Test func withAnEditorChosenATextFileOpensInItAtItsLine() async throws {
@@ -93,14 +147,17 @@ struct TerminalTabLinkOpeningTests {
 
         #expect(
             scenario.shownMenus.map { TerminalContextMenuFixture.titles(of: $0.menu) } == [
-                ["Open", "Open in", "Reveal in Finder", "Copy Path"],
-                ["Open", "Open in", "Reveal in Finder", "Copy Path"],
+                ["Open", "Open in", "Preview in Files Panel", "Reveal in Finder", "Copy Path"],
+                ["Open", "Open in", "Preview in Files Panel", "Reveal in Finder", "Copy Path"],
             ])
         #expect(scenario.shownMenus.allSatisfy { $0.view === scenario.tab.terminalView })
         #expect(scenario.openedURLs.isEmpty)
 
         try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Open", in: scenario.shownMenus[0].menu))
         #expect(scenario.openedURLs == [scenario.url("plan.md")])
+        try TerminalContextMenuFixture.choose(
+            TerminalContextMenuFixture.item("Preview in Files Panel", in: scenario.shownMenus[1].menu))
+        #expect(scenario.fixture.store.filesPanelPreviewRequest?.file.path == scenario.url("screenshot.png").path)
     }
 
     @Test func askingEachTimeLeavesWebPagesAndFoldersAsTheyWere() throws {
@@ -149,7 +206,7 @@ private final class Scenario {
     private let isolatedUserDefaults: IsolatedUserDefaults
     private let settingsStore: FileLinkClickSettingsStore
 
-    init(files: [String], host: SessionHost = .thisMac, choice: FileLinkClickChoice = .defaultApp) throws {
+    init(files: [String], host: SessionHost = .thisMac, choice: FileLinkClickChoice? = nil) throws {
         folder = try makeTemporaryDirectory()
         for file in files {
             let url = folder.appendingPathComponent(file)
@@ -160,7 +217,7 @@ private final class Scenario {
         tab = fixture.openTab(engine: .swiftTerm, projectPath: folder.path, host: host)
         isolatedUserDefaults = try IsolatedUserDefaults()
         settingsStore = FileLinkClickSettingsStore(userDefaults: isolatedUserDefaults.userDefaults)
-        settingsStore.setChoice(choice)
+        if let choice { settingsStore.setChoice(choice) }
         tab.linkOpener.openURL = { [weak self] in self?.openedURLs.append($0) }
         tab.linkOpener.openInEditor = { [weak self] item, editor in self?.editorOpenings.append((item, editor.name)) }
     }
@@ -170,13 +227,21 @@ private final class Scenario {
     }
 
     func click(_ link: String) {
+        actions.openClicked(link)
+    }
+
+    func menuItems(for link: String) -> [NSMenuItem] {
+        actions.menuItems(for: link)
+    }
+
+    private var actions: TerminalLinkActions {
         TerminalLinkActions(
             store: fixture.store,
             tab: tab,
             editorStore: Self.editorStore,
             fileLinkClickSettingsStore: settingsStore,
             popUpMenu: { [weak self] menu, view in self?.shownMenus.append((menu, view)) }
-        ).openClicked(link)
+        )
     }
 
     func tearDown() {

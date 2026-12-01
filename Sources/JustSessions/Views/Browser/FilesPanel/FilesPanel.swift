@@ -3,9 +3,8 @@ import SwiftUI
 struct FilesPanel: View {
     let store: ConversationStore
     let model: ProjectFilesPanelModel
+    @Binding var tab: FilesPanelTab
     @Binding var searchText: String
-
-    @SceneStorage("filesPanelTab") private var tab = FilesPanelTab.files
 
     var body: some View {
         VStack(spacing: 0) {

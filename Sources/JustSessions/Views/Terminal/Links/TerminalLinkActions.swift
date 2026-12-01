@@ -29,6 +29,7 @@ struct TerminalLinkActions {
                 items.append(ActionMenuItem(title: openTitle, systemImage: "arrow.up.forward.app") { opener.open(target) })
             }
             if let openInEditorItem = openInEditorItem(for: item) { items.append(openInEditorItem) }
+            if item.isRegularFile { items.append(previewInFilesPanelItem(item.url.path)) }
             if item.kind == .file {
                 items.append(
                     ActionMenuItem(title: localized("Reveal in Finder"), systemImage: "folder") {
@@ -38,7 +39,7 @@ struct TerminalLinkActions {
             items.append(copyPathItem(item.url.path))
             return items
         case .remotePath(let path):
-            return [copyPathItem(path)]
+            return [previewInFilesPanelItem(path), copyPathItem(path)]
         }
     }
 
@@ -58,6 +59,21 @@ struct TerminalLinkActions {
                     ))
             }
         }
+    }
+
+    func previewInFilesPanel(_ path: String) {
+        store.filesPanelPreviewRequest = FilesPanelPreviewRequest(
+            file: ProjectFileReference(host: tab.host, path: pathFromTabsProjectFolder(path), projectPath: tab.projectPath),
+            project: ProjectLocation(host: tab.host, path: tab.projectPath))
+    }
+
+    private func pathFromTabsProjectFolder(_ path: String) -> String {
+        let isAbsoluteOrInHomeFolder = path.hasPrefix("/") || path == "~" || path.hasPrefix("~/")
+        return isAbsoluteOrInHomeFolder ? path : (tab.projectPath as NSString).appendingPathComponent(path)
+    }
+
+    private func previewInFilesPanelItem(_ path: String) -> NSMenuItem {
+        ActionMenuItem(title: localized("Preview in Files Panel"), systemImage: "sidebar.right") { previewInFilesPanel(path) }
     }
 
     private func copyPathItem(_ path: String) -> NSMenuItem {

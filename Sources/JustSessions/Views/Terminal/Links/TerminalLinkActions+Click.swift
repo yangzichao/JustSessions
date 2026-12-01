@@ -4,11 +4,21 @@ extension TerminalLinkActions {
     func openClicked(_ link: String) {
         let opener = tab.linkOpener
         guard let target = opener.target(of: link) else { return }
+        if case .remotePath(let path) = target {
+            previewInFilesPanel(path)
+            return
+        }
         guard case .localItem(let item) = target, item.kind == .file else {
             opener.open(target)
             return
         }
         switch fileLinkClickSettingsStore.choice {
+        case .filesPanel:
+            if item.isRegularFile {
+                previewInFilesPanel(item.url.path)
+            } else {
+                opener.open(target)
+            }
         case .defaultApp:
             opener.open(target)
         case .askEachTime:

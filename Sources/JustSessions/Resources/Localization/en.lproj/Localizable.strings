@@ -156,8 +156,6 @@
 	<string>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</string>
 	<key>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</key>
 	<string>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</string>
-	<key>A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
-	<string>A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</string>
 	<key>A+</key>
 	<string>A+</string>
 	<key>About</key>
@@ -1294,6 +1292,10 @@
 	<string>Port on this Mac</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</string>
+	<key>Preview in Files Panel</key>
+	<string>Preview in Files Panel</string>
+	<key>Preview in the Files panel</key>
+	<string>Preview in the Files panel</string>
 	<key>Previous Bookmark</key>
 	<string>Previous Bookmark</string>
 	<key>Previous Tab</key>
@@ -1768,6 +1770,8 @@
 	<string>The CLIs and shells running in them will stop.</string>
 	<key>The Claude Code session file and its associated folder will move to the macOS Trash. This also removes its entry from Claude Code's local index.</key>
 	<string>The Claude Code session file and its associated folder will move to the macOS Trash. This also removes its entry from Claude Code's local index.</string>
+	<key>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
+	<string>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</string>
 	<key>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
 	<string>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</string>
 	<key>The Pi session file and its associated folder will move to the macOS Trash.</key>
