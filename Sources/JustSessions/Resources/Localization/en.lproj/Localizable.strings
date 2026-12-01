@@ -1064,6 +1064,10 @@
 	<string>Move tab into split view</string>
 	<key>Move to</key>
 	<string>Move to</string>
+	<key>Move to Group Above</key>
+	<string>Move to Group Above</string>
+	<key>Move to Group Below</key>
+	<string>Move to Group Below</string>
 	<key>Name</key>
 	<string>Name</string>
 	<key>Names only</key>
@@ -1374,6 +1378,8 @@
 	<string>Refresh changes</string>
 	<key>Refresh files</key>
 	<string>Refresh files</string>
+	<key>Refresh files and changes</key>
+	<string>Refresh files and changes</string>
 	<key>Refresh sessions on %@</key>
 	<string>Refresh sessions on %@</string>
 	<key>Refresh sessions on this Mac</key>
@@ -1674,6 +1680,8 @@
 	<string>Smaller text</string>
 	<key>Some colors are missing, such as the text or background color.</key>
 	<string>Some colors are missing, such as the text or background color.</string>
+	<key>Split Down</key>
+	<string>Split Down</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>Split View Resize Handle (draggable)</string>
 	<key>Split down</key>
@@ -1922,6 +1930,8 @@
 	<string>Unpin project</string>
 	<key>Unpin session</key>
 	<string>Unpin session</string>
+	<key>Upper tab group height</key>
+	<string>Upper tab group height</string>
 	<key>Use Option as Meta</key>
 	<string>Use Option as Meta</string>
 	<key>Use a readable width</key>

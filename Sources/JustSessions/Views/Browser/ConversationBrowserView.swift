@@ -24,7 +24,7 @@ struct ConversationBrowserView: View {
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
     @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
-    @SceneStorage("filesPanelTab") private var filesPanelTab = FilesPanelTab.files
+    @SceneStorage("filesPanelTabArrangement") private var filesPanelTabArrangement = FilesPanelTabArrangement.standard
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
     @StateObject private var updateManager = SparkleUpdateManager()
     @StateObject private var onboardingTour = OnboardingTour()
@@ -140,7 +140,7 @@ struct ConversationBrowserView: View {
                 )
             } panel: {
                 FilesPanel(
-                    store: store, model: projectFilesPanel, tab: $filesPanelTab, searchText: $filesPanelSearchText,
+                    store: store, model: projectFilesPanel, tabArrangement: $filesPanelTabArrangement, searchText: $filesPanelSearchText,
                     isExpanded: $isFilesPanelExpanded, isSidebarHidden: isSidebarHidden)
             }
         }
@@ -157,6 +157,7 @@ struct ConversationBrowserView: View {
         .onChange(of: isFilesPanelShown) { _, isShown in
             if !isShown { isFilesPanelExpanded = false }
         }
+        .onAppear { projectFilesPanel.tabGroups.restoreOnce(filesPanelTabArrangement) }
         .onChange(of: sessionSelection.onlySelectedConversationID) { _, conversationID in
             if conversationID != transcriptMatchReveal?.conversationID { transcriptMatchReveal = nil }
         }
@@ -238,7 +239,7 @@ struct ConversationBrowserView: View {
                 store: store, panel: projectFilesPanel, isPanelShown: isFilesPanelShown, previewedConversation: focusedConversation)
         )
         .modifier(
-            FilesPanelPreviewRequests(store: store, panel: projectFilesPanel, isPanelShown: $isFilesPanelShown, tab: $filesPanelTab)
+            FilesPanelPreviewRequests(store: store, panel: projectFilesPanel, isPanelShown: $isFilesPanelShown)
         )
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(

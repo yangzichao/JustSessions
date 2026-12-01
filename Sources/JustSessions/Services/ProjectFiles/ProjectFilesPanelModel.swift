@@ -3,23 +3,35 @@ import Foundation
 @MainActor
 final class ProjectFilesPanelModel {
     let browser: ProjectFileBrowser
-    let preview: ProjectFilePreviewModel
     let changes: ProjectChangesModel
-    let openFiles = OpenProjectFiles()
+    let tabGroups = FilesPanelTabGroups()
+
+    private let makePreview: @MainActor () -> ProjectFilePreviewModel
+    private var previewsByGroup: [FilesPanelTabGroup.ID: ProjectFilePreviewModel] = [:]
 
     init(
-        browser: ProjectFileBrowser = ProjectFileBrowser(), preview: ProjectFilePreviewModel = ProjectFilePreviewModel(),
+        browser: ProjectFileBrowser = ProjectFileBrowser(),
+        makePreview: @escaping @MainActor () -> ProjectFilePreviewModel = { ProjectFilePreviewModel() },
         changes: ProjectChangesModel = ProjectChangesModel()
     ) {
         self.browser = browser
-        self.preview = preview
+        self.makePreview = makePreview
         self.changes = changes
     }
 
+    func preview(in groupID: FilesPanelTabGroup.ID) -> ProjectFilePreviewModel {
+        if let preview = previewsByGroup[groupID] { return preview }
+        let preview = makePreview()
+        previewsByGroup[groupID] = preview
+        return preview
+    }
+
+    var fileGroupPreview: ProjectFilePreviewModel { preview(in: tabGroups.fileGroup.id) }
+
     func follow(_ project: ProjectLocation, hostIsDisconnected: Bool) {
         guard project != browser.project else { return }
-        openFiles.closeAll()
-        preview.clear()
+        tabGroups.closeAllFiles()
+        showSelectedFiles()
         browser.show(project, hostIsDisconnected: hostIsDisconnected)
         changes.show(project, hostIsDisconnected: hostIsDisconnected)
     }
@@ -35,33 +47,43 @@ final class ProjectFilesPanelModel {
     }
 
     func openFile(_ file: ProjectFileReference, keepsOpen: Bool = false) {
-        openFiles.open(file, keepsOpen: keepsOpen)
-        showSelectedFile()
+        tabGroups.open(file, keepsOpen: keepsOpen)
+        showSelectedFiles()
     }
 
-    func selectFile(_ file: ProjectFileReference) {
-        openFiles.select(file)
-        showSelectedFile()
+    func selectTab(_ item: FilesPanelTabItem) {
+        tabGroups.select(item)
+        showSelectedFiles()
     }
 
     func closeFile(_ file: ProjectFileReference) {
-        openFiles.close(file)
-        showSelectedFile()
+        tabGroups.close(file)
+        showSelectedFiles()
     }
 
     func closeFiles(otherThan file: ProjectFileReference) {
-        openFiles.closeOthers(than: file)
-        showSelectedFile()
+        tabGroups.closeFiles(otherThan: file)
+        showSelectedFiles()
     }
 
     func closeFiles(after file: ProjectFileReference) {
-        openFiles.closeTabs(after: file)
-        showSelectedFile()
+        tabGroups.closeFiles(after: file)
+        showSelectedFiles()
     }
 
-    func closeAllFiles() {
-        openFiles.closeAll()
-        showSelectedFile()
+    func closeFiles(inGroupOf file: ProjectFileReference) {
+        tabGroups.closeFiles(inGroupOf: file)
+        showSelectedFiles()
+    }
+
+    func moveTab(_ item: FilesPanelTabItem, toGroup groupID: FilesPanelTabGroup.ID, atIndexAmongOthers index: Int) {
+        tabGroups.move(item, toGroup: groupID, atIndexAmongOthers: index)
+        showSelectedFiles()
+    }
+
+    func moveTabToNewGroup(_ item: FilesPanelTabItem) {
+        tabGroups.moveToNewGroup(item)
+        showSelectedFiles()
     }
 
     func show(_ request: FilesPanelPreviewRequest, hostIsDisconnected: Bool) {
@@ -69,11 +91,18 @@ final class ProjectFilesPanelModel {
         openFile(request.file)
     }
 
-    private func showSelectedFile() {
-        if let selectedFile = openFiles.selectedFile {
-            preview.show(selectedFile)
-        } else {
+    private func showSelectedFiles() {
+        let groupIDs = Set(tabGroups.groups.map(\.id))
+        for (groupID, preview) in previewsByGroup where !groupIDs.contains(groupID) {
             preview.clear()
+            previewsByGroup[groupID] = nil
+        }
+        for group in tabGroups.groups {
+            if let selectedFile = group.selectedFile {
+                preview(in: group.id).show(selectedFile)
+            } else if let preview = previewsByGroup[group.id], let shownFile = preview.file, !group.files.contains(shownFile) {
+                preview.clear()
+            }
         }
     }
 }

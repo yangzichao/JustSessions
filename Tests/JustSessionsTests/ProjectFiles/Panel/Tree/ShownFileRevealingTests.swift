@@ -14,7 +14,7 @@ struct ShownFileRevealingTests {
         let shownFile: ShownFile
 
         var body: some View {
-            FilesPanelSplit(showsPreview: shownFile.path != nil) {
+            FilesPanelSplit(showsBottom: shownFile.path != nil) {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         ForEach(ShownFileRevealingTests.rowPaths, id: \.self) { path in
@@ -23,7 +23,7 @@ struct ShownFileRevealingTests {
                     }
                 }
                 .revealsShownFile(shownFile.path)
-            } preview: {
+            } bottom: {
                 Color.blue
             }
         }

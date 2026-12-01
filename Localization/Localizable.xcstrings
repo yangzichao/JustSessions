@@ -6009,6 +6009,26 @@
         }
       }
     },
+    "Move to Group Above": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到上方标签组"
+          }
+        }
+      }
+    },
+    "Move to Group Below": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到下方标签组"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "zh-Hans": {
@@ -7587,6 +7607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "刷新文件"
+          }
+        }
+      }
+    },
+    "Refresh files and changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新文件和更改"
           }
         }
       }
@@ -9179,6 +9209,16 @@
         }
       }
     },
+    "Split Down": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下拆分"
+          }
+        }
+      }
+    },
     "Split View Resize Handle (draggable)": {
       "localizations": {
         "zh-Hans": {
@@ -10523,6 +10563,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消置顶会话"
+          }
+        }
+      }
+    },
+    "Upper tab group height": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上方标签组高度"
           }
         }
       }
