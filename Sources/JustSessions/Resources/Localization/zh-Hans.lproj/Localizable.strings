@@ -910,6 +910,8 @@
 	<string>隐藏侧栏</string>
 	<key>Hide files</key>
 	<string>隐藏文件</string>
+	<key>Hide files (⌥⌘B)</key>
+	<string>隐藏文件（⌥⌘B）</string>
 	<key>Hide or show the sidebar</key>
 	<string>隐藏或显示侧栏</string>
 	<key>Hide sidebar</key>
@@ -1642,16 +1644,18 @@
 	<string>显示侧栏</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
 	<string>每次打开 JustSessions 时在侧栏显示一条提示</string>
-	<key>Show all bookmarks, in every session</key>
-	<string>显示所有会话中的书签</string>
 	<key>Show archived</key>
 	<string>显示已归档</string>
 	<key>Show explanation</key>
 	<string>查看说明</string>
 	<key>Show files</key>
 	<string>显示文件</string>
+	<key>Show files (⌥⌘B)</key>
+	<string>显示文件（⌥⌘B）</string>
 	<key>Show in Other Window</key>
 	<string>在另一个窗口中显示</string>
+	<key>Show or hide the Files panel</key>
+	<string>显示或隐藏文件面板</string>
 	<key>Show sessions from</key>
 	<string>显示这些 CLI 的会话</string>
 	<key>Show sidebar</key>

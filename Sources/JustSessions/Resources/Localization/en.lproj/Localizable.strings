@@ -860,6 +860,8 @@
 	<string>Hide Sidebar</string>
 	<key>Hide files</key>
 	<string>Hide files</string>
+	<key>Hide files (⌥⌘B)</key>
+	<string>Hide files (⌥⌘B)</string>
 	<key>Hide or show the sidebar</key>
 	<string>Hide or show the sidebar</string>
 	<key>Hide sidebar</key>
@@ -1584,16 +1586,18 @@
 	<string>Show Sidebar</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
 	<string>Show a tip in the sidebar each time JustSessions opens</string>
-	<key>Show all bookmarks, in every session</key>
-	<string>Show all bookmarks, in every session</string>
 	<key>Show archived</key>
 	<string>Show archived</string>
 	<key>Show explanation</key>
 	<string>Show explanation</string>
 	<key>Show files</key>
 	<string>Show files</string>
+	<key>Show files (⌥⌘B)</key>
+	<string>Show files (⌥⌘B)</string>
 	<key>Show in Other Window</key>
 	<string>Show in Other Window</string>
+	<key>Show or hide the Files panel</key>
+	<string>Show or hide the Files panel</string>
 	<key>Show sessions from</key>
 	<string>Show sessions from</string>
 	<key>Show sidebar</key>

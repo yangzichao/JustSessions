@@ -18,6 +18,7 @@ extension HelpKeyboardShortcutGroup {
                     HelpKeyboardShortcut(keys: "⌘[", action: "Back to the tab or session shown before"),
                     HelpKeyboardShortcut(keys: "⌘]", action: "Forward again"),
                     HelpKeyboardShortcut(keys: "⌘B", action: "Hide or show the sidebar"),
+                    HelpKeyboardShortcut(keys: "⌥⌘B", action: "Show or hide the Files panel"),
                     HelpKeyboardShortcut(keys: "⌘,", action: "Settings"),
                 ]),
             HelpKeyboardShortcutGroup(
@@ -31,7 +32,6 @@ extension HelpKeyboardShortcutGroup {
                     HelpKeyboardShortcut(keys: "⇧⌘D", action: "Label and tag the bookmark of the message you're reading"),
                     HelpKeyboardShortcut(keys: "⌘'", action: "Next bookmark"),
                     HelpKeyboardShortcut(keys: "⇧⌘'", action: "Previous bookmark"),
-                    HelpKeyboardShortcut(keys: "⌥⌘B", action: "Show all bookmarks, in every session"),
                 ]),
             HelpKeyboardShortcutGroup(
                 title: "Text size, in the terminals or the conversation shown",

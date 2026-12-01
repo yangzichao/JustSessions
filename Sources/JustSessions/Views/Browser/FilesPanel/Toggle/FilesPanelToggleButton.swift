@@ -9,6 +9,10 @@ struct FilesPanelToggleButton: View {
         isFilesPanelShown ? "Hide files" : "Show files"
     }
 
+    private var helpText: LocalizedStringKey {
+        isFilesPanelShown ? "Hide files (⌥⌘B)" : "Show files (⌥⌘B)"
+    }
+
     var body: some View {
         Button {
             isFilesPanelShown.toggle()
@@ -21,7 +25,7 @@ struct FilesPanelToggleButton: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .windowMoveZoneExclusion()
-        .help(actionName)
+        .help(helpText)
         .accessibilityLabel(actionName)
         .accessibilityIdentifier("filesPanel.toggle")
     }
