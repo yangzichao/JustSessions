@@ -15,9 +15,10 @@ final class FilesPanelWindowFixture {
     private var hostingView: NSHostingView<AnyView>?
     private var eventTimestamp = ProcessInfo.processInfo.systemUptime
 
-    init() throws {
+    init(position: FilesPanelPosition? = nil) throws {
         _ = NSApplication.shared
         settings = try IsolatedUserDefaults()
+        if let position { settings.userDefaults.set(position.rawValue, forKey: FilesPanelPosition.userDefaultsKey) }
         store = ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
         let project = ProjectLocation(host: .thisMac, path: "/p")
         model = ProjectFilesPanelModel(
@@ -70,6 +71,20 @@ final class FilesPanelWindowFixture {
         try await settle()
     }
 
+    func splitIntoTwoGroups() async throws {
+        model.moveTabToNewGroup(.changes)
+        try await settle()
+    }
+
+    func contextMenuTitles(at pointFromTop: CGPoint) throws -> [String] {
+        let event = try #require(
+            NSEvent.mouseEvent(
+                with: .rightMouseDown, location: windowPoint(pointFromTop), modifierFlags: [], timestamp: eventTimestamp,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+        let menu = try #require(hostingView?.menu(for: event))
+        return menu.items.map(\.title)
+    }
+
     func close() {
         hostingView?.rootView = AnyView(EmptyView())
         window.close()
@@ -80,11 +95,15 @@ final class FilesPanelWindowFixture {
         eventTimestamp += 0.02
         let event = try #require(
             NSEvent.mouseEvent(
-                with: type, location: CGPoint(x: pointFromTop.x, y: Self.size.height - pointFromTop.y), modifierFlags: [],
+                with: type, location: windowPoint(pointFromTop), modifierFlags: [],
                 timestamp: eventTimestamp, windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1,
                 pressure: type == .leftMouseUp ? 0 : 1))
         NSApp.sendEvent(event)
         try await Task.sleep(for: .milliseconds(20))
+    }
+
+    private func windowPoint(_ pointFromTop: CGPoint) -> CGPoint {
+        CGPoint(x: pointFromTop.x, y: Self.size.height - pointFromTop.y)
     }
 
     private func settle() async throws {
