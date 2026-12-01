@@ -748,6 +748,8 @@
 	<string>File list width</string>
 	<key>Files</key>
 	<string>Files</string>
+	<key>Files panel height</key>
+	<string>Files panel height</string>
 	<key>Files panel width</key>
 	<string>Files panel width</string>
 	<key>Filter project sessions</key>
@@ -1054,6 +1056,10 @@
 	<string>More in the user guide ↗</string>
 	<key>More room for the terminal</key>
 	<string>More room for the terminal</string>
+	<key>Move Files to Bottom</key>
+	<string>Move Files to Bottom</string>
+	<key>Move Files to Right</key>
+	<string>Move Files to Right</string>
 	<key>Move Here</key>
 	<string>Move Here</string>
 	<key>Move Tab to This Window</key>
@@ -1062,6 +1068,10 @@
 	<string>Move here</string>
 	<key>Move tab into split view</key>
 	<string>Move tab into split view</string>
+	<key>Move the panel to the bottom</key>
+	<string>Move the panel to the bottom</string>
+	<key>Move the panel to the right</key>
+	<string>Move the panel to the right</string>
 	<key>Move to</key>
 	<string>Move to</string>
 	<key>Move to Group Above</key>

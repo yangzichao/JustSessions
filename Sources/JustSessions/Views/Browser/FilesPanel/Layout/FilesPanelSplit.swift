@@ -41,18 +41,19 @@ struct FilesPanelSplit<Top: View, Bottom: View>: View {
             }
             .overlay(alignment: .top) {
                 if showsBottom && showsTop {
-                    FilesPanelSplitHandle(
-                        topHeight: topHeight,
-                        minimumTopHeight: configuration.minimumTopHeight,
-                        maximumTopHeight: maximumTopHeight,
+                    RowResizeHandle(
+                        resizedRow: .above,
                         accessibilityLabel: configuration.handleAccessibilityLabel,
+                        height: topHeight,
+                        minimumHeight: configuration.minimumTopHeight,
+                        maximumHeight: maximumTopHeight,
                         onChange: { draggingTopHeight = $0 },
                         onCommit: { newHeight in
                             if totalHeight > 0 { savedTopFraction = Double(newHeight / totalHeight) }
                             draggingTopHeight = nil
                         }
                     )
-                    .padding(.top, topHeight - FilesPanelSplitHandle.grabAreaHeight / 2)
+                    .padding(.top, topHeight - RowResizeHandle.grabAreaHeight / 2)
                 }
             }
         }

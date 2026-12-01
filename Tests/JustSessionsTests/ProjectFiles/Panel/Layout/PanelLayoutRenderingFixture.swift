@@ -11,7 +11,7 @@ final class PanelLayoutRenderingFixture {
     private let hostingView: NSHostingView<AnyView>
     private let window: NSWindow
 
-    init(size: CGSize, savedSettings: [String: Double] = [:], content: some View) throws {
+    init(size: CGSize, savedSettings: [String: Any] = [:], content: some View) throws {
         _ = NSApplication.shared
         self.size = size
         settings = try IsolatedUserDefaults()
@@ -36,6 +36,10 @@ final class PanelLayoutRenderingFixture {
         let bitmap = try #require(hostingView.bitmapImageRepForCachingDisplay(in: hostingView.bounds))
         hostingView.cacheDisplay(in: hostingView.bounds, to: bitmap)
         return RenderedPanelLayout(bitmap: bitmap, pointWidth: size.width)
+    }
+
+    func save(_ value: Any, forKey key: String) {
+        settings.userDefaults.set(value, forKey: key)
     }
 
     func hitView(at point: CGPoint) -> NSView? {

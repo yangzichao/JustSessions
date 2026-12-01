@@ -4,6 +4,7 @@ struct FilesPanelToggleButton: View {
     static let width: CGFloat = 28
 
     @Binding var isFilesPanelShown: Bool
+    @AppStorage(FilesPanelPosition.userDefaultsKey) private var position = FilesPanelPosition.right
 
     private var actionName: LocalizedStringKey {
         isFilesPanelShown ? "Hide files" : "Show files"
@@ -17,7 +18,7 @@ struct FilesPanelToggleButton: View {
         Button {
             isFilesPanelShown.toggle()
         } label: {
-            Image(systemName: "sidebar.right")
+            Image(systemName: position.systemImage)
                 .font(ThemeFont.glyph(.titleBar))
                 .foregroundStyle(isFilesPanelShown ? AnyShapeStyle(ThemePalette.ink) : AnyShapeStyle(ThemePalette.secondaryText))
                 .frame(width: Self.width, height: 22)

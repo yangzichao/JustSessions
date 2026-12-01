@@ -4422,6 +4422,16 @@
         }
       }
     },
+    "Files panel height": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件面板高度"
+          }
+        }
+      }
+    },
     "Files panel width": {
       "localizations": {
         "zh-Hans": {
@@ -5959,6 +5969,26 @@
         }
       }
     },
+    "Move Files to Bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将文件移到底部"
+          }
+        }
+      }
+    },
+    "Move Files to Right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将文件移到右侧"
+          }
+        }
+      }
+    },
     "Move Here": {
       "localizations": {
         "zh-Hans": {
@@ -5995,6 +6025,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "将标签页移至拆分视图"
+          }
+        }
+      }
+    },
+    "Move the panel to the bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将面板移到底部"
+          }
+        }
+      }
+    },
+    "Move the panel to the right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将面板移到右侧"
           }
         }
       }
