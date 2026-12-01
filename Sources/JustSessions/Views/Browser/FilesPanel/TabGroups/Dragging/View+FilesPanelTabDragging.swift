@@ -31,18 +31,7 @@ private struct FilesPanelTabDragging: ViewModifier {
             )
             .onChange(of: isDragging) { _, isDragging in
                 guard !isDragging, let drop = drag.end() else { return }
-                withAnimation(ThemeMotion.disclosure) { perform(drop) }
+                withAnimation(ThemeMotion.disclosure) { drop.perform(on: model) }
             }
-    }
-
-    private func perform(_ drop: FilesPanelTabDrag.Drop) {
-        switch drop.target {
-        case .insert(let groupID, let index):
-            model.moveTab(drop.item, toGroup: groupID, atIndexAmongOthers: index)
-        case .intoGroup(let groupID):
-            model.moveTab(drop.item, toGroup: groupID, atIndexAmongOthers: .max)
-        case .newGroup:
-            model.moveTabToNewGroup(drop.item)
-        }
     }
 }

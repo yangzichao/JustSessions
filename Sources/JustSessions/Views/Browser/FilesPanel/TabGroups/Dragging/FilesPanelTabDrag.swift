@@ -14,6 +14,17 @@ final class FilesPanelTabDrag {
     struct Drop: Equatable {
         let item: FilesPanelTabItem
         let target: FilesPanelTabDropTarget
+
+        @MainActor func perform(on model: ProjectFilesPanelModel) {
+            switch target {
+            case .insert(let groupID, let index):
+                model.moveTab(item, toGroup: groupID, atIndexAmongOthers: index)
+            case .intoGroup(let groupID):
+                model.moveTab(item, toGroup: groupID, atIndexAmongOthers: .max)
+            case .newGroup:
+                model.moveTabToNewGroup(item)
+            }
+        }
     }
 
     private(set) var dragged: Dragged?
