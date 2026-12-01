@@ -3,12 +3,9 @@ import SwiftUI
 struct FilesPanelHeader<Accessory: View>: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
-    let isSidebarHidden: Bool
     var refreshLabel: LocalizedStringKey = "Refresh files"
     var onRefresh: (() -> Void)?
     @ViewBuilder let accessory: () -> Accessory
-
-    @Environment(\.titleBarRow) private var titleBarRow
 
     var body: some View {
         HStack(spacing: 6) {
@@ -23,7 +20,6 @@ struct FilesPanelHeader<Accessory: View>: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(ThemePlainButtonStyle())
-                .windowMoveZoneExclusion()
                 .foregroundStyle(ThemePalette.secondaryText)
                 .disabled(browser.isHostDisconnected)
                 .help(refreshLabel)
@@ -36,17 +32,15 @@ struct FilesPanelHeader<Accessory: View>: View {
             }
             accessory()
         }
-        .padding(.leading, isSidebarHidden ? titleBarRow.controlsTrailingEdge : 12)
-        .padding(.trailing, titleBarRow.trailingControlsWidth)
-        .frame(height: titleBarRow.height)
-        .padding(.bottom, WorkspaceTabMetrics.topInset)
+        .padding(.leading, 12)
+        .padding(.trailing, 6)
+        .frame(height: InterfaceScale.points(32))
         .background {
             ZStack(alignment: .bottom) {
                 Rectangle().fill(ThemePalette.sidebarSurface)
                 ThemeDivider()
             }
         }
-        .windowMoveZone()
     }
 
     private func projectLabel(_ project: ProjectLocation) -> some View {

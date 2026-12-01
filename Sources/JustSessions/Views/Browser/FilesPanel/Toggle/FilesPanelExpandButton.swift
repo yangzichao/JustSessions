@@ -16,7 +16,6 @@ struct FilesPanelExpandButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle())
-        .windowMoveZoneExclusion()
         .foregroundStyle(ThemePalette.secondaryText)
         .help(label)
         .accessibilityLabel(label)

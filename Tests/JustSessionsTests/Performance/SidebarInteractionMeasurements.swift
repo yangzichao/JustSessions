@@ -509,17 +509,19 @@ private struct SidebarPerfBrowserLayoutWithoutSparkleUpdater: View {
                 onCloseSelectedTabs: { _ in }
             )
         } detail: {
-            WorkspaceDetailView(
-                store: store,
-                sessionSelection: controls.sessionSelection,
-                isSidebarHidden: false,
-                onRename: { _ in },
-                onNewSession: {},
-                onNewSessionInSplitChooser: { _ in },
-                onCloseTerminal: { _ in },
-                onCloseTabGroup: { _, _ in },
-                onDelete: { _ in }
-            )
+            WorkspaceTabBarLayout(
+                store: store, isSidebarHidden: false, onRenameConversation: { _ in }, onNewSession: {}, onCloseTerminal: { _ in },
+                onDeleteConversation: { _ in }, onCloseTabGroup: { _, _ in }
+            ) {
+                WorkspaceDetailView(
+                    store: store,
+                    sessionSelection: controls.sessionSelection,
+                    onRename: { _ in },
+                    onNewSessionInSplitChooser: { _ in },
+                    onCloseTerminal: { _ in },
+                    onDelete: { _ in }
+                )
+            }
         }
     }
 }

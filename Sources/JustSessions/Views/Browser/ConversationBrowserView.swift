@@ -121,27 +121,33 @@ struct ConversationBrowserView: View {
                 onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) }
             )
         } detail: {
-            ResizableFilesPanelLayout(isPanelShown: isFilesPanelShown, isPanelExpanded: isFilesPanelExpanded) {
-                WorkspaceDetailView(
-                    store: store,
-                    sessionSelection: sessionSelection,
-                    transcriptMatchReveal: transcriptMatchReveal,
-                    isSidebarHidden: isSidebarHidden,
-                    isFilesPanelShown: isFilesPanelShown,
-                    onRename: onRename,
-                    onNewSession: { newSessionSheetHost = defaultNewSessionHost },
-                    onNewSessionInSplitChooser: { chooserID in
-                        store.awaitNewTab(inSplitChooser: chooserID)
-                        newSessionSheetHost = defaultNewSessionHost
-                    },
-                    onCloseTerminal: { requestClosingTerminal($0) },
-                    onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) },
-                    onDelete: { onRequestDeletion(.conversation($0)) }
-                )
-            } panel: {
-                FilesPanel(
-                    store: store, model: projectFilesPanel, tabArrangement: $filesPanelTabArrangement, searchText: $filesPanelSearchText,
-                    isExpanded: $isFilesPanelExpanded, isSidebarHidden: isSidebarHidden)
+            WorkspaceTabBarLayout(
+                store: store,
+                isSidebarHidden: isSidebarHidden,
+                onRenameConversation: onRename,
+                onNewSession: { newSessionSheetHost = defaultNewSessionHost },
+                onCloseTerminal: { requestClosingTerminal($0) },
+                onDeleteConversation: { onRequestDeletion(.conversation($0)) },
+                onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) }
+            ) {
+                ResizableFilesPanelLayout(isPanelShown: isFilesPanelShown, isPanelExpanded: isFilesPanelExpanded) {
+                    WorkspaceDetailView(
+                        store: store,
+                        sessionSelection: sessionSelection,
+                        transcriptMatchReveal: transcriptMatchReveal,
+                        onRename: onRename,
+                        onNewSessionInSplitChooser: { chooserID in
+                            store.awaitNewTab(inSplitChooser: chooserID)
+                            newSessionSheetHost = defaultNewSessionHost
+                        },
+                        onCloseTerminal: { requestClosingTerminal($0) },
+                        onDelete: { onRequestDeletion(.conversation($0)) }
+                    )
+                } panel: {
+                    FilesPanel(
+                        store: store, model: projectFilesPanel, tabArrangement: $filesPanelTabArrangement,
+                        searchText: $filesPanelSearchText, isExpanded: $isFilesPanelExpanded)
+                }
             }
         }
         .background(

@@ -125,12 +125,9 @@ private final class WorkspaceWindow {
             WorkspaceDetailView(
                 store: store,
                 sessionSelection: SessionMultiSelection(),
-                isSidebarHidden: false,
                 onRename: { _ in },
-                onNewSession: {},
                 onNewSessionInSplitChooser: { _ in },
                 onCloseTerminal: { _ in },
-                onCloseTabGroup: { _, _ in },
                 onDelete: { _ in }
             ))
         try await settleLayout()
