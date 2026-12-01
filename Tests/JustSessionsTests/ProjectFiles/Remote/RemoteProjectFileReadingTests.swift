@@ -43,6 +43,23 @@ struct RemoteProjectFileReadingTests {
         }
     }
 
+    @Test func aPathStartingWithATildeIsReadFromTheHostsHome() throws {
+        let home = try ProjectFilesFixture()
+        defer { home.remove() }
+        try home.write("today", to: "notes/today.md")
+        let runnerWithThatHome = RemoteHostCommandRunner { _, command, timeout in
+            BoundedProcessRunner.result(
+                ofExecutable: "/usr/bin/env", arguments: ["HOME=\(home.path)", "/bin/sh", "-c", command], timeout: timeout)
+        }
+
+        let bytes = try RemoteProjectFileReading.bytes(of: "~/notes/today.md", upTo: 10, on: "devbox", runner: runnerWithThatHome)
+
+        #expect(bytes == ProjectFileBytes(data: Data("today".utf8), byteCount: 5))
+        #expect(throws: ProjectFileReadingError.missingFile("~")) {
+            try RemoteProjectFileReading.bytes(of: "~", upTo: 10, on: "devbox", runner: runnerWithThatHome)
+        }
+    }
+
     @Test func theSizeIsReadPastAProfileLineAndPaddingAndTheBase64AcrossWrappedLines() {
         let output = "Last login: today\n\(RemoteProjectFileReading.outputStartMarker)       11\naGVsbG8K\nd29ybGQ=\n"
 

@@ -35,7 +35,7 @@ struct TerminalContextMenuLinkTests {
         #expect(actions.copiedTexts == ["https://example.com/docs"])
     }
 
-    @Test func aFileOpensInItsAppOrAnEditorShowsInTheFinderOrHasItsPathCopied() throws {
+    @Test func aFileOpensInItsAppOrAnEditorPreviewsInTheFilesPanelShowsInTheFinderOrHasItsPathCopied() throws {
         let fixture = try TerminalContextMenuFixture()
         defer { fixture.tearDown() }
         let project = try TemporaryProject(files: ["plan.md"])
@@ -45,12 +45,15 @@ struct TerminalContextMenuLinkTests {
         let menu = fixture.menu(for: tab, linkUnderPointer: "plan.md:12:3", editorStore: Self.editorStore)
         let plan = project.folder.appendingPathComponent("plan.md")
 
-        #expect(titles(menu) == ["Open", "Open in", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
+        #expect(
+            titles(menu) == ["Open", "Open in", "Preview in Files Panel", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
         try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Open", in: menu))
+        try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Preview in Files Panel", in: menu))
         try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Reveal in Finder", in: menu))
         try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Copy Path", in: menu))
 
         #expect(actions.openedURLs == [plan])
+        #expect(fixture.store.filesPanelPreviewRequest?.file.path == plan.path)
         #expect(actions.revealedURLs == [plan])
         #expect(actions.copiedTexts == [plan.path])
     }
@@ -111,7 +114,7 @@ struct TerminalContextMenuLinkTests {
 
         #expect(
             titles(fixture.menu(for: tab, linkUnderPointer: "install.command", editorStore: Self.editorStore))
-                == ["Open in", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
+                == ["Open in", "Preview in Files Panel", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
     }
 
     @Test func aFolderOpensInTheFinderOrAnEditor() throws {
@@ -138,19 +141,24 @@ struct TerminalContextMenuLinkTests {
 
         #expect(
             titles(fixture.menu(for: tab, linkUnderPointer: "plan.md"))
-                == ["Open", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
+                == ["Open", "Preview in Files Panel", "Reveal in Finder", "Copy Path", "—"] + Self.textAndTabItems)
     }
 
-    @Test func aPathInATabOnAnSSHHostCanOnlyBeCopied() throws {
+    @Test func aPathInATabOnAnSSHHostPreviewsInTheFilesPanelOrHasItsPathCopied() throws {
         let fixture = try TerminalContextMenuFixture()
         defer { fixture.tearDown() }
         let tab = fixture.openTab(engine: .swiftTerm, host: .ssh("devbox"))
         let actions = LinkActionRecorder(tab)
         let menu = fixture.menu(for: tab, linkUnderPointer: "Sources/App/main.swift:42", editorStore: Self.editorStore)
 
-        #expect(titles(menu) == ["Copy Path", "—"] + Self.textAndTabItems)
+        #expect(titles(menu) == ["Preview in Files Panel", "Copy Path", "—"] + Self.textAndTabItems)
+        try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Preview in Files Panel", in: menu))
         try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Copy Path", in: menu))
 
+        #expect(
+            fixture.store.filesPanelPreviewRequest?.file
+                == ProjectFileReference(
+                    host: .ssh("devbox"), path: tab.projectPath + "/Sources/App/main.swift", projectPath: tab.projectPath))
         #expect(actions.copiedTexts == ["Sources/App/main.swift"])
     }
 
@@ -164,7 +172,7 @@ struct TerminalContextMenuLinkTests {
         let fileMenu = fixture.menu(for: tab, language: "zh-Hans", linkUnderPointer: "plan.md", editorStore: Self.editorStore)
         let webMenu = fixture.menu(for: tab, language: "zh-Hans", linkUnderPointer: "https://example.com")
 
-        #expect(titles(fileMenu).prefix(4) == ["打开", "打开方式", "在 Finder 中显示", "复制路径"])
+        #expect(titles(fileMenu).prefix(5) == ["打开", "打开方式", "在文件面板中预览", "在 Finder 中显示", "复制路径"])
         #expect(titles(webMenu).prefix(2) == ["打开链接", "复制链接"])
     }
 

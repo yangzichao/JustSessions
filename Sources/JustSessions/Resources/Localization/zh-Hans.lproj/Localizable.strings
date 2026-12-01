@@ -170,8 +170,6 @@
 	<string>若会话的子代理运行了自己的会话，该会话图标前会出现一个箭头。点击它即可在该会话下列出并阅读这些会话。不列出 Kiro 的子代理会话；SSH 主机上仅列出 Codex 和 Antigravity 的。</string>
 	<key>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</key>
 	<string>子代理为启动它的会话运行了此会话。可以在这里阅读，但不能单独继续或删除。</string>
-	<key>A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
-	<string>网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。</string>
 	<key>About</key>
 	<string>关于</string>
 	<key>Accessibility</key>
@@ -1344,6 +1342,10 @@
 	<string>此 Mac 上的端口</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>想用 Ghostty 渲染终端？在 设置 → 终端 → 引擎 里选择，之后新开的标签页生效。</string>
+	<key>Preview in Files Panel</key>
+	<string>在文件面板中预览</string>
+	<key>Preview in the Files panel</key>
+	<string>在文件面板中预览</string>
 	<key>Previous Bookmark</key>
 	<string>上一个书签</string>
 	<key>Previous Tab</key>
@@ -1830,6 +1832,8 @@
 	<string>其中运行的 CLI 和 shell 都会停止。</string>
 	<key>The Claude Code session file and its associated folder will move to the macOS Trash. This also removes its entry from Claude Code's local index.</key>
 	<string>Claude Code 会话文件及其关联文件夹将移到 macOS 废纸篓，并从 Claude Code 本地索引中移除。</string>
+	<key>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
+	<string>文件面板可以显示代码和文本、Markdown、图片、PDF 以及快速查看能显示的其他文件，也能播放音频和视频。网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。</string>
 	<key>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
 	<string>%@ 上的 Pi 会话文件及其关联文件夹将被永久删除。SSH 主机没有废纸篓，此操作无法撤销。</string>
 	<key>The Pi session file and its associated folder will move to the macOS Trash.</key>

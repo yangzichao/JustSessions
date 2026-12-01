@@ -9,6 +9,7 @@ import Testing
 @Observable
 final class ProjectFilesFollowingInputs {
     var isPanelShown = true
+    var tab = FilesPanelTab.files
     var previewedConversation: Conversation?
 }
 
@@ -84,12 +85,14 @@ final class ProjectFilesFollowingFixture {
 private struct ProjectFilesFollowingHarness: View {
     let store: ConversationStore
     let panel: ProjectFilesPanelModel
-    let inputs: ProjectFilesFollowingInputs
+    @Bindable var inputs: ProjectFilesFollowingInputs
 
     var body: some View {
-        Color.clear.modifier(
-            ProjectFilesFollowing(
-                store: store, panel: panel, isPanelShown: inputs.isPanelShown, previewedConversation: inputs.previewedConversation)
-        )
+        Color.clear
+            .modifier(
+                ProjectFilesFollowing(
+                    store: store, panel: panel, isPanelShown: inputs.isPanelShown, previewedConversation: inputs.previewedConversation)
+            )
+            .modifier(FilesPanelPreviewRequests(store: store, panel: panel, isPanelShown: $inputs.isPanelShown, tab: $inputs.tab))
     }
 }

@@ -23,6 +23,7 @@ struct ConversationBrowserView: View {
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
     @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
+    @SceneStorage("filesPanelTab") private var filesPanelTab = FilesPanelTab.files
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
     @StateObject private var updateManager = SparkleUpdateManager()
     @StateObject private var onboardingTour = OnboardingTour()
@@ -137,7 +138,7 @@ struct ConversationBrowserView: View {
                     onDelete: { onRequestDeletion(.conversation($0)) }
                 )
             } panel: {
-                FilesPanel(store: store, model: projectFilesPanel, searchText: $filesPanelSearchText)
+                FilesPanel(store: store, model: projectFilesPanel, tab: $filesPanelTab, searchText: $filesPanelSearchText)
             }
         }
         .background(
@@ -229,6 +230,9 @@ struct ConversationBrowserView: View {
         .modifier(
             ProjectFilesFollowing(
                 store: store, panel: projectFilesPanel, isPanelShown: isFilesPanelShown, previewedConversation: focusedConversation)
+        )
+        .modifier(
+            FilesPanelPreviewRequests(store: store, panel: projectFilesPanel, isPanelShown: $isFilesPanelShown, tab: $filesPanelTab)
         )
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(

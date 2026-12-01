@@ -1,4 +1,5 @@
 enum FileLinkClickChoice: Hashable {
+    case filesPanel
     case defaultApp
     case askEachTime
     case editor(name: String)
@@ -7,6 +8,7 @@ enum FileLinkClickChoice: Hashable {
 
     var storedValue: String {
         switch self {
+        case .filesPanel: "filesPanel"
         case .defaultApp: "defaultApp"
         case .askEachTime: "askEachTime"
         case .editor(let name): Self.editorPrefix + name
@@ -15,6 +17,7 @@ enum FileLinkClickChoice: Hashable {
 
     init?(storedValue: String) {
         switch storedValue {
+        case "filesPanel": self = .filesPanel
         case "defaultApp": self = .defaultApp
         case "askEachTime": self = .askEachTime
         default:

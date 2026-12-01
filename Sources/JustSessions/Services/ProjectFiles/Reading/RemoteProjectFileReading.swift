@@ -22,9 +22,11 @@ enum RemoteProjectFileReading {
     }
 
     /// A POSIX `sh` script: the file's size after the marker, then its first bytes in base64, which `ssh` carries
-    /// unchanged. macOS's `wc` pads the size with spaces, which the unquoted `$size` drops.
+    /// unchanged. A quoted path keeps a leading `~`, which the script expands itself. macOS's `wc` pads the size with
+    /// spaces, which the unquoted `$size` drops.
     static func command(reading path: String, upTo byteLimit: Int) -> String {
         let script = """
+            case $1 in "~") set -- "$HOME" "$2" ;; "~/"*) set -- "$HOME/${1#??}" "$2" ;; esac
             [ -f "$1" ] || exit \(missingFileExitStatus)
             size=$(wc -c < "$1") || exit 4
             printf '%s %s\\n' \(outputStartMarker) $size

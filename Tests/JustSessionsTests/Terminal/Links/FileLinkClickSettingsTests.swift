@@ -5,14 +5,14 @@ import Testing
 
 @MainActor
 struct FileLinkClickSettingsTests {
-    @Test func aFileOpensInItsDefaultAppUntilSomethingElseIsChosen() throws {
+    @Test func aFilePreviewsInTheFilesPanelUntilSomethingElseIsChosen() throws {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
 
-        #expect(FileLinkClickSettingsStore(userDefaults: settings.userDefaults).choice == .defaultApp)
+        #expect(FileLinkClickSettingsStore(userDefaults: settings.userDefaults).choice == .filesPanel)
     }
 
-    @Test(arguments: [FileLinkClickChoice.askEachTime, .editor(name: "Visual Studio Code"), .defaultApp])
+    @Test(arguments: [FileLinkClickChoice.askEachTime, .editor(name: "Visual Studio Code"), .defaultApp, .filesPanel])
     func theChoiceIsKept(_ choice: FileLinkClickChoice) throws {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
@@ -24,12 +24,12 @@ struct FileLinkClickSettingsTests {
     }
 
     @Test(arguments: ["", "editor:", "openInVim"])
-    func anUnknownSavedValueOpensInTheDefaultApp(_ storedValue: String) throws {
+    func anUnknownSavedValuePreviewsInTheFilesPanel(_ storedValue: String) throws {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
         settings.userDefaults.set(storedValue, forKey: FileLinkClickChoice.userDefaultsKey)
 
-        #expect(FileLinkClickSettingsStore(userDefaults: settings.userDefaults).choice == .defaultApp)
+        #expect(FileLinkClickSettingsStore(userDefaults: settings.userDefaults).choice == .filesPanel)
     }
 
     /// Text, a file macOS has no type for, and TypeScript, which macOS takes for video by its `.ts`.

@@ -90,6 +90,53 @@ struct ProjectFilePreviewLoaderTests {
         #expect(try FileManager.default.contentsOfDirectory(atPath: copies.path).isEmpty)
     }
 
+    @Test func aVideoOnThisMacPlaysInPlaceAndChangesOnlyWhenItsFileDoes() throws {
+        let project = try ProjectFilesFixture()
+        defer { project.remove() }
+        let videoURL = try project.write(Data([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70]), to: "demo.mp4")
+        let file = ProjectFileReference(host: .thisMac, path: videoURL.path, projectPath: project.path)
+        func read() throws -> ProjectFilePreviewContent {
+            try ProjectFilePreviewLoader.content(of: file, copiesFolder: project.folder) { path, limit in
+                try ThisMacProjectFileReading.bytes(of: path, upTo: limit)
+            }
+        }
+        let firstDate = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        try FileManager.default.setAttributes([.modificationDate: firstDate], ofItemAtPath: videoURL.path)
+
+        let first = try read()
+        try project.write("", to: "notes.txt")
+        let afterASiblingChanged = try read()
+        try FileManager.default.setAttributes([.modificationDate: firstDate + 60], ofItemAtPath: videoURL.path)
+        let afterItChanged = try read()
+
+        #expect(first == .media(ProjectFileMedia(fileURL: videoURL, isAudioOnly: false, modificationDate: firstDate)))
+        #expect(afterASiblingChanged == first)
+        #expect(afterItChanged != first)
+    }
+
+    @Test(arguments: [("demo.mp4", false), ("song.mp3", true)])
+    func audioAndVideoOnAnSSHHostAreCopiedToPlayAndRemovedAfter(name: String, isAudioOnly: Bool) throws {
+        let copies = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: copies) }
+        let wholeFile = Data([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70])
+
+        let content = try ProjectFilePreviewLoader.content(of: remoteFile(name), copiesFolder: copies) { _, _ in
+            ProjectFileBytes(data: wholeFile, byteCount: Int64(wholeFile.count))
+        }
+
+        guard case .media(let media) = content else {
+            Issue.record("Expected a media copy, got \(content)")
+            return
+        }
+        #expect(media.isAudioOnly == isAudioOnly)
+        #expect(media.fileURL.lastPathComponent == name)
+        #expect(try Data(contentsOf: media.fileURL) == wholeFile)
+
+        ProjectFilePreviewLoader.removeCopy(content, copiesFolder: copies)
+
+        #expect(try FileManager.default.contentsOfDirectory(atPath: copies.path).isEmpty)
+    }
+
     @Test func aFileOnAnSSHHostTooLargeToCopyIsNotRead() throws {
         let copies = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: copies) }

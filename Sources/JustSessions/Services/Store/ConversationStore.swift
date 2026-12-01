@@ -22,6 +22,7 @@ final class ConversationStore {
     var messageIndexer: SessionMessageIndexer { readService.messageIndexer }
     private(set) var alert: StoreAlert?
     var showsAllBookmarks = false
+    var filesPanelPreviewRequest: FilesPanelPreviewRequest?
     /// Alerts that came while `alert` was shown. Each is shown once the ones before it are dismissed, since
     /// SwiftUI keeps showing an alert whose content changes under it.
     private var waitingAlerts: [StoreAlert] = []

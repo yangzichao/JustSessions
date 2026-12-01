@@ -70,6 +70,25 @@ struct ProjectFilesFollowingTests {
         #expect(fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: appPath))
     }
 
+    @Test func aFileAskedForFromATabShowsThePanelOnItsFilesTabAndPreviewsIt() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        fixture.inputs.isPanelShown = false
+        fixture.inputs.tab = .changes
+        fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+        let file = ProjectFileReference(host: .thisMac, path: "/tmp/elsewhere/clip.mp4", projectPath: toolsPath)
+
+        fixture.store.filesPanelPreviewRequest = FilesPanelPreviewRequest(
+            file: file, project: ProjectLocation(host: .thisMac, path: toolsPath))
+        try await fixture.waitUntil { fixture.panel.preview.file == file }
+
+        #expect(fixture.inputs.isPanelShown)
+        #expect(fixture.inputs.tab == .files)
+        #expect(fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: toolsPath))
+        try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["tool.sh"] }
+    }
+
     @Test func aDisconnectedHostIsListedOnlyAfterItConnects() async throws {
         let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
         defer { fixture.close() }

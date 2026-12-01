@@ -12,7 +12,7 @@ final class FileLinkClickSettingsStore: ObservableObject {
         self.userDefaults = userDefaults
         choice =
             userDefaults.string(forKey: FileLinkClickChoice.userDefaultsKey).flatMap(FileLinkClickChoice.init(storedValue:))
-            ?? .defaultApp
+            ?? .filesPanel
     }
 
     func setChoice(_ newChoice: FileLinkClickChoice) {

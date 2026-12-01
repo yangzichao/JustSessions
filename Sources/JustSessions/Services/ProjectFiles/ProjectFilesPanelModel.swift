@@ -35,4 +35,9 @@ final class ProjectFilesPanelModel {
     func showFile(_ file: ProjectFileReference) {
         preview.show(file)
     }
+
+    func show(_ request: FilesPanelPreviewRequest, hostIsDisconnected: Bool) {
+        follow(request.project, hostIsDisconnected: hostIsDisconnected)
+        showFile(request.file)
+    }
 }

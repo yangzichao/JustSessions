@@ -5,6 +5,7 @@ import Testing
 
 struct ProjectFilePreviewKindTests {
     private let someText = Data("# Title\n".utf8)
+    private let mediaBytes = Data([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70])
 
     @Test(arguments: ["README.md", "NOTES.MD", "guide.markdown", "a.mdown", "b.mkd", "c.mkdn"])
     func markdownFilesRenderAsMarkdown(name: String) {
@@ -25,6 +26,19 @@ struct ProjectFilePreviewKindTests {
     @Test(arguments: ["paper.pdf", "letter.rtf"])
     func documentsAndRichTextGoToQuickLook(name: String) {
         #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: someText) == .quickLook)
+    }
+
+    @Test(arguments: ["demo.mp4", "clip.MOV", "song.mp3", "voice.m4a", "tone.wav", "take.aiff"])
+    func audioAndVideoPlay(name: String) {
+        #expect(ProjectFilePreviewKind.kind(ofFileNamed: name, leadingBytes: mediaBytes) == .media)
+    }
+
+    @Test func typeScriptStaysTextThoughMacOSTakesItsExtensionForVideo() {
+        #expect(ProjectFilePreviewKind.kind(ofFileNamed: "index.ts", leadingBytes: Data("export {}\n".utf8)) == .text)
+    }
+
+    @Test func otherBinaryFilesGoToQuickLook() {
+        #expect(ProjectFilePreviewKind.kind(ofFileNamed: "archive.zip", leadingBytes: mediaBytes) == .quickLook)
     }
 
     @Test func aZeroByteNearTheStartMakesAnyFileBinary() {
