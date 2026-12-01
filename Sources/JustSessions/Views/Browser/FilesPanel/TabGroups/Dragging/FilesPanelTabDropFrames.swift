@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 
 struct FilesPanelTabDropFrames {
     var strips: [FilesPanelTabGroup.ID: CGRect] = [:]
@@ -6,7 +7,7 @@ struct FilesPanelTabDropFrames {
     var chips: [FilesPanelTabItem: CGRect] = [:]
 
     func target(
-        for item: FilesPanelTabItem, at pointer: CGPoint, in groups: [FilesPanelTabGroup], canAddGroup: Bool
+        for item: FilesPanelTabItem, at pointer: CGPoint, in groups: [FilesPanelTabGroup], canAddGroup: Bool, groupsAxis: Axis
     ) -> FilesPanelTabDropTarget? {
         if let group = groups.first(where: { strips[$0.id]?.contains(pointer) == true }) {
             let others = group.items.filter { $0 != item }
@@ -17,8 +18,16 @@ struct FilesPanelTabDropFrames {
         else { return nil }
         let isItsOwnGroup = group.items.contains(item)
         if groups.count > 1 { return isItsOwnGroup ? nil : .intoGroup(group.id) }
-        guard canAddGroup, isItsOwnGroup, group.items.count > 1, pointer.y > content.midY else { return nil }
-        return .newGroup(below: group.id)
+        guard canAddGroup, isItsOwnGroup, group.items.count > 1, Self.newGroupArea(of: content, along: groupsAxis).contains(pointer)
+        else { return nil }
+        return .newGroup(after: group.id)
+    }
+
+    static func newGroupArea(of content: CGRect, along groupsAxis: Axis) -> CGRect {
+        switch groupsAxis {
+        case .vertical: CGRect(x: content.minX, y: content.midY, width: content.width, height: content.height / 2)
+        case .horizontal: CGRect(x: content.midX, y: content.minY, width: content.width / 2, height: content.height)
+        }
     }
 
     func insertionMarkX(for item: FilesPanelTabItem, in group: FilesPanelTabGroup, atIndexAmongOthers index: Int) -> CGFloat? {

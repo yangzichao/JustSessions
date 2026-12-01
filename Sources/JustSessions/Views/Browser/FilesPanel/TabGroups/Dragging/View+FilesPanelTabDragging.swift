@@ -13,6 +13,8 @@ private struct FilesPanelTabDragging: ViewModifier {
     let drag: FilesPanelTabDrag
     let model: ProjectFilesPanelModel
 
+    @Environment(\.filesPanelPosition) private var panelPosition
+
     /// SwiftUI resets it as the drag ends, whether let go or cancelled; a gesture's own `onEnded` misses a cancel.
     @GestureState private var isDragging = false
 
@@ -27,7 +29,9 @@ private struct FilesPanelTabDragging: ViewModifier {
             .highPriorityGesture(
                 DragGesture(minimumDistance: TabBarDragMetrics.minimumDistance, coordinateSpace: .global)
                     .updating($isDragging) { _, isDragging, _ in isDragging = true }
-                    .onChanged { drag.update(dragged, pointer: $0.location, tabGroups: model.tabGroups) }
+                    .onChanged {
+                        drag.update(dragged, pointer: $0.location, tabGroups: model.tabGroups, groupsAxis: panelPosition.splitAxis)
+                    }
             )
             .onChange(of: isDragging) { _, isDragging in
                 guard !isDragging, let drop = drag.end() else { return }

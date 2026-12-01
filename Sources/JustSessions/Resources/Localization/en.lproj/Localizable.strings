@@ -998,6 +998,8 @@
 	<string>Latest release notes ↗</string>
 	<key>Launch JustSessions at login</key>
 	<string>Launch JustSessions at login</string>
+	<key>Left tab group width</key>
+	<string>Left tab group width</string>
 	<key>Left view</key>
 	<string>Left view</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
@@ -1078,6 +1080,10 @@
 	<string>Move to Group Above</string>
 	<key>Move to Group Below</key>
 	<string>Move to Group Below</string>
+	<key>Move to Group on the Left</key>
+	<string>Move to Group on the Left</string>
+	<key>Move to Group on the Right</key>
+	<string>Move to Group on the Right</string>
 	<key>Name</key>
 	<string>Name</string>
 	<key>Names only</key>
@@ -1692,6 +1698,8 @@
 	<string>Some colors are missing, such as the text or background color.</string>
 	<key>Split Down</key>
 	<string>Split Down</string>
+	<key>Split Right</key>
+	<string>Split Right</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>Split View Resize Handle (draggable)</string>
 	<key>Split down</key>

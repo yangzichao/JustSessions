@@ -21,11 +21,11 @@ struct FilesPanelTabGroupsView: View {
 
     var body: some View {
         let groups = model.tabGroups.groups
-        FilesPanelSplit(showsBottom: groups.count > 1, configuration: .tabGroups) {
+        FilesPanelSplit(showsSecond: groups.count > 1, configuration: .tabGroups) {
             if let first = groups.first {
                 groupView(first, among: groups)
             }
-        } bottom: {
+        } second: {
             if groups.count > 1 {
                 groupView(groups[1], among: groups)
             }

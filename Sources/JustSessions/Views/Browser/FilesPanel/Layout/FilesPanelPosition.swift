@@ -8,6 +8,8 @@ enum FilesPanelPosition: String {
 
     var other: Self { self == .right ? .bottom : .right }
 
+    var splitAxis: Axis { self == .right ? .vertical : .horizontal }
+
     var systemImage: String {
         switch self {
         case .right: "sidebar.right"

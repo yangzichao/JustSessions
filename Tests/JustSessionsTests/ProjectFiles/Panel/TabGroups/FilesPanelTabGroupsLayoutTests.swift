@@ -85,12 +85,18 @@ struct FilesPanelTabGroupsLayoutTests {
         let content = try #require(panel.drag.frames.contents[group.id])
         let tabGroups = panel.model.tabGroups
 
-        panel.drag.update(panel.dragged(.file(notes)), pointer: CGPoint(x: filesChip.minX + 2, y: filesChip.midY), tabGroups: tabGroups)
+        panel.drag.update(
+            panel.dragged(.file(notes)), pointer: CGPoint(x: filesChip.minX + 2, y: filesChip.midY), tabGroups: tabGroups,
+            groupsAxis: .vertical)
         #expect(panel.drag.target == .insert(groupID: group.id, indexAmongOthers: 0))
-        panel.drag.update(panel.dragged(.file(notes)), pointer: CGPoint(x: content.midX, y: content.minY + 20), tabGroups: tabGroups)
+        panel.drag.update(
+            panel.dragged(.file(notes)), pointer: CGPoint(x: content.midX, y: content.minY + 20), tabGroups: tabGroups,
+            groupsAxis: .vertical)
         #expect(panel.drag.target == nil)
-        panel.drag.update(panel.dragged(.file(notes)), pointer: CGPoint(x: content.midX, y: content.maxY - 20), tabGroups: tabGroups)
-        #expect(panel.drag.target == .newGroup(below: group.id))
+        panel.drag.update(
+            panel.dragged(.file(notes)), pointer: CGPoint(x: content.midX, y: content.maxY - 20), tabGroups: tabGroups,
+            groupsAxis: .vertical)
+        #expect(panel.drag.target == .newGroup(after: group.id))
         panel.drag.end()?.perform(on: panel.model)
         try await fixture.settle()
 
@@ -99,7 +105,8 @@ struct FilesPanelTabGroupsLayoutTests {
         let lowerStrip = try #require(panel.drag.frames.strips[groups[1].id])
         let upperChangesChip = try #require(panel.drag.frames.chips[.changes])
         panel.drag.update(
-            panel.dragged(.changes), pointer: CGPoint(x: lowerStrip.maxX - 10, y: lowerStrip.midY), tabGroups: panel.model.tabGroups)
+            panel.dragged(.changes), pointer: CGPoint(x: lowerStrip.maxX - 10, y: lowerStrip.midY), tabGroups: panel.model.tabGroups,
+            groupsAxis: .vertical)
         #expect(panel.drag.target == .insert(groupID: groups[1].id, indexAmongOthers: 1))
         panel.drag.end()?.perform(on: panel.model)
         #expect(panel.model.tabGroups.groups.map(\.items) == [[.files, .file(readme)], [.file(notes), .changes]])
@@ -135,11 +142,11 @@ struct FilesPanelTabGroupsLayoutTests {
         let pointer = CGPoint(x: filesChip.minX + 10, y: filesChip.midY)
         let mark = CGPoint(x: filesChip.minX - 1, y: filesChip.midY)
 
-        panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups)
+        panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups, groupsAxis: .vertical)
         #expect(panel.drag.target == .insert(groupID: panel.model.tabGroups.groups[0].id, indexAmongOthers: 0))
         let withMark = try await capturedAfterAnimations(fixture)
         panel.drag.frames = FilesPanelTabDropFrames()
-        panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups)
+        panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups, groupsAxis: .vertical)
         #expect(panel.drag.target == nil)
         let withoutMark = try await capturedAfterAnimations(fixture)
 
@@ -156,7 +163,7 @@ struct FilesPanelTabGroupsLayoutTests {
         let content = try #require(panel.drag.frames.contents[panel.model.tabGroups.groups[0].id])
         let pointer = CGPoint(x: content.midX, y: content.minY + 60)
 
-        panel.drag.update(panel.dragged(.file(readme)), pointer: pointer, tabGroups: panel.model.tabGroups)
+        panel.drag.update(panel.dragged(.file(readme)), pointer: pointer, tabGroups: panel.model.tabGroups, groupsAxis: .vertical)
         #expect(panel.drag.target == nil)
         let during = try await capturedAfterAnimations(fixture)
 
@@ -178,7 +185,8 @@ struct FilesPanelTabGroupsLayoutTests {
         let upperPoint = CGPoint(x: content.minX + 40, y: content.minY + 40)
 
         panel.drag.update(
-            panel.dragged(.file(readme)), pointer: CGPoint(x: content.maxX - 40, y: content.maxY - 40), tabGroups: panel.model.tabGroups)
+            panel.dragged(.file(readme)), pointer: CGPoint(x: content.maxX - 40, y: content.maxY - 40), tabGroups: panel.model.tabGroups,
+            groupsAxis: .vertical)
         try await fixture.settle()
         let during = try await fixture.capture()
         _ = panel.drag.end()
@@ -188,6 +196,44 @@ struct FilesPanelTabGroupsLayoutTests {
         #expect(try during.colorValue(atX: lowerPoint.x, y: lowerPoint.y) != before.colorValue(atX: lowerPoint.x, y: lowerPoint.y))
         #expect(try during.colorValue(atX: upperPoint.x, y: upperPoint.y) == before.colorValue(atX: upperPoint.x, y: upperPoint.y))
         #expect(try after.colorValue(atX: lowerPoint.x, y: lowerPoint.y) == before.colorValue(atX: lowerPoint.x, y: lowerPoint.y))
+    }
+
+    @Test func atTheBottomADropOnTheRightHalfSplitsTheGroupsSideBySide() async throws {
+        let panel = try Panel(project: project)
+        defer { panel.close() }
+        panel.model.openFile(readme, keepsOpen: true)
+        let bottomPanel = CGSize(width: 1000, height: 300)
+        let fixture = try PanelLayoutRenderingFixture(
+            size: bottomPanel, content: panel.view.environment(\.filesPanelPosition, .bottom))
+        defer { fixture.close() }
+        let before = try await capturedAfterAnimations(fixture)
+        let group = panel.model.tabGroups.groups[0]
+        let content = try #require(panel.drag.frames.contents[group.id])
+        let rightHalf = CGPoint(x: content.maxX - 60, y: content.midY)
+        let leftHalf = CGPoint(x: content.minX + 60, y: content.midY)
+
+        panel.drag.update(
+            panel.dragged(.file(readme)), pointer: CGPoint(x: content.minX + 40, y: content.maxY - 20),
+            tabGroups: panel.model.tabGroups, groupsAxis: .horizontal)
+        #expect(panel.drag.target == nil)
+        panel.drag.update(
+            panel.dragged(.file(readme)), pointer: CGPoint(x: content.maxX - 40, y: content.minY + 20),
+            tabGroups: panel.model.tabGroups, groupsAxis: .horizontal)
+        #expect(panel.drag.target == .newGroup(after: group.id))
+        let during = try await capturedAfterAnimations(fixture)
+        panel.drag.end()?.perform(on: panel.model)
+        try await fixture.settle()
+
+        let groups = panel.model.tabGroups.groups
+        let leftStrip = try #require(panel.drag.frames.strips[groups[0].id])
+        let rightStrip = try #require(panel.drag.frames.strips[groups[1].id])
+        #expect(leftStrip.minX == 0)
+        #expect(abs(leftStrip.maxX - bottomPanel.width / 2) <= 1)
+        #expect(abs(rightStrip.minX - (bottomPanel.width / 2 + 1)) <= 1)
+        #expect(abs(rightStrip.maxX - bottomPanel.width) <= 1)
+        #expect(rightStrip.minY == leftStrip.minY)
+        #expect(try during.colorValue(atX: rightHalf.x, y: rightHalf.y) != before.colorValue(atX: rightHalf.x, y: rightHalf.y))
+        #expect(try during.colorValue(atX: leftHalf.x, y: leftHalf.y) == before.colorValue(atX: leftHalf.x, y: leftHalf.y))
     }
 
     private func capturedAfterAnimations(_ fixture: PanelLayoutRenderingFixture) async throws -> RenderedPanelLayout {

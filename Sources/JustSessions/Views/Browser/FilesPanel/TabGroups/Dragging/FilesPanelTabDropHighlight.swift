@@ -55,7 +55,7 @@ struct FilesPanelTabDropHighlight: View {
             }
         case .newGroup(let groupID):
             if let content = drag.frames.contents[groupID] {
-                area(CGRect(x: content.minX, y: content.midY, width: content.width, height: content.height / 2))
+                area(FilesPanelTabDropFrames.newGroupArea(of: content, along: drag.groupsAxis))
             }
         }
     }

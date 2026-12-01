@@ -1046,6 +1046,8 @@
 	<string>最新更新说明 ↗</string>
 	<key>Launch JustSessions at login</key>
 	<string>开机启动 JustSessions</string>
+	<key>Left tab group width</key>
+	<string>左侧标签组宽度</string>
 	<key>Left view</key>
 	<string>左侧视图</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
@@ -1124,6 +1126,10 @@
 	<string>移到上方标签组</string>
 	<key>Move to Group Below</key>
 	<string>移到下方标签组</string>
+	<key>Move to Group on the Left</key>
+	<string>移到左侧标签组</string>
+	<key>Move to Group on the Right</key>
+	<string>移到右侧标签组</string>
 	<key>Name</key>
 	<string>名称</string>
 	<key>Names only</key>
@@ -1750,6 +1756,8 @@
 	<string>缺少部分颜色，例如文字或背景颜色。</string>
 	<key>Split Down</key>
 	<string>向下拆分</string>
+	<key>Split Right</key>
+	<string>向右拆分</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>拆分视图下大小调整手柄（可拖动）</string>
 	<key>Split down</key>

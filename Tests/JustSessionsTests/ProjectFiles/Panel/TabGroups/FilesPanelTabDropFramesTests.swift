@@ -25,13 +25,13 @@ struct FilesPanelTabDropFramesTests {
         let frames = frames(groups: [group])
 
         #expect(
-            frames.target(for: readme, at: CGPoint(x: 20, y: 16), in: [group], canAddGroup: true)
+            frames.target(for: readme, at: CGPoint(x: 20, y: 16), in: [group], canAddGroup: true, groupsAxis: .vertical)
                 == .insert(groupID: 0, indexAmongOthers: 0))
         #expect(
-            frames.target(for: readme, at: CGPoint(x: 150, y: 16), in: [group], canAddGroup: true)
+            frames.target(for: readme, at: CGPoint(x: 150, y: 16), in: [group], canAddGroup: true, groupsAxis: .vertical)
                 == .insert(groupID: 0, indexAmongOthers: 1))
         #expect(
-            frames.target(for: .files, at: CGPoint(x: 300, y: 16), in: [group], canAddGroup: true)
+            frames.target(for: .files, at: CGPoint(x: 300, y: 16), in: [group], canAddGroup: true, groupsAxis: .vertical)
                 == .insert(groupID: 0, indexAmongOthers: 2))
         #expect(frames.insertionMarkX(for: readme, in: group, atIndexAmongOthers: 1) == 107)
         #expect(frames.insertionMarkX(for: readme, in: group, atIndexAmongOthers: 2) == 205)
@@ -42,10 +42,15 @@ struct FilesPanelTabDropFramesTests {
         let lone = FilesPanelTabGroup(id: 0, items: [.files], selectedItem: .files)
 
         #expect(
-            frames(groups: [group]).target(for: .changes, at: CGPoint(x: 180, y: 250), in: [group], canAddGroup: true)
-                == .newGroup(below: 0))
-        #expect(frames(groups: [group]).target(for: .changes, at: CGPoint(x: 180, y: 100), in: [group], canAddGroup: true) == nil)
-        #expect(frames(groups: [lone]).target(for: .files, at: CGPoint(x: 180, y: 250), in: [lone], canAddGroup: true) == nil)
+            frames(groups: [group]).target(
+                for: .changes, at: CGPoint(x: 180, y: 250), in: [group], canAddGroup: true, groupsAxis: .vertical)
+                == .newGroup(after: 0))
+        #expect(
+            frames(groups: [group]).target(
+                for: .changes, at: CGPoint(x: 180, y: 100), in: [group], canAddGroup: true, groupsAxis: .vertical) == nil)
+        #expect(
+            frames(groups: [lone]).target(for: .files, at: CGPoint(x: 180, y: 250), in: [lone], canAddGroup: true, groupsAxis: .vertical)
+                == nil)
     }
 
     @Test func withTwoGroupsATabDropsIntoTheOtherGroupsContent() {
@@ -53,8 +58,25 @@ struct FilesPanelTabDropFramesTests {
         let lower = FilesPanelTabGroup(id: 1, items: [.changes, readme], selectedItem: .changes)
         let frames = frames(groups: [upper, lower])
 
-        #expect(frames.target(for: readme, at: CGPoint(x: 180, y: 150), in: [upper, lower], canAddGroup: false) == .intoGroup(0))
-        #expect(frames.target(for: readme, at: CGPoint(x: 180, y: 450), in: [upper, lower], canAddGroup: false) == nil)
-        #expect(frames.target(for: readme, at: CGPoint(x: 180, y: 700), in: [upper, lower], canAddGroup: false) == nil)
+        #expect(
+            frames.target(for: readme, at: CGPoint(x: 180, y: 150), in: [upper, lower], canAddGroup: false, groupsAxis: .vertical)
+                == .intoGroup(0))
+        #expect(
+            frames.target(for: readme, at: CGPoint(x: 180, y: 450), in: [upper, lower], canAddGroup: false, groupsAxis: .vertical) == nil)
+        #expect(
+            frames.target(for: readme, at: CGPoint(x: 180, y: 700), in: [upper, lower], canAddGroup: false, groupsAxis: .vertical) == nil)
+    }
+
+    @Test func sideBySideTheRightHalfOfTheOnlyGroupSplitsIt() {
+        let group = FilesPanelTabGroup(id: 0, items: [.files, .changes], selectedItem: .files)
+        let frames = frames(groups: [group])
+
+        #expect(
+            frames.target(for: .changes, at: CGPoint(x: 300, y: 100), in: [group], canAddGroup: true, groupsAxis: .horizontal)
+                == .newGroup(after: 0))
+        #expect(frames.target(for: .changes, at: CGPoint(x: 60, y: 250), in: [group], canAddGroup: true, groupsAxis: .horizontal) == nil)
+        #expect(
+            FilesPanelTabDropFrames.newGroupArea(of: CGRect(x: 0, y: 33, width: 360, height: 267), along: .horizontal)
+                == CGRect(x: 180, y: 33, width: 180, height: 267))
     }
 }

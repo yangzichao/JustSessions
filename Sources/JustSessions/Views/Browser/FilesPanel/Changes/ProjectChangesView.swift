@@ -21,11 +21,11 @@ struct ProjectChangesView: View {
                     store.connectHost(destination)
                 }
             } else if let changes = changesModel.changes {
-                FilesPanelSplit(showsBottom: changesModel.selectedChange != nil) {
+                FilesPanelSplit(showsSecond: changesModel.selectedChange != nil) {
                     ProjectChangesList(
                         changes: changes, host: project.host, selectedChangePath: changesModel.selectedChange?.path,
                         onSelect: changesModel.select, onError: store.showError)
-                } bottom: {
+                } second: {
                     ProjectFileDiffPane(store: store, changesModel: changesModel)
                 }
             } else if let failure = changesModel.failure {
