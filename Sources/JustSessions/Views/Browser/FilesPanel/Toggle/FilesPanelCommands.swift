@@ -11,6 +11,7 @@ struct FilesPanelCommands: Commands {
             ) {
                 isFilesPanelShown?.toggle()
             }
+            .keyboardShortcut("b", modifiers: [.command, .option])
             .disabled(isFilesPanelShown == nil)
         }
     }

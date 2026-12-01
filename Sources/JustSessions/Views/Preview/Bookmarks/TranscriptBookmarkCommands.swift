@@ -20,7 +20,6 @@ struct TranscriptBookmarkCommands: Commands {
                 .keyboardShortcut("'", modifiers: [.command, .shift])
             Divider()
             Button(AppLocalization.string("Show All Bookmarks…", language: languageStore.language)) { AllBookmarksCommand.show() }
-                .keyboardShortcut("b", modifiers: [.command, .option])
         }
     }
 

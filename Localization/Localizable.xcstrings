@@ -5003,6 +5003,16 @@
         }
       }
     },
+    "Hide files (⌥⌘B)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏文件（⌥⌘B）"
+          }
+        }
+      }
+    },
     "Hide or show the sidebar": {
       "localizations": {
         "zh-Hans": {
@@ -8729,16 +8739,6 @@
         }
       }
     },
-    "Show all bookmarks, in every session": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示所有会话中的书签"
-          }
-        }
-      }
-    },
     "Show archived": {
       "localizations": {
         "zh-Hans": {
@@ -8769,12 +8769,32 @@
         }
       }
     },
+    "Show files (⌥⌘B)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示文件（⌥⌘B）"
+          }
+        }
+      }
+    },
     "Show in Other Window": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "在另一个窗口中显示"
+          }
+        }
+      }
+    },
+    "Show or hide the Files panel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示或隐藏文件面板"
           }
         }
       }
