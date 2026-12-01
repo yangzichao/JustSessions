@@ -3,6 +3,8 @@ import SwiftUI
 struct FilesPanelHeader: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
+    var refreshLabel: LocalizedStringKey = "Refresh files"
+    var onRefresh: (() -> Void)?
 
     @Environment(\.titleBarRow) private var titleBarRow
 
@@ -12,7 +14,7 @@ struct FilesPanelHeader: View {
                 projectLabel(project)
                 Spacer(minLength: 4)
                 Button {
-                    browser.refresh()
+                    if let onRefresh { onRefresh() } else { browser.refresh() }
                 } label: {
                     Image(systemName: "arrow.clockwise")
                         .frame(width: InterfaceScale.points(24), height: InterfaceScale.points(22))
@@ -22,8 +24,8 @@ struct FilesPanelHeader: View {
                 .windowMoveZoneExclusion()
                 .foregroundStyle(ThemePalette.secondaryText)
                 .disabled(browser.isHostDisconnected)
-                .help("Refresh files")
-                .accessibilityLabel("Refresh files")
+                .help(refreshLabel)
+                .accessibilityLabel(refreshLabel)
             } else {
                 Text("Files")
                     .font(ThemeFont.callout.weight(.semibold))

@@ -48,6 +48,8 @@
 	<string>%@ 是 %@ 登录 shell 中的 alias 或函数。标签页运行它的效果与在那里输入 %@ 相同。</string>
 	<key>%@ is disconnected</key>
 	<string>%@ 已断开连接</string>
+	<key>%@ is disconnected. Connect to see its changes.</key>
+	<string>%@ 已断开连接。连接后即可查看其更改。</string>
 	<key>%@ is disconnected. Connect to see its files.</key>
 	<string>%@ 已断开连接。连接后即可查看其文件。</string>
 	<key>%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.</key>
@@ -86,6 +88,8 @@
 	<string>%1$@，%2$@ 子代理，%3$@</string>
 	<key>%@, %@, open terminal, not saved yet</key>
 	<string>%@，%@，终端已打开，尚未保存</string>
+	<key>%@, no commits yet</key>
+	<string>%@，尚无提交</string>
 	<key>%lld bookmarks</key>
 	<string>%lld 个书签</string>
 	<key>%lld bookmarks belong to sessions no host lists now.</key>
@@ -94,6 +98,8 @@
 	<string>未显示前面的 %lld 条记录。继续会话可查看全部内容。</string>
 	<key>%lld hours</key>
 	<string>%lld 小时</string>
+	<key>%lld lines added, %lld removed</key>
+	<string>新增 %1$lld 行，删除 %2$lld 行</string>
 	<key>%lld matches</key>
 	<string>%lld 个匹配项</string>
 	<key>%lld messages</key>
@@ -214,6 +220,8 @@
 	<string>添加项目…</string>
 	<key>Add tag %@</key>
 	<string>添加标签 %@</string>
+	<key>Added</key>
+	<string>已添加</string>
 	<key>Adjusted to stay readable</key>
 	<string>已调整为易读的颜色</string>
 	<key>All</key>
@@ -350,6 +358,8 @@
 	<string>取消复制</string>
 	<key>Cancel deletion</key>
 	<string>取消删除</string>
+	<key>Changes</key>
+	<string>更改</string>
 	<key>Changes the chosen theme's colors, in its light or dark version. Your changes stay with the theme when you choose another one. Text is made readable on your colors, so the text color can come out darker or lighter than you chose. Terminals that match the app theme take its background.</key>
 	<string>修改所选主题浅色或深色版本的颜色。改选其他主题后，你的修改仍保留在这个主题上。文字会自动调整到在你的颜色上清晰可读，因此文字颜色可能比你选的更深或更浅。与应用主题一致的终端会使用它的背景。</string>
 	<key>Check %@</key>
@@ -472,6 +482,8 @@
 	<string>关闭并结束会话</string>
 	<key>Close bottom view</key>
 	<string>关闭下方视图</string>
+	<key>Close diff</key>
+	<string>关闭差异</string>
 	<key>Close find</key>
 	<string>关闭查找</string>
 	<key>Close find, while its field has the keyboard</key>
@@ -528,8 +540,12 @@
 	<string>命令</string>
 	<key>Commands start in %@'s login shell with its interactive startup files, as in your own terminal.</key>
 	<string>命令在 %@ 的登录 shell 中启动，并读取其交互式启动文件，与你自己的终端相同。</string>
+	<key>Commits ahead of and behind the upstream branch</key>
+	<string>领先和落后于上游分支的提交数</string>
 	<key>Complete your split view</key>
 	<string>完成拆分视图</string>
+	<key>Conflicted</key>
+	<string>有冲突</string>
 	<key>Connect</key>
 	<string>连接</string>
 	<key>Connect again; a CLI or shell still running in tmux on the host is reattached</key>
@@ -558,6 +574,8 @@
 	<string>对话地图</string>
 	<key>Copied</key>
 	<string>已复制</string>
+	<key>Copied from %@</key>
+	<string>复制自 %@</string>
 	<key>Copies %@'s sessions to this Mac.</key>
 	<string>将 %@ 的会话复制到此 Mac。</string>
 	<key>Copies sessions of %@.</key>
@@ -670,6 +688,8 @@
 	<string>删除会话…</string>
 	<key>Delete the session when its tab closes</key>
 	<string>关闭标签时删除会话</string>
+	<key>Deleted</key>
+	<string>已删除</string>
 	<key>Deleted when its tab closes</key>
 	<string>标签关闭时将被删除</string>
 	<key>Delete…</key>
@@ -682,6 +702,8 @@
 	<string>关闭标签时删除</string>
 	<key>Deletion progress</key>
 	<string>删除进度</string>
+	<key>Detached at %@</key>
+	<string>分离于 %@</string>
 	<key>Disconnect</key>
 	<string>断开连接</string>
 	<key>Disconnect from %@?</key>
@@ -848,6 +870,16 @@
 	<string>通用</string>
 	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</key>
 	<string>CLI 完成一轮或需要你时会发通知，可在 设置 → 通知 中选择。</string>
+	<key>Git failed: %@</key>
+	<string>Git 出错：%@</string>
+	<key>Git isn't installed on %@.</key>
+	<string>%@ 上没有安装 Git。</string>
+	<key>Git isn't installed on this Mac. Install it with `xcode-select --install` in Terminal.</key>
+	<string>此 Mac 上没有安装 Git。请在终端中运行 `xcode-select --install` 安装。</string>
+	<key>Git on %@ did not finish within 30 seconds.</key>
+	<string>%@ 上的 Git 未在 30 秒内完成。</string>
+	<key>Git on this Mac did not finish within 30 seconds.</key>
+	<string>此 Mac 上的 Git 未在 30 秒内完成。</string>
 	<key>Give the terminal the whole window: ⌘B hides the sidebar.</key>
 	<string>⌘B 隐藏侧栏，让终端占满整个窗口。</string>
 	<key>Gives the theme back its own colors, light and dark.</key>
@@ -1040,6 +1072,8 @@
 	<string>与应用一致</string>
 	<key>Match app theme</key>
 	<string>与应用主题一致</string>
+	<key>Modified</key>
+	<string>已修改</string>
 	<key>More actions</key>
 	<string>更多操作</string>
 	<key>More actions for %@</key>
@@ -1094,6 +1128,8 @@
 	<string>新建终端</string>
 	<key>New window</key>
 	<string>新建窗口</string>
+	<key>New, not yet added to Git</key>
+	<string>新文件，尚未添加到 Git</string>
 	<key>Newer match</key>
 	<string>较新的匹配项</string>
 	<key>Newer match (⇧⌘G or ⇧Return)</key>
@@ -1132,8 +1168,12 @@
 	<string>没有匹配的书签。</string>
 	<key>No bookmarks yet. Press ⌘D to bookmark a message.</key>
 	<string>还没有书签。按 ⌘D 为消息添加书签。</string>
+	<key>No changes since the last commit.</key>
+	<string>自上次提交以来没有更改。</string>
 	<key>No file names match.</key>
 	<string>没有匹配的文件名。</string>
+	<key>No lines changed.</key>
+	<string>没有行发生变化。</string>
 	<key>No matches</key>
 	<string>无匹配项</string>
 	<key>No matching open tabs</key>
@@ -1192,8 +1232,12 @@
 	<string>Claude Code、Codex 或其他支持的 CLI 保存对话后，它会按项目出现在这里。</string>
 	<key>Only renames it in JustSessions. Leave empty to use the folder name (%@).</key>
 	<string>仅在 JustSessions 中重命名。留空可使用文件夹名称（%@）。</string>
+	<key>Only the first %@ of this diff shows.</key>
+	<string>仅显示此差异的前 %@。</string>
 	<key>Only the first %@ of this file shows.</key>
 	<string>仅显示此文件的前 %@。</string>
+	<key>Only the first %lld changes show.</key>
+	<string>仅显示前 %lld 项更改。</string>
 	<key>Only your messages and the CLI's replies can be bookmarked.</key>
 	<string>只能为你的消息和 CLI 的回复添加书签。</string>
 	<key>Open</key>
@@ -1354,6 +1398,8 @@
 	<string>正在重新连接…</string>
 	<key>Refresh</key>
 	<string>刷新</string>
+	<key>Refresh changes</key>
+	<string>刷新更改</string>
 	<key>Refresh files</key>
 	<string>刷新文件</string>
 	<key>Refresh sessions on %@</key>
@@ -1368,6 +1414,8 @@
 	<string>无法加载更新历史。请在网站查看最新说明。</string>
 	<key>Release notes</key>
 	<string>更新说明</string>
+	<key>Reload diff</key>
+	<string>重新载入差异</string>
 	<key>Reload file</key>
 	<string>重新载入文件</string>
 	<key>Remove</key>
@@ -1392,6 +1440,8 @@
 	<string>重命名项目</string>
 	<key>Rename project…</key>
 	<string>重命名项目…</string>
+	<key>Renamed from %@</key>
+	<string>重命名自 %@</string>
 	<key>Reopen Closed Tab</key>
 	<string>重新打开关闭的标签</string>
 	<key>Reopen the tab closed last</key>
@@ -1524,6 +1574,8 @@
 	<string>全选</string>
 	<key>Select a range</key>
 	<string>选择一个范围</string>
+	<key>Select a tab or a session to see its project's changes.</key>
+	<string>选择一个标签页或会话，查看其项目的更改。</string>
 	<key>Select a tab or a session to see its project's files.</key>
 	<string>选择一个标签页或会话，查看其项目的文件。</string>
 	<key>Select several sessions or projects</key>
@@ -1844,6 +1896,8 @@
 	<string>同时会删除 %lld 个子代理会话。</string>
 	<key>This also deletes 1 subagent session.</key>
 	<string>同时会删除 1 个子代理会话。</string>
+	<key>This binary file changed. It has no lines to show.</key>
+	<string>此二进制文件已更改，没有可显示的行。</string>
 	<key>This bookmark was removed in another window.</key>
 	<string>此书签已在另一个窗口中移除。</string>
 	<key>This changes the display name in JustSessions.</key>
@@ -1854,6 +1908,8 @@
 	<string>此文件不是 iTerm2 配色预设。</string>
 	<key>This folder is empty.</key>
 	<string>此文件夹为空。</string>
+	<key>This project isn't in a Git repository.</key>
+	<string>此项目不在 Git 仓库中。</string>
 	<key>This session is open in another window.</key>
 	<string>这个会话已在另一个窗口中打开。</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -1884,6 +1940,8 @@
 	<string>**分支** 从副本开新会话，原会话保持不变。</string>
 	<key>Two tabs side by side</key>
 	<string>两个标签页并排显示</string>
+	<key>Type changed</key>
+	<string>类型已更改</string>
 	<key>Unarchive %lld sessions</key>
 	<string>取消归档 %lld 个会话</string>
 	<key>Unarchive session</key>

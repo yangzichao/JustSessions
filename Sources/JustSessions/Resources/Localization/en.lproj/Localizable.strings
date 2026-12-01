@@ -46,6 +46,8 @@
 	<string>%@ is already added.</string>
 	<key>%@ is disconnected</key>
 	<string>%@ is disconnected</string>
+	<key>%@ is disconnected. Connect to see its changes.</key>
+	<string>%@ is disconnected. Connect to see its changes.</string>
 	<key>%@ is disconnected. Connect to see its files.</key>
 	<string>%@ is disconnected. Connect to see its files.</string>
 	<key>%@ isn't a folder on %@, so the session can't start there. It may have been moved or deleted.</key>
@@ -84,6 +86,8 @@
 	<string>%@, %@%@%@%@</string>
 	<key>%@, %@, open terminal, not saved yet</key>
 	<string>%@, %@, open terminal, not saved yet</string>
+	<key>%@, no commits yet</key>
+	<string>%@, no commits yet</string>
 	<key>%lld</key>
 	<string>%lld</string>
 	<key>%lld bookmarks</key>
@@ -204,6 +208,8 @@
 	<string>Add project…</string>
 	<key>Add tag %@</key>
 	<string>Add tag %@</string>
+	<key>Added</key>
+	<string>Added</string>
 	<key>Adjusted to stay readable</key>
 	<string>Adjusted to stay readable</string>
 	<key>All</key>
@@ -328,6 +334,8 @@
 	<string>Cancel copying</string>
 	<key>Cancel deletion</key>
 	<string>Cancel deletion</string>
+	<key>Changes</key>
+	<string>Changes</string>
 	<key>Changes the chosen theme's colors, in its light or dark version. Your changes stay with the theme when you choose another one. Text is made readable on your colors, so the text color can come out darker or lighter than you chose. Terminals that match the app theme take its background.</key>
 	<string>Changes the chosen theme's colors, in its light or dark version. Your changes stay with the theme when you choose another one. Text is made readable on your colors, so the text color can come out darker or lighter than you chose. Terminals that match the app theme take its background.</string>
 	<key>Check %@</key>
@@ -442,6 +450,8 @@
 	<string>Close and end session</string>
 	<key>Close bottom view</key>
 	<string>Close bottom view</string>
+	<key>Close diff</key>
+	<string>Close diff</string>
 	<key>Close find</key>
 	<string>Close find</string>
 	<key>Close find, while its field has the keyboard</key>
@@ -498,8 +508,12 @@
 	<string>Command</string>
 	<key>Commands start in %@'s login shell with its interactive startup files, as in your own terminal.</key>
 	<string>Commands start in %@'s login shell with its interactive startup files, as in your own terminal.</string>
+	<key>Commits ahead of and behind the upstream branch</key>
+	<string>Commits ahead of and behind the upstream branch</string>
 	<key>Complete your split view</key>
 	<string>Complete your split view</string>
+	<key>Conflicted</key>
+	<string>Conflicted</string>
 	<key>Connect</key>
 	<string>Connect</string>
 	<key>Connect again; a CLI or shell still running in tmux on the host is reattached</key>
@@ -528,6 +542,8 @@
 	<string>Conversation map</string>
 	<key>Copied</key>
 	<string>Copied</string>
+	<key>Copied from %@</key>
+	<string>Copied from %@</string>
 	<key>Copies %@'s sessions to this Mac.</key>
 	<string>Copies %@'s sessions to this Mac.</string>
 	<key>Copies sessions of %@.</key>
@@ -626,6 +642,8 @@
 	<string>Delete session…</string>
 	<key>Delete the session when its tab closes</key>
 	<string>Delete the session when its tab closes</string>
+	<key>Deleted</key>
+	<string>Deleted</string>
 	<key>Deleted when its tab closes</key>
 	<string>Deleted when its tab closes</string>
 	<key>Delete…</key>
@@ -638,6 +656,8 @@
 	<string>Deleting when the tab closes</string>
 	<key>Deletion progress</key>
 	<string>Deletion progress</string>
+	<key>Detached at %@</key>
+	<string>Detached at %@</string>
 	<key>Disconnect</key>
 	<string>Disconnect</string>
 	<key>Disconnect from %@?</key>
@@ -800,6 +820,16 @@
 	<string>General</string>
 	<key>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</key>
 	<string>Get notified when a CLI finishes a turn or needs you. Choose which in Settings → Notifications.</string>
+	<key>Git failed: %@</key>
+	<string>Git failed: %@</string>
+	<key>Git isn't installed on %@.</key>
+	<string>Git isn't installed on %@.</string>
+	<key>Git isn't installed on this Mac. Install it with `xcode-select --install` in Terminal.</key>
+	<string>Git isn't installed on this Mac. Install it with `xcode-select --install` in Terminal.</string>
+	<key>Git on %@ did not finish within 30 seconds.</key>
+	<string>Git on %@ did not finish within 30 seconds.</string>
+	<key>Git on this Mac did not finish within 30 seconds.</key>
+	<string>Git on this Mac did not finish within 30 seconds.</string>
 	<key>GitHub</key>
 	<string>GitHub</string>
 	<key>Give the terminal the whole window: ⌘B hides the sidebar.</key>
@@ -996,6 +1026,8 @@
 	<string>Match app</string>
 	<key>Match app theme</key>
 	<string>Match app theme</string>
+	<key>Modified</key>
+	<string>Modified</string>
 	<key>More actions</key>
 	<string>More actions</string>
 	<key>More actions for %@</key>
@@ -1050,6 +1082,8 @@
 	<string>New terminal</string>
 	<key>New window</key>
 	<string>New window</string>
+	<key>New, not yet added to Git</key>
+	<string>New, not yet added to Git</string>
 	<key>Newer match</key>
 	<string>Newer match</string>
 	<key>Newer match (⇧⌘G or ⇧Return)</key>
@@ -1088,8 +1122,12 @@
 	<string>No bookmarks match.</string>
 	<key>No bookmarks yet. Press ⌘D to bookmark a message.</key>
 	<string>No bookmarks yet. Press ⌘D to bookmark a message.</string>
+	<key>No changes since the last commit.</key>
+	<string>No changes since the last commit.</string>
 	<key>No file names match.</key>
 	<string>No file names match.</string>
+	<key>No lines changed.</key>
+	<string>No lines changed.</string>
 	<key>No matches</key>
 	<string>No matches</string>
 	<key>No matching open tabs</key>
@@ -1146,8 +1184,12 @@
 	<string>Once Claude Code, Codex, or another supported CLI saves a conversation, it shows up here, grouped by project.</string>
 	<key>Only renames it in JustSessions. Leave empty to use the folder name (%@).</key>
 	<string>Only renames it in JustSessions. Leave empty to use the folder name (%@).</string>
+	<key>Only the first %@ of this diff shows.</key>
+	<string>Only the first %@ of this diff shows.</string>
 	<key>Only the first %@ of this file shows.</key>
 	<string>Only the first %@ of this file shows.</string>
+	<key>Only the first %lld changes show.</key>
+	<string>Only the first %lld changes show.</string>
 	<key>Only your messages and the CLI's replies can be bookmarked.</key>
 	<string>Only your messages and the CLI's replies can be bookmarked.</string>
 	<key>Open</key>
@@ -1306,6 +1348,8 @@
 	<string>Reconnecting…</string>
 	<key>Refresh</key>
 	<string>Refresh</string>
+	<key>Refresh changes</key>
+	<string>Refresh changes</string>
 	<key>Refresh files</key>
 	<string>Refresh files</string>
 	<key>Refresh sessions on %@</key>
@@ -1320,6 +1364,8 @@
 	<string>Release history could not be loaded. Read the latest notes on the website.</string>
 	<key>Release notes</key>
 	<string>Release notes</string>
+	<key>Reload diff</key>
+	<string>Reload diff</string>
 	<key>Reload file</key>
 	<string>Reload file</string>
 	<key>Remove</key>
@@ -1344,6 +1390,8 @@
 	<string>Rename project</string>
 	<key>Rename project…</key>
 	<string>Rename project…</string>
+	<key>Renamed from %@</key>
+	<string>Renamed from %@</string>
 	<key>Reopen Closed Tab</key>
 	<string>Reopen Closed Tab</string>
 	<key>Reopen the tab closed last</key>
@@ -1472,6 +1520,8 @@
 	<string>Select All</string>
 	<key>Select a range</key>
 	<string>Select a range</string>
+	<key>Select a tab or a session to see its project's changes.</key>
+	<string>Select a tab or a session to see its project's changes.</string>
 	<key>Select a tab or a session to see its project's files.</key>
 	<string>Select a tab or a session to see its project's files.</string>
 	<key>Select several sessions or projects</key>
@@ -1780,6 +1830,8 @@
 	<string>This also deletes %lld subagent sessions.</string>
 	<key>This also deletes 1 subagent session.</key>
 	<string>This also deletes 1 subagent session.</string>
+	<key>This binary file changed. It has no lines to show.</key>
+	<string>This binary file changed. It has no lines to show.</string>
 	<key>This bookmark was removed in another window.</key>
 	<string>This bookmark was removed in another window.</string>
 	<key>This changes the display name in JustSessions.</key>
@@ -1788,6 +1840,8 @@
 	<string>This file isn't an iTerm2 color preset.</string>
 	<key>This folder is empty.</key>
 	<string>This folder is empty.</string>
+	<key>This project isn't in a Git repository.</key>
+	<string>This project isn't in a Git repository.</string>
 	<key>This session is open in another window.</key>
 	<string>This session is open in another window.</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -1818,6 +1872,8 @@
 	<string>Try another direction without touching the original: **Branch** a session.</string>
 	<key>Two tabs side by side</key>
 	<string>Two tabs side by side</string>
+	<key>Type changed</key>
+	<string>Type changed</string>
 	<key>Unarchive session</key>
 	<string>Unarchive session</string>
 	<key>Undo your last edit to the line, in Claude Code and shells</key>

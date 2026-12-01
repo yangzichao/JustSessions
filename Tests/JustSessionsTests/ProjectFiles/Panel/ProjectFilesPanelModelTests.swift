@@ -28,6 +28,25 @@ struct ProjectFilesPanelModelTests {
         #expect(panel.preview.content == nil)
     }
 
+    @Test func theShownPanelReadsTheProjectsChangesAlongWithItsFiles() async throws {
+        let repository = try GitRepositoryFixture()
+        defer { repository.delete() }
+        try repository.write("a\n", to: "main.swift")
+        try repository.commitAll()
+        try repository.write("b\n", to: "main.swift")
+        let panel = ProjectFilesPanelModel(
+            browser: ProjectFileBrowser(folderWatching: .off), preview: ProjectFilePreviewModel(folderWatching: .off),
+            changes: ProjectChangesModel(folderWatching: .off))
+
+        panel.follow(ProjectLocation(host: .thisMac, path: repository.folder.path), hostIsDisconnected: false)
+        #expect(panel.changes.changes == nil)
+        panel.setShown(true)
+        try await ProjectFilesWaiting.until { panel.changes.changes != nil && panel.browser.tree?.hasListedRoot == true }
+
+        #expect(panel.changes.changes?.changes.map(\.path) == ["main.swift"])
+        #expect(panel.browser.tree?.rows.map(\.entry.name) == ["main.swift"])
+    }
+
     @Test func followingTheShownProjectAgainKeepsTheOpenFile() async throws {
         let project = try ProjectFilesFixture()
         defer { project.remove() }

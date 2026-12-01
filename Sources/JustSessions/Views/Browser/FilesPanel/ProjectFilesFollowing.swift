@@ -12,7 +12,7 @@ struct ProjectFilesFollowing: ViewModifier {
         content
             .onAppear(perform: showInitialProject)
             .onChange(of: isPanelShown, initial: true) { _, isShown in
-                panel.browser.setShown(isShown)
+                panel.setShown(isShown)
             }
             .onChange(of: store.selectedTerminal?.projectDirectoryKey) { _, projectKey in
                 if let projectKey { follow(projectKey) }
@@ -24,7 +24,7 @@ struct ProjectFilesFollowing: ViewModifier {
                 if let projectKey { savedProjectKey = projectKey }
             }
             .onChange(of: panel.browser.project.map { store.isDisconnected($0.host) } ?? false) { _, isDisconnected in
-                panel.browser.setHostDisconnected(isDisconnected)
+                panel.setHostDisconnected(isDisconnected)
             }
     }
 
