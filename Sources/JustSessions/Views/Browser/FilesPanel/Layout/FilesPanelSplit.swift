@@ -27,16 +27,20 @@ struct FilesPanelSplit<Top: View, Bottom: View>: View {
             let topHeight = min(
                 max((draggingTopHeight ?? CGFloat(savedTopFraction) * totalHeight).rounded(), configuration.minimumTopHeight),
                 maximumTopHeight)
+            let fitsBoth = totalHeight >= configuration.minimumTopHeight + configuration.minimumBottomHeight
+            let showsTop = !showsBottom || fitsBoth
 
             VStack(spacing: 0) {
-                top.frame(height: showsBottom ? topHeight : totalHeight)
+                if showsTop {
+                    top.frame(height: showsBottom ? topHeight : totalHeight)
+                }
                 if showsBottom {
-                    ThemeDivider()
+                    if showsTop { ThemeDivider() }
                     bottom.frame(maxHeight: .infinity)
                 }
             }
             .overlay(alignment: .top) {
-                if showsBottom {
+                if showsBottom && showsTop {
                     FilesPanelSplitHandle(
                         topHeight: topHeight,
                         minimumTopHeight: configuration.minimumTopHeight,

@@ -49,6 +49,16 @@ struct FilesPanelSplitTests {
         try expectPreview(in: try await fixture.capture(), belowAListOfHeight: 96)
     }
 
+    @Test func whenBothCantKeepTheirMinimumsTheOpenFileFillsThePanel() async throws {
+        let shortPanel = CGSize(width: panelSize.width, height: 200)
+        let fixture = try PanelLayoutRenderingFixture(size: shortPanel, content: split(showsPreview: true))
+        defer { fixture.close() }
+        let rendered = try await fixture.capture()
+
+        let previewColor = try rendered.colorValue(atX: middleColumn, y: shortPanel.height - 5)
+        #expect(try rendered.colorValue(atX: middleColumn, y: 5) == previewColor)
+    }
+
     private func expectPreview(
         in rendered: RenderedPanelLayout, belowAListOfHeight listHeight: CGFloat, sourceLocation: SourceLocation = #_sourceLocation
     ) throws {

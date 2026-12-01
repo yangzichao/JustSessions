@@ -12,6 +12,7 @@ struct FilesPanelDraggedTabChip: View {
                 .font(ThemeFont.callout.weight(.medium))
                 .foregroundStyle(ThemePalette.ink)
                 .lineLimit(1)
+                .truncationMode(.middle)
         }
         .padding(.horizontal, 8)
         .frame(height: FilesPanelTabStrip.chipHeight)
