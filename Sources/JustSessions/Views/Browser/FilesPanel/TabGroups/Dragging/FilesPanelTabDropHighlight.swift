@@ -11,13 +11,17 @@ struct FilesPanelTabDropHighlight: View {
         GeometryReader { proxy in
             let origin = proxy.frame(in: .global).origin
             ZStack(alignment: .topLeading) {
-                if let dragged = drag.dragged, let target = drag.target {
-                    targetMark(target, for: dragged.item)
+                if let target = drag.target {
+                    areaMark(target)
                         .offset(x: -origin.x, y: -origin.y)
                 }
                 if let dragged = drag.dragged {
                     FilesPanelDraggedTabChip(dragged: dragged)
                         .position(x: drag.pointer.x - origin.x, y: drag.pointer.y - origin.y)
+                }
+                if let dragged = drag.dragged, let target = drag.target {
+                    insertionMark(target, for: dragged.item)
+                        .offset(x: -origin.x, y: -origin.y)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -28,17 +32,23 @@ struct FilesPanelTabDropHighlight: View {
     }
 
     @ViewBuilder
-    private func targetMark(_ target: FilesPanelTabDropTarget, for item: FilesPanelTabItem) -> some View {
+    private func insertionMark(_ target: FilesPanelTabDropTarget, for item: FilesPanelTabItem) -> some View {
+        if case .insert(let groupID, let index) = target, let group = groups.first(where: { $0.id == groupID }),
+            let strip = drag.frames.strips[groupID],
+            let markX = drag.frames.insertionMarkX(for: item, in: group, atIndexAmongOthers: index)
+        {
+            Capsule()
+                .fill(ThemePalette.ink)
+                .frame(width: Self.insertionMarkWidth, height: FilesPanelTabStrip.chipHeight)
+                .offset(x: markX - Self.insertionMarkWidth / 2, y: strip.midY - FilesPanelTabStrip.chipHeight / 2)
+        }
+    }
+
+    @ViewBuilder
+    private func areaMark(_ target: FilesPanelTabDropTarget) -> some View {
         switch target {
-        case .insert(let groupID, let index):
-            if let group = groups.first(where: { $0.id == groupID }), let strip = drag.frames.strips[groupID],
-                let markX = drag.frames.insertionMarkX(for: item, in: group, atIndexAmongOthers: index)
-            {
-                Capsule()
-                    .fill(ThemePalette.ink)
-                    .frame(width: Self.insertionMarkWidth, height: FilesPanelTabStrip.chipHeight)
-                    .offset(x: markX - Self.insertionMarkWidth / 2, y: strip.midY - FilesPanelTabStrip.chipHeight / 2)
-            }
+        case .insert:
+            EmptyView()
         case .intoGroup(let groupID):
             if let content = drag.frames.contents[groupID] {
                 area(content)

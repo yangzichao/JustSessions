@@ -15,8 +15,8 @@ struct FilesPanelDraggedTabChip: View {
         }
         .padding(.horizontal, 8)
         .frame(height: FilesPanelTabStrip.chipHeight)
-        .frame(maxWidth: InterfaceScale.points(200))
         .background(ThemePalette.raisedSurface, in: RoundedRectangle(.small))
         .themeShadow(.floating)
+        .frame(width: InterfaceScale.points(200))
     }
 }

@@ -6,7 +6,18 @@ struct FilesPanelTabGroupsView: View {
     @Binding var searchText: String
     let onShowInFileList: (ProjectFileReference) -> Void
 
-    @State private var drag = FilesPanelTabDrag()
+    @State private var drag: FilesPanelTabDrag
+
+    init(
+        store: ConversationStore, model: ProjectFilesPanelModel, searchText: Binding<String>,
+        onShowInFileList: @escaping (ProjectFileReference) -> Void, drag: FilesPanelTabDrag = FilesPanelTabDrag()
+    ) {
+        self.store = store
+        self.model = model
+        _searchText = searchText
+        self.onShowInFileList = onShowInFileList
+        _drag = State(initialValue: drag)
+    }
 
     var body: some View {
         let groups = model.tabGroups.groups

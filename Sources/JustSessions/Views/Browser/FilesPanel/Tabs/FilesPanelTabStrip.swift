@@ -20,6 +20,7 @@ struct FilesPanelTabStrip: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
             }
+            .onAppear { scrollProxy.scrollTo(group.selectedItem) }
             .onChange(of: group.selectedItem) { _, selectedItem in
                 withAnimation(ThemeMotion.disclosure) { scrollProxy.scrollTo(selectedItem) }
             }
