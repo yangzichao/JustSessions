@@ -48,6 +48,19 @@ struct ProjectFileTree: Equatable {
         childrenByFolder[folderPath] = listed
     }
 
+    mutating func expandFolders(leadingTo path: String) -> [String] {
+        let rootPrefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+        guard path.hasPrefix(rootPrefix) else { return [] }
+        var folders: [String] = []
+        var folder = ProjectFilePath.parent(of: path)
+        while folder.hasPrefix(rootPrefix) {
+            folders.insert(folder, at: 0)
+            folder = ProjectFilePath.parent(of: folder)
+        }
+        expandedFolders.formUnion(folders)
+        return folders
+    }
+
     mutating func toggle(_ folderPath: String) {
         if expandedFolders.remove(folderPath) == nil { expandedFolders.insert(folderPath) }
     }

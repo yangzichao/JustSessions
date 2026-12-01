@@ -5,21 +5,33 @@ struct FilesPanel: View {
     let model: ProjectFilesPanelModel
     @Binding var tab: FilesPanelTab
     @Binding var searchText: String
+    @Binding var isExpanded: Bool
+    let isSidebarHidden: Bool
+
+    private var shownTab: FilesPanelTab {
+        tab == .openFile && model.openFiles.isEmpty ? .files : tab
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             if model.browser.project != nil {
-                FilesPanelTabPicker(selection: $tab, changeCount: model.changes.changes?.changes.count)
-                    .padding(.horizontal, 8)
-                    .padding(.top, 8)
-                    .padding(.bottom, tab == .changes ? 4 : 0)
+                FilesPanelTabStrip(
+                    model: model, shownTab: shownTab, onSelectTab: { tab = $0 }, onShowInFileList: showInFileList,
+                    onError: store.showError)
+                ThemeDivider()
             }
-            switch tab {
+            switch shownTab {
             case .files:
-                files
+                FilesPanelFileList(
+                    store: store, browser: model.browser, shownFile: model.openFiles.selectedFile, searchText: $searchText,
+                    onOpenFile: { openFile($0, keepsOpen: false) }, onKeepFileOpen: { openFile($0, keepsOpen: true) })
             case .changes:
                 ProjectChangesView(store: store, changesModel: model.changes)
+            case .openFile:
+                FilesPanelFileReader(
+                    store: store, model: model, searchText: $searchText, onOpenFile: { openFile($0, keepsOpen: false) },
+                    onKeepFileOpen: { openFile($0, keepsOpen: true) })
             }
         }
         .background(ThemePalette.sidebarSurface)
@@ -30,25 +42,30 @@ struct FilesPanel: View {
 
     @ViewBuilder
     private var header: some View {
-        switch tab {
-        case .files:
-            FilesPanelHeader(store: store, browser: model.browser)
+        let expandButton = FilesPanelExpandButton(isExpanded: $isExpanded)
+        switch shownTab {
+        case .files, .openFile:
+            FilesPanelHeader(store: store, browser: model.browser, isSidebarHidden: isSidebarHidden && isExpanded) {
+                expandButton
+            }
         case .changes:
-            FilesPanelHeader(store: store, browser: model.browser, refreshLabel: "Refresh changes", onRefresh: model.changes.refresh)
+            FilesPanelHeader(
+                store: store, browser: model.browser, isSidebarHidden: isSidebarHidden && isExpanded,
+                refreshLabel: "Refresh changes", onRefresh: model.changes.refresh
+            ) {
+                expandButton
+            }
         }
     }
 
-    @ViewBuilder
-    private var files: some View {
-        if model.browser.project != nil, !model.browser.isHostDisconnected {
-            FilesPanelSearchField(text: $searchText)
-        }
-        FilesPanelSplit(showsPreview: model.preview.file != nil) {
-            ProjectFileTreeView(
-                store: store, browser: model.browser, shownFile: model.preview.file, searchText: searchText,
-                onShowFile: model.showFile)
-        } preview: {
-            ProjectFilePreviewPane(store: store, preview: model.preview)
-        }
+    private func openFile(_ file: ProjectFileReference, keepsOpen: Bool) {
+        model.openFile(file, keepsOpen: keepsOpen)
+        tab = .openFile
+    }
+
+    private func showInFileList(_ file: ProjectFileReference) {
+        searchText = ""
+        model.browser.reveal(file.path)
+        tab = .files
     }
 }

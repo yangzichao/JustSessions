@@ -135,4 +135,19 @@ struct ProjectFileBrowserTests {
         browser.setShown(false)
         #expect(folderWatching.watchedRootPaths.isEmpty)
     }
+
+    @Test func revealingAFileListsTheFoldersLeadingToIt() async throws {
+        let folders = FakeProjectFolders([
+            "/p": [folder("/p/src")], "/p/src": [folder("/p/src/lib")], "/p/src/lib": [file("/p/src/lib/main.swift")],
+        ])
+        let browser = ProjectFileBrowser(lister: folders.lister, folderWatching: .off)
+        browser.setShown(true)
+        browser.show(project, hostIsDisconnected: false)
+        try await waitForListings(browser)
+
+        browser.reveal("/p/src/lib/main.swift")
+        try await waitForListings(browser)
+
+        #expect(browser.tree?.rows.map(\.entry.path) == ["/p/src", "/p/src/lib", "/p/src/lib/main.swift"])
+    }
 }

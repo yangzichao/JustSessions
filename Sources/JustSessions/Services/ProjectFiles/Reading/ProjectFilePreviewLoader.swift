@@ -41,7 +41,7 @@ struct ProjectFilePreviewLoader: Sendable {
         switch kind {
         case .markdown:
             let text = String(decoding: leadingBytes.data, as: UTF8.self)
-            return .markdown(PreparedTranscriptMarkdown(text: text), isTruncated: !leadingBytes.isWhole)
+            return .markdown(PreparedTranscriptMarkdown(text: text), source: text, isTruncated: !leadingBytes.isWhole)
         case .text:
             return .text(String(decoding: leadingBytes.data, as: UTF8.self), isTruncated: !leadingBytes.isWhole)
         case .image, .media, .quickLook:

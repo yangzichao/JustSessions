@@ -20,6 +20,7 @@ struct ConversationBrowserView: View {
     @State private var closingTerminalID: UUID?
     @State private var closingSeveralTabs: SeveralTabsClosingRequest?
     @State private var projectFilesPanel = ProjectFilesPanelModel()
+    @State private var isFilesPanelExpanded = false
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
     @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
@@ -120,7 +121,7 @@ struct ConversationBrowserView: View {
                 onCloseSelectedTabs: { requestClosingTabs($0, subject: .selectedTabs) }
             )
         } detail: {
-            ResizableFilesPanelLayout(isPanelShown: isFilesPanelShown) {
+            ResizableFilesPanelLayout(isPanelShown: isFilesPanelShown, isPanelExpanded: isFilesPanelExpanded) {
                 WorkspaceDetailView(
                     store: store,
                     sessionSelection: sessionSelection,
@@ -138,7 +139,9 @@ struct ConversationBrowserView: View {
                     onDelete: { onRequestDeletion(.conversation($0)) }
                 )
             } panel: {
-                FilesPanel(store: store, model: projectFilesPanel, tab: $filesPanelTab, searchText: $filesPanelSearchText)
+                FilesPanel(
+                    store: store, model: projectFilesPanel, tab: $filesPanelTab, searchText: $filesPanelSearchText,
+                    isExpanded: $isFilesPanelExpanded, isSidebarHidden: isSidebarHidden)
             }
         }
         .background(
@@ -151,6 +154,9 @@ struct ConversationBrowserView: View {
                 hiddenProviders: store.hiddenConversationProviders
             )
         )
+        .onChange(of: isFilesPanelShown) { _, isShown in
+            if !isShown { isFilesPanelExpanded = false }
+        }
         .onChange(of: sessionSelection.onlySelectedConversationID) { _, conversationID in
             if conversationID != transcriptMatchReveal?.conversationID { transcriptMatchReveal = nil }
         }

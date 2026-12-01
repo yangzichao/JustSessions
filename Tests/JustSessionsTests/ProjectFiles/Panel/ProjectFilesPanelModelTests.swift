@@ -5,7 +5,7 @@ import Testing
 
 @MainActor
 struct ProjectFilesPanelModelTests {
-    @Test func followingAnotherProjectClosesTheOpenFileAndListsTheNewProject() async throws {
+    @Test func followingAnotherProjectClosesTheOpenFilesAndListsTheNewProject() async throws {
         let firstProject = try ProjectFilesFixture()
         let secondProject = try ProjectFilesFixture()
         defer {
@@ -19,11 +19,12 @@ struct ProjectFilesPanelModelTests {
         panel.browser.setShown(true)
 
         panel.follow(ProjectLocation(host: .thisMac, path: firstProject.path), hostIsDisconnected: false)
-        panel.showFile(ProjectFileReference(host: .thisMac, path: readme.path, projectPath: firstProject.path))
+        panel.openFile(ProjectFileReference(host: .thisMac, path: readme.path, projectPath: firstProject.path), keepsOpen: true)
         try await ProjectFilesWaiting.until { panel.preview.content != nil }
         panel.follow(ProjectLocation(host: .thisMac, path: secondProject.path), hostIsDisconnected: false)
         try await ProjectFilesWaiting.until { panel.browser.tree?.rows.map(\.entry.name) == ["main.swift"] }
 
+        #expect(panel.openFiles.isEmpty)
         #expect(panel.preview.file == nil)
         #expect(panel.preview.content == nil)
     }
@@ -57,11 +58,36 @@ struct ProjectFilesPanelModelTests {
         let file = ProjectFileReference(host: .thisMac, path: notes.path, projectPath: project.path)
 
         panel.follow(location, hostIsDisconnected: false)
-        panel.showFile(file)
+        panel.openFile(file)
         try await ProjectFilesWaiting.until { panel.preview.content == .text("notes", isTruncated: false) }
         panel.follow(location, hostIsDisconnected: false)
 
+        #expect(panel.openFiles.tabs.map(\.file) == [file])
         #expect(panel.preview.file == file)
         #expect(panel.preview.content == .text("notes", isTruncated: false))
+    }
+
+    @Test func thePreviewShowsTheSelectedTabsFileAndClosesWithTheLastTab() async throws {
+        let project = try ProjectFilesFixture()
+        defer { project.remove() }
+        let notes = try project.write("notes", to: "notes.txt")
+        let todo = try project.write("todo", to: "todo.txt")
+        let panel = ProjectFilesPanelModel(
+            browser: ProjectFileBrowser(folderWatching: .off), preview: ProjectFilePreviewModel(folderWatching: .off))
+        let notesFile = ProjectFileReference(host: .thisMac, path: notes.path, projectPath: project.path)
+        let todoFile = ProjectFileReference(host: .thisMac, path: todo.path, projectPath: project.path)
+        panel.follow(ProjectLocation(host: .thisMac, path: project.path), hostIsDisconnected: false)
+
+        panel.openFile(notesFile, keepsOpen: true)
+        panel.openFile(todoFile)
+        try await ProjectFilesWaiting.until { panel.preview.content == .text("todo", isTruncated: false) }
+        panel.selectFile(notesFile)
+        try await ProjectFilesWaiting.until { panel.preview.content == .text("notes", isTruncated: false) }
+        panel.closeFile(notesFile)
+        #expect(panel.preview.file == todoFile)
+        panel.closeAllFiles()
+
+        #expect(panel.preview.file == nil)
+        #expect(panel.openFiles.isEmpty)
     }
 }

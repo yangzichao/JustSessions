@@ -1,10 +1,12 @@
 import SwiftUI
 
-struct FilesPanelHeader: View {
+struct FilesPanelHeader<Accessory: View>: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
+    let isSidebarHidden: Bool
     var refreshLabel: LocalizedStringKey = "Refresh files"
     var onRefresh: (() -> Void)?
+    @ViewBuilder let accessory: () -> Accessory
 
     @Environment(\.titleBarRow) private var titleBarRow
 
@@ -32,8 +34,9 @@ struct FilesPanelHeader: View {
                     .foregroundStyle(ThemePalette.secondaryText)
                 Spacer(minLength: 4)
             }
+            accessory()
         }
-        .padding(.leading, 12)
+        .padding(.leading, isSidebarHidden ? titleBarRow.controlsTrailingEdge : 12)
         .padding(.trailing, titleBarRow.trailingControlsWidth)
         .frame(height: titleBarRow.height)
         .padding(.bottom, WorkspaceTabMetrics.topInset)

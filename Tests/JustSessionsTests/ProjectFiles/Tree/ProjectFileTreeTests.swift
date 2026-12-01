@@ -82,4 +82,14 @@ struct ProjectFileTreeTests {
         #expect(tree.hasListedRoot)
         #expect(tree.isRootEmpty)
     }
+
+    @Test func revealingAFileExpandsTheFoldersLeadingToItInsideTheProjectOnly() {
+        var tree = ProjectFileTree(rootPath: "/p")
+
+        #expect(tree.expandFolders(leadingTo: "/p/src/lib/main.swift") == ["/p/src", "/p/src/lib"])
+        #expect(tree.isExpanded("/p/src") && tree.isExpanded("/p/src/lib"))
+        #expect(tree.expandFolders(leadingTo: "/p/README.md").isEmpty)
+        #expect(tree.expandFolders(leadingTo: "/elsewhere/notes.md").isEmpty)
+        #expect(tree.expandedFolders == ["/p/src", "/p/src/lib"])
+    }
 }

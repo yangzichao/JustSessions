@@ -6,6 +6,7 @@ struct ProjectFileTreeView: View {
     let shownFile: ProjectFileReference?
     let searchText: String
     let onShowFile: (ProjectFileReference) -> Void
+    let onKeepFileOpen: (ProjectFileReference) -> Void
 
     var searcher = ProjectFileNameSearcher()
     @FocusState private var isListFocused: Bool
@@ -28,7 +29,7 @@ struct ProjectFileTreeView: View {
             } else if isSearching {
                 ProjectFileSearchResults(
                     project: project, query: searchText, shownFile: shownFile, searcher: searcher, onShowFile: onShowFile,
-                    onError: store.showError)
+                    onKeepFileOpen: onKeepFileOpen, onError: store.showError)
             } else {
                 tree(of: project)
             }
@@ -53,9 +54,10 @@ struct ProjectFileTreeView: View {
     }
 
     private func rows(of tree: ProjectFileTree, in project: ProjectLocation) -> some View {
-        SidebarSelectionScrollView(isFocused: $isListFocused, onDismissSelection: {}) {
+        let rows = tree.rows
+        return SidebarSelectionScrollView(isFocused: $isListFocused, onDismissSelection: {}) {
             LazyVStack(spacing: SidebarIndentGuide.rowSpacing) {
-                ForEach(tree.rows) { row in
+                ForEach(rows) { row in
                     let file = ProjectFileReference(host: project.host, path: row.entry.path, projectPath: project.path)
                     ProjectFileRow(
                         entry: row.entry,
@@ -64,7 +66,8 @@ struct ProjectFileTreeView: View {
                         isSelected: !row.entry.isFolder && shownFile == file,
                         isLoading: row.entry.isFolder && browser.loadingFolders.contains(row.entry.path),
                         failure: browser.failures[row.entry.path],
-                        onClick: { click(row.entry, file: file) }
+                        onClick: { click(row.entry, file: file) },
+                        onDoubleClick: { if !row.entry.isFolder { onKeepFileOpen(file) } }
                     ) {
                         ProjectFileMenuItems(item: file, isFolder: row.entry.isFolder, onError: store.showError)
                     }
@@ -74,7 +77,7 @@ struct ProjectFileTreeView: View {
             .padding(.top, 4)
             .padding(.bottom, 12)
         }
-        .revealsShownFile(shownFile?.path)
+        .revealsShownFile(shownFile?.path, isListed: rows.contains { $0.id == shownFile?.path })
     }
 
     private func click(_ entry: ProjectFileEntry, file: ProjectFileReference) {

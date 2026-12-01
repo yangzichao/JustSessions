@@ -1,13 +1,24 @@
 import SwiftUI
 
-struct ProjectFilePreviewPane: View {
+struct ProjectFilePreviewPane<HeaderAccessory: View>: View {
     let store: ConversationStore
     let preview: ProjectFilePreviewModel
+    @ViewBuilder let headerAccessory: () -> HeaderAccessory
+
+    @AppStorage("filesPanelShowsMarkdownSource") private var showsMarkdownSource = false
+
+    private var isMarkdown: Bool {
+        if case .markdown = preview.content { true } else { false }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             if let file = preview.file {
-                ProjectFilePreviewHeader(store: store, file: file, preview: preview)
+                ProjectFilePreviewHeader(store: store, file: file, preview: preview) {
+                    if isMarkdown { ProjectFileMarkdownSourceToggle(showsSource: $showsMarkdownSource) }
+                } trailingAccessory: {
+                    headerAccessory()
+                }
                 ThemeDivider()
                 if preview.content?.isTruncated == true { truncationNote }
                 content
@@ -16,14 +27,19 @@ struct ProjectFilePreviewPane: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(ThemePalette.contentSurface)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("filePreview")
     }
 
     @ViewBuilder
     private var content: some View {
         switch preview.content {
-        case .markdown(let markdown, _):
-            ProjectFileMarkdownPreview(markdown: markdown)
+        case .markdown(let markdown, let source, _):
+            if showsMarkdownSource {
+                ProjectFileTextPreview(text: source)
+            } else {
+                ProjectFileMarkdownPreview(markdown: markdown)
+            }
         case .text(let text, _):
             ProjectFileTextPreview(text: text)
         case .image(let fileURL):

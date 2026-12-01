@@ -61,6 +61,14 @@ final class ProjectFileBrowser {
         if tree.isExpanded(folderPath), canList { load(folderPath) }
     }
 
+    func reveal(_ filePath: String) {
+        guard var tree else { return }
+        let folders = tree.expandFolders(leadingTo: filePath)
+        self.tree = tree
+        guard canList else { return }
+        for folderPath in folders where !tree.hasListing(of: folderPath) { load(folderPath) }
+    }
+
     func refresh() {
         guard let tree, canList else { return }
         for folderPath in tree.shownFolders { load(folderPath) }

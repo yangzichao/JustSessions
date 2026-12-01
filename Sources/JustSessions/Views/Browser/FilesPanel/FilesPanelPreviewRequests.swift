@@ -10,7 +10,7 @@ struct FilesPanelPreviewRequests: ViewModifier {
         content.onChange(of: store.filesPanelPreviewRequest) { _, request in
             guard let request else { return }
             isPanelShown = true
-            tab = .files
+            tab = .openFile
             panel.show(request, hostIsDisconnected: store.isDisconnected(request.project.host))
         }
     }
