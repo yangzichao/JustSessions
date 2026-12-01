@@ -264,6 +264,16 @@
         }
       }
     },
+    "%@ is disconnected. Connect to see its changes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已断开连接。连接后即可查看其更改。"
+          }
+        }
+      }
+    },
     "%@ is disconnected. Connect to see its files.": {
       "localizations": {
         "zh-Hans": {
@@ -499,6 +509,16 @@
         }
       }
     },
+    "%@, no commits yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，尚无提交"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -538,6 +558,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 小时"
+          }
+        }
+      }
+    },
+    "%lld lines added, %lld removed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld lines added, %2$lld removed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增 %1$lld 行，删除 %2$lld 行"
           }
         }
       }
@@ -1249,6 +1285,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加标签 %@"
+          }
+        }
+      }
+    },
+    "Added": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加"
           }
         }
       }
@@ -2002,6 +2048,16 @@
         }
       }
     },
+    "Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改"
+          }
+        }
+      }
+    },
     "Changes the chosen theme's colors, in its light or dark version. Your changes stay with the theme when you choose another one. Text is made readable on your colors, so the text color can come out darker or lighter than you chose. Terminals that match the app theme take its background.": {
       "localizations": {
         "zh-Hans": {
@@ -2672,6 +2728,16 @@
         }
       }
     },
+    "Close diff": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭差异"
+          }
+        }
+      }
+    },
     "Close find": {
       "localizations": {
         "zh-Hans": {
@@ -2952,12 +3018,32 @@
         }
       }
     },
+    "Commits ahead of and behind the upstream branch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领先和落后于上游分支的提交数"
+          }
+        }
+      }
+    },
     "Complete your split view": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "完成拆分视图"
+          }
+        }
+      }
+    },
+    "Conflicted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有冲突"
           }
         }
       }
@@ -3098,6 +3184,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "已复制"
+          }
+        }
+      }
+    },
+    "Copied from %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制自 %@"
           }
         }
       }
@@ -3740,6 +3836,16 @@
         }
       }
     },
+    "Deleted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除"
+          }
+        }
+      }
+    },
     "Deleted when its tab closes": {
       "localizations": {
         "zh-Hans": {
@@ -3796,6 +3902,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除进度"
+          }
+        }
+      }
+    },
+    "Detached at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分离于 %@"
           }
         }
       }
@@ -4662,6 +4778,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "CLI 完成一轮或需要你时会发通知，可在 设置 → 通知 中选择。"
+          }
+        }
+      }
+    },
+    "Git failed: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git 出错：%@"
+          }
+        }
+      }
+    },
+    "Git isn't installed on %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 上没有安装 Git。"
+          }
+        }
+      }
+    },
+    "Git isn't installed on this Mac. Install it with `xcode-select --install` in Terminal.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上没有安装 Git。请在终端中运行 `xcode-select --install` 安装。"
+          }
+        }
+      }
+    },
+    "Git on %@ did not finish within 30 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 上的 Git 未在 30 秒内完成。"
+          }
+        }
+      }
+    },
+    "Git on this Mac did not finish within 30 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上的 Git 未在 30 秒内完成。"
           }
         }
       }
@@ -5653,6 +5819,16 @@
         }
       }
     },
+    "Modified": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改"
+          }
+        }
+      }
+    },
     "More actions": {
       "localizations": {
         "zh-Hans": {
@@ -5923,6 +6099,16 @@
         }
       }
     },
+    "New, not yet added to Git": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新文件，尚未添加到 Git"
+          }
+        }
+      }
+    },
     "Newer match": {
       "localizations": {
         "zh-Hans": {
@@ -6113,12 +6299,32 @@
         }
       }
     },
+    "No changes since the last commit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自上次提交以来没有更改。"
+          }
+        }
+      }
+    },
     "No file names match.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "没有匹配的文件名。"
+          }
+        }
+      }
+    },
+    "No lines changed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有行发生变化。"
           }
         }
       }
@@ -6419,12 +6625,32 @@
         }
       }
     },
+    "Only the first %@ of this diff shows.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅显示此差异的前 %@。"
+          }
+        }
+      }
+    },
     "Only the first %@ of this file shows.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "仅显示此文件的前 %@。"
+          }
+        }
+      }
+    },
+    "Only the first %lld changes show.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅显示前 %lld 项更改。"
           }
         }
       }
@@ -7235,6 +7461,16 @@
         }
       }
     },
+    "Refresh changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新更改"
+          }
+        }
+      }
+    },
     "Refresh files": {
       "localizations": {
         "zh-Hans": {
@@ -7301,6 +7537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新说明"
+          }
+        }
+      }
+    },
+    "Reload diff": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新载入差异"
           }
         }
       }
@@ -7421,6 +7667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "重命名项目…"
+          }
+        }
+      }
+    },
+    "Renamed from %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名自 %@"
           }
         }
       }
@@ -8105,6 +8361,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择一个范围"
+          }
+        }
+      }
+    },
+    "Select a tab or a session to see its project's changes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个标签页或会话，查看其项目的更改。"
           }
         }
       }
@@ -9757,6 +10023,16 @@
         }
       }
     },
+    "This binary file changed. It has no lines to show.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此二进制文件已更改，没有可显示的行。"
+          }
+        }
+      }
+    },
     "This bookmark was removed in another window.": {
       "localizations": {
         "zh-Hans": {
@@ -9809,6 +10085,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此文件夹为空。"
+          }
+        }
+      }
+    },
+    "This project isn't in a Git repository.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此项目不在 Git 仓库中。"
           }
         }
       }
@@ -9959,6 +10245,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "两个标签页并排显示"
+          }
+        }
+      }
+    },
+    "Type changed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型已更改"
           }
         }
       }

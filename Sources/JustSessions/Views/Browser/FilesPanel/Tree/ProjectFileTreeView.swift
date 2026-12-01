@@ -33,24 +33,20 @@ struct ProjectFileTreeView: View {
                 tree(of: project)
             }
         } else {
-            note(systemImage: "folder", Text("Select a tab or a session to see its project's files."))
+            FilesPanelNote(systemImage: "folder", Text("Select a tab or a session to see its project's files."))
         }
     }
 
     @ViewBuilder
     private func tree(of project: ProjectLocation) -> some View {
         if let failure = browser.rootFailure, browser.tree?.hasListedRoot != true {
-            VStack(spacing: 10) {
-                note(systemImage: "exclamationmark.triangle", Text(verbatim: failure))
-                Button("Try again", action: browser.refresh)
-                    .buttonStyle(ThemePlainButtonStyle(horizontalPadding: 6, verticalPadding: 4))
-                    .font(ThemeFont.callout)
-            }
-            .frame(maxHeight: .infinity)
+            FilesPanelNoteWithAction(
+                systemImage: "exclamationmark.triangle", text: Text(verbatim: failure), actionTitle: "Try again",
+                action: browser.refresh)
         } else if browser.isLoadingRoot || browser.tree?.hasListedRoot != true {
             ProgressView().controlSize(.small).frame(maxHeight: .infinity)
         } else if browser.tree?.isRootEmpty == true {
-            note(systemImage: "folder", Text("This folder is empty."))
+            FilesPanelNote(systemImage: "folder", Text("This folder is empty."))
         } else if let tree = browser.tree {
             rows(of: tree, in: project)
         }
@@ -91,26 +87,11 @@ struct ProjectFileTreeView: View {
     }
 
     private func disconnectedNote(_ destination: String) -> some View {
-        VStack(spacing: 10) {
-            note(systemImage: "network.slash", Text("\(destination) is disconnected. Connect to see its files."))
-            Button("Connect") { store.connectHost(destination) }
-                .buttonStyle(ThemePlainButtonStyle(horizontalPadding: 6, verticalPadding: 4))
-                .font(ThemeFont.callout)
+        FilesPanelNoteWithAction(
+            systemImage: "network.slash", text: Text("\(destination) is disconnected. Connect to see its files."),
+            actionTitle: "Connect"
+        ) {
+            store.connectHost(destination)
         }
-        .frame(maxHeight: .infinity)
-    }
-
-    private func note(systemImage: String, _ text: Text) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: systemImage)
-                .font(ThemeFont.glyph(.emptyState))
-                .foregroundStyle(ThemePalette.tertiaryText)
-            text
-                .font(ThemeFont.callout)
-                .foregroundStyle(ThemePalette.secondaryText)
-                .multilineTextAlignment(.center)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity)
     }
 }
