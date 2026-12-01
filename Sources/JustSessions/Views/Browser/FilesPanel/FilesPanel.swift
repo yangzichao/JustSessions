@@ -38,6 +38,7 @@ struct FilesPanel: View {
             FilesPanelPositionButton()
             FilesPanelExpandButton(isExpanded: $isExpanded)
         }
+        .filesPanelDocking()
     }
 
     private func showInFileList(_ file: ProjectFileReference) {

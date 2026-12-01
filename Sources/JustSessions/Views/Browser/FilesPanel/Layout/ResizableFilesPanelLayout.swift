@@ -17,12 +17,15 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
     @AppStorage("filesPanelWidth") private var savedPanelWidthAtDefaultInterfaceSize = 360.0
     @AppStorage("filesPanelHeight") private var savedPanelHeightAtDefaultInterfaceSize = 300.0
     @State private var draggingPanelSize: CGFloat?
+    @State private var dockDrag: FilesPanelDockDrag
 
     init(
-        isPanelShown: Bool, isPanelExpanded: Bool = false, @ViewBuilder content: () -> Content, @ViewBuilder panel: () -> Panel
+        isPanelShown: Bool, isPanelExpanded: Bool = false, dockDrag: FilesPanelDockDrag = FilesPanelDockDrag(),
+        @ViewBuilder content: () -> Content, @ViewBuilder panel: () -> Panel
     ) {
         self.isPanelShown = isPanelShown
         self.isPanelExpanded = isPanelExpanded
+        _dockDrag = State(initialValue: dockDrag)
         self.content = content()
         self.panel = panel()
     }
@@ -33,8 +36,8 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let sizeRange = sizeRange(in: geometry.size)
-            let panelSize = sizeRange.size(for: draggingPanelSize ?? savedPanelSize)
+            let sizeRange = sizeRange(at: position, in: geometry.size)
+            let panelSize = sizeRange.size(for: draggingPanelSize ?? savedPanelSize(at: position))
             let coversContent = isPanelShown && isPanelExpanded
             let isAtRight = position == .right
 
@@ -55,6 +58,7 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
                             panel
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .environment(\.filesPanelPosition, position)
+                                .environment(\.filesPanelDockDrag, dockDrag)
                         }
                         .frame(
                             width: isAtRight ? (coversContent ? geometry.size.width : panelSize + dividerThickness) : nil,
@@ -67,6 +71,30 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
                         resizeHandle(panelSize: panelSize, sizeRange: sizeRange)
                     }
                 }
+                .overlay(alignment: .topLeading) {
+                    ZStack(alignment: .topLeading) {
+                        if let target = dockDrag.target {
+                            FilesPanelDropAreaMark(frame: dockArea(at: target, in: geometry.size))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .animation(TabBarDragMetrics.slideAnimation, value: dockDrag.target)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { frame in
+                    dockDrag.area = frame
+                }
+        }
+    }
+
+    private func dockArea(at target: FilesPanelPosition, in areaSize: CGSize) -> CGRect {
+        let size = sizeRange(at: target, in: areaSize).size(for: savedPanelSize(at: target))
+        switch target {
+        case .right: return CGRect(x: areaSize.width - size, y: 0, width: size, height: areaSize.height)
+        case .bottom: return CGRect(x: 0, y: areaSize.height - size, width: areaSize.width, height: size)
         }
     }
 
@@ -98,12 +126,12 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
         }
     }
 
-    private var savedPanelSize: CGFloat {
+    private func savedPanelSize(at position: FilesPanelPosition) -> CGFloat {
         let savedSize = position == .right ? savedPanelWidthAtDefaultInterfaceSize : savedPanelHeightAtDefaultInterfaceSize
         return CGFloat(savedSize) * scaleNeverBelowDefaultSize
     }
 
-    private func sizeRange(in areaSize: CGSize) -> FilesPanelSizeRange {
+    private func sizeRange(at position: FilesPanelPosition, in areaSize: CGSize) -> FilesPanelSizeRange {
         switch position {
         case .right:
             FilesPanelSizeRange(
