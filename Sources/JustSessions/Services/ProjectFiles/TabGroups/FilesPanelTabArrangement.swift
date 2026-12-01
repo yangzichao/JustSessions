@@ -51,7 +51,9 @@ extension FilesPanelTabArrangement: RawRepresentable {
     }
 
     var rawValue: String {
-        guard let data = try? JSONEncoder().encode(Stored(groups: groups)) else { return "" }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let data = try? encoder.encode(Stored(groups: groups)) else { return "" }
         return String(decoding: data, as: UTF8.self)
     }
 }

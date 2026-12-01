@@ -11,6 +11,12 @@ struct FilesPanelTabArrangementTests {
         #expect(FilesPanelTabArrangement(rawValue: arrangement.rawValue) == arrangement)
     }
 
+    @Test func theStoredValueIsTheSameTextEveryTime() {
+        #expect(FilesPanelTabArrangement.standard.rawValue == #"{"groups":[{"selectedTab":"files","tabs":["files","changes"]}]}"#)
+        #expect(
+            FilesPanelTabArrangement(rawValue: #"{"groups":[{"tabs":["files","changes"],"selectedTab":"files"}]}"#) == .standard)
+    }
+
     @Test(arguments: [
         "", "not json", #"{"groups":[]}"#, #"{"groups":[{"tabs":["files"]}]}"#,
         #"{"groups":[{"tabs":["files","files","changes"]}]}"#,
