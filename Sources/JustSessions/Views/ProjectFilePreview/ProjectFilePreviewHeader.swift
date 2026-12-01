@@ -1,9 +1,11 @@
 import SwiftUI
 
-struct ProjectFilePreviewHeader: View {
+struct ProjectFilePreviewHeader<LeadingAccessory: View, TrailingAccessory: View>: View {
     let store: ConversationStore
     let file: ProjectFileReference
     let preview: ProjectFilePreviewModel
+    @ViewBuilder let leadingAccessory: () -> LeadingAccessory
+    @ViewBuilder let trailingAccessory: () -> TrailingAccessory
 
     var body: some View {
         HStack(spacing: 6) {
@@ -34,6 +36,7 @@ struct ProjectFilePreviewHeader: View {
 
     private var actions: some View {
         HStack(spacing: 0) {
+            leadingAccessory()
             iconButton("arrow.clockwise", label: "Reload file", action: preview.reload)
                 .disabled(preview.isLoading)
 
@@ -49,7 +52,7 @@ struct ProjectFilePreviewHeader: View {
             .help("More actions")
             .accessibilityLabel("More actions")
 
-            iconButton("xmark", label: "Close preview", action: preview.clear)
+            trailingAccessory()
         }
         .foregroundStyle(ThemePalette.secondaryText)
     }

@@ -2550,6 +2550,16 @@
         }
       }
     },
+    "Close All Tabs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭所有标签页"
+          }
+        }
+      }
+    },
     "Close Bottom View": {
       "localizations": {
         "zh-Hans": {
@@ -2570,12 +2580,42 @@
         }
       }
     },
+    "Close Other Tabs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭其他标签页"
+          }
+        }
+      }
+    },
     "Close Right View": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "关闭右侧视图"
+          }
+        }
+      }
+    },
+    "Close Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭标签页"
+          }
+        }
+      }
+    },
+    "Close Tabs to the Right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭右侧标签页"
           }
         }
       }
@@ -2758,16 +2798,6 @@
         }
       }
     },
-    "Close preview": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭预览"
-          }
-        }
-      }
-    },
     "Close right view": {
       "localizations": {
         "zh-Hans": {
@@ -2794,6 +2824,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭搜索（Escape）"
+          }
+        }
+      }
+    },
+    "Close tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭标签页"
           }
         }
       }
@@ -4234,6 +4274,16 @@
         }
       }
     },
+    "Expand the panel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开面板"
+          }
+        }
+      }
+    },
     "Expanded folder": {
       "localizations": {
         "zh-Hans": {
@@ -4348,6 +4398,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件列表高度"
+          }
+        }
+      }
+    },
+    "File list width": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件列表宽度"
           }
         }
       }
@@ -5043,6 +5103,16 @@
         }
       }
     },
+    "Hide the file list": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏文件列表"
+          }
+        }
+      }
+    },
     "Hide the sidebar to give the terminal the whole window, and click again to bring it back. ⌘B does the same.": {
       "localizations": {
         "zh-Hans": {
@@ -5422,6 +5492,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "JustSessions 读取了各 CLI 自己保存的历史，并按项目分组。没有导入或上传任何内容。"
+          }
+        }
+      }
+    },
+    "Keep Open": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持打开"
           }
         }
       }
@@ -7181,6 +7261,16 @@
         }
       }
     },
+    "Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览"
+          }
+        }
+      }
+    },
     "Preview in Files Panel": {
       "localizations": {
         "zh-Hans": {
@@ -7817,6 +7907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "恢复默认设置"
+          }
+        }
+      }
+    },
+    "Restore the panel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原面板"
           }
         }
       }
@@ -8729,6 +8829,16 @@
         }
       }
     },
+    "Show Markdown source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 Markdown 源码"
+          }
+        }
+      }
+    },
     "Show Sidebar": {
       "localizations": {
         "zh-Hans": {
@@ -8789,6 +8899,16 @@
         }
       }
     },
+    "Show in File List": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在文件列表中显示"
+          }
+        }
+      }
+    },
     "Show in Other Window": {
       "localizations": {
         "zh-Hans": {
@@ -8805,6 +8925,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示或隐藏文件面板"
+          }
+        }
+      }
+    },
+    "Show rendered Markdown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示渲染后的 Markdown"
           }
         }
       }
@@ -8855,6 +8985,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "在启动子代理的会话下显示子代理"
+          }
+        }
+      }
+    },
+    "Show the file list": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示文件列表"
           }
         }
       }
@@ -10573,6 +10713,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "按住 ⌘ 点击文件时"
+          }
+        }
+      }
+    },
+    "Widen the panel to show the file list beside the file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加宽面板，即可在文件旁显示文件列表"
           }
         }
       }

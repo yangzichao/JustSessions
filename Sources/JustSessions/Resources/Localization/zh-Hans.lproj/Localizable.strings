@@ -450,12 +450,20 @@
 	<string>关闭 %lld 个标签？</string>
 	<key>Close %lld tabs…</key>
 	<string>关闭 %lld 个标签…</string>
+	<key>Close All Tabs</key>
+	<string>关闭所有标签页</string>
 	<key>Close Bottom View</key>
 	<string>关闭下方视图</string>
 	<key>Close Left View</key>
 	<string>关闭左侧视图</string>
+	<key>Close Other Tabs</key>
+	<string>关闭其他标签页</string>
 	<key>Close Right View</key>
 	<string>关闭右侧视图</string>
+	<key>Close Tab</key>
+	<string>关闭标签页</string>
+	<key>Close Tabs to the Right</key>
+	<string>关闭右侧标签页</string>
 	<key>Close Tab…</key>
 	<string>关闭标签…</string>
 	<key>Close Top View</key>
@@ -488,14 +496,14 @@
 	<string>关闭查找（查找框有键盘焦点时）</string>
 	<key>Close left view</key>
 	<string>关闭左侧视图</string>
-	<key>Close preview</key>
-	<string>关闭预览</string>
 	<key>Close right view</key>
 	<string>关闭右侧视图</string>
 	<key>Close search</key>
 	<string>关闭搜索</string>
 	<key>Close search (Escape)</key>
 	<string>关闭搜索（Escape）</string>
+	<key>Close tab</key>
+	<string>关闭标签页</string>
 	<key>Close tabs</key>
 	<string>关闭标签</string>
 	<key>Close terminal</key>
@@ -764,6 +772,8 @@
 	<string>展开标签组</string>
 	<key>Expand project</key>
 	<string>展开项目</string>
+	<key>Expand the panel</key>
+	<string>展开面板</string>
 	<key>Expanded folder</key>
 	<string>已展开的文件夹</string>
 	<key>Export</key>
@@ -784,6 +794,8 @@
 	<string>文件链接</string>
 	<key>File list height</key>
 	<string>文件列表高度</string>
+	<key>File list width</key>
+	<string>文件列表宽度</string>
 	<key>Files</key>
 	<string>文件</string>
 	<key>Files panel width</key>
@@ -918,6 +930,8 @@
 	<string>隐藏侧栏（⌘B）</string>
 	<key>Hide subagent sessions of %@</key>
 	<string>隐藏 %@ 的子代理会话</string>
+	<key>Hide the file list</key>
+	<string>隐藏文件列表</string>
 	<key>Hide the sidebar to give the terminal the whole window, and click again to bring it back. ⌘B does the same.</key>
 	<string>隐藏侧栏，让终端占满整个窗口；再点一次即可恢复。⌘B 也可以。</string>
 	<key>Hide until JustSessions opens again</key>
@@ -994,6 +1008,8 @@
 	<string>JustSessions 意外退出了</string>
 	<key>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</key>
 	<string>JustSessions 读取了各 CLI 自己保存的历史，并按项目分组。没有导入或上传任何内容。</string>
+	<key>Keep Open</key>
+	<string>保持打开</string>
 	<key>Keep running</key>
 	<string>保持运行</string>
 	<key>Keep running leaves the CLI running in tmux on %@; click the session to reattach. End session stops it.</key>
@@ -1342,6 +1358,8 @@
 	<string>此 Mac 上的端口</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>想用 Ghostty 渲染终端？在 设置 → 终端 → 引擎 里选择，之后新开的标签页生效。</string>
+	<key>Preview</key>
+	<string>预览</string>
 	<key>Preview in Files Panel</key>
 	<string>在文件面板中预览</string>
 	<key>Preview in the Files panel</key>
@@ -1470,6 +1488,8 @@
 	<string>恢复 %@</string>
 	<key>Restore Defaults</key>
 	<string>恢复默认设置</string>
+	<key>Restore the panel</key>
+	<string>还原面板</string>
 	<key>Restores the terminal colors, font, and size.</key>
 	<string>恢复终端的配色、字体和字号。</string>
 	<key>Resume</key>
@@ -1642,6 +1662,8 @@
 	<string>显示对话地图</string>
 	<key>Show Files</key>
 	<string>显示文件</string>
+	<key>Show Markdown source</key>
+	<string>显示 Markdown 源码</string>
 	<key>Show Sidebar</key>
 	<string>显示侧栏</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
@@ -1654,10 +1676,14 @@
 	<string>显示文件</string>
 	<key>Show files (⌥⌘B)</key>
 	<string>显示文件（⌥⌘B）</string>
+	<key>Show in File List</key>
+	<string>在文件列表中显示</string>
 	<key>Show in Other Window</key>
 	<string>在另一个窗口中显示</string>
 	<key>Show or hide the Files panel</key>
 	<string>显示或隐藏文件面板</string>
+	<key>Show rendered Markdown</key>
+	<string>显示渲染后的 Markdown</string>
 	<key>Show sessions from</key>
 	<string>显示这些 CLI 的会话</string>
 	<key>Show sidebar</key>
@@ -1668,6 +1694,8 @@
 	<string>显示 %@ 的子代理会话</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>在启动子代理的会话下显示子代理</string>
+	<key>Show the file list</key>
+	<string>显示文件列表</string>
 	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>
 	<string>显示前 %lld 个匹配项。输入更多文件名可缩小范围。</string>
 	<key>Shows what the check found</key>
@@ -2002,6 +2030,8 @@
 	<string>关闭这个标签页时选择 **保持运行**：CLI 会继续运行，退出 App 后也不会停。单击它的会话即可回来。</string>
 	<key>When you ⌘-click a file</key>
 	<string>按住 ⌘ 点击文件时</string>
+	<key>Widen the panel to show the file list beside the file</key>
+	<string>加宽面板，即可在文件旁显示文件列表</string>
 	<key>Without a check command, sign in every</key>
 	<string>没有检查命令时，验证身份的频率</string>
 	<key>Works with SSH keys, or with a password or code.</key>

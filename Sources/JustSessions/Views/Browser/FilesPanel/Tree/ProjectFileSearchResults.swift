@@ -11,6 +11,7 @@ struct ProjectFileSearchResults: View {
     let shownFile: ProjectFileReference?
     let searcher: ProjectFileNameSearcher
     let onShowFile: (ProjectFileReference) -> Void
+    let onKeepFileOpen: (ProjectFileReference) -> Void
     let onError: @MainActor (String) -> Void
 
     @State private var results: ProjectFileNameSearchResults?
@@ -80,6 +81,7 @@ struct ProjectFileSearchResults: View {
             .sidebarRowHighlight(isSelected: shownFile == file)
         }
         .buttonStyle(ThemePlainButtonStyle(showsHover: false))
+        .simultaneousGesture(TapGesture(count: 2).onEnded { onKeepFileOpen(file) })
         .help(Text(verbatim: file.path))
         .accessibilityAddTraits(shownFile == file ? .isSelected : [])
         .contextMenu { ProjectFileMenuItems(item: file, isFolder: false, onError: onError) }

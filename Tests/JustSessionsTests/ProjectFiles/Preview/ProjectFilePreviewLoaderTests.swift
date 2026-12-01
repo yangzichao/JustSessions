@@ -28,7 +28,7 @@ struct ProjectFilePreviewLoaderTests {
             ProjectFileBytes(data: Data(markdown.utf8), byteCount: Int64(markdown.utf8.count))
         }
 
-        #expect(content == .markdown(PreparedTranscriptMarkdown(text: markdown), isTruncated: false))
+        #expect(content == .markdown(PreparedTranscriptMarkdown(text: markdown), source: markdown, isTruncated: false))
     }
 
     @Test func textPastTheLimitShowsItsBeginningAndSaysSo() throws {

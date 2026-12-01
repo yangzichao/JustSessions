@@ -2,12 +2,17 @@ import SwiftUI
 
 struct ShownFileRevealing: ViewModifier {
     let shownFilePath: String?
+    let isShownFileListed: Bool
 
     @State private var revealsAfterTheListResizes = false
 
     func body(content: Content) -> some View {
         ScrollViewReader { scrollProxy in
             content
+                .onAppear { reveal(shownFilePath, with: scrollProxy) }
+                .onChange(of: isShownFileListed) { _, isListed in
+                    if isListed { reveal(shownFilePath, with: scrollProxy) }
+                }
                 .onChange(of: shownFilePath) { previousPath, shownPath in
                     revealsAfterTheListResizes = previousPath == nil && shownPath != nil
                     reveal(shownPath, with: scrollProxy)
@@ -27,7 +32,7 @@ struct ShownFileRevealing: ViewModifier {
 }
 
 extension View {
-    func revealsShownFile(_ shownFilePath: String?) -> some View {
-        modifier(ShownFileRevealing(shownFilePath: shownFilePath))
+    func revealsShownFile(_ shownFilePath: String?, isListed: Bool = true) -> some View {
+        modifier(ShownFileRevealing(shownFilePath: shownFilePath, isShownFileListed: isListed))
     }
 }

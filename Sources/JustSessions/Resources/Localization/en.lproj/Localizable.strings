@@ -420,12 +420,20 @@
 	<string>Close</string>
 	<key>Close %@</key>
 	<string>Close %@</string>
+	<key>Close All Tabs</key>
+	<string>Close All Tabs</string>
 	<key>Close Bottom View</key>
 	<string>Close Bottom View</string>
 	<key>Close Left View</key>
 	<string>Close Left View</string>
+	<key>Close Other Tabs</key>
+	<string>Close Other Tabs</string>
 	<key>Close Right View</key>
 	<string>Close Right View</string>
+	<key>Close Tab</key>
+	<string>Close Tab</string>
+	<key>Close Tabs to the Right</key>
+	<string>Close Tabs to the Right</string>
 	<key>Close Tab…</key>
 	<string>Close Tab…</string>
 	<key>Close Top View</key>
@@ -456,14 +464,14 @@
 	<string>Close find, while its field has the keyboard</string>
 	<key>Close left view</key>
 	<string>Close left view</string>
-	<key>Close preview</key>
-	<string>Close preview</string>
 	<key>Close right view</key>
 	<string>Close right view</string>
 	<key>Close search</key>
 	<string>Close search</string>
 	<key>Close search (Escape)</key>
 	<string>Close search (Escape)</string>
+	<key>Close tab</key>
+	<string>Close tab</string>
 	<key>Close tabs</key>
 	<string>Close tabs</string>
 	<key>Close terminal</key>
@@ -716,6 +724,8 @@
 	<string>Expand group</string>
 	<key>Expand project</key>
 	<string>Expand project</string>
+	<key>Expand the panel</key>
+	<string>Expand the panel</string>
 	<key>Expanded folder</key>
 	<string>Expanded folder</string>
 	<key>Export</key>
@@ -734,6 +744,8 @@
 	<string>File links</string>
 	<key>File list height</key>
 	<string>File list height</string>
+	<key>File list width</key>
+	<string>File list width</string>
 	<key>Files</key>
 	<string>Files</string>
 	<key>Files panel width</key>
@@ -868,6 +880,8 @@
 	<string>Hide sidebar (⌘B)</string>
 	<key>Hide subagent sessions of %@</key>
 	<string>Hide subagent sessions of %@</string>
+	<key>Hide the file list</key>
+	<string>Hide the file list</string>
 	<key>Hide the sidebar to give the terminal the whole window, and click again to bring it back. ⌘B does the same.</key>
 	<string>Hide the sidebar to give the terminal the whole window, and click again to bring it back. ⌘B does the same.</string>
 	<key>Hide until JustSessions opens again</key>
@@ -946,6 +960,8 @@
 	<string>JustSessions quit unexpectedly</string>
 	<key>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</key>
 	<string>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</string>
+	<key>Keep Open</key>
+	<string>Keep Open</string>
 	<key>Keep running</key>
 	<string>Keep running</string>
 	<key>Keep running leaves the CLI running in tmux on %@; click the session to reattach. End session stops it.</key>
@@ -1292,6 +1308,8 @@
 	<string>Port on this Mac</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</string>
+	<key>Preview</key>
+	<string>Preview</string>
 	<key>Preview in Files Panel</key>
 	<string>Preview in Files Panel</string>
 	<key>Preview in the Files panel</key>
@@ -1420,6 +1438,8 @@
 	<string>Restore %@</string>
 	<key>Restore Defaults</key>
 	<string>Restore Defaults</string>
+	<key>Restore the panel</key>
+	<string>Restore the panel</string>
 	<key>Restores the terminal colors, font, and size.</key>
 	<string>Restores the terminal colors, font, and size.</string>
 	<key>Resume</key>
@@ -1584,6 +1604,8 @@
 	<string>Show Conversation Map</string>
 	<key>Show Files</key>
 	<string>Show Files</string>
+	<key>Show Markdown source</key>
+	<string>Show Markdown source</string>
 	<key>Show Sidebar</key>
 	<string>Show Sidebar</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
@@ -1596,10 +1618,14 @@
 	<string>Show files</string>
 	<key>Show files (⌥⌘B)</key>
 	<string>Show files (⌥⌘B)</string>
+	<key>Show in File List</key>
+	<string>Show in File List</string>
 	<key>Show in Other Window</key>
 	<string>Show in Other Window</string>
 	<key>Show or hide the Files panel</key>
 	<string>Show or hide the Files panel</string>
+	<key>Show rendered Markdown</key>
+	<string>Show rendered Markdown</string>
 	<key>Show sessions from</key>
 	<string>Show sessions from</string>
 	<key>Show sidebar</key>
@@ -1610,6 +1636,8 @@
 	<string>Show subagent sessions of %@</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>Show subagents under the sessions that started them</string>
+	<key>Show the file list</key>
+	<string>Show the file list</string>
 	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>
 	<string>Showing the first %lld matches. Type more of the name to narrow them.</string>
 	<key>Shows what the check found</key>
@@ -1932,6 +1960,8 @@
 	<string>When you close this tab, choose **Keep running**: the CLI carries on, even after you quit. Click its session to return.</string>
 	<key>When you ⌘-click a file</key>
 	<string>When you ⌘-click a file</string>
+	<key>Widen the panel to show the file list beside the file</key>
+	<string>Widen the panel to show the file list beside the file</string>
 	<key>Without a check command, sign in every</key>
 	<string>Without a check command, sign in every</string>
 	<key>Works with SSH keys, or with a password or code.</key>

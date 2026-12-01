@@ -1,7 +1,7 @@
 import Foundation
 
 enum ProjectFilePreviewContent: Equatable, Sendable {
-    case markdown(PreparedTranscriptMarkdown, isTruncated: Bool)
+    case markdown(PreparedTranscriptMarkdown, source: String, isTruncated: Bool)
     case text(String, isTruncated: Bool)
     case image(URL)
     case media(ProjectFileMedia)
@@ -13,7 +13,7 @@ enum ProjectFilePreviewContent: Equatable, Sendable {
 
     var isTruncated: Bool {
         switch self {
-        case .markdown(_, let isTruncated), .text(_, let isTruncated): isTruncated
+        case .markdown(_, _, let isTruncated), .text(_, let isTruncated): isTruncated
         case .image, .media, .quickLook, .tooLargeToCopy: false
         }
     }

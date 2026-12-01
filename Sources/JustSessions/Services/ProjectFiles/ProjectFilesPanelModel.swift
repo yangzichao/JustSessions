@@ -5,6 +5,7 @@ final class ProjectFilesPanelModel {
     let browser: ProjectFileBrowser
     let preview: ProjectFilePreviewModel
     let changes: ProjectChangesModel
+    let openFiles = OpenProjectFiles()
 
     init(
         browser: ProjectFileBrowser = ProjectFileBrowser(), preview: ProjectFilePreviewModel = ProjectFilePreviewModel(),
@@ -17,6 +18,7 @@ final class ProjectFilesPanelModel {
 
     func follow(_ project: ProjectLocation, hostIsDisconnected: Bool) {
         guard project != browser.project else { return }
+        openFiles.closeAll()
         preview.clear()
         browser.show(project, hostIsDisconnected: hostIsDisconnected)
         changes.show(project, hostIsDisconnected: hostIsDisconnected)
@@ -32,12 +34,46 @@ final class ProjectFilesPanelModel {
         changes.setHostDisconnected(isDisconnected)
     }
 
-    func showFile(_ file: ProjectFileReference) {
-        preview.show(file)
+    func openFile(_ file: ProjectFileReference, keepsOpen: Bool = false) {
+        openFiles.open(file, keepsOpen: keepsOpen)
+        showSelectedFile()
+    }
+
+    func selectFile(_ file: ProjectFileReference) {
+        openFiles.select(file)
+        showSelectedFile()
+    }
+
+    func closeFile(_ file: ProjectFileReference) {
+        openFiles.close(file)
+        showSelectedFile()
+    }
+
+    func closeFiles(otherThan file: ProjectFileReference) {
+        openFiles.closeOthers(than: file)
+        showSelectedFile()
+    }
+
+    func closeFiles(after file: ProjectFileReference) {
+        openFiles.closeTabs(after: file)
+        showSelectedFile()
+    }
+
+    func closeAllFiles() {
+        openFiles.closeAll()
+        showSelectedFile()
     }
 
     func show(_ request: FilesPanelPreviewRequest, hostIsDisconnected: Bool) {
         follow(request.project, hostIsDisconnected: hostIsDisconnected)
-        showFile(request.file)
+        openFile(request.file)
+    }
+
+    private func showSelectedFile() {
+        if let selectedFile = openFiles.selectedFile {
+            preview.show(selectedFile)
+        } else {
+            preview.clear()
+        }
     }
 }

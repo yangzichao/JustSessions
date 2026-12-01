@@ -8,6 +8,7 @@ struct ProjectFileRow<MenuItems: View>: View {
     let isLoading: Bool
     let failure: String?
     let onClick: () -> Void
+    var onDoubleClick: () -> Void = {}
     @ViewBuilder let menuItems: () -> MenuItems
 
     static var height: CGFloat { InterfaceScale.points(24) }
@@ -36,6 +37,7 @@ struct ProjectFileRow<MenuItems: View>: View {
             .sidebarRowHighlight(isSelected: isSelected)
         }
         .buttonStyle(ThemePlainButtonStyle(showsHover: false))
+        .simultaneousGesture(TapGesture(count: 2).onEnded(onDoubleClick))
         .help(Text(verbatim: failure ?? entry.path))
         .accessibilityLabel(Text(verbatim: entry.name))
         .accessibilityValue(accessibilityValue)
