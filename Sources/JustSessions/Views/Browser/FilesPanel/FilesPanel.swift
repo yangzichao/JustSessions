@@ -35,8 +35,10 @@ struct FilesPanel: View {
                 if refresh.readsChanges { model.changes.refresh() }
             }
         ) {
+            FilesPanelPositionButton()
             FilesPanelExpandButton(isExpanded: $isExpanded)
         }
+        .filesPanelDocking()
     }
 
     private func showInFileList(_ file: ProjectFileReference) {

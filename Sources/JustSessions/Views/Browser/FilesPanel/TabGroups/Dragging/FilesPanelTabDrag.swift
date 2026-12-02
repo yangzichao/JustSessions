@@ -30,12 +30,15 @@ final class FilesPanelTabDrag {
     private(set) var dragged: Dragged?
     private(set) var pointer: CGPoint = .zero
     private(set) var target: FilesPanelTabDropTarget?
+    private(set) var groupsAxis = Axis.vertical
     @ObservationIgnored var frames = FilesPanelTabDropFrames()
 
-    func update(_ dragged: Dragged, pointer: CGPoint, tabGroups: FilesPanelTabGroups) {
+    func update(_ dragged: Dragged, pointer: CGPoint, tabGroups: FilesPanelTabGroups, groupsAxis: Axis) {
         if self.dragged != dragged { self.dragged = dragged }
         self.pointer = pointer
-        let newTarget = frames.target(for: dragged.item, at: pointer, in: tabGroups.groups, canAddGroup: tabGroups.canAddGroup)
+        if self.groupsAxis != groupsAxis { self.groupsAxis = groupsAxis }
+        let newTarget = frames.target(
+            for: dragged.item, at: pointer, in: tabGroups.groups, canAddGroup: tabGroups.canAddGroup, groupsAxis: groupsAxis)
         if target != newTarget { target = newTarget }
     }
 

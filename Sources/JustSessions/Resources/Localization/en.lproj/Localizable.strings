@@ -748,6 +748,8 @@
 	<string>File list width</string>
 	<key>Files</key>
 	<string>Files</string>
+	<key>Files panel height</key>
+	<string>Files panel height</string>
 	<key>Files panel width</key>
 	<string>Files panel width</string>
 	<key>Filter project sessions</key>
@@ -996,6 +998,8 @@
 	<string>Latest release notes ↗</string>
 	<key>Launch JustSessions at login</key>
 	<string>Launch JustSessions at login</string>
+	<key>Left tab group width</key>
+	<string>Left tab group width</string>
 	<key>Left view</key>
 	<string>Left view</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
@@ -1054,6 +1058,10 @@
 	<string>More in the user guide ↗</string>
 	<key>More room for the terminal</key>
 	<string>More room for the terminal</string>
+	<key>Move Files to Bottom</key>
+	<string>Move Files to Bottom</string>
+	<key>Move Files to Right</key>
+	<string>Move Files to Right</string>
 	<key>Move Here</key>
 	<string>Move Here</string>
 	<key>Move Tab to This Window</key>
@@ -1062,12 +1070,20 @@
 	<string>Move here</string>
 	<key>Move tab into split view</key>
 	<string>Move tab into split view</string>
+	<key>Move the panel to the bottom</key>
+	<string>Move the panel to the bottom</string>
+	<key>Move the panel to the right</key>
+	<string>Move the panel to the right</string>
 	<key>Move to</key>
 	<string>Move to</string>
 	<key>Move to Group Above</key>
 	<string>Move to Group Above</string>
 	<key>Move to Group Below</key>
 	<string>Move to Group Below</string>
+	<key>Move to Group on the Left</key>
+	<string>Move to Group on the Left</string>
+	<key>Move to Group on the Right</key>
+	<string>Move to Group on the Right</string>
 	<key>Name</key>
 	<string>Name</string>
 	<key>Names only</key>
@@ -1682,6 +1698,8 @@
 	<string>Some colors are missing, such as the text or background color.</string>
 	<key>Split Down</key>
 	<string>Split Down</string>
+	<key>Split Right</key>
+	<string>Split Right</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>Split View Resize Handle (draggable)</string>
 	<key>Split down</key>

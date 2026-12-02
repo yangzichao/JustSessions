@@ -10,9 +10,9 @@ struct FilesPanelSplitTests {
     private let savedFractionKey = "filesPanelTreeFraction"
 
     private func split(showsPreview: Bool) -> some View {
-        FilesPanelSplit(showsBottom: showsPreview) {
+        FilesPanelSplit(showsSecond: showsPreview) {
             Color.red
-        } bottom: {
+        } second: {
             Color.blue
         }
     }

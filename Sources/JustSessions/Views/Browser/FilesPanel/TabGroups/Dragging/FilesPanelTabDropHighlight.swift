@@ -4,7 +4,6 @@ struct FilesPanelTabDropHighlight: View {
     let drag: FilesPanelTabDrag
     let groups: [FilesPanelTabGroup]
 
-    private static let outlineWidth: CGFloat = 2
     private static let insertionMarkWidth: CGFloat = 2
 
     var body: some View {
@@ -51,25 +50,12 @@ struct FilesPanelTabDropHighlight: View {
             EmptyView()
         case .intoGroup(let groupID):
             if let content = drag.frames.contents[groupID] {
-                area(content)
+                FilesPanelDropAreaMark(frame: content)
             }
         case .newGroup(let groupID):
             if let content = drag.frames.contents[groupID] {
-                area(CGRect(x: content.minX, y: content.midY, width: content.width, height: content.height / 2))
+                FilesPanelDropAreaMark(frame: FilesPanelTabDropFrames.newGroupArea(of: content, along: drag.groupsAxis))
             }
         }
-    }
-
-    private func area(_ frame: CGRect) -> some View {
-        ZStack {
-            RoundedRectangle(.card)
-                .fill(ThemePalette.pressedFill)
-            RoundedRectangle(.card)
-                .strokeBorder(ThemePalette.ink, lineWidth: Self.outlineWidth)
-        }
-        .padding(4)
-        .frame(width: frame.width, height: frame.height)
-        .offset(x: frame.minX, y: frame.minY)
-        .transition(.opacity)
     }
 }

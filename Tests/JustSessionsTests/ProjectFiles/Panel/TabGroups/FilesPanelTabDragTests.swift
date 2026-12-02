@@ -33,7 +33,7 @@ struct FilesPanelTabDragTests {
         _ item: FilesPanelTabItem, through points: [CGPoint], in model: ProjectFilesPanelModel, using drag: FilesPanelTabDrag
     ) {
         for point in points {
-            drag.update(dragged(item), pointer: point, tabGroups: model.tabGroups)
+            drag.update(dragged(item), pointer: point, tabGroups: model.tabGroups, groupsAxis: .vertical)
         }
         drag.end()?.perform(on: model)
     }
@@ -44,10 +44,10 @@ struct FilesPanelTabDragTests {
         let drag = FilesPanelTabDrag()
         layOut(model.tabGroups.groups, in: drag)
 
-        drag.update(dragged(.file(readme)), pointer: CGPoint(x: 180, y: 100), tabGroups: model.tabGroups)
+        drag.update(dragged(.file(readme)), pointer: CGPoint(x: 180, y: 100), tabGroups: model.tabGroups, groupsAxis: .vertical)
         #expect(drag.target == nil)
-        drag.update(dragged(.file(readme)), pointer: CGPoint(x: 180, y: 250), tabGroups: model.tabGroups)
-        #expect(drag.target == .newGroup(below: model.tabGroups.groups[0].id))
+        drag.update(dragged(.file(readme)), pointer: CGPoint(x: 180, y: 250), tabGroups: model.tabGroups, groupsAxis: .vertical)
+        #expect(drag.target == .newGroup(after: model.tabGroups.groups[0].id))
         drag.end()?.perform(on: model)
 
         #expect(model.tabGroups.groups.map(\.items) == [[.files, .changes], [.file(readme)]])

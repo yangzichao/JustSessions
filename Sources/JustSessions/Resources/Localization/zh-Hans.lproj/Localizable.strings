@@ -798,6 +798,8 @@
 	<string>文件列表宽度</string>
 	<key>Files</key>
 	<string>文件</string>
+	<key>Files panel height</key>
+	<string>文件面板高度</string>
 	<key>Files panel width</key>
 	<string>文件面板宽度</string>
 	<key>Filter project sessions</key>
@@ -1044,6 +1046,8 @@
 	<string>最新更新说明 ↗</string>
 	<key>Launch JustSessions at login</key>
 	<string>开机启动 JustSessions</string>
+	<key>Left tab group width</key>
+	<string>左侧标签组宽度</string>
 	<key>Left view</key>
 	<string>左侧视图</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
@@ -1100,6 +1104,10 @@
 	<string>在用户指南中查看更多 ↗</string>
 	<key>More room for the terminal</key>
 	<string>给终端更多空间</string>
+	<key>Move Files to Bottom</key>
+	<string>将文件移到底部</string>
+	<key>Move Files to Right</key>
+	<string>将文件移到右侧</string>
 	<key>Move Here</key>
 	<string>移到这里</string>
 	<key>Move Tab to This Window</key>
@@ -1108,12 +1116,20 @@
 	<string>移到这里</string>
 	<key>Move tab into split view</key>
 	<string>将标签页移至拆分视图</string>
+	<key>Move the panel to the bottom</key>
+	<string>将面板移到底部</string>
+	<key>Move the panel to the right</key>
+	<string>将面板移到右侧</string>
 	<key>Move to</key>
 	<string>移动到</string>
 	<key>Move to Group Above</key>
 	<string>移到上方标签组</string>
 	<key>Move to Group Below</key>
 	<string>移到下方标签组</string>
+	<key>Move to Group on the Left</key>
+	<string>移到左侧标签组</string>
+	<key>Move to Group on the Right</key>
+	<string>移到右侧标签组</string>
 	<key>Name</key>
 	<string>名称</string>
 	<key>Names only</key>
@@ -1740,6 +1756,8 @@
 	<string>缺少部分颜色，例如文字或背景颜色。</string>
 	<key>Split Down</key>
 	<string>向下拆分</string>
+	<key>Split Right</key>
+	<string>向右拆分</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>拆分视图下大小调整手柄（可拖动）</string>
 	<key>Split down</key>
