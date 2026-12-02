@@ -15,7 +15,7 @@ let package = Package(
         // override; see docs/development/build-and-release.md#libghostty.
         .package(url: "https://github.com/yangzichao/libghostty-spm.git", exact: "2.2.2026100901-justsessions.2"),
         .package(url: "https://github.com/cucumberswift/CucumberSwift.git", exact: "6.3.0"),
-        .package(url: "https://github.com/yangzichao/swift-syntax-tint.git", exact: "0.1.1"),
+        .package(url: "https://github.com/yangzichao/swift-syntax-tint.git", exact: "0.2.0"),
     ],
     targets: [
         .executableTarget(

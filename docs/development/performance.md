@@ -1177,7 +1177,7 @@ Production source stayed unchanged after the final performance run; three test f
 
 **Change:** as PERF-91 states. `ProjectFilePreviewLoader` finds the file's language and its tokens with swift-syntax-tint inside `ProjectFileBackgroundWork`, where it already decodes the text, and returns them with it as `ProjectFilePreviewContent.code`. On the main thread `ProjectFileTextPreview` builds the colored text with `ProjectFileCodeAttributedText`, one attribute a token, and sets it into its text storage only when the text, tokens, font, or colors changed. A file in no known language takes the same path without tokens, in the same 0.4 ms as before.
 
-**Measured:** `ProjectFileCodeMeasurements` (new), a release build, three runs of medians of five, on 1 MB of each of three repeated snippets: Swift with comments, strings, and attributes; JSON; and HTML with a script and a style. Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, on `bbebb75d` with this change. The machine wasn't isolated: the load average was 4.5 to 4.7.
+**Measured:** `ProjectFileCodeMeasurements` (new), a release build, three runs of medians of five, on 1 MB of each of three repeated snippets: Swift with comments, strings, and attributes; JSON; and HTML with a script and a style. Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, with swift-syntax-tint 0.2.0. The machine wasn't isolated: the load average was 20.7 for the first run and 3.1 for the other two. With 0.1.1, measured in another session at a load average of 4.5 to 4.7, the loader took 10.4, 12.3, and 18.0 ms and the colored text 17.0, 34.6, and 40.2 ms, so the two versions weren't compared side by side.
 
 ```sh
 JUSTSESSIONS_PERF=1 swift test -c release --filter ProjectFileCodeMeasurements
@@ -1187,11 +1187,11 @@ Medians of the three runs:
 
 | 1 MB of | Tokens | Loader, background | Main thread, colored | Of which setting it | Main thread, uncolored |
 | --- | --- | --- | --- | --- | --- |
-| Swift | 66,906 | 10.4 ms | 17.0 ms | 6.3 ms | 0.4–0.5 ms |
-| JSON | 143,481 | 12.3 ms | 34.6 ms | 13.2 ms | 0.4 ms |
-| HTML | 158,598 | 18.0 ms | 40.2 ms | 14.7 ms | 0.4 ms |
+| Swift | 66,906 | 11.4 ms | 17.4 ms | 6.5 ms | 0.4–0.5 ms |
+| JSON | 143,481 | 13.2 ms | 35.5 ms | 13.5 ms | 0.4 ms |
+| HTML | 158,598 | 19.4 ms | 40.6 ms | 14.8 ms | 0.4–0.5 ms |
 
-The loader takes 0.1 ms for the same text in no known language. A token takes 24 bytes, so 1 MB of HTML keeps 3.6 MiB of tokens while it shows. Building the colored text is 62 to 63 percent of the main thread's part; building it off the main thread would leave the 6–15 ms of setting it, at the cost of building it again there whenever the theme or text size changes. Not done: most source files are far below 1 MB, and the cost scales with the tokens.
+The loader takes 0.1 ms for the same text in no known language. A token takes 24 bytes, so 1 MB of HTML keeps 3.6 MiB of tokens while it shows. Building the colored text is 62 to 64 percent of the main thread's part; building it off the main thread would leave the 7–15 ms of setting it, at the cost of building it again there whenever the theme or text size changes. Not done: most source files are far below 1 MB, and the cost scales with the tokens.
 
 ## How to profile
 
