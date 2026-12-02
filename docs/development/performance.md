@@ -1193,6 +1193,24 @@ Medians of the three runs:
 
 The loader takes 0.1 ms for the same text in no known language. A token takes 24 bytes, so 1 MB of HTML keeps 3.6 MiB of tokens while it shows. Building the colored text is 62 to 64 percent of the main thread's part; building it off the main thread would leave the 7–15 ms of setting it, at the cost of building it again there whenever the theme or text size changes. Not done: most source files are far below 1 MB, and the cost scales with the tokens.
 
+### 38. Coloring code in the diff
+
+**Evidence:** the Changes tab's diff (FIL-42) showed code in one color. Coloring it adds finding the tokens of both sides of every hunk and an attribute for each token: 61,057 for 1 MB of a Swift diff.
+
+**Change:** as PERF-92 states. `ProjectChangesReader` calls `ProjectFileDiff.withSyntaxTokens(forFileAt:)` inside `ProjectFileBackgroundWork`, where it already parses `git diff`. On the main thread `ProjectFileDiffAttributedText` adds one attribute a token, and `ProjectFileDiffTextView` builds the text again only when the diff, font, or colors changed.
+
+**Measured:** `ProjectFileDiffMeasurements` (new), a release build, three runs of medians of five, on 1 MB of a diff of a Swift snippet repeated: 25,706 lines, a third each removed, added, and unchanged, with a hunk header every 30 lines. Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, swift-syntax-tint 0.2.0. The machine wasn't isolated: the load average was 11 to 12.
+
+```sh
+JUSTSESSIONS_PERF=1 swift test -c release --filter ProjectFileDiffMeasurements
+```
+
+| 1 MB Swift diff | Tokens | Tokens, background | Main thread, colored | Of which setting it | Main thread, uncolored |
+| --- | --- | --- | --- | --- | --- |
+| 25,706 lines | 61,057 | 20.8–21.3 ms | 43.9–45.6 ms | 7.4–7.7 ms | 26.8–26.9 ms |
+
+The uncolored column is the path a diff in no known language takes now; the path before this change wasn't measured. Building the colored text is about 83 percent of the main thread's part. As for item 37, building it off the main thread isn't done: the cost scales with the tokens, and 1 MB is the most of a diff the panel shows.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1238,6 +1256,7 @@ Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes s
 - `MessageSearchReadingMeasurements`: image size 0 is the text-only control. 160 KiB and 745 KiB are the median and 90th percentile base64 length of 6,619 images in one contributor's Codex sessions, October 2026.
 - `OpenCodeTranscriptPagingMeasurements`: paging through a long OpenCode session in its database, as the reader and message search do: the latest page, five pages back from it, a page in the middle, and the whole session read for search. Each reader keeps one page source, as the reader does. Medians of five. Messages carry what OpenCode stores: an assistant reply's model, token counts, cost, and paths, and on every fifth prompt a summary with file diffs, which hold whole files.
 - `ProjectFileCodeMeasurements`: opening 1 MB of Swift, JSON, and HTML in the Files panel, each a short snippet repeated: the loader with and without tokens, then on the main thread a fresh `NSTextView` given the text as a plain string, as before item 37, as colored text without tokens, and with them, and setting colored text built beforehand. Medians of five.
+- `ProjectFileDiffMeasurements`: showing a 1 MB Swift diff in the Changes tab: finding its tokens, then on the main thread a fresh `NSTextView` given the diff's text without tokens and with them, and setting colored text built beforehand. Medians of five.
 - `RemoteToolStepMeasurements`: listing one tool's copy from an SSH host with thousands of sessions when the copy found what the last one did, which is what most of a refresh's 6 tool steps find. Before item 32 each step sorted, compared, and published the whole list again.
 - `SidebarInteractionMeasurements`: what a user feels in the sidebar, one interaction at a time, with the real sidebar and detail views hosted in a visible 1400×900 window. Each scenario runs 3 times in-process and the median run, by total time, is reported. With `JUSTSESSIONS_PERF_LOG_DIR` set, the lines are also appended to `interactions.log` in that directory. Soak mode repeats one scenario at N=2,000 for about 15 s so `/usr/bin/sample` can catch its hot stacks: `JUSTSESSIONS_PERF=1 JUSTSESSIONS_PERF_SOAK=<scenario> swift test --filter SidebarInteractionMeasurements/soak`. The soaking process prints its pid and, with `JUSTSESSIONS_PERF_LOG_DIR` set, writes it to `soak.pid` there before looping, so a script can attach the sampler.
 - `TerminalEngineMeasurements`: memory is read once the process's footprint has stopped changing for 2 seconds, after at least 3: a closed tab's memory is let go a while after it closes, and a new tab's settles a while after it opens.

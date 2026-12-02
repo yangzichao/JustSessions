@@ -7,8 +7,6 @@ import Testing
 @Suite(.serialized)
 @MainActor
 struct ProjectFileCodeMeasurements {
-    static let runCount = 5
-
     nonisolated private static let fixtures: [(name: String, unit: String)] = [
         (
             "Sources.swift",
@@ -44,8 +42,8 @@ struct ProjectFileCodeMeasurements {
         let scenario = "\(fileName), \(text.utf8.count) bytes"
 
         var content: ProjectFilePreviewContent?
-        perfReport(scenario, "loader, plain text", try Self.median { content = try Self.load(text, named: "notes.txt") })
-        perfReport(scenario, "loader, with tokens", try Self.median { content = try Self.load(text, named: fileName) })
+        perfReport(scenario, "loader, plain text", try TextViewMeasurement.median { content = try Self.load(text, named: "notes.txt") })
+        perfReport(scenario, "loader, with tokens", try TextViewMeasurement.median { content = try Self.load(text, named: fileName) })
         guard case .code(let code, _) = content else {
             Issue.record("Expected code, got \(String(describing: content))")
             return
@@ -56,27 +54,27 @@ struct ProjectFileCodeMeasurements {
         let colors = SyntaxTokenColors(theme: ResolvedAppTheme(.justSessions), isDark: false)
         perfReport(
             scenario, "main thread, string as before",
-            try Self.median {
-                let textView = try Self.makeTextView()
+            try TextViewMeasurement.median {
+                let textView = try TextViewMeasurement.makeTextView()
                 textView.font = font
                 textView.string = text
             })
         perfReport(
             scenario, "main thread, attributed without tokens",
-            try Self.median {
-                try Self.makeTextView().textStorage?.setAttributedString(
+            try TextViewMeasurement.median {
+                try TextViewMeasurement.makeTextView().textStorage?.setAttributedString(
                     ProjectFileCodeAttributedText.make(text, tokens: [], font: font, colors: colors))
             })
         perfReport(
             scenario, "main thread, attributed with tokens",
-            try Self.median {
-                try Self.makeTextView().textStorage?.setAttributedString(
+            try TextViewMeasurement.median {
+                try TextViewMeasurement.makeTextView().textStorage?.setAttributedString(
                     ProjectFileCodeAttributedText.make(code.text, tokens: code.tokens, font: font, colors: colors))
             })
         let coloredText = ProjectFileCodeAttributedText.make(code.text, tokens: code.tokens, font: font, colors: colors)
         perfReport(
             scenario, "of which setting built text",
-            try Self.median { try Self.makeTextView().textStorage?.setAttributedString(coloredText) })
+            try TextViewMeasurement.median { try TextViewMeasurement.makeTextView().textStorage?.setAttributedString(coloredText) })
     }
 
     private static func load(_ text: String, named name: String) throws -> ProjectFilePreviewContent {
@@ -84,21 +82,5 @@ struct ProjectFileCodeMeasurements {
         return try ProjectFilePreviewLoader.content(of: file, copiesFolder: FileManager.default.temporaryDirectory) { _, _ in
             ProjectFileBytes(data: Data(text.utf8), byteCount: Int64(text.utf8.count))
         }
-    }
-
-    private static func makeTextView() throws -> NSTextView {
-        let scrollView = NSTextView.scrollableTextView()
-        scrollView.frame = NSRect(x: 0, y: 0, width: 600, height: 800)
-        return try #require(scrollView.documentView as? NSTextView)
-    }
-
-    private static func median(_ work: () throws -> Void) rethrows -> Duration {
-        var times: [Duration] = []
-        for _ in 0..<runCount {
-            let start = ContinuousClock.now
-            try work()
-            times.append(ContinuousClock.now - start)
-        }
-        return times.sorted()[times.count / 2]
     }
 }

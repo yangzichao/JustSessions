@@ -28,7 +28,7 @@ struct ProjectChangesReader: Sendable {
                     of: ProjectChangesGitScripts.diffScript,
                     arguments: ProjectChangesGitScripts.diffArguments(for: change, inRepository: repositoryPath), on: host)
                 guard let diff = GitDiffOutputParser.diff(inOutput: output) else { throw ProjectChangesError.failed(output: output) }
-                return diff
+                return diff.withSyntaxTokens(forFileAt: change.path)
             }
         }
     }

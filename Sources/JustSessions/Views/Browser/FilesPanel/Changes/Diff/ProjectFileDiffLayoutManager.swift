@@ -10,11 +10,10 @@ final class ProjectFileDiffLayoutManager: NSLayoutManager {
             enumerateLineFragments(forGlyphRange: glyphsToShow) { lineRect, _, _, lineGlyphRange, _ in
                 let characterIndex = self.characterIndexForGlyph(at: lineGlyphRange.location)
                 guard characterIndex < textStorage.length,
-                    let rawKind = textStorage.attribute(ProjectFileDiffLineKind.attributeKey, at: characterIndex, effectiveRange: nil)
-                        as? Int,
-                    let kind = ProjectFileDiffLineKind(rawValue: rawKind)
+                    let background = textStorage.attribute(
+                        ProjectFileDiffLineBackground.attributeKey, at: characterIndex, effectiveRange: nil) as? NSColor
                 else { return }
-                kind.backgroundColor.setFill()
+                background.setFill()
                 NSRect(x: 0, y: origin.y + lineRect.minY, width: lineWidth, height: lineRect.height).fill()
             }
         }
