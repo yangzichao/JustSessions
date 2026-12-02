@@ -1,9 +1,11 @@
 import AppKit
 import SwiftUI
+import SyntaxTint
 
 struct TranscriptCodeBlock: View {
     let text: String
     let language: String?
+    var tokens: [SyntaxToken] = []
     var segmentIndex = 0
     @Environment(\.transcriptReadingFontSize) private var fontSize
     @State private var hasCopied = false
@@ -30,7 +32,7 @@ struct TranscriptCodeBlock: View {
             ScrollView(.horizontal) {
                 TranscriptTextBlock(
                     source: AttributedString(text), segmentIndex: segmentIndex,
-                    style: TranscriptTextStyle(fontSize: fontSize - 1, isMonospaced: true, lineSpacing: 3)
+                    style: TranscriptTextStyle(fontSize: fontSize - 1, isMonospaced: true, lineSpacing: 3), codeTokens: tokens
                 )
                 .fixedSize(horizontal: true, vertical: true)
                 .padding(12)

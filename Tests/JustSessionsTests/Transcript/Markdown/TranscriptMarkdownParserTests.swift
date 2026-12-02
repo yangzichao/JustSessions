@@ -35,7 +35,7 @@ struct TranscriptMarkdownParserTests {
     @Test func preservesCodeForCopyingIncludingIndentationAndMarkdownSymbols() {
         let code = "let value = \"**literal**\"\n    print(value)\n"
         let blocks = TranscriptMarkdownParser.blocks(from: "Before\n\n```swift\n\(code)```\n\nAfter")
-        guard case .code(let text, let language) = blocks[1].content else {
+        guard case .code(let text, let language, _) = blocks[1].content else {
             Issue.record("Missing fenced code")
             return
         }
@@ -44,9 +44,31 @@ struct TranscriptMarkdownParserTests {
         #expect(blocks.count == 3)
     }
 
+    @Test func findsTheTokensOfCodeInALanguageItsInfoStringNames() {
+        let code = "let value = \"**literal**\" // note\nprint(value)\n"
+        let blocks = TranscriptMarkdownParser.blocks(from: "```swift\n\(code)```")
+        guard case .code(_, _, let tokens) = blocks.first?.content else {
+            Issue.record("Missing fenced code")
+            return
+        }
+        #expect(
+            tokens.map { "\($0.kind) \((code as NSString).substring(with: $0.range))" } == [
+                "keyword let", "string \"**literal**\"", "comment // note", "function print",
+            ])
+    }
+
+    @Test(arguments: ["```\nlet value = 1\n```", "```plaintext\nlet value = 1\n```", "    let value = 1\n"])
+    func codeWithoutAKnownLanguageHasNoTokens(markdown: String) {
+        guard case .code(_, _, let tokens) = TranscriptMarkdownParser.blocks(from: markdown).first?.content else {
+            Issue.record("Missing code")
+            return
+        }
+        #expect(tokens.isEmpty)
+    }
+
     @Test func showsAnUnclosedCodeFenceAsCode() {
         let blocks = TranscriptMarkdownParser.blocks(from: "```python\nprint('still loading')")
-        guard case .code(let text, let language) = blocks.first?.content else {
+        guard case .code(let text, let language, _) = blocks.first?.content else {
             Issue.record("Missing incomplete code")
             return
         }

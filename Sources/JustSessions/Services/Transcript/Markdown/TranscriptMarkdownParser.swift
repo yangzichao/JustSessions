@@ -1,4 +1,5 @@
 import Foundation
+import SyntaxTint
 
 enum TranscriptMarkdownParser {
     static func blocks(from source: String) -> [TranscriptMarkdownBlock] {
@@ -32,7 +33,7 @@ enum TranscriptMarkdownParser {
             let content: TranscriptMarkdownBlock.Content =
                 switch leaf.kind {
                 case .header(let level): .text(text, headingLevel: level)
-                case .codeBlock(let language): .code(text.plainText, language: language)
+                case .codeBlock(let language): code(text.plainText, language: language)
                 case .thematicBreak: .divider
                 default: .text(text, headingLevel: nil)
                 }
@@ -43,6 +44,11 @@ enum TranscriptMarkdownParser {
                 ))
         }
         return blocks.isEmpty && !source.isEmpty ? [plainTextBlock(source)] : blocks
+    }
+
+    private static func code(_ text: String, language: String?) -> TranscriptMarkdownBlock.Content {
+        let syntaxLanguage = language.flatMap(SyntaxLanguage.forCodeBlock(info:))
+        return .code(text, language: language, tokens: syntaxLanguage?.tokens(in: text) ?? [])
     }
 
     private static func preservingLineBreaks(in text: AttributedString) -> AttributedString {

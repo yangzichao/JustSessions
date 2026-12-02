@@ -23,8 +23,8 @@ struct ProjectFileTextPreviewTests {
 
     @Test func codeTakesTheThemesColorsAndTakesThemAgainWhenTheAppearanceChanges() async throws {
         _ = NSApplication.shared
-        let lightKeyword = ProjectFileSyntaxColors(theme: theme, isDark: false).color(for: .keyword)
-        let darkKeyword = ProjectFileSyntaxColors(theme: theme, isDark: true).color(for: .keyword)
+        let lightKeyword = SyntaxTokenColors(theme: theme, isDark: false).color(for: .keyword)
+        let darkKeyword = SyntaxTokenColors(theme: theme, isDark: true).color(for: .keyword)
         #expect(lightKeyword != darkKeyword)
         let hostingView = NSHostingView(rootView: preview("let x = 1", tokens: keywordAtStart, colorScheme: .light))
         let window = Self.offscreenWindow(showing: hostingView)

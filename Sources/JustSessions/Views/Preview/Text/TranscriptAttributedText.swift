@@ -1,17 +1,20 @@
 import AppKit
+import SyntaxTint
 
 struct TranscriptTextContent: Equatable {
     let source: AttributedString
     let style: TranscriptTextStyle
     let colors: TranscriptTextColors
+    var codeTokens: [SyntaxToken] = []
     var matchRanges: [NSRange] = []
     var selectedMatchRange: NSRange?
 
     func attributedString() -> NSAttributedString {
         TranscriptAttributedText.make(
             source: source, font: style.font, lineSpacing: style.lineSpacing,
-            foreground: colors.foreground(for: style.tone), link: colors.link, highlight: colors.matchHighlight,
-            selectedForeground: colors.selectedMatchForeground, ranges: matchRanges, selectedRange: selectedMatchRange
+            foreground: colors.foreground(for: style.tone), link: colors.link, codeTokens: codeTokens, syntaxColors: colors.syntax,
+            highlight: colors.matchHighlight, selectedForeground: colors.selectedMatchForeground, ranges: matchRanges,
+            selectedRange: selectedMatchRange
         )
     }
 }
@@ -19,8 +22,8 @@ struct TranscriptTextContent: Equatable {
 enum TranscriptAttributedText {
     static func make(
         source: AttributedString, font: NSFont, lineSpacing: CGFloat,
-        foreground: NSColor, link linkColor: NSColor, highlight: NSColor, selectedForeground: NSColor,
-        ranges: [NSRange], selectedRange: NSRange?
+        foreground: NSColor, link linkColor: NSColor, codeTokens: [SyntaxToken], syntaxColors: SyntaxTokenColors,
+        highlight: NSColor, selectedForeground: NSColor, ranges: [NSRange], selectedRange: NSRange?
     ) -> NSAttributedString {
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineSpacing = lineSpacing
@@ -45,6 +48,9 @@ enum TranscriptAttributedText {
                 // Colored here as well as by the text view's link attributes, which a view drawn offscreen leaves out.
                 text.addAttributes([.link: link, .foregroundColor: linkColor], range: range)
             }
+        }
+        for token in codeTokens {
+            text.addAttribute(.foregroundColor, value: syntaxColors.color(for: token.kind), range: token.range)
         }
         for range in ranges {
             let isSelected = range == selectedRange

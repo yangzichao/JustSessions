@@ -1,9 +1,10 @@
 import Foundation
+import SyntaxTint
 
 struct TranscriptMarkdownBlock: Identifiable, Sendable, Equatable {
     enum Content: Sendable, Equatable {
         case text(AttributedString, headingLevel: Int?)
-        case code(String, language: String?)
+        case code(String, language: String?, tokens: [SyntaxToken])
         case table(TranscriptMarkdownTable)
         case divider
     }
