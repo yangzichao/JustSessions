@@ -1,24 +1,21 @@
 import AppKit
 
 enum ProjectFileDiffAttributedText {
-    static func make(_ diff: ProjectFileDiff, font: NSFont) -> NSAttributedString {
+    static func make(_ diff: ProjectFileDiff, font: NSFont, colors: ProjectFileDiffColors) -> NSAttributedString {
         let text = NSMutableAttributedString()
-        for line in diff.lines {
-            let (lineText, kind, color) = parts(of: line)
-            var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
-            if let kind { attributes[ProjectFileDiffLineKind.attributeKey] = kind.rawValue }
-            text.append(NSAttributedString(string: lineText + "\n", attributes: attributes))
+        text.beginEditing()
+        for (lineIndex, line) in diff.lines.enumerated() {
+            let shownLine = ProjectFileDiffShownLine(line, colors: colors)
+            var attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: shownLine.textColor]
+            if let background = shownLine.background { attributes[ProjectFileDiffLineBackground.attributeKey] = background }
+            let lineTextStart = text.length + shownLine.prefix.utf16.count
+            text.append(NSAttributedString(string: shownLine.prefix + shownLine.text + "\n", attributes: attributes))
+            for token in diff.textTokens(ofLine: lineIndex) {
+                let tokenRange = NSRange(location: lineTextStart + token.range.location, length: token.range.length)
+                text.addAttribute(.foregroundColor, value: colors.syntax.color(for: token.kind), range: tokenRange)
+            }
         }
+        text.endEditing()
         return text
-    }
-
-    private static func parts(of line: ProjectFileDiff.Line) -> (String, ProjectFileDiffLineKind?, NSColor) {
-        switch line {
-        case .hunk(let text): (text, .hunk, .secondaryLabelColor)
-        case .added(let text): ("+" + text, .added, .labelColor)
-        case .removed(let text): ("-" + text, .removed, .labelColor)
-        case .context(let text): (" " + text, nil, .labelColor)
-        case .note(let text): (text, nil, .tertiaryLabelColor)
-        }
     }
 }

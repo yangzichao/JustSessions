@@ -5,13 +5,20 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
     let diff: ProjectFileDiff
 
     @AppStorage(TranscriptReadingTextSize.userDefaultsKey) private var readingFontSize = TranscriptReadingTextSize.defaultSize
+    @Environment(\.appTheme) private var appTheme
+    @Environment(\.colorScheme) private var colorScheme
+
+    struct ShownDiff: Equatable {
+        let diff: ProjectFileDiff
+        let font: NSFont
+        let colors: ProjectFileDiffColors
+    }
 
     final class Coordinator {
         /// The text system's root object: AppKit leaves keeping it to whoever assembled the text system.
         // periphery:ignore - held to keep the text system alive.
         var textStorage: NSTextStorage?
-        var shownDiff: ProjectFileDiff?
-        var shownFont: NSFont?
+        var shownDiff: ShownDiff?
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -55,10 +62,14 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
     }
 
     private func apply(to textView: NSTextView, coordinator: Coordinator) {
-        let font = NSFont.monospacedSystemFont(ofSize: TranscriptReadingTextSize.clamped(readingFontSize) - 3, weight: .regular)
-        guard diff != coordinator.shownDiff || font != coordinator.shownFont else { return }
-        coordinator.shownDiff = diff
-        coordinator.shownFont = font
-        textView.textStorage?.setAttributedString(ProjectFileDiffAttributedText.make(diff, font: font))
+        let shownDiff = ShownDiff(
+            diff: diff,
+            font: NSFont.monospacedSystemFont(ofSize: TranscriptReadingTextSize.clamped(readingFontSize) - 3, weight: .regular),
+            colors: ProjectFileDiffColors(theme: appTheme, isDark: colorScheme == .dark)
+        )
+        guard shownDiff != coordinator.shownDiff else { return }
+        coordinator.shownDiff = shownDiff
+        textView.textStorage?.setAttributedString(
+            ProjectFileDiffAttributedText.make(diff, font: shownDiff.font, colors: shownDiff.colors))
     }
 }

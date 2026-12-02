@@ -5,7 +5,7 @@ import Testing
 @testable import JustSessions
 
 struct SyntaxColorTests {
-    @Test func everySyntaxColorIsReadableOnThePreviewAndCodeBlocks() {
+    @Test func everySyntaxColorIsReadableOnThePreviewCodeBlocksAndDiffLines() {
         for theme in AppTheme.allCases {
             for isDark in [false, true] {
                 let colors = theme.colors(isDark: isDark)
@@ -14,7 +14,8 @@ struct SyntaxColorTests {
                         Issue.record("\(theme) dark=\(isDark) has no \(kind) color")
                         continue
                     }
-                    for surface in [colors.contentSurface, colors.raisedSurface] {
+                    let diffLines = [colors.diffHexColors.addedLineSurface, colors.diffHexColors.removedLineSurface]
+                    for surface in [colors.contentSurface, colors.raisedSurface] + diffLines {
                         let ratio = ThemeColorContrast.ratio(syntaxColor, surface)
                         #expect(ratio >= 4.5, "\(theme) dark=\(isDark) \(kind) on \(String(surface, radix: 16)): \(ratio)")
                     }
