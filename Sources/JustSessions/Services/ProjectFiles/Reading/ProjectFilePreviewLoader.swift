@@ -1,4 +1,5 @@
 import Foundation
+import SyntaxTint
 import UniformTypeIdentifiers
 
 /// An SSH host's image, audio, video, or file for Quick Look is copied into a folder of its own, keeping its name: Quick
@@ -43,7 +44,8 @@ struct ProjectFilePreviewLoader: Sendable {
             let text = String(decoding: leadingBytes.data, as: UTF8.self)
             return .markdown(PreparedTranscriptMarkdown(text: text), source: text, isTruncated: !leadingBytes.isWhole)
         case .text:
-            return .text(String(decoding: leadingBytes.data, as: UTF8.self), isTruncated: !leadingBytes.isWhole)
+            let text = String(decoding: leadingBytes.data, as: UTF8.self)
+            return textContent(text, fileName: file.name, isTruncated: !leadingBytes.isWhole)
         case .image, .media, .quickLook:
             let fileURL: URL
             if let fileURLOnThisMac = file.fileURLOnThisMac {
@@ -67,6 +69,14 @@ struct ProjectFilePreviewLoader: Sendable {
             default: return .quickLook(fileURL)
             }
         }
+    }
+
+    private static func textContent(_ text: String, fileName: String, isTruncated: Bool) -> ProjectFilePreviewContent {
+        let firstLine = String(text.prefix { !$0.isNewline })
+        guard let language = SyntaxLanguage.forFile(named: fileName, firstLine: firstLine) else {
+            return .text(text, isTruncated: isTruncated)
+        }
+        return .code(ProjectFileCode(text: text, tokens: language.tokens(in: text)), isTruncated: isTruncated)
     }
 
     private static func isAudioOnly(_ name: String) -> Bool {

@@ -42,6 +42,8 @@ struct ProjectFilePreviewPane<HeaderAccessory: View>: View {
             }
         case .text(let text, _):
             ProjectFileTextPreview(text: text)
+        case .code(let code, _):
+            ProjectFileTextPreview(text: code.text, tokens: code.tokens)
         case .image(let fileURL):
             ProjectFileImagePreview(fileURL: fileURL, readCount: preview.readCount)
                 .id(fileURL)

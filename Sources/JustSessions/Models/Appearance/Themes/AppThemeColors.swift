@@ -1,3 +1,5 @@
+import SyntaxTint
+
 struct AppThemeColors: Equatable, Sendable {
     let sidebarSurface: UInt32
     let contentSurface: UInt32
@@ -15,6 +17,7 @@ struct AppThemeColors: Equatable, Sendable {
     let warningText: UInt32
     let errorText: UInt32
     let providerTextHexColors: [ConversationProvider: UInt32]
+    let syntaxHexColors: [SyntaxTokenKind: UInt32]
 
     let seeds: AppThemeSeeds
 
@@ -72,5 +75,7 @@ struct AppThemeColors: Equatable, Sendable {
         tabGroupHexColors = Self.tabGroupColors(
             terminal: seeds.terminal, labelSurfaces: [contentSurface, sidebarSurface]
         )
+        syntaxHexColors = Self.syntaxColors(
+            terminal: seeds.terminal, comment: self.tertiaryText, codeSurfaces: [contentSurface, raisedSurface])
     }
 }

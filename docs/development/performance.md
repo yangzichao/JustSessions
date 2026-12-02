@@ -1171,6 +1171,28 @@ env JUSTSESSIONS_PERF=1 swift test -c release --no-parallel --filter 'Conversati
 
 Production source stayed unchanged after the final performance run; three test fixture files were corrected for the full parallel suite. Source manifests recorded both performance snapshots and the final integration-check state. Final `make verify` passed: 2,932 Swift tests in 620 suites, 151 Gherkin/XCTest cases, website/Worker tests and build, localization, release packaging, bundled tmux, and the eight-second launch check. The launch-check process uses an empty SSH host list to avoid migrating developer caches. Run `make verify` from the repository root to repeat those checks. The fix pull request's Local verification section records the final tested commit SHA, source snapshots, and logs. See the audit for live Linux SSH fixture evidence, migration behavior, and untested macOS SSH/manual interaction scenarios.
 
+### 37. Coloring code in the Files panel
+
+**Evidence:** the Files panel showed every text file in one color, as an `NSTextView` string: 0.4 ms on the main thread for 1 MB, the most it reads (FIL-22). Coloring code (FIL-21) adds finding its tokens and an attribute for each, up to 158,598 for 1 MB of HTML.
+
+**Change:** as PERF-91 states. `ProjectFilePreviewLoader` finds the file's language and its tokens with swift-syntax-tint inside `ProjectFileBackgroundWork`, where it already decodes the text, and returns them with it as `ProjectFilePreviewContent.code`. On the main thread `ProjectFileTextPreview` builds the colored text with `ProjectFileCodeAttributedText`, one attribute a token, and sets it into its text storage only when the text, tokens, font, or colors changed. A file in no known language takes the same path without tokens, in the same 0.4 ms as before.
+
+**Measured:** `ProjectFileCodeMeasurements` (new), a release build, three runs of medians of five, on 1 MB of each of three repeated snippets: Swift with comments, strings, and attributes; JSON; and HTML with a script and a style. Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, on `bbebb75d` with this change. The machine wasn't isolated: the load average was 4.5 to 4.7.
+
+```sh
+JUSTSESSIONS_PERF=1 swift test -c release --filter ProjectFileCodeMeasurements
+```
+
+Medians of the three runs:
+
+| 1 MB of | Tokens | Loader, background | Main thread, colored | Of which setting it | Main thread, uncolored |
+| --- | --- | --- | --- | --- | --- |
+| Swift | 66,906 | 10.4 ms | 17.0 ms | 6.3 ms | 0.4–0.5 ms |
+| JSON | 143,481 | 12.3 ms | 34.6 ms | 13.2 ms | 0.4 ms |
+| HTML | 158,598 | 18.0 ms | 40.2 ms | 14.7 ms | 0.4 ms |
+
+The loader takes 0.1 ms for the same text in no known language. A token takes 24 bytes, so 1 MB of HTML keeps 3.6 MiB of tokens while it shows. Building the colored text is 62 to 63 percent of the main thread's part; building it off the main thread would leave the 6–15 ms of setting it, at the cost of building it again there whenever the theme or text size changes. Not done: most source files are far below 1 MB, and the cost scales with the tokens.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1215,6 +1237,7 @@ Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes s
 - `IncrementalMessageSearchMeasurements`: each run of the resumed path is checked against a clean full read: entry IDs, segments, and the first match of several queries. The steps mirror `SessionMessageIndex.searchableText`: look the session up in the cache, read it, save it, and fold it for searching. Memory is how far the physical footprint rose above where it started during the operation, from the kernel's footprint high-water mark, reset before it. `JUSTSESSIONS_PERF_FIXTURES` picks fixtures, such as `10,realistic`; all four run by default.
 - `MessageSearchReadingMeasurements`: image size 0 is the text-only control. 160 KiB and 745 KiB are the median and 90th percentile base64 length of 6,619 images in one contributor's Codex sessions, October 2026.
 - `OpenCodeTranscriptPagingMeasurements`: paging through a long OpenCode session in its database, as the reader and message search do: the latest page, five pages back from it, a page in the middle, and the whole session read for search. Each reader keeps one page source, as the reader does. Medians of five. Messages carry what OpenCode stores: an assistant reply's model, token counts, cost, and paths, and on every fifth prompt a summary with file diffs, which hold whole files.
+- `ProjectFileCodeMeasurements`: opening 1 MB of Swift, JSON, and HTML in the Files panel, each a short snippet repeated: the loader with and without tokens, then on the main thread a fresh `NSTextView` given the text as a plain string, as before item 37, as colored text without tokens, and with them, and setting colored text built beforehand. Medians of five.
 - `RemoteToolStepMeasurements`: listing one tool's copy from an SSH host with thousands of sessions when the copy found what the last one did, which is what most of a refresh's 6 tool steps find. Before item 32 each step sorted, compared, and published the whole list again.
 - `SidebarInteractionMeasurements`: what a user feels in the sidebar, one interaction at a time, with the real sidebar and detail views hosted in a visible 1400×900 window. Each scenario runs 3 times in-process and the median run, by total time, is reported. With `JUSTSESSIONS_PERF_LOG_DIR` set, the lines are also appended to `interactions.log` in that directory. Soak mode repeats one scenario at N=2,000 for about 15 s so `/usr/bin/sample` can catch its hot stacks: `JUSTSESSIONS_PERF=1 JUSTSESSIONS_PERF_SOAK=<scenario> swift test --filter SidebarInteractionMeasurements/soak`. The soaking process prints its pid and, with `JUSTSESSIONS_PERF_LOG_DIR` set, writes it to `soak.pid` there before looping, so a script can attach the sampler.
 - `TerminalEngineMeasurements`: memory is read once the process's footprint has stopped changing for 2 seconds, after at least 3: a closed tab's memory is let go a while after it closes, and a new tab's settles a while after it opens.

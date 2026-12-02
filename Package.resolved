@@ -1,5 +1,5 @@
 {
-  "originHash" : "9c8b55698daa665db49b5c8cd27b708097434601730cdb52358ec811403a7c1a",
+  "originHash" : "b8b9578675f8ce38a1e8b71cc61e1d9fc4332b62dc2e54bcb57414162662fef3",
   "pins" : [
     {
       "identity" : "cucumberswift",
@@ -53,6 +53,15 @@
       "state" : {
         "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
         "version" : "1.8.2"
+      }
+    },
+    {
+      "identity" : "swift-syntax-tint",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/yangzichao/swift-syntax-tint.git",
+      "state" : {
+        "revision" : "5e623a46d121f6ced381dbac5e85028d77c0ea9a",
+        "version" : "0.1.1"
       }
     },
     {
