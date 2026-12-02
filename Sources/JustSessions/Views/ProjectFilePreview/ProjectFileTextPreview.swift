@@ -15,7 +15,7 @@ struct ProjectFileTextPreview: NSViewRepresentable {
         let text: String
         let tokens: [SyntaxToken]
         let font: NSFont
-        let colors: ProjectFileSyntaxColors
+        let colors: SyntaxTokenColors
     }
 
     final class Coordinator {
@@ -51,7 +51,7 @@ struct ProjectFileTextPreview: NSViewRepresentable {
             text: text,
             tokens: tokens,
             font: NSFont.monospacedSystemFont(ofSize: TranscriptReadingTextSize.clamped(readingFontSize) - 2, weight: .regular),
-            colors: ProjectFileSyntaxColors(theme: appTheme, isDark: colorScheme == .dark)
+            colors: SyntaxTokenColors(theme: appTheme, isDark: colorScheme == .dark)
         )
         guard shownText != coordinator.shownText else { return }
         let textChanged = shownText.text != coordinator.shownText?.text

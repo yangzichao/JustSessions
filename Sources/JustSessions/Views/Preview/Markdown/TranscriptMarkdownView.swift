@@ -64,8 +64,8 @@ struct TranscriptMarkdownView: View {
                 style: TranscriptTextStyle(fontSize: headingLevel.map(headingFontSize) ?? fontSize, isSemibold: headingLevel != nil),
                 copyRole: copyRole(of: block)
             )
-        case .code(let text, let language):
-            TranscriptCodeBlock(text: text, language: language, segmentIndex: segmentIndex)
+        case .code(let text, let language, let tokens):
+            TranscriptCodeBlock(text: text, language: language, tokens: tokens, segmentIndex: segmentIndex)
         case .table(let table):
             TranscriptMarkdownTableView(table: table, segmentIndex: segmentIndex, indentation: contentIndentation(of: block))
         case .divider:

@@ -6,7 +6,7 @@ import Testing
 
 struct ProjectFileCodeAttributedTextTests {
     private let font = NSFont.monospacedSystemFont(ofSize: 12, weight: .regular)
-    private let colors = ProjectFileSyntaxColors(theme: ResolvedAppTheme(.justSessions), isDark: false)
+    private let colors = SyntaxTokenColors(theme: ResolvedAppTheme(.justSessions), isDark: false)
 
     private func foregroundColor(in text: NSAttributedString, at location: Int) -> NSColor? {
         text.attribute(.foregroundColor, at: location, effectiveRange: nil) as? NSColor

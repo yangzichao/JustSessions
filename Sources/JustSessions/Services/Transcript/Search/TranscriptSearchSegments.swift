@@ -17,7 +17,7 @@ enum TranscriptSearchSegments {
     static func texts(in block: TranscriptMarkdownBlock) -> [String] {
         switch block.content {
         case .text(let text, _): [text.plainText]
-        case .code(let text, _): [text]
+        case .code(let text, _, _): [text]
         case .table(let table): table.rows.flatMap { $0.cells.map(\.plainText) }
         case .divider: []
         }

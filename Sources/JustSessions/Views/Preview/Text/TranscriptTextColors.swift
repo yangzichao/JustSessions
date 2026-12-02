@@ -7,6 +7,7 @@ struct TranscriptTextColors: Equatable {
     let link: NSColor
     let matchHighlight: NSColor
     let selectedMatchForeground: NSColor
+    let syntax: SyntaxTokenColors
 
     init(theme: ResolvedAppTheme, isDark: Bool) {
         primary = .labelColor
@@ -15,6 +16,7 @@ struct TranscriptTextColors: Equatable {
         link = ThemePalette.ink.nsColor(in: theme, isDark: isDark)
         matchHighlight = link
         selectedMatchForeground = ThemePalette.inkForeground.nsColor(in: theme, isDark: isDark)
+        syntax = SyntaxTokenColors(theme: theme, isDark: isDark)
     }
 
     func foreground(for tone: TranscriptTextTone) -> NSColor {

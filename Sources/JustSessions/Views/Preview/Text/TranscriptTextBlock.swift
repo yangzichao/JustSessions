@@ -1,9 +1,11 @@
 import SwiftUI
+import SyntaxTint
 
 struct TranscriptTextBlock: View {
     let source: AttributedString
     var segmentIndex = 0
     let style: TranscriptTextStyle
+    var codeTokens: [SyntaxToken] = []
     var copyRole: TranscriptTextCopyRole = .paragraph
     @Environment(\.transcriptSearchContext) private var searchContext
     @Environment(\.transcriptSearchEntryIndex) private var entryIndex
@@ -15,7 +17,8 @@ struct TranscriptTextBlock: View {
         let selectedMatchRange = selectedMatchRange.flatMap { matchRanges.contains($0) ? $0 : nil }
         TranscriptTextSurface(
             content: TranscriptTextContent(
-                source: source, style: style, colors: colors, matchRanges: matchRanges, selectedMatchRange: selectedMatchRange
+                source: source, style: style, colors: colors, codeTokens: codeTokens, matchRanges: matchRanges,
+                selectedMatchRange: selectedMatchRange
             ),
             selectionKey: TranscriptTextSelectionKey(entryIndex: entryIndex, segmentIndex: segmentIndex),
             copyRole: copyRole,

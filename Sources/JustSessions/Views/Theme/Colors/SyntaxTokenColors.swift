@@ -1,7 +1,7 @@
 import AppKit
 import SyntaxTint
 
-struct ProjectFileSyntaxColors: Equatable {
+struct SyntaxTokenColors: Equatable {
     private let colorsByKind: [SyntaxTokenKind: NSColor]
 
     init(theme: ResolvedAppTheme, isDark: Bool) {

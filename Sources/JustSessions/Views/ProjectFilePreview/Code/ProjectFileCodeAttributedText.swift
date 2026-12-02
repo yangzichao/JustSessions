@@ -2,7 +2,7 @@ import AppKit
 import SyntaxTint
 
 enum ProjectFileCodeAttributedText {
-    static func make(_ text: String, tokens: [SyntaxToken], font: NSFont, colors: ProjectFileSyntaxColors) -> NSAttributedString {
+    static func make(_ text: String, tokens: [SyntaxToken], font: NSFont, colors: SyntaxTokenColors) -> NSAttributedString {
         let attributedText = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: NSColor.labelColor])
         attributedText.beginEditing()
         for token in tokens {

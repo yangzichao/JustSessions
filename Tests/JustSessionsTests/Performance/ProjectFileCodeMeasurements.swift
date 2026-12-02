@@ -53,7 +53,7 @@ struct ProjectFileCodeMeasurements {
         perfReport(scenario, "tokens", code.tokens.count)
 
         let font = NSFont.monospacedSystemFont(ofSize: 12, weight: .regular)
-        let colors = ProjectFileSyntaxColors(theme: ResolvedAppTheme(.justSessions), isDark: false)
+        let colors = SyntaxTokenColors(theme: ResolvedAppTheme(.justSessions), isDark: false)
         perfReport(
             scenario, "main thread, string as before",
             try Self.median {
