@@ -45,12 +45,14 @@ struct TabBarVisibilityTests {
 
         func barColor(selecting selection: SessionMultiSelection) async throws -> NSColor {
             hostingView.rootView = AnyView(
-                WorkspaceDetailView(
-                    store: store, sessionSelection: selection, isSidebarHidden: false,
-                    onRename: { _ in }, onNewSession: {}, onNewSessionInSplitChooser: { _ in }, onCloseTerminal: { _ in },
-                    onCloseTabGroup: { _, _ in },
-                    onDelete: { _ in }
-                )
+                WorkspaceTabBarLayout(
+                    store: store, isSidebarHidden: false, onRenameConversation: { _ in }, onNewSession: {}, onCloseTerminal: { _ in },
+                    onDeleteConversation: { _ in }, onCloseTabGroup: { _, _ in }
+                ) {
+                    WorkspaceDetailView(
+                        store: store, sessionSelection: selection, onRename: { _ in }, onNewSessionInSplitChooser: { _ in },
+                        onCloseTerminal: { _ in }, onDelete: { _ in })
+                }
                 .defaultAppStorage(settings.userDefaults)
             )
             for _ in 0..<12 {

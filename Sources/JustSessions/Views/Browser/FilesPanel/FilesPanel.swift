@@ -6,7 +6,6 @@ struct FilesPanel: View {
     @Binding var tabArrangement: FilesPanelTabArrangement
     @Binding var searchText: String
     @Binding var isExpanded: Bool
-    let isSidebarHidden: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,7 +19,6 @@ struct FilesPanel: View {
             }
         }
         .background(ThemePalette.sidebarSurface)
-        .ignoresSafeArea(edges: .top)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("filesPanel")
         .onChange(of: model.tabGroups.arrangement) { _, arrangement in
@@ -31,7 +29,7 @@ struct FilesPanel: View {
     private var header: some View {
         let refresh = FilesPanelRefresh(tabGroups: model.tabGroups)
         return FilesPanelHeader(
-            store: store, browser: model.browser, isSidebarHidden: isSidebarHidden && isExpanded, refreshLabel: refresh.label,
+            store: store, browser: model.browser, refreshLabel: refresh.label,
             onRefresh: {
                 if refresh.readsFiles { model.browser.refresh() }
                 if refresh.readsChanges { model.changes.refresh() }

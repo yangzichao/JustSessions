@@ -51,7 +51,6 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
                                 Rectangle()
                                     .fill(ThemePalette.hairline)
                                     .frame(width: dividerWidth)
-                                    .ignoresSafeArea(edges: .top)
                             }
                             panel.frame(maxWidth: .infinity)
                         }
