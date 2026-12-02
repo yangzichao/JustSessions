@@ -75,6 +75,12 @@ The library statically links Ghostty's dependencies, including FreeType, Oniguru
 
 The release workflow tests on a GitHub virtual machine, where Ghostty drew its background in the configured color but its text and cell colors in others. The rendering tests that check those exact colors skip there (`TestMachine.isVirtual`), so `make verify` on a Mac is what checks them before a release.
 
+## swift-syntax-tint
+
+The Files panel colors code (FIL-21) with [swift-syntax-tint](https://github.com/yangzichao/swift-syntax-tint), the project's own package, which `Package.swift` pins exactly. It is a lexical highlighter in pure Swift with no dependencies: it finds a language by a file's name, extension, or `#!` line, or by a Markdown code block's info string, and returns the text's tokens as `NSRange`s in UTF-16 units, so they go straight onto an `NSAttributedString`. It reads tokens, not syntax trees, in one pass over the text. `ProjectFilePreviewLoader` finds them off the main thread, and `AppThemeColors+Syntax` gives each kind of token a color from the theme's terminal palette, made readable on the preview and on code blocks.
+
+To change what is colored, change the package and run its `make verify`, which its README describes: `swift format` and SwiftLint, the tests with warnings as errors and again under the sanitizers, DocC, an API check against the latest tag, and Periphery. Then push a new tag and update `Package.swift` and `Package.resolved`. Tags are semantic versions without a `v`, such as `0.2.0`.
+
 ## Gherkin features
 
 Behavior that reads best as a story is written as Gherkin in `Tests/JustSessionsTests/Gherkin/Features/`, one folder per feature, and run by [CucumberSwift](https://github.com/cucumberswift/CucumberSwift) as part of `make test`. Each feature's steps live beside it under `Tests/JustSessionsTests/Gherkin/` and register in `CucumberStepImplementation.swift`, the one step implementation SwiftPM's single test bundle allows. A step matches by its text in every feature, so steps that read the same in several features, such as what a tab or the sidebar shows, are written once in `Gherkin/Shared/` and reach each tool's world through `CurrentSessionTabWorld`. A step's text cannot hold `|`: CucumberSwift's lexer reads it as the start of a table cell and drops the rest of the line.
