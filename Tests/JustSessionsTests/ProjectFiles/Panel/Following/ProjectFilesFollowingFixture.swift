@@ -9,7 +9,6 @@ import Testing
 @Observable
 final class ProjectFilesFollowingInputs {
     var isPanelShown = true
-    var tab = FilesPanelTab.files
     var previewedConversation: Conversation?
 }
 
@@ -30,7 +29,7 @@ final class ProjectFilesFollowingFixture {
         self.folders = folders
         panel = ProjectFilesPanelModel(
             browser: ProjectFileBrowser(lister: folders.lister, folderWatching: .off),
-            preview: ProjectFilePreviewModel(folderWatching: .off))
+            makePreview: { ProjectFilePreviewModel(folderWatching: .off) })
         window = NSWindow(
             contentRect: CGRect(x: 0, y: 0, width: 360, height: 400), styleMask: [.borderless], backing: .buffered, defer: false
         )
@@ -93,6 +92,6 @@ private struct ProjectFilesFollowingHarness: View {
                 ProjectFilesFollowing(
                     store: store, panel: panel, isPanelShown: inputs.isPanelShown, previewedConversation: inputs.previewedConversation)
             )
-            .modifier(FilesPanelPreviewRequests(store: store, panel: panel, isPanelShown: $inputs.isPanelShown, tab: $inputs.tab))
+            .modifier(FilesPanelPreviewRequests(store: store, panel: panel, isPanelShown: $inputs.isPanelShown))
     }
 }

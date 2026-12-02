@@ -1110,6 +1110,10 @@
 	<string>将标签页移至拆分视图</string>
 	<key>Move to</key>
 	<string>移动到</string>
+	<key>Move to Group Above</key>
+	<string>移到上方标签组</string>
+	<key>Move to Group Below</key>
+	<string>移到下方标签组</string>
 	<key>Name</key>
 	<string>名称</string>
 	<key>Names only</key>
@@ -1424,6 +1428,8 @@
 	<string>刷新更改</string>
 	<key>Refresh files</key>
 	<string>刷新文件</string>
+	<key>Refresh files and changes</key>
+	<string>刷新文件和更改</string>
 	<key>Refresh sessions on %@</key>
 	<string>刷新 %@ 的会话</string>
 	<key>Refresh sessions on this Mac</key>
@@ -1732,6 +1738,8 @@
 	<string>减小字号</string>
 	<key>Some colors are missing, such as the text or background color.</key>
 	<string>缺少部分颜色，例如文字或背景颜色。</string>
+	<key>Split Down</key>
+	<string>向下拆分</string>
 	<key>Split View Resize Handle (draggable)</key>
 	<string>拆分视图下大小调整手柄（可拖动）</string>
 	<key>Split down</key>
@@ -1992,6 +2000,8 @@
 	<string>取消置顶项目</string>
 	<key>Unpin session</key>
 	<string>取消置顶会话</string>
+	<key>Upper tab group height</key>
+	<string>上方标签组高度</string>
 	<key>Use Option as Meta</key>
 	<string>将 Option 用作 Meta 键</string>
 	<key>Use a readable width</key>

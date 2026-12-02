@@ -74,18 +74,19 @@ struct ProjectFilesFollowingTests {
         let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
         defer { fixture.close() }
         fixture.inputs.isPanelShown = false
-        fixture.inputs.tab = .changes
+        fixture.panel.selectTab(.changes)
         fixture.openTab(in: appPath)
         try await fixture.showPanelFollowing()
         let file = ProjectFileReference(host: .thisMac, path: "/tmp/elsewhere/clip.mp4", projectPath: toolsPath)
 
         fixture.store.filesPanelPreviewRequest = FilesPanelPreviewRequest(
             file: file, project: ProjectLocation(host: .thisMac, path: toolsPath))
-        try await fixture.waitUntil { fixture.panel.preview.file == file }
+        try await fixture.waitUntil { fixture.panel.fileGroupPreview.file == file }
 
         #expect(fixture.inputs.isPanelShown)
-        #expect(fixture.inputs.tab == .openFile)
-        #expect(fixture.panel.openFiles.tabs == [OpenProjectFileTab(file: file, isPreview: true)])
+        #expect(fixture.panel.tabGroups.groups.map(\.items) == [[.files, .changes, .file(file)]])
+        #expect(fixture.panel.tabGroups.groups[0].selectedItem == .file(file))
+        #expect(fixture.panel.tabGroups.groups[0].isPreview(file))
         #expect(fixture.panel.browser.project == ProjectLocation(host: .thisMac, path: toolsPath))
         try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["tool.sh"] }
     }

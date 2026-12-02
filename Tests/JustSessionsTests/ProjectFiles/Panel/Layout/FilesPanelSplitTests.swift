@@ -10,9 +10,9 @@ struct FilesPanelSplitTests {
     private let savedFractionKey = "filesPanelTreeFraction"
 
     private func split(showsPreview: Bool) -> some View {
-        FilesPanelSplit(showsPreview: showsPreview) {
+        FilesPanelSplit(showsBottom: showsPreview) {
             Color.red
-        } preview: {
+        } bottom: {
             Color.blue
         }
     }
@@ -47,6 +47,16 @@ struct FilesPanelSplitTests {
         defer { fixture.close() }
 
         try expectPreview(in: try await fixture.capture(), belowAListOfHeight: 96)
+    }
+
+    @Test func whenBothCantKeepTheirMinimumsTheOpenFileFillsThePanel() async throws {
+        let shortPanel = CGSize(width: panelSize.width, height: 200)
+        let fixture = try PanelLayoutRenderingFixture(size: shortPanel, content: split(showsPreview: true))
+        defer { fixture.close() }
+        let rendered = try await fixture.capture()
+
+        let previewColor = try rendered.colorValue(atX: middleColumn, y: shortPanel.height - 5)
+        #expect(try rendered.colorValue(atX: middleColumn, y: 5) == previewColor)
     }
 
     private func expectPreview(

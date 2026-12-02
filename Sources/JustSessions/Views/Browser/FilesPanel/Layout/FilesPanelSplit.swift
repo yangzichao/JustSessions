@@ -1,50 +1,58 @@
 import SwiftUI
 
-struct FilesPanelSplit<Tree: View, Preview: View>: View {
-    let showsPreview: Bool
-    let tree: Tree
-    let preview: Preview
+struct FilesPanelSplit<Top: View, Bottom: View>: View {
+    let showsBottom: Bool
+    let configuration: FilesPanelSplitConfiguration
+    let top: Top
+    let bottom: Bottom
 
-    private static var minimumTreeHeight: CGFloat { InterfaceScale.points(96) }
-    private static var minimumPreviewHeight: CGFloat { InterfaceScale.points(160) }
+    @AppStorage private var savedTopFraction: Double
+    @State private var draggingTopHeight: CGFloat?
 
-    @AppStorage("filesPanelTreeFraction") private var savedTreeFraction = 0.4
-    @State private var draggingTreeHeight: CGFloat?
-
-    init(showsPreview: Bool, @ViewBuilder tree: () -> Tree, @ViewBuilder preview: () -> Preview) {
-        self.showsPreview = showsPreview
-        self.tree = tree()
-        self.preview = preview()
+    init(
+        showsBottom: Bool, configuration: FilesPanelSplitConfiguration = .listAndDiff, @ViewBuilder top: () -> Top,
+        @ViewBuilder bottom: () -> Bottom
+    ) {
+        self.showsBottom = showsBottom
+        self.configuration = configuration
+        self.top = top()
+        self.bottom = bottom()
+        _savedTopFraction = AppStorage(wrappedValue: configuration.defaultTopFraction, configuration.savedTopFractionKey)
     }
 
     var body: some View {
         GeometryReader { geometry in
             let totalHeight = geometry.size.height
-            let maximumTreeHeight = max(Self.minimumTreeHeight, totalHeight - Self.minimumPreviewHeight)
-            let treeHeight = min(
-                max((draggingTreeHeight ?? CGFloat(savedTreeFraction) * totalHeight).rounded(), Self.minimumTreeHeight),
-                maximumTreeHeight)
+            let maximumTopHeight = max(configuration.minimumTopHeight, totalHeight - configuration.minimumBottomHeight)
+            let topHeight = min(
+                max((draggingTopHeight ?? CGFloat(savedTopFraction) * totalHeight).rounded(), configuration.minimumTopHeight),
+                maximumTopHeight)
+            let fitsBoth = totalHeight >= configuration.minimumTopHeight + configuration.minimumBottomHeight
+            let showsTop = !showsBottom || fitsBoth
 
             VStack(spacing: 0) {
-                tree.frame(height: showsPreview ? treeHeight : totalHeight)
-                if showsPreview {
-                    ThemeDivider()
-                    preview.frame(maxHeight: .infinity)
+                if showsTop {
+                    top.frame(height: showsBottom ? topHeight : totalHeight)
+                }
+                if showsBottom {
+                    if showsTop { ThemeDivider() }
+                    bottom.frame(maxHeight: .infinity)
                 }
             }
             .overlay(alignment: .top) {
-                if showsPreview {
+                if showsBottom && showsTop {
                     FilesPanelSplitHandle(
-                        treeHeight: treeHeight,
-                        minimumTreeHeight: Self.minimumTreeHeight,
-                        maximumTreeHeight: maximumTreeHeight,
-                        onChange: { draggingTreeHeight = $0 },
+                        topHeight: topHeight,
+                        minimumTopHeight: configuration.minimumTopHeight,
+                        maximumTopHeight: maximumTopHeight,
+                        accessibilityLabel: configuration.handleAccessibilityLabel,
+                        onChange: { draggingTopHeight = $0 },
                         onCommit: { newHeight in
-                            if totalHeight > 0 { savedTreeFraction = Double(newHeight / totalHeight) }
-                            draggingTreeHeight = nil
+                            if totalHeight > 0 { savedTopFraction = Double(newHeight / totalHeight) }
+                            draggingTopHeight = nil
                         }
                     )
-                    .padding(.top, treeHeight - FilesPanelSplitHandle.grabAreaHeight / 2)
+                    .padding(.top, topHeight - FilesPanelSplitHandle.grabAreaHeight / 2)
                 }
             }
         }

@@ -2,7 +2,9 @@ import SwiftUI
 
 struct FilesPanelFileReader: View {
     let store: ConversationStore
-    let model: ProjectFilesPanelModel
+    let browser: ProjectFileBrowser
+    let preview: ProjectFilePreviewModel
+    let canShowFileList: Bool
     @Binding var searchText: String
     let onOpenFile: (ProjectFileReference) -> Void
     let onKeepFileOpen: (ProjectFileReference) -> Void
@@ -19,15 +21,17 @@ struct FilesPanelFileReader: View {
                 saved: draggingFileListWidth ?? CGFloat(savedFileListWidth), inReaderWidth: readerWidth)
 
             HStack(spacing: 0) {
-                ProjectFilePreviewPane(store: store, preview: model.preview) {
-                    FilesPanelFileListToggle(showsFileList: $showsFileList, fits: fits)
+                ProjectFilePreviewPane(store: store, preview: preview) {
+                    if canShowFileList {
+                        FilesPanelFileListToggle(showsFileList: $showsFileList, fits: fits)
+                    }
                 }
-                if showsFileList, fits {
+                if showsFileList, fits, canShowFileList {
                     Rectangle()
                         .fill(ThemePalette.hairline)
                         .frame(width: FilesPanelFileListColumn.dividerWidth)
                     FilesPanelFileList(
-                        store: store, browser: model.browser, shownFile: model.openFiles.selectedFile,
+                        store: store, browser: browser, shownFile: preview.file,
                         searchText: $searchText, onOpenFile: onOpenFile, onKeepFileOpen: onKeepFileOpen
                     )
                     .frame(width: fileListWidth)
@@ -35,7 +39,7 @@ struct FilesPanelFileReader: View {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if showsFileList, fits {
+                if showsFileList, fits, canShowFileList {
                     ColumnResizeHandle(
                         resizedColumn: .trailing,
                         accessibilityLabel: "File list width",

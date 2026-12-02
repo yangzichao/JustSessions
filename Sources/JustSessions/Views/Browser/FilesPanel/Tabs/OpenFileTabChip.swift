@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct OpenFileTabChip<MenuItems: View>: View {
-    let tab: OpenProjectFileTab
+    let file: ProjectFileReference
+    let isPreview: Bool
     let isSelected: Bool
     let onSelect: () -> Void
     let onKeepOpen: () -> Void
@@ -14,12 +15,12 @@ struct OpenFileTabChip<MenuItems: View>: View {
         HStack(spacing: 2) {
             Button(action: onSelect) {
                 HStack(spacing: 4) {
-                    Image(systemName: ProjectFileIcon.systemImage(forFileNamed: tab.file.name))
+                    Image(systemName: ProjectFileIcon.systemImage(forFileNamed: file.name))
                         .font(ThemeFont.glyph(.control))
                         .foregroundStyle(ThemePalette.secondaryText)
-                    Text(verbatim: tab.file.name)
+                    Text(verbatim: file.name)
                         .font(ThemeFont.callout.weight(isSelected ? .medium : .regular))
-                        .italic(tab.isPreview)
+                        .italic(isPreview)
                         .foregroundStyle(isSelected ? AnyShapeStyle(ThemePalette.ink) : AnyShapeStyle(ThemePalette.secondaryText))
                         .truncationMode(.middle)
                 }
@@ -31,8 +32,8 @@ struct OpenFileTabChip<MenuItems: View>: View {
             }
             .buttonStyle(ThemePlainButtonStyle(cornerRadius: nil, showsHover: false))
             .simultaneousGesture(TapGesture(count: 2).onEnded(onKeepOpen))
-            .accessibilityLabel(Text(verbatim: tab.file.name))
-            .accessibilityValue(tab.isPreview ? Text("Preview") : Text(verbatim: ""))
+            .accessibilityLabel(Text(verbatim: file.name))
+            .accessibilityValue(isPreview ? Text("Preview") : Text(verbatim: ""))
             .accessibilityAddTraits(isSelected ? .isSelected : [])
 
             Button(action: onClose) {
@@ -45,12 +46,12 @@ struct OpenFileTabChip<MenuItems: View>: View {
             .buttonStyle(ThemePlainButtonStyle(cornerRadius: .small))
             .opacity(isSelected || isHovering ? 1 : 0)
             .help("Close tab")
-            .accessibilityLabel("Close \(tab.file.name)")
+            .accessibilityLabel("Close \(file.name)")
             .padding(.trailing, 4)
         }
         .background(FilesPanelTabChipBackground(isSelected: isSelected, isHovering: isHovering))
         .onHover { isHovering = $0 }
-        .help(Text(verbatim: tab.file.copyablePath))
+        .help(Text(verbatim: file.copyablePath))
         .contextMenu { menuItems() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("filesPanel.fileTab")
