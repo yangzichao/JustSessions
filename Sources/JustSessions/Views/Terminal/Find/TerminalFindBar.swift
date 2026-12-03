@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct TerminalFindBar: View {
-    @Bindable var findState: TerminalFindState
-    @FocusState private var isFieldFocused: Bool
+    let findState: TerminalFindState
+    @Environment(\.locale) private var locale
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
 
     static var width: CGFloat { InterfaceScale.points(340) }
 
@@ -20,10 +22,12 @@ struct TerminalFindBar: View {
         HStack(spacing: 8) {
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass").foregroundStyle(ThemePalette.secondaryText)
-                TextField("Find in terminal", text: $findState.query)
-                    .textFieldStyle(.plain)
-                    .focused($isFieldFocused)
-                    .accessibilityIdentifier("terminal.find-field")
+                TerminalFindField(
+                    findState: findState,
+                    placeholder: AppLocalization.string("Find in terminal", language: AppInterfaceLanguage(identifier: locale.identifier)),
+                    pointSize: ThemeFont.DefaultPointSize.body * InterfaceScale.factor,
+                    textColor: ThemePalette.ink.nsColor(in: theme, isDark: colorScheme == .dark)
+                )
                 Text(localizedResultLabel)
                     .font(ThemeFont.caption.monospacedDigit())
                     .foregroundStyle(ThemePalette.secondaryText)
@@ -58,9 +62,6 @@ struct TerminalFindBar: View {
         .overlay { shape.strokeBorder(ThemePalette.hairline) }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("terminal.find-bar")
-        .onAppear { isFieldFocused = true }
-        .onChange(of: findState.focusRevision) { isFieldFocused = true }
-        .onChange(of: isFieldFocused) { findState.isFieldFocused = isFieldFocused }
         .onDisappear { findState.isFieldFocused = false }
     }
 }
