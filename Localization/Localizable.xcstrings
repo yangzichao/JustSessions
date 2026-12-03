@@ -6049,6 +6049,26 @@
         }
       }
     },
+    "Move out of Other projects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移出其他项目"
+          }
+        }
+      }
+    },
+    "Move out of Other projects (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移出其他项目（%lld）"
+          }
+        }
+      }
+    },
     "Move tab into split view": {
       "localizations": {
         "zh-Hans": {
@@ -6125,6 +6145,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "移到右侧标签组"
+          }
+        }
+      }
+    },
+    "Move to Other projects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到其他项目"
+          }
+        }
+      }
+    },
+    "Move to Other projects (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到其他项目（%lld）"
           }
         }
       }
@@ -7541,12 +7581,12 @@
         }
       }
     },
-    "Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.": {
+    "Projects you haven't used in JustSessions. Drag one above this row, or open it in a tab, to move it up.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没在 JustSessions 里用过的项目。在标签页中打开、置顶或重命名后，它会移到上面。"
+            "value": "还没在 JustSessions 里用过的项目。把它拖到这一行上方，或在标签页中打开，它就会移到上面。"
           }
         }
       }

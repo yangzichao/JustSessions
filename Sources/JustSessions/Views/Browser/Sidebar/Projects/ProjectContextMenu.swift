@@ -5,6 +5,8 @@ struct ProjectContextMenu: View {
     let project: ProjectConversationGroup
     let onNewSession: (ConversationProvider) -> Void
     let onRename: () -> Void
+    let otherProjectsMove: OtherProjectsMove?
+    let onMoveOtherProjects: (OtherProjectsMove) -> Void
     let onDeleteSessions: () -> Void
     let onRemoveProjectAndDeleteSessions: () -> Void
 
@@ -20,6 +22,14 @@ struct ProjectContextMenu: View {
         Button("Rename project…", systemImage: "pencil", action: onRename)
         Button(project.isPinned ? "Unpin project" : "Pin project", systemImage: project.isPinned ? "pin.slash" : "pin") {
             store.setPinned(!project.isPinned, projectPath: project.projectPath)
+        }
+        switch otherProjectsMove {
+        case .outOfOtherProjects:
+            Button("Move out of Other projects", systemImage: "tray.and.arrow.up") { onMoveOtherProjects(.outOfOtherProjects) }
+        case .intoOtherProjects:
+            Button("Move to Other projects", systemImage: "tray.and.arrow.down") { onMoveOtherProjects(.intoOtherProjects) }
+        case nil:
+            EmptyView()
         }
         Divider()
         Button("Archive project", systemImage: "archivebox") {

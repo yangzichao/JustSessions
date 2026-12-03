@@ -6,6 +6,10 @@ extension ConversationSidebarView {
         let selectedConversations = selectedConversations
         let onboardingTourProjectID = onboardingTourProjectID
         let pinDragging = pinDragging
+        let sections = hostSections
+        let otherProjectsMove = { (projectID: String) in
+            sections.lazy.compactMap { $0.otherProjectsMove(forProject: projectID) }.first
+        }
 
         ScrollViewReader { scrollProxy in
             SidebarSelectionScrollView(
@@ -16,7 +20,7 @@ extension ConversationSidebarView {
                     if isSearching, searchScope.searchesMessagesAndBookmarks {
                         SidebarMessageSearchProgress(indexer: store.messageIndexer)
                     }
-                    ForEach(hostSections) { section in
+                    ForEach(sections) { section in
                         hostHeading(for: section)
                             .padding(.top, 14)
                             .padding(.bottom, 4)
@@ -41,7 +45,8 @@ extension ConversationSidebarView {
                             visibleProjects: visibleProjects(in: section),
                             onboardingTourProjectID: onboardingTourProjectID,
                             pinDragging: pinDragging,
-                            selectedConversations: selectedConversations
+                            selectedConversations: selectedConversations,
+                            otherProjectsMove: otherProjectsMove
                         )
                         ForEach(section.listedProjects) { project in
                             projectSection(for: project, among: rows)
@@ -52,8 +57,10 @@ extension ConversationSidebarView {
                             SidebarOtherProjectsRow(
                                 projectCount: section.otherProjects.count,
                                 isExpanded: showsOtherProjects(on: section.host),
+                                isDropTarget: pinDragging.isDroppingIntoOtherProjects(on: section.host),
                                 onToggle: { otherProjectsExpansion.toggle(on: section.host) }
                             )
+                            .reportsSidebarRowFrame(.otherProjects(host: section.host), to: pinDragging.rowFrames)
                             .padding(.horizontal, 8)
                             if showsOtherProjects(on: section.host) {
                                 ForEach(section.otherProjects) { project in
@@ -66,6 +73,9 @@ extension ConversationSidebarView {
                 }
                 .sidebarRowFramesCoordinateSpace()
                 .padding(.bottom, 12)
+            }
+            .onChange(of: OtherProjectsMembership(sections: sections)) { earlier, current in
+                revealProjectMovedOutOfOtherProjects(from: earlier, to: current)
             }
             .task(id: projectToReveal) {
                 guard let projectToReveal else { return }
@@ -81,6 +91,7 @@ extension ConversationSidebarView {
         let onboardingTourProjectID: String?
         let pinDragging: SidebarPinDragging
         let selectedConversations: [Conversation]
+        let otherProjectsMove: (String) -> OtherProjectsMove?
     }
 
     private func projectSection(for project: ProjectConversationGroup, among rows: HostProjectRows) -> some View {
@@ -114,6 +125,8 @@ extension ConversationSidebarView {
             onDroppedRowIntoTerminals: clearSelectionForDroppedRow,
             onRenameConversation: onRenameConversation,
             onRenameProject: { onRenameProject(project) },
+            otherProjectsMove: rows.otherProjectsMove,
+            onMoveProjects: moveProjects,
             onRemoveSelectedProjects: removeSelectedProjects,
             onRemoveSelectedProjectsAndDeleteSessions: requestRemovalOfSelectedProjectsAndTheirSessions,
             onRequestDeletion: onRequestDeletion

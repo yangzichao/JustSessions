@@ -5,6 +5,8 @@ struct HostProjectSection: Identifiable {
     let projects: [ProjectConversationGroup]
     let listedProjects: [ProjectConversationGroup]
     let otherProjects: [ProjectConversationGroup]
+    private let otherProjectIDs: Set<String>
+    private let projectIDsMovableIntoOtherProjects: Set<String>
 
     init(host: SessionHost, projects: [ProjectConversationGroup], projectUse: ProjectUse? = nil) {
         self.host = host
@@ -12,12 +14,25 @@ struct HostProjectSection: Identifiable {
         let split = OtherProjectsSplit(projectsOnOneHost: projects, isUsed: projectUse.map { use in use.isUsed })
         listedProjects = split.listedProjects
         otherProjects = split.otherProjects
+        otherProjectIDs = Set(split.otherProjects.map(\.id))
+        projectIDsMovableIntoOtherProjects =
+            if let projectUse, !split.otherProjects.isEmpty {
+                Set(split.listedProjects.filter(projectUse.isListedOnlyByRecordedUse).map(\.id))
+            } else {
+                []
+            }
     }
 
     var id: SessionHost { host }
 
     func visibleProjects(showingOtherProjects: Bool) -> [ProjectConversationGroup] {
         showingOtherProjects ? listedProjects + otherProjects : listedProjects
+    }
+
+    func otherProjectsMove(forProject projectID: String) -> OtherProjectsMove? {
+        if otherProjectIDs.contains(projectID) { return .outOfOtherProjects }
+        if projectIDsMovableIntoOtherProjects.contains(projectID) { return .intoOtherProjects }
+        return nil
     }
 
     static func sections(

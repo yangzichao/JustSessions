@@ -26,6 +26,8 @@ struct SidebarProjectSection: View {
     let onDroppedRowIntoTerminals: () -> Void
     let onRenameConversation: (Conversation) -> Void
     let onRenameProject: () -> Void
+    let otherProjectsMove: (String) -> OtherProjectsMove?
+    let onMoveProjects: (Set<String>, OtherProjectsMove) -> Void
     let onRemoveSelectedProjects: () -> Void
     let onRemoveSelectedProjectsAndDeleteSessions: () -> Void
     let onRequestDeletion: (SessionDeletionRequest) -> Void
@@ -112,6 +114,8 @@ struct SidebarProjectSection: View {
             onClick: onClickProject,
             onNewSession: onNewSession,
             onRename: onRenameProject,
+            otherProjectsMove: otherProjectsMove,
+            onMoveProjects: onMoveProjects,
             onDeleteSessions: { onRequestDeletion(.project(project.id)) },
             onRemoveProjectAndDeleteSessions: { onRequestDeletion(.projectRemoval(project.id)) },
             onRemoveSelectedProjects: onRemoveSelectedProjects,

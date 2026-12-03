@@ -1072,6 +1072,10 @@
 	<string>Move Tab to This Window</string>
 	<key>Move here</key>
 	<string>Move here</string>
+	<key>Move out of Other projects</key>
+	<string>Move out of Other projects</string>
+	<key>Move out of Other projects (%lld)</key>
+	<string>Move out of Other projects (%lld)</string>
 	<key>Move tab into split view</key>
 	<string>Move tab into split view</string>
 	<key>Move the panel to the bottom</key>
@@ -1088,6 +1092,10 @@
 	<string>Move to Group on the Left</string>
 	<key>Move to Group on the Right</key>
 	<string>Move to Group on the Right</string>
+	<key>Move to Other projects</key>
+	<string>Move to Other projects</string>
+	<key>Move to Other projects (%lld)</key>
+	<string>Move to Other projects (%lld)</string>
 	<key>Name</key>
 	<string>Name</string>
 	<key>Names only</key>
@@ -1364,8 +1372,8 @@
 	<string>Project folder on %@</string>
 	<key>Projects</key>
 	<string>Projects</string>
-	<key>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</key>
-	<string>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</string>
+	<key>Projects you haven't used in JustSessions. Drag one above this row, or open it in a tab, to move it up.</key>
+	<string>Projects you haven't used in JustSessions. Drag one above this row, or open it in a tab, to move it up.</string>
 	<key>Prompt</key>
 	<string>Prompt</string>
 	<key>Put two tabs side by side: right-click a tab for split view.</key>

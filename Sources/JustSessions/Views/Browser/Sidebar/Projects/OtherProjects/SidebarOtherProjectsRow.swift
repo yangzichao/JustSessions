@@ -3,6 +3,7 @@ import SwiftUI
 struct SidebarOtherProjectsRow: View {
     let projectCount: Int
     let isExpanded: Bool
+    let isDropTarget: Bool
     let onToggle: () -> Void
 
     @State private var isHovered = false
@@ -36,9 +37,9 @@ struct SidebarOtherProjectsRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle(showsHover: false))
-        .background(SidebarRowBackground(isSelected: false, isHovered: isHovered))
+        .background(SidebarRowBackground(isSelected: isDropTarget, isHovered: isHovered))
         .onHover { isHovered = $0 }
-        .help("Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.")
+        .help("Projects you haven't used in JustSessions. Drag one above this row, or open it in a tab, to move it up.")
         .accessibilityLabel("Other projects, \(projectCount)")
         .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
     }

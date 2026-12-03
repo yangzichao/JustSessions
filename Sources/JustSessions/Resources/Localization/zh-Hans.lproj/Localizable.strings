@@ -1118,6 +1118,10 @@
 	<string>将标签页移至此窗口</string>
 	<key>Move here</key>
 	<string>移到这里</string>
+	<key>Move out of Other projects</key>
+	<string>移出其他项目</string>
+	<key>Move out of Other projects (%lld)</key>
+	<string>移出其他项目（%lld）</string>
 	<key>Move tab into split view</key>
 	<string>将标签页移至拆分视图</string>
 	<key>Move the panel to the bottom</key>
@@ -1134,6 +1138,10 @@
 	<string>移到左侧标签组</string>
 	<key>Move to Group on the Right</key>
 	<string>移到右侧标签组</string>
+	<key>Move to Other projects</key>
+	<string>移到其他项目</string>
+	<key>Move to Other projects (%lld)</key>
+	<string>移到其他项目（%lld）</string>
 	<key>Name</key>
 	<string>名称</string>
 	<key>Names only</key>
@@ -1414,8 +1422,8 @@
 	<string>%@ 上的项目文件夹</string>
 	<key>Projects</key>
 	<string>项目</string>
-	<key>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</key>
-	<string>还没在 JustSessions 里用过的项目。在标签页中打开、置顶或重命名后，它会移到上面。</string>
+	<key>Projects you haven't used in JustSessions. Drag one above this row, or open it in a tab, to move it up.</key>
+	<string>还没在 JustSessions 里用过的项目。把它拖到这一行上方，或在标签页中打开，它就会移到上面。</string>
 	<key>Prompt</key>
 	<string>提示词</string>
 	<key>Put two tabs side by side: right-click a tab for split view.</key>

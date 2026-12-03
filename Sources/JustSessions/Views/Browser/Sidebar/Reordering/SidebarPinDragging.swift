@@ -11,6 +11,10 @@ struct SidebarPinDragging {
         drag?.draggedRowID == rowID
     }
 
+    func isDroppingIntoOtherProjects(on host: SessionHost) -> Bool {
+        drag?.scope == .projects(on: host) && drag?.otherProjectsLanding == .intoOtherProjects
+    }
+
     func ghostOffset(of rowID: SidebarRowID) -> CGFloat? {
         guard let drag, drag.draggedRowID == rowID, !drag.isPointerBesideList else { return nil }
         return drag.translation

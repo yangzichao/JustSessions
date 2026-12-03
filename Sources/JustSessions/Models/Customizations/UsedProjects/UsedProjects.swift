@@ -26,8 +26,8 @@ struct UsedProjects: Equatable {
         projectPaths.contains(projectPath)
     }
 
-    mutating func markUsed(_ projectPath: String) {
-        projectPaths.insert(projectPath)
+    mutating func markUsed(_ usedPaths: Set<String>) {
+        projectPaths.formUnion(usedPaths)
     }
 
     mutating func forget(_ forgottenPaths: Set<String>) {

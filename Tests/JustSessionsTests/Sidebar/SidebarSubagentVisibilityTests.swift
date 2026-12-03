@@ -57,6 +57,8 @@ struct SidebarSubagentVisibilityTests {
                 onDroppedRowIntoTerminals: {},
                 onRenameConversation: { _ in },
                 onRenameProject: {},
+                otherProjectsMove: { _ in nil },
+                onMoveProjects: { _, _ in },
                 onRemoveSelectedProjects: {},
                 onRemoveSelectedProjectsAndDeleteSessions: {},
                 onRequestDeletion: { _ in }

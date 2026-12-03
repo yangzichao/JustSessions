@@ -27,6 +27,23 @@ extension ConversationSidebarView {
         otherProjectsExpansion.expand(on: section.host)
     }
 
+    func moveProjects(_ projectIDs: Set<String>, _ move: OtherProjectsMove) {
+        switch move {
+        case .outOfOtherProjects:
+            let firstMovedProjectID = visibleProjectIDs.first(where: projectIDs.contains)
+            store.markProjectsUsed(projectIDs)
+            if projectIDs.count == 1, let firstMovedProjectID { projectSelection.selectOnly(firstMovedProjectID) }
+            projectToReveal = firstMovedProjectID
+        case .intoOtherProjects:
+            store.forgetUsedProjects(projectIDs)
+        }
+    }
+
+    func revealProjectMovedOutOfOtherProjects(from earlier: OtherProjectsMembership, to current: OtherProjectsMembership) {
+        guard let movedOutProjectID = current.firstProjectMovedOut(since: earlier) else { return }
+        projectToReveal = movedOutProjectID
+    }
+
     func revealOtherProjectsForTheTourWhenNoListedProjectHasSessions() {
         guard onboardingTourProjectID == nil,
             let section = hostSections.first(where: { section in section.otherProjects.contains { !$0.conversations.isEmpty } })

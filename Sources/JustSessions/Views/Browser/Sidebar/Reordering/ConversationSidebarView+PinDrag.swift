@@ -24,6 +24,7 @@ extension ConversationSidebarView {
                 rows: scopeRows(),
                 rowFrames: sidebarRowFrames.framesByRowID,
                 scopeBottom: scopeBottom(of: scope),
+                otherProjectsDropArea: otherProjectsDropArea(in: scope, dragging: rowID),
                 pointerY: pointer.y
             )
         }
@@ -40,10 +41,27 @@ extension ConversationSidebarView {
         }
     }
 
+    private func otherProjectsDropArea(
+        in scope: SidebarPinDrag.Scope,
+        dragging rowID: SidebarRowID
+    ) -> SidebarPinDrag.OtherProjectsDropArea? {
+        guard case .projects(let host) = scope, case .project(let projectPath) = rowID,
+            let move = hostSections.first(where: { $0.host == host })?.otherProjectsMove(forProject: projectPath),
+            let rowFrame = sidebarRowFrames.frame(ofRow: .otherProjects(host: host))
+        else { return nil }
+        return SidebarPinDrag.OtherProjectsDropArea(
+            rowFrame: rowFrame,
+            bottom: max(rowFrame.maxY, scopeBottom(of: scope) ?? rowFrame.maxY),
+            draggedProjectMove: move
+        )
+    }
+
     private func dropPinDrag() {
         guard let pinDrag else { return }
         withAnimation(SidebarPinDragMetrics.dropAnimation) {
-            if let pinID = pinDrag.draggedPinID, let placement = pinDrag.placement {
+            if let projectID = pinDrag.draggedPinID, let move = pinDrag.otherProjectsLanding {
+                moveProjects([projectID], move)
+            } else if let pinID = pinDrag.draggedPinID, let placement = pinDrag.placement {
                 switch pinDrag.scope {
                 case .projects:
                     if projects.contains(where: { $0.id == pinID }) { store.movePinnedProject(pinID, to: placement) }

@@ -10,6 +10,8 @@ struct SidebarProjectRow: View {
     let onClick: () -> Void
     let onNewSession: (ConversationProvider) -> Void
     let onRename: () -> Void
+    let otherProjectsMove: (String) -> OtherProjectsMove?
+    let onMoveProjects: (Set<String>, OtherProjectsMove) -> Void
     let onDeleteSessions: () -> Void
     let onRemoveProjectAndDeleteSessions: () -> Void
     let onRemoveSelectedProjects: () -> Void
@@ -79,6 +81,8 @@ struct SidebarProjectRow: View {
             SelectedProjectsContextMenu(
                 store: store,
                 selectedProjectIDs: projectSelection.selectedProjectIDs,
+                otherProjectsMove: otherProjectsMove,
+                onMoveProjects: onMoveProjects,
                 onRemove: onRemoveSelectedProjects,
                 onRemoveAndDeleteSessions: onRemoveSelectedProjectsAndDeleteSessions
             )
@@ -88,6 +92,8 @@ struct SidebarProjectRow: View {
                 project: project,
                 onNewSession: onNewSession,
                 onRename: onRename,
+                otherProjectsMove: otherProjectsMove(project.id),
+                onMoveOtherProjects: { onMoveProjects([project.id], $0) },
                 onDeleteSessions: onDeleteSessions,
                 onRemoveProjectAndDeleteSessions: onRemoveProjectAndDeleteSessions
             )
