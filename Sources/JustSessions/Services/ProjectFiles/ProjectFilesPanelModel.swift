@@ -2,12 +2,15 @@ import Foundation
 
 @MainActor
 final class ProjectFilesPanelModel {
+    static let windowRereadSpacing: Duration = .seconds(5)
+
     let browser: ProjectFileBrowser
     let changes: ProjectChangesModel
     let tabGroups = FilesPanelTabGroups()
 
     private let makePreview: @MainActor () -> ProjectFilePreviewModel
     private var previewsByGroup: [FilesPanelTabGroup.ID: ProjectFilePreviewModel] = [:]
+    private var lastSSHRereadAt: ContinuousClock.Instant?
 
     init(
         browser: ProjectFileBrowser = ProjectFileBrowser(),
@@ -44,6 +47,17 @@ final class ProjectFilesPanelModel {
     func setHostDisconnected(_ isDisconnected: Bool) {
         browser.setHostDisconnected(isDisconnected)
         changes.setHostDisconnected(isDisconnected)
+    }
+
+    func rereadSSHProject(after trigger: SSHProjectRereadTrigger, at now: ContinuousClock.Instant = .now) {
+        guard let project = browser.project, project.host != .thisMac, browser.isShown, !browser.isHostDisconnected else { return }
+        if trigger == .windowCameForward, let lastSSHRereadAt, lastSSHRereadAt.duration(to: now) < Self.windowRereadSpacing {
+            return
+        }
+        lastSSHRereadAt = now
+        browser.refresh()
+        changes.refresh()
+        for preview in previewsByGroup.values { preview.readAgainIfText() }
     }
 
     func openFile(_ file: ProjectFileReference, keepsOpen: Bool = false) {

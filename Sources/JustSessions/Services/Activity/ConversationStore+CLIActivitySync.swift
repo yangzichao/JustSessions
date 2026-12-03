@@ -111,6 +111,7 @@ extension ConversationStore {
     private func followAttention(after observations: [SessionActivityObservation]) {
         let events = sessionAttentionTracker.events(after: observations)
         notifyOfSessionsWantingAttention(events)
+        noteProjectCLIStops(after: events)
         noteUnseenFinishedTurns(after: observations, events: events)
         noteWaitingForYouStartTimes(after: observations)
     }

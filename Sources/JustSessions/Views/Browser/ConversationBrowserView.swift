@@ -247,6 +247,7 @@ struct ConversationBrowserView: View {
         .modifier(
             FilesPanelPreviewRequests(store: store, panel: projectFilesPanel, isPanelShown: $isFilesPanelShown)
         )
+        .modifier(SSHProjectRereading(store: store, panel: projectFilesPanel))
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(
             OnboardingTipsPresenter(
