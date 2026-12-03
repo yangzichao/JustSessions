@@ -29,7 +29,6 @@ enum SidebarPinDragMetrics {
     static let minimumDistance: CGFloat = 4
     static let dropAnimation = ThemeMotion.slide
     static let draggedRowOpacity: Double = 0.4
-    static let ghostOpacity: Double = 0.7
 }
 
 private struct SidebarPinDragGesture<Ghost: View>: ViewModifier {
@@ -58,7 +57,6 @@ private struct SidebarPinDragGesture<Ghost: View>: ViewModifier {
                                         .fill(ThemePalette.raisedSurface)
                                         .themeShadow(.floating)
                                 }
-                                .opacity(SidebarPinDragMetrics.ghostOpacity)
                                 .offset(y: ghostOffset)
                         }
                         if let landingLineOffset {
