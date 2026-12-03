@@ -29,6 +29,14 @@ struct HostProjectSection: Identifiable {
         showingOtherProjects ? listedProjects + otherProjects : listedProjects
     }
 
+    func listRows(showingOtherProjects: Bool) -> [HostProjectListRow] {
+        let listedRows = listedProjects.map(HostProjectListRow.project)
+        guard !otherProjects.isEmpty else { return listedRows }
+        let otherProjectsRow = HostProjectListRow.otherProjects(host: host, projectCount: otherProjects.count)
+        let rowsUnderIt = showingOtherProjects ? otherProjects.map(HostProjectListRow.project) : []
+        return listedRows + [otherProjectsRow] + rowsUnderIt
+    }
+
     func otherProjectsMove(forProject projectID: String) -> OtherProjectsMove? {
         if otherProjectIDs.contains(projectID) { return .outOfOtherProjects }
         if projectIDsMovableIntoOtherProjects.contains(projectID) { return .intoOtherProjects }

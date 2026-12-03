@@ -48,27 +48,21 @@ extension ConversationSidebarView {
                             selectedConversations: selectedConversations,
                             otherProjectsMove: otherProjectsMove
                         )
-                        ForEach(section.listedProjects) { project in
-                            projectSection(for: project, among: rows)
-                        }
-                        .padding(.horizontal, 8)
-
-                        if !section.otherProjects.isEmpty {
-                            SidebarOtherProjectsRow(
-                                projectCount: section.otherProjects.count,
-                                isExpanded: showsOtherProjects(on: section.host),
-                                isDropTarget: pinDragging.isDroppingIntoOtherProjects(on: section.host),
-                                onToggle: { otherProjectsExpansion.toggle(on: section.host) }
-                            )
-                            .reportsSidebarRowFrame(.otherProjects(host: section.host), to: pinDragging.rowFrames)
-                            .padding(.horizontal, 8)
-                            if showsOtherProjects(on: section.host) {
-                                ForEach(section.otherProjects) { project in
-                                    projectSection(for: project, among: rows)
-                                }
-                                .padding(.horizontal, 8)
+                        ForEach(section.listRows(showingOtherProjects: showsOtherProjects(on: section.host))) { row in
+                            switch row {
+                            case .project(let project):
+                                projectSection(for: project, among: rows)
+                            case .otherProjects(let host, let projectCount):
+                                SidebarOtherProjectsRow(
+                                    projectCount: projectCount,
+                                    isExpanded: showsOtherProjects(on: host),
+                                    isDropTarget: pinDragging.isDroppingIntoOtherProjects(on: host),
+                                    onToggle: { otherProjectsExpansion.toggle(on: host) }
+                                )
+                                .reportsSidebarRowFrame(row.id, to: pinDragging.rowFrames)
                             }
                         }
+                        .padding(.horizontal, 8)
                     }
                 }
                 .sidebarRowFramesCoordinateSpace()
@@ -79,7 +73,7 @@ extension ConversationSidebarView {
             }
             .task(id: projectToReveal) {
                 guard let projectToReveal else { return }
-                withAnimation { scrollProxy.scrollTo(projectToReveal, anchor: .center) }
+                withAnimation { scrollProxy.scrollTo(SidebarRowID.project(path: projectToReveal), anchor: .center) }
                 self.projectToReveal = nil
             }
         }

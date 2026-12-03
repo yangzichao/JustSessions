@@ -41,6 +41,15 @@ struct SidebarPinDragOtherProjectsTests {
         #expect(pastTheHost.otherProjectsLanding == nil)
     }
 
+    @MainActor
+    @Test func theDraggedCopyHidesWhileDroppingOnTheOtherProjectsRow() throws {
+        let overTheRow = try #require(makeDrag(of: "c", move: .intoOtherProjects, pointerY: otherProjectsRowTop + 10))
+        let amongTheListed = try #require(makeDrag(of: "c", move: .intoOtherProjects, pointerY: 75))
+
+        #expect(pinDragging(overTheRow).ghostOffset(of: .project(path: "c")) == nil)
+        #expect(pinDragging(amongTheListed).ghostOffset(of: .project(path: "c")) != nil)
+    }
+
     @Test func aListedProjectHeldAmongTheListedOnesMovesNowhere() throws {
         let drag = try #require(makeDrag(of: "c", move: .intoOtherProjects, pointerY: 75))
 
@@ -90,6 +99,11 @@ struct SidebarPinDragOtherProjectsTests {
             },
             pointerY: pointerY
         )
+    }
+
+    @MainActor
+    private func pinDragging(_ drag: SidebarPinDrag) -> SidebarPinDragging {
+        SidebarPinDragging(drag: drag, rowFrames: SidebarRowFrames(), onDrag: { _, _, _, _ in }, onDrop: {}, onCancel: {})
     }
 
     private func row(at y: CGFloat) -> CGRect {
