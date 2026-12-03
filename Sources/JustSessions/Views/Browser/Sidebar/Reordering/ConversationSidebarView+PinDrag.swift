@@ -33,7 +33,8 @@ extension ConversationSidebarView {
     private func scopeBottom(of scope: SidebarPinDrag.Scope) -> CGFloat? {
         switch scope {
         case .projects(let host):
-            hostSections.first { $0.host == host }?.projects.last.flatMap { sidebarRowFrames.bottom(ofProject: $0.id) }
+            hostSections.first { $0.host == host }.flatMap { visibleProjects(in: $0).last }
+                .flatMap { sidebarRowFrames.bottom(ofProject: $0.id) }
         case .sessions(let projectPath):
             sidebarRowFrames.bottom(ofProject: projectPath)
         }

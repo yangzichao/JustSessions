@@ -1232,6 +1232,26 @@ JUSTSESSIONS_PERF=1 swift test -c release --filter 'ProjectFileCodeMeasurements|
 
 Drawing the gutter as it scrolls wasn't measured: it draws only the rows on screen.
 
+### 40. Other projects
+
+**Question:** a host listing more than 30 projects now splits them into the ones used in JustSessions and **Other projects** (SBL-51). The sidebar decides each project's use on every redraw that builds its host sections: a set of the projects of pinned and bookmarked sessions, found by id, a set of the projects of this window's tabs, and for each project a few set lookups. A search or a status filter skips it, and so does a sidebar with 30 projects or fewer. Does that slow the sidebar?
+
+**Measured:** `SidebarInteractionMeasurements`, release build, Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4. Its fixture has 50 projects, so every redraw without a search runs the split; the branch's fixture marks all 50 used so both trees list the same rows. The branch and its base, `b913ae8f`, ran the populate, filter, selection, and store-change scenarios alternately, twice each, after one warm-up run each; every figure is a median of three. The load average was 5 to 6 during the measured runs.
+
+```sh
+JUSTSESSIONS_PERF=1 swift test -c release --filter 'SidebarInteractionMeasurements/(populate|filterToggles|selection|oneSmallStoreChange\()'
+```
+
+| Turn, 2,000 sessions | Base, two runs | Other projects, two runs |
+| --- | --- | --- |
+| Listing the sessions (replace and first render) | 43.8, 33.8 ms | 34.1, 36.6 ms |
+| Recency filter, All to Recent | 39.4, 32.5 ms | 32.6, 32.4 ms |
+| Shift-click the last row | 49.5, 58.2 ms | 52.1, 48.2 ms |
+| A store change, projects collapsed | 9.6, 6.9 ms | 7.2, 6.9 ms |
+| A store change, every project expanded by a search | 14.1, 18.9 ms | 9.7, 16.2 ms |
+
+**Conclusion:** no measurable change; each tree's two runs differ by more than the trees do. A sidebar with thousands of projects, which the split is for, wasn't measured: the rows under a collapsed **Other projects** aren't built, and the split itself is two passes over a host's projects.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:

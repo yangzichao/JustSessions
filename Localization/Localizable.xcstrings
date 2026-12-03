@@ -2988,6 +2988,16 @@
         }
       }
     },
+    "Collapsed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已折叠"
+          }
+        }
+      }
+    },
     "Collapsed folder": {
       "localizations": {
         "zh-Hans": {
@@ -4280,6 +4290,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "展开面板"
+          }
+        }
+      }
+    },
+    "Expanded": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已展开"
           }
         }
       }
@@ -7185,6 +7205,26 @@
         }
       }
     },
+    "Other projects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他项目"
+          }
+        }
+      }
+    },
+    "Other projects, %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他项目，%lld 个"
+          }
+        }
+      }
+    },
     "Paste": {
       "localizations": {
         "zh-Hans": {
@@ -7497,6 +7537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "项目"
+          }
+        }
+      }
+    },
+    "Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没在 JustSessions 里用过的项目。在标签页中打开、置顶或重命名后，它会移到上面。"
           }
         }
       }

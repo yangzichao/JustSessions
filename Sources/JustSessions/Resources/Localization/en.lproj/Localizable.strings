@@ -502,6 +502,8 @@
 	<string>Collapse group</string>
 	<key>Collapse project</key>
 	<string>Collapse project</string>
+	<key>Collapsed</key>
+	<string>Collapsed</string>
 	<key>Collapsed folder</key>
 	<string>Collapsed folder</string>
 	<key>Color intensity</key>
@@ -726,6 +728,8 @@
 	<string>Expand project</string>
 	<key>Expand the panel</key>
 	<string>Expand the panel</string>
+	<key>Expanded</key>
+	<string>Expanded</string>
 	<key>Expanded folder</key>
 	<string>Expanded folder</string>
 	<key>Export</key>
@@ -1296,6 +1300,10 @@
 	<string>Organize</string>
 	<key>Other CLIs</key>
 	<string>Other CLIs</string>
+	<key>Other projects</key>
+	<string>Other projects</string>
+	<key>Other projects, %lld</key>
+	<string>Other projects, %lld</string>
 	<key>Paste</key>
 	<string>Paste</string>
 	<key>Path on the host, such as ~/code/app</key>
@@ -1356,6 +1364,8 @@
 	<string>Project folder on %@</string>
 	<key>Projects</key>
 	<string>Projects</string>
+	<key>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</key>
+	<string>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</string>
 	<key>Prompt</key>
 	<string>Prompt</string>
 	<key>Put two tabs side by side: right-click a tab for split view.</key>

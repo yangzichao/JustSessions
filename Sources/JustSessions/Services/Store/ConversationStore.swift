@@ -33,6 +33,7 @@ final class ConversationStore {
     private(set) var messageBookmarks: MessageBookmarks
     private(set) var sessionsDeletedWhenTabCloses: SessionsDeletedWhenTabCloses
     private(set) var hiddenConversationProviders: HiddenConversationProviders
+    private(set) var usedProjects: UsedProjects
     var sidebarProjectList: SidebarProjectList
     private var terminalSessionsStorage: [TerminalSession] = [] {
         didSet {
@@ -183,6 +184,7 @@ final class ConversationStore {
         self.messageBookmarks = MessageBookmarks.load(from: userDefaults)
         self.sessionsDeletedWhenTabCloses = SessionsDeletedWhenTabCloses.load(from: userDefaults)
         self.hiddenConversationProviders = HiddenConversationProviders.load(from: userDefaults)
+        self.usedProjects = UsedProjects.load(from: userDefaults)
         self.sidebarProjectList = SidebarProjectList.load(from: userDefaults)
         self.remoteHostList = RemoteHostList.load(from: userDefaults)
         self.remoteHostsUsingTmuxPrefix = RemoteHostsUsingTmuxPrefix.load(from: userDefaults)
@@ -325,6 +327,16 @@ final class ConversationStore {
 
     func setPinned(_ isPinned: Bool, conversation: Conversation) {
         changeSavedCustomization(\.pinnedItems) { $0.setPinned(isPinned, conversationID: conversation.id) }
+    }
+
+    func markProjectUsed(_ projectPath: String) {
+        guard !usedProjects.contains(projectPath) else { return }
+        changeSavedCustomization(\.usedProjects) { $0.markUsed(projectPath) }
+    }
+
+    func forgetUsedProjects(_ projectPaths: Set<String>) {
+        guard !usedProjects.projectPaths.isDisjoint(with: projectPaths) else { return }
+        changeSavedCustomization(\.usedProjects) { $0.forget(projectPaths) }
     }
 
     func setArchived(_ isArchived: Bool, conversations: [Conversation]) {
