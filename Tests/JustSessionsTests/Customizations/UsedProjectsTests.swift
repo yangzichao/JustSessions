@@ -28,8 +28,8 @@ struct UsedProjectsTests {
         var used = UsedProjects.load(from: settings.userDefaults)
         #expect(used.projectPaths.isEmpty)
 
-        used.markUsed("/work/app")
-        used.markUsed("/work/site")
+        used.markUsed(["/work/app"])
+        used.markUsed(["/work/site"])
         used.save(to: settings.userDefaults)
         #expect(UsedProjects.load(from: settings.userDefaults).projectPaths == ["/work/app", "/work/site"])
 

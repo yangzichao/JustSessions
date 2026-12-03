@@ -61,7 +61,7 @@ struct ConversationSidebarView: View {
         hostSections.lazy.flatMap(visibleProjects(in:)).first { !$0.conversations.isEmpty }?.id
     }
 
-    private var visibleProjectIDs: [String] {
+    var visibleProjectIDs: [String] {
         hostSections.flatMap { visibleProjects(in: $0).map(\.id) }
     }
 

@@ -330,8 +330,12 @@ final class ConversationStore {
     }
 
     func markProjectUsed(_ projectPath: String) {
-        guard !usedProjects.contains(projectPath) else { return }
-        changeSavedCustomization(\.usedProjects) { $0.markUsed(projectPath) }
+        markProjectsUsed([projectPath])
+    }
+
+    func markProjectsUsed(_ projectPaths: Set<String>) {
+        guard !projectPaths.isSubset(of: usedProjects.projectPaths) else { return }
+        changeSavedCustomization(\.usedProjects) { $0.markUsed(projectPaths) }
     }
 
     func forgetUsedProjects(_ projectPaths: Set<String>) {

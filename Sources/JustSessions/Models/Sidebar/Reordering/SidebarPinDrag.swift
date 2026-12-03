@@ -17,6 +17,7 @@ struct SidebarPinDrag: Equatable {
     let rows: [Row]
     let rowFrames: [SidebarRowID: CGRect]
     let scopeBottom: CGFloat?
+    let otherProjectsDropArea: OtherProjectsDropArea?
     let startPointerY: CGFloat
     var pointerY: CGFloat
     private(set) var isPointerBesideList = false
@@ -30,6 +31,7 @@ struct SidebarPinDrag: Equatable {
         rows: [Row],
         rowFrames: [SidebarRowID: CGRect],
         scopeBottom: CGFloat? = nil,
+        otherProjectsDropArea: OtherProjectsDropArea? = nil,
         pointerY: CGFloat
     ) {
         guard let draggedIndex = rows.firstIndex(where: { $0.rowID == draggedRowID }), rows[draggedIndex].pinID != nil else {
@@ -41,6 +43,7 @@ struct SidebarPinDrag: Equatable {
         let rowIDs = Set(rows.map(\.rowID))
         self.rowFrames = rowFrames.filter { rowIDs.contains($0.key) }
         self.scopeBottom = scopeBottom
+        self.otherProjectsDropArea = otherProjectsDropArea
         startPointerY = pointerY
         self.pointerY = pointerY
         self.draggedIndex = draggedIndex
@@ -74,6 +77,7 @@ struct SidebarPinDrag: Equatable {
     }
 
     var landingEdgeY: CGFloat? {
+        if otherProjectsLanding == .outOfOtherProjects { return otherProjectsDropArea?.rowFrame.minY }
         guard let gap = landingGap else { return nil }
         guard gap < rows.count else { return scopeBottom }
         return rowFrames[rows[gap].rowID]?.minY

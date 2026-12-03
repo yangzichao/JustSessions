@@ -90,6 +90,8 @@ struct SidebarHoverMenusTests {
             onClick: {},
             onNewSession: { _ in },
             onRename: {},
+            otherProjectsMove: { _ in nil },
+            onMoveProjects: { _, _ in },
             onDeleteSessions: {},
             onRemoveProjectAndDeleteSessions: {},
             onRemoveSelectedProjects: {},

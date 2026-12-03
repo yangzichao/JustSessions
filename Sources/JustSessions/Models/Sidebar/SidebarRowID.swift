@@ -6,4 +6,5 @@ enum SidebarRowID: Hashable {
     case conversation(id: String)
     case pendingNewSession(id: UUID)
     case subagent(conversationID: String)
+    case otherProjects(host: SessionHost)
 }
