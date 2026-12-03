@@ -47,6 +47,11 @@ final class ProjectFilePreviewModel {
         load()
     }
 
+    func readAgainIfText() {
+        guard file != nil, content?.isText != false else { return }
+        load()
+    }
+
     private func load() {
         guard let file else { return }
         loadTask?.cancel()

@@ -19,6 +19,13 @@ enum ProjectFilePreviewContent: Equatable, Sendable {
         }
     }
 
+    var isText: Bool {
+        switch self {
+        case .markdown, .text, .code: true
+        case .image, .media, .quickLook, .tooLargeToCopy: false
+        }
+    }
+
     var wholeFileURL: URL? {
         switch self {
         case .image(let fileURL), .quickLook(let fileURL): fileURL

@@ -110,6 +110,7 @@ final class ConversationStore {
     let codexTurnTracker = CodexRolloutTurnTracker()
     var codexWaitReader = CodexAppServerWaitReader.forThisApp()
     var sessionAttentionTracker = SessionAttentionTracker()
+    var latestProjectCLIStops: ProjectCLIStops?
     var unseenFinishedTurns = UnseenFinishedTurns()
     var waitingForYouStartTimes = WaitingForYouStartTimes()
     var pendingTabReopening = PendingTabReopening()
