@@ -37,7 +37,6 @@ extension ConversationSidebarView {
                         }
 
                         let rows = HostProjectRows(
-                            section: section,
                             parentLabels: ProjectParentLabels(projectsOnOneHost: section.projects),
                             visibleProjects: visibleProjects(in: section),
                             onboardingTourProjectID: onboardingTourProjectID,
@@ -77,7 +76,6 @@ extension ConversationSidebarView {
     }
 
     struct HostProjectRows {
-        let section: HostProjectSection
         let parentLabels: ProjectParentLabels
         let visibleProjects: [ProjectConversationGroup]
         let onboardingTourProjectID: String?
