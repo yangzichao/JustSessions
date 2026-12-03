@@ -33,8 +33,9 @@ final class LineNumberRulerView: NSRulerView {
         else { return [] }
         let containerOrigin = textView.textContainerOrigin
         let rectInTextView = convert(rect, to: textView)
-        let rectInContainer = rectInTextView.offsetBy(dx: -containerOrigin.x, dy: -containerOrigin.y)
-        let glyphRange = layoutManager.glyphRange(forBoundingRect: rectInContainer, in: textContainer)
+        let fullWidthRowsInContainer = NSRect(
+            x: 0, y: rectInTextView.minY - containerOrigin.y, width: textView.bounds.width, height: rectInTextView.height)
+        let glyphRange = layoutManager.glyphRange(forBoundingRect: fullWidthRowsInContainer, in: textContainer)
         var rows: [LineNumberGutterRow] = []
         layoutManager.enumerateLineFragments(forGlyphRange: glyphRange) { lineRect, _, _, lineGlyphRange, _ in
             let characterIndex = layoutManager.characterIndexForGlyph(at: lineGlyphRange.location)
