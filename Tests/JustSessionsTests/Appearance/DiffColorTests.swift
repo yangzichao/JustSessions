@@ -13,6 +13,18 @@ struct DiffColorTests {
         }
     }
 
+    @Test func lineNumbersAreReadableOnThePageAndOnAddedAndRemovedLines() {
+        for theme in AppTheme.allCases {
+            for isDark in [false, true] {
+                let colors = theme.colors(isDark: isDark)
+                for surface in [colors.contentSurface, colors.diffHexColors.addedLineSurface, colors.diffHexColors.removedLineSurface] {
+                    let ratio = ThemeColorContrast.ratio(colors.lineNumberText, surface)
+                    #expect(ratio >= 4.5, "\(theme) dark=\(isDark) on \(String(surface, radix: 16)): \(ratio)")
+                }
+            }
+        }
+    }
+
     @Test func addedLinesAreGreenerThanThePageRemovedRedderAndHunksBluer() {
         func channel(_ hexValue: UInt32, shift: UInt32) -> Int { Int((hexValue >> shift) & 0xFF) }
         func greenOverRed(_ hexValue: UInt32) -> Int { channel(hexValue, shift: 8) - channel(hexValue, shift: 16) }

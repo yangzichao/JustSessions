@@ -19,6 +19,7 @@ struct AppThemeColors: Equatable, Sendable {
     let providerTextHexColors: [ConversationProvider: UInt32]
     let diffHexColors: DiffHexColors
     let syntaxHexColors: [SyntaxTokenKind: UInt32]
+    let lineNumberText: UInt32
 
     let seeds: AppThemeSeeds
 
@@ -78,8 +79,8 @@ struct AppThemeColors: Equatable, Sendable {
         )
         let diffHexColors = Self.diffColors(contentSurface: contentSurface, secondaryText: secondaryText, isDark: isDark)
         self.diffHexColors = diffHexColors
-        syntaxHexColors = Self.syntaxColors(
-            terminal: seeds.terminal, comment: self.tertiaryText,
-            codeSurfaces: [contentSurface, raisedSurface, diffHexColors.addedLineSurface, diffHexColors.removedLineSurface])
+        let codeSurfaces = [contentSurface, raisedSurface, diffHexColors.addedLineSurface, diffHexColors.removedLineSurface]
+        syntaxHexColors = Self.syntaxColors(terminal: seeds.terminal, comment: self.tertiaryText, codeSurfaces: codeSurfaces)
+        lineNumberText = ThemeColorContrast.readableText(self.tertiaryText, on: codeSurfaces)
     }
 }

@@ -7,6 +7,7 @@ struct ProjectFileDiffColors: Equatable {
     let hunkLineSurface: NSColor
     let hunkText: NSColor
     let noteText: NSColor
+    let lineNumberText: NSColor
 
     init(theme: ResolvedAppTheme, isDark: Bool) {
         let colors = theme.colors(isDark: isDark)
@@ -16,5 +17,6 @@ struct ProjectFileDiffColors: Equatable {
         hunkLineSurface = NSColor(hexValue: colors.diffHexColors.hunkLineSurface)
         hunkText = NSColor(hexValue: colors.diffHexColors.hunkText)
         noteText = NSColor(hexValue: colors.tertiaryText)
+        lineNumberText = NSColor(hexValue: colors.lineNumberText)
     }
 }
