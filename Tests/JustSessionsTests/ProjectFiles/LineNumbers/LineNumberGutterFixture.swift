@@ -35,7 +35,7 @@ final class LineNumberGutterFixture {
 
     var shownRows: [LineNumberGutterRow] {
         guard let ruler else { return [] }
-        return ruler.rows(in: ruler.visibleRect)
+        return ruler.rows(in: ruler.bounds)
     }
 
     func rulerColors() throws -> (CGPoint) -> NSColor? {
