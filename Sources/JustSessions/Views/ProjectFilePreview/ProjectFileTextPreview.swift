@@ -16,6 +16,7 @@ struct ProjectFileTextPreview: NSViewRepresentable {
         let tokens: [SyntaxToken]
         let font: NSFont
         let colors: SyntaxTokenColors
+        let lineNumberColor: NSColor
     }
 
     final class Coordinator {
@@ -37,27 +38,34 @@ struct ProjectFileTextPreview: NSViewRepresentable {
         textView.isIncrementalSearchingEnabled = true
         textView.textContainerInset = NSSize(width: TranscriptColumnLayout.gutterWidth - 5, height: 16)
         textView.setAccessibilityIdentifier("filePreview.text")
-        apply(to: textView, coordinator: context.coordinator)
+        scrollView.verticalRulerView = LineNumberRulerView(textView: textView, scrollView: scrollView)
+        scrollView.hasVerticalRuler = true
+        scrollView.rulersVisible = true
+        apply(to: scrollView, coordinator: context.coordinator)
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
-        guard let textView = scrollView.documentView as? NSTextView else { return }
-        apply(to: textView, coordinator: context.coordinator)
+        apply(to: scrollView, coordinator: context.coordinator)
     }
 
-    private func apply(to textView: NSTextView, coordinator: Coordinator) {
+    private func apply(to scrollView: NSScrollView, coordinator: Coordinator) {
+        guard let textView = scrollView.documentView as? NSTextView else { return }
+        let isDark = colorScheme == .dark
         let shownText = ShownText(
             text: text,
             tokens: tokens,
             font: NSFont.monospacedSystemFont(ofSize: TranscriptReadingTextSize.clamped(readingFontSize) - 2, weight: .regular),
-            colors: SyntaxTokenColors(theme: appTheme, isDark: colorScheme == .dark)
+            colors: SyntaxTokenColors(theme: appTheme, isDark: isDark),
+            lineNumberColor: NSColor(hexValue: appTheme.colors(isDark: isDark).lineNumberText)
         )
         guard shownText != coordinator.shownText else { return }
         let textChanged = shownText.text != coordinator.shownText?.text
         coordinator.shownText = shownText
         textView.textStorage?.setAttributedString(
             ProjectFileCodeAttributedText.make(text, tokens: tokens, font: shownText.font, colors: shownText.colors))
+        (scrollView.verticalRulerView as? LineNumberRulerView)?.show(
+            CodeLineNumbers(text: text), font: shownText.font, textColor: shownText.lineNumberColor)
         if textChanged { textView.scrollToBeginningOfDocument(nil) }
     }
 }

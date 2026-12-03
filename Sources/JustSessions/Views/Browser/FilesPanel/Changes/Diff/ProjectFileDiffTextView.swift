@@ -44,7 +44,7 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         textView.autoresizingMask = [.width]
         textView.minSize = .zero
         textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
-        textView.textContainerInset = NSSize(width: 4, height: 8)
+        textView.textContainerInset = NSSize(width: 0, height: 8)
         textView.setAccessibilityIdentifier("changes.diff.text")
 
         let scrollView = NSScrollView()
@@ -52,16 +52,19 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         scrollView.hasVerticalScroller = true
         scrollView.autohidesScrollers = true
         scrollView.documentView = textView
-        apply(to: textView, coordinator: context.coordinator)
+        scrollView.verticalRulerView = LineNumberRulerView(textView: textView, scrollView: scrollView)
+        scrollView.hasVerticalRuler = true
+        scrollView.rulersVisible = true
+        apply(to: scrollView, coordinator: context.coordinator)
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
-        guard let textView = scrollView.documentView as? NSTextView else { return }
-        apply(to: textView, coordinator: context.coordinator)
+        apply(to: scrollView, coordinator: context.coordinator)
     }
 
-    private func apply(to textView: NSTextView, coordinator: Coordinator) {
+    private func apply(to scrollView: NSScrollView, coordinator: Coordinator) {
+        guard let textView = scrollView.documentView as? NSTextView else { return }
         let shownDiff = ShownDiff(
             diff: diff,
             font: NSFont.monospacedSystemFont(ofSize: TranscriptReadingTextSize.clamped(readingFontSize) - 3, weight: .regular),
@@ -69,7 +72,10 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         )
         guard shownDiff != coordinator.shownDiff else { return }
         coordinator.shownDiff = shownDiff
-        textView.textStorage?.setAttributedString(
-            ProjectFileDiffAttributedText.make(diff, font: shownDiff.font, colors: shownDiff.colors))
+        let shownText = ProjectFileDiffAttributedText.make(diff, font: shownDiff.font, colors: shownDiff.colors)
+        textView.textStorage?.setAttributedString(shownText)
+        (scrollView.verticalRulerView as? LineNumberRulerView)?.show(
+            ProjectFileDiffLineNumberGutter(diff: diff, shownText: shownText, colors: shownDiff.colors),
+            font: shownDiff.font, textColor: shownDiff.colors.lineNumberText)
     }
 }

@@ -75,6 +75,7 @@ struct ProjectFileCodeMeasurements {
         perfReport(
             scenario, "of which setting built text",
             try TextViewMeasurement.median { try TextViewMeasurement.makeTextView().textStorage?.setAttributedString(coloredText) })
+        perfReport(scenario, "main thread, line numbers", TextViewMeasurement.median { _ = CodeLineNumbers(text: code.text) })
     }
 
     private static func load(_ text: String, named name: String) throws -> ProjectFilePreviewContent {
