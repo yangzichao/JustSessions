@@ -534,6 +534,8 @@
 	<string>折叠标签组</string>
 	<key>Collapse project</key>
 	<string>折叠项目</string>
+	<key>Collapsed</key>
+	<string>已折叠</string>
 	<key>Collapsed folder</key>
 	<string>已折叠的文件夹</string>
 	<key>Color intensity</key>
@@ -774,6 +776,8 @@
 	<string>展开项目</string>
 	<key>Expand the panel</key>
 	<string>展开面板</string>
+	<key>Expanded</key>
+	<string>已展开</string>
 	<key>Expanded folder</key>
 	<string>已展开的文件夹</string>
 	<key>Export</key>
@@ -1344,6 +1348,10 @@
 	<string>整理</string>
 	<key>Other CLIs</key>
 	<string>其他 CLI</string>
+	<key>Other projects</key>
+	<string>其他项目</string>
+	<key>Other projects, %lld</key>
+	<string>其他项目，%lld 个</string>
 	<key>Paste</key>
 	<string>粘贴</string>
 	<key>Path on the host, such as ~/code/app</key>
@@ -1406,6 +1414,8 @@
 	<string>%@ 上的项目文件夹</string>
 	<key>Projects</key>
 	<string>项目</string>
+	<key>Projects you haven't used in JustSessions. Open one in a tab, pin it, or rename it to move it up.</key>
+	<string>还没在 JustSessions 里用过的项目。在标签页中打开、置顶或重命名后，它会移到上面。</string>
 	<key>Prompt</key>
 	<string>提示词</string>
 	<key>Put two tabs side by side: right-click a tab for split view.</key>

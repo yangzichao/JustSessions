@@ -87,6 +87,7 @@ extension ConversationStore {
         var updatedList = sidebarProjectList
         updatedList.show(projectPath)
         updateSidebarProjectList(updatedList)
+        markProjectUsed(projectPath)
     }
 
     @discardableResult
@@ -114,6 +115,7 @@ extension ConversationStore {
         var updatedList = sidebarProjectList
         updatedList.remove(projectPaths)
         updateSidebarProjectList(updatedList)
+        forgetUsedProjects(projectPaths)
     }
 
     func deleteSessionsAndRemoveProject(_ projectPath: String) {

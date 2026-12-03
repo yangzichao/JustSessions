@@ -197,6 +197,9 @@ final class SidebarPerfHarness {
         )
         self.store = store
         store.replaceConversations(on: listedHost, with: conversations)
+        for folder in projectFolders {
+            store.markProjectUsed(ProjectLocation(host: listedHost, path: folder).key)
+        }
         for conversation in conversations.enumerated().filter({ $0.offset % 10 == 0 }).map(\.element) {
             store.rename(conversation, to: "Renamed \(conversation.suggestedTitle)")
         }

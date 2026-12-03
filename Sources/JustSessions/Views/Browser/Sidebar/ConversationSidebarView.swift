@@ -30,6 +30,7 @@ struct ConversationSidebarView: View {
     @SceneStorage("sidebarOpenTabSearch") private var openTabSearchText = ""
     @State var projectExpansion = ProjectExpansion()
     @State var sessionRowLimits = ProjectSessionRowLimits()
+    @State var otherProjectsExpansion = OtherProjectsExpansion()
     @AppStorage(SidebarSubagentRows.showsSubagentsUserDefaultsKey) var showsSubagents = false
     @State var subagentRows = SidebarSubagentRows()
     @State var projectSelection = ProjectMultiSelection()
@@ -53,15 +54,15 @@ struct ConversationSidebarView: View {
     }
 
     var hostSections: [HostProjectSection] {
-        HostProjectSection.sections(hosts: store.hosts, projects: projects)
+        HostProjectSection.sections(hosts: store.hosts, projects: projects, projectUse: projectUseForOtherProjects)
     }
 
     var onboardingTourProjectID: String? {
-        hostSections.lazy.flatMap(\.projects).first { !$0.conversations.isEmpty }?.id
+        hostSections.lazy.flatMap(visibleProjects(in:)).first { !$0.conversations.isEmpty }?.id
     }
 
     private var visibleProjectIDs: [String] {
-        hostSections.flatMap { $0.projects.map(\.id) }
+        hostSections.flatMap { visibleProjects(in: $0).map(\.id) }
     }
 
     private var listedProjectIDs: Set<String> {
@@ -70,7 +71,7 @@ struct ConversationSidebarView: View {
 
     private var visibleConversationIDs: [String] {
         hostSections
-            .flatMap(\.projects)
+            .flatMap(visibleProjects(in:))
             .filter(isExpanded)
             .flatMap { listedSessionRows(of: $0).conversationIDs }
     }
@@ -224,6 +225,12 @@ struct ConversationSidebarView: View {
             projectSelection.keepOnly(newListedProjectIDs)
         }
         .modifier(HiddenShownSessionReveal(hiddenShownSession: { hiddenShownSession }, reveal: reveal))
+        .modifier(
+            OtherProjectsShownSessionReveal(
+                shownConversationID: shownConversationID,
+                reveal: revealOtherProjects(holdingTheShownConversation:)
+            )
+        )
         .task(id: store.isDeletingSeveralSessions) {
             guard store.isDeletingSeveralSessions else {
                 isDeletionProgressBarShown = false
@@ -386,6 +393,7 @@ struct ConversationSidebarView: View {
     private func showOnboardingTourStop(_ stop: OnboardingTourStop) {
         guard stop.isTourStopInProjectList else { return }
         contentMode = .projects
+        revealOtherProjectsForTheTourWhenNoListedProjectHasSessions()
         guard let onboardingTourProjectID else { return }
         if stop == .sessions { projectExpansion.expand([onboardingTourProjectID]) }
         projectToReveal = onboardingTourProjectID

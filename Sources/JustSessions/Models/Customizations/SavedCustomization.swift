@@ -12,3 +12,4 @@ extension ArchivedSessions: SavedCustomization {}
 extension MessageBookmarks: SavedCustomization {}
 extension SessionsDeletedWhenTabCloses: SavedCustomization {}
 extension HiddenConversationProviders: SavedCustomization {}
+extension UsedProjects: SavedCustomization {}
