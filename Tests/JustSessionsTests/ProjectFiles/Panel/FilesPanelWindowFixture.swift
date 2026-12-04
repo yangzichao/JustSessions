@@ -65,12 +65,6 @@ final class FilesPanelWindowFixture {
         try await settle()
     }
 
-    func click(at point: CGPoint) async throws {
-        try await send(.leftMouseDown, at: point)
-        try await send(.leftMouseUp, at: point)
-        try await settle()
-    }
-
     func splitIntoTwoGroups() async throws {
         model.moveTabToNewGroup(.changes)
         try await settle()
