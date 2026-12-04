@@ -10,7 +10,10 @@ struct RandomTipSavedValuesTests {
                 "sshHosts", "checkSSHHost", "splitView", "dragIntoSplitView", "selectSeveralSessions", "branch",
                 "waitingForYouFilter", "notifications", "readingWindow", "pin", "openProjectInEditor", "archiveProject",
                 "showSubagents", "dragTabToNewWindow", "collapseTabGroup", "backAndForward", "tabByPosition",
-                "hideSidebar", "textSize", "dropFiles", "ghosttyEngine", "computerUse",
+                "hideSidebar", "textSize", "dropFiles", "ghosttyEngine", "computerUse", "filesPanel", "previewFileFromTerminal",
+                "filesPanelAtBottom", "reopenClosedTab", "splitRightOrDown", "bookmarks", "conversationMap",
+                "deleteWhenTabCloses", "searchNamesOnly", "hideCLISessions", "forwardPort", "pasteImage", "selectPrompt",
+                "optionAsMeta", "interfaceSize",
             ])
     }
 }
