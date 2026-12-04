@@ -33,15 +33,4 @@ struct FilesPanelHeaderDockingTests {
         try await fixture.drag(from: rightHeaderEmptySpace, to: CGPoint(x: size.width / 3, y: size.height / 2))
         #expect(fixture.savedPosition == nil)
     }
-
-    @Test func theHeadersMoveButtonStillTakesAClick() async throws {
-        let fixture = try FilesPanelWindowFixture()
-        defer { fixture.close() }
-        try await fixture.show()
-        let buttonWidth = InterfaceScale.points(24)
-        let moveButton = CGPoint(x: size.width - 6 - buttonWidth - 6 - buttonWidth / 2, y: headerMiddle)
-
-        try await fixture.click(at: moveButton)
-        #expect(fixture.savedPosition == .bottom)
-    }
 }

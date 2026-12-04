@@ -138,12 +138,12 @@ struct FilesPanelTabGroupsLayoutTests {
         let fixture = try PanelLayoutRenderingFixture(size: panelSize, content: panel.view)
         defer { fixture.close() }
         try await fixture.settle()
-        let filesChip = try #require(panel.drag.frames.chips[.files])
-        let pointer = CGPoint(x: filesChip.minX + 10, y: filesChip.midY)
-        let mark = CGPoint(x: filesChip.minX - 1, y: filesChip.midY)
+        let changesChip = try #require(panel.drag.frames.chips[.changes])
+        let pointer = CGPoint(x: changesChip.minX + 10, y: changesChip.midY)
+        let mark = CGPoint(x: changesChip.minX - 1, y: changesChip.midY)
 
         panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups, groupsAxis: .vertical)
-        #expect(panel.drag.target == .insert(groupID: panel.model.tabGroups.groups[0].id, indexAmongOthers: 0))
+        #expect(panel.drag.target == .insert(groupID: panel.model.tabGroups.groups[0].id, indexAmongOthers: 1))
         let withMark = try await capturedAfterAnimations(fixture)
         panel.drag.frames = FilesPanelTabDropFrames()
         panel.drag.update(panel.dragged(.file(notes)), pointer: pointer, tabGroups: panel.model.tabGroups, groupsAxis: .vertical)

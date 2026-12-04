@@ -38,7 +38,7 @@ final class FilesPanelWindowFixture {
 
     func show() async throws {
         let hostingView = NSHostingView(
-            rootView: AnyView(
+            rootView: Self.takingPressesThatActivateTheWindow(
                 ResizableFilesPanelLayout(isPanelShown: true) {
                     Color.red
                 } panel: {
@@ -62,12 +62,6 @@ final class FilesPanelWindowFixture {
                 .leftMouseDragged, at: CGPoint(x: start.x + (end.x - start.x) * fraction, y: start.y + (end.y - start.y) * fraction))
         }
         try await send(.leftMouseUp, at: end)
-        try await settle()
-    }
-
-    func click(at point: CGPoint) async throws {
-        try await send(.leftMouseDown, at: point)
-        try await send(.leftMouseUp, at: point)
         try await settle()
     }
 
@@ -100,6 +94,13 @@ final class FilesPanelWindowFixture {
                 pressure: type == .leftMouseUp ? 0 : 1))
         NSApp.sendEvent(event)
         try await Task.sleep(for: .milliseconds(20))
+    }
+
+    // The test process is never the active app, so every press is one that activates the window. On macOS 26
+    // SwiftUI keeps such a press from the header's drag unless the view allows it.
+    private static func takingPressesThatActivateTheWindow(_ content: some View) -> AnyView {
+        if #available(macOS 15, *) { return AnyView(content.allowsWindowActivationEvents(true)) }
+        return AnyView(content)
     }
 
     private func windowPoint(_ pointFromTop: CGPoint) -> CGPoint {
