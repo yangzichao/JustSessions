@@ -1,5 +1,41 @@
 [
   {
+    "version": "1.5.1",
+    "publishedOn": "2026-12-04",
+    "title": {
+      "en": "OpenCode 2 support",
+      "zh-Hans": "支持 OpenCode 2"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "OpenCode 2 sessions show in the sidebar and previews, on this Mac and SSH hosts.",
+            "zh-Hans": "OpenCode 2 会话会显示在侧栏和预览中，本机和 SSH 主机均支持。"
+          },
+          {
+            "en": "OpenCode 2 tabs show when OpenCode works or waits; on this Mac they also follow the session it opens.",
+            "zh-Hans": "OpenCode 2 标签页会显示 OpenCode 正在工作或等待；在本机还会跟随它打开的会话。"
+          },
+          {
+            "en": "Branch on an OpenCode 2 session opens the fork, on this Mac and SSH hosts.",
+            "zh-Hans": "对 OpenCode 2 会话使用「分支」会打开分支出的会话，本机和 SSH 主机均支持。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Small bug fixes.",
+            "zh-Hans": "修复了一些小问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.5.0",
     "publishedOn": "2026-12-03",
     "title": {
