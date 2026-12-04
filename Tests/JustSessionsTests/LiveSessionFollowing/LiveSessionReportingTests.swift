@@ -17,32 +17,44 @@ struct LiveSessionReportingTests {
         #expect(try String(contentsOf: extensionFile, encoding: .utf8) == PiLiveSessionExtension.source)
     }
 
-    @Test func openCodeLoadsThePluginThroughATUIConfiguration() throws {
-        let directory = try makeTemporaryDirectory().appendingPathComponent("Application Support")
-        defer { try? FileManager.default.removeItem(at: directory.deletingLastPathComponent()) }
+    @Test func openCodeLoadsThePluginOfEitherVersion() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let directory = root.appendingPathComponent("Application Support")
         let reporting = LiveSessionReporting(directory: directory)
 
-        let launch = try #require(reporting.launchAdditions(for: .opencode, environment: [:]))
+        let launch = try #require(reporting.launchAdditions(for: .opencode, environment: ["HOME": root.path]))
 
         let tuiConfigurationFile = directory.appendingPathComponent("opencode/tui.json")
         let pluginFile = directory.appendingPathComponent("opencode/\(OpenCodeLiveSessionPlugin.fileName)")
+        let openCode2Plugin = directory.appendingPathComponent("opencode/\(OpenCode2LiveSessionPlugin.directoryName)")
         #expect(launch.arguments.isEmpty)
         #expect(
             launch.environment == [
                 LiveSessionReporting.reportsDirectoryVariable: reporting.reportsDirectory.path,
                 OpenCodeLiveSessionPlugin.tuiConfigurationVariable: tuiConfigurationFile.path,
+                OpenCode2CLIConfiguration.contentVariable: #"{"plugins":["\#(openCode2Plugin.path)"]}"#,
             ])
         let tuiConfiguration = try JSONSerialization.jsonObject(with: Data(contentsOf: tuiConfigurationFile)) as? [String: [String]]
         #expect(tuiConfiguration == ["plugin": [pluginFile.path]])
         #expect(try String(contentsOf: pluginFile, encoding: .utf8) == OpenCodeLiveSessionPlugin.source)
+        #expect(
+            try String(contentsOf: openCode2Plugin.appendingPathComponent(OpenCode2LiveSessionPlugin.entryFileName), encoding: .utf8)
+                == OpenCode2LiveSessionPlugin.source)
     }
 
-    @Test func aTUIConfigurationOfTheUsersOwnStaysInPlace() throws {
-        let directory = try makeTemporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let reporting = LiveSessionReporting(directory: directory)
+    @Test func aConfigurationOfTheUsersOwnStaysInPlace() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let reporting = LiveSessionReporting(directory: root.appendingPathComponent("reporting"))
+        let usersTUIConfiguration = ["HOME": root.path, "OPENCODE_TUI_CONFIG": "/Users/me/tui.json"]
 
-        #expect(reporting.launchAdditions(for: .opencode, environment: ["OPENCODE_TUI_CONFIG": "/Users/me/tui.json"]) == nil)
+        let openCode2Only = try #require(reporting.launchAdditions(for: .opencode, environment: usersTUIConfiguration))
+
+        #expect(openCode2Only.environment[OpenCodeLiveSessionPlugin.tuiConfigurationVariable] == nil)
+        #expect(openCode2Only.environment[OpenCode2CLIConfiguration.contentVariable] != nil)
+        let unreadableCLIConfiguration = usersTUIConfiguration.merging(["OPENCODE_CLI_CONFIG_CONTENT": "{"]) { $1 }
+        #expect(reporting.launchAdditions(for: .opencode, environment: unreadableCLIConfiguration) == nil)
         for provider in [ConversationProvider.claude, .codex, .antigravity, .kiro] {
             #expect(reporting.launchAdditions(for: provider, environment: [:]) == nil)
         }

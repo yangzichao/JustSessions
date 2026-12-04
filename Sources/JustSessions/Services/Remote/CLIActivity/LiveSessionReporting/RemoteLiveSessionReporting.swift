@@ -3,7 +3,8 @@ import Foundation
 /// Pi and OpenCode on an SSH host tell what they do through the extensions they report with on this Mac (see
 /// `LiveSessionReporting`), which there set it in the title of the tab's tmux session (`LiveSessionTmuxActivity`). So
 /// a Pi or OpenCode tab's tmux session first writes the extension to the host's `folder`, and then starts the CLI with
-/// it, as on this Mac: Pi with `--extension`, OpenCode with a TUI configuration that loads the plugin beside it. When
+/// it, as on this Mac: Pi with `--extension`, OpenCode 1.x with a TUI configuration that loads the plugin beside it, and
+/// OpenCode 2 with the CLI configuration `RemoteOpenCode2CLIConfiguration` prints. When
 /// the files can't be written, as in a home folder that can't be written to, the CLI starts without them, as Pi would
 /// refuse to start with an extension that isn't there.
 enum RemoteLiveSessionReporting {
@@ -18,6 +19,8 @@ enum RemoteLiveSessionReporting {
             return [
                 (OpenCodeLiveSessionPlugin.fileName, OpenCodeLiveSessionPlugin.source),
                 ("tui.json", #"{"plugin":["./\#(OpenCodeLiveSessionPlugin.fileName)"]}"# + "\n"),
+                (openCode2PluginEntryFile, OpenCode2LiveSessionPlugin.source),
+                (RemoteOpenCode2CLIConfiguration.scriptFileName, RemoteOpenCode2CLIConfiguration.script),
             ]
         case .claude, .codex, .antigravity, .kiro:
             return nil
@@ -31,8 +34,15 @@ enum RemoteLiveSessionReporting {
     static func environment(for provider: ConversationProvider) -> [String] {
         let option = "\(LiveSessionTmuxActivity.optionVariable)=\(ShellQuoting.quoted(RemoteCLIActivityTitle.optionName))"
         guard provider == .opencode else { return [option] }
-        return [option, "\(OpenCodeLiveSessionPlugin.tuiConfigurationVariable)=\(hostPath(of: "tui.json", for: provider))"]
+        let cliConfiguration = "$(sh \(hostPath(of: RemoteOpenCode2CLIConfiguration.scriptFileName, for: provider)))"
+        return [
+            option,
+            "\(OpenCodeLiveSessionPlugin.tuiConfigurationVariable)=\(hostPath(of: "tui.json", for: provider))",
+            "\(OpenCode2CLIConfiguration.contentVariable)=\"\(cliConfiguration)\"",
+        ]
     }
+
+    private static let openCode2PluginEntryFile = "\(OpenCode2LiveSessionPlugin.directoryName)/\(OpenCode2LiveSessionPlugin.entryFileName)"
 
     static func command(for provider: ConversationProvider, reporting: String, otherwise: String) -> String {
         let arguments =
@@ -46,7 +56,10 @@ enum RemoteLiveSessionReporting {
         shift 3
         mkdir -p "$folder" 2>/dev/null || eval "$otherwise"
         while [ $# -gt 1 ]; do
-          { printf '%s' "$2" > "$folder/$1.$$" && mv -f "$folder/$1.$$" "$folder/$1"; } 2>/dev/null || {
+          {
+            case $1 in */*) mkdir -p "$folder/${1%/*}" ;; esac &&
+              printf '%s' "$2" > "$folder/$1.$$" && mv -f "$folder/$1.$$" "$folder/$1"
+          } 2>/dev/null || {
             rm -f "$folder/$1.$$"
             eval "$otherwise"
           }

@@ -177,6 +177,7 @@ extension ConversationStore {
                 provider: conversation.provider,
                 projectPath: conversation.projectPath,
                 arguments: adapter.arguments(for: conversation, action: action) + appendedArguments,
+                launchEnvironment: adapter.environment(for: conversation, action: action),
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: usesTmuxPrefix(on: conversation.host),
                 startCommand: startCommand

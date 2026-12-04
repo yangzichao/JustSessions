@@ -21,6 +21,12 @@ extension ConversationStore {
         let sessionName = TmuxSessionName.forConversation(conversation)
         guard currentName != sessionName else { return }
         session.tmuxSessionName = sessionName
+        if tmuxSessionNamesByHost[session.host]?.remove(currentName) != nil {
+            tmuxSessionNamesByHost[session.host]?.insert(sessionName)
+        }
+        if session.host == .thisMac, let paneProcessID = thisMacTmuxPaneProcessIDs.removeValue(forKey: currentName) {
+            thisMacTmuxPaneProcessIDs[sessionName] = paneProcessID
+        }
         switch session.host {
         case .thisMac:
             guard let tmuxServer = commandResolver.thisMacTmuxServer() else { return }

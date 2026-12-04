@@ -74,7 +74,9 @@ struct NativeCLICommandResolverTests {
             try writeExecutableScript("#!/bin/sh\nexit 0\n", to: binaryDirectory.appendingPathComponent(executableName))
         }
         let reporting = LiveSessionReporting(directory: root.appendingPathComponent("reporting"))
-        let resolver = NativeCLICommandResolver(searchDirectories: [binaryDirectory.path], liveSessionReporting: reporting)
+        let resolver = NativeCLICommandResolver(
+            searchDirectories: [binaryDirectory.path], inheritedEnvironment: ["HOME": root.path], liveSessionReporting: reporting
+        )
         let reportsVariable = "\(LiveSessionReporting.reportsDirectoryVariable)=\(reporting.reportsDirectory.path)"
         let piExtension = reporting.directory.appendingPathComponent("pi/\(PiLiveSessionExtension.fileName)").path
         let piConversation = Conversation.fixture(provider: .pi, projectPath: projectDirectory.path)
@@ -88,9 +90,33 @@ struct NativeCLICommandResolverTests {
         #expect(newOpenCode.environment.contains(reportsVariable))
         #expect(
             newOpenCode.environment.contains("OPENCODE_TUI_CONFIG=\(reporting.directory.appendingPathComponent("opencode/tui.json").path)"))
+        #expect(newOpenCode.environment.contains { $0.hasPrefix("\(OpenCode2CLIConfiguration.contentVariable)=") })
 
         let newClaude = try resolver.resolveNewSession(provider: .claude, projectPath: projectDirectory.path)
         #expect(newClaude.arguments.isEmpty)
         #expect(!newClaude.environment.contains(reportsVariable))
+    }
+
+    @Test func anOpenCode2BranchStartsWithTheSessionForThePluginToFork() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let binaryDirectory = root.appendingPathComponent("bin")
+        let projectDirectory = root.appendingPathComponent("project")
+        try FileManager.default.createDirectory(at: binaryDirectory, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: projectDirectory, withIntermediateDirectories: true)
+        try writeExecutableScript("#!/bin/sh\nexit 0\n", to: binaryDirectory.appendingPathComponent("opencode"))
+        let database = try OpenCodeSessionV2DatabaseFixture(file: root.appendingPathComponent("opencode.db"))
+        let conversation = Conversation.fixture(
+            provider: .opencode, sessionID: "ses_toplevel00001", projectPath: projectDirectory.path, sourceFile: database.file
+        )
+        let resolver = NativeCLICommandResolver(
+            searchDirectories: [binaryDirectory.path], inheritedEnvironment: ["HOME": root.path],
+            liveSessionReporting: LiveSessionReporting(directory: root.appendingPathComponent("reporting"))
+        )
+
+        let branch = try resolver.resolve(conversation: conversation, action: .branch, adapter: OpenCodeAdapter())
+
+        #expect(branch.arguments.isEmpty)
+        #expect(branch.environment.contains("\(OpenCode2LiveSessionPlugin.branchFromSessionVariable)=ses_toplevel00001"))
     }
 }
