@@ -1273,6 +1273,34 @@ At 1,000 messages both read the latest page in 1.7–1.9 ms and five more in 11�
 
 **Conclusion:** at 10,000 messages an OpenCode 2 page costs about 2.5 ms more than a 1.x page, and message search reads the session faster. The index's query plan is the known difference: it reads a table row for each message, where 1.x's `(session_id, time_created, id)` index covers the query; the extra time wasn't profiled further. No change: the app opens OpenCode's database read-only, so it can't add an index that holds the id.
 
+### 42. The Files panel's folder watching
+
+**Evidence:** showing and hiding the Files panel felt slower than the sidebar (user report, 4 December 2026). A release probe build, its own bundle ID, a session's conversation in view, toggled each 10 times through accessibility, 1.5 s apart, with a thread timing how long the main queue took to answer a ping every millisecond. The first run, before any change:
+
+| Toggle | Longest block, median | Blocked in all, median | Longest block |
+| --- | --- | --- | --- |
+| Show Files | 423 ms | 762 ms | 1,503 ms |
+| Hide Files | 591 ms | 724 ms | 2,621 ms |
+| Show the sidebar | 108 ms | 189 ms | 116 ms |
+| Hide the sidebar | 87 ms | 152 ms | 90 ms |
+
+`sample` while toggling the panel six times: of 5,632 main-thread samples, 1,626 waited on fseventsd to tear down a stopped stream (`f2d_unregister_rpc`), on the main queue because the streams delivered there, and 194 waited in `FSEventStreamStart`. Each shown panel starts a stream for its folders and one for its changes, and one more for an open file on this Mac, and hiding it stops them. fseventsd was at 97% CPU; outside the app, starting a stream took 11–165 ms and tearing one down 200–360 ms, while `FSEventsGetCurrentEventId` took 0.1 ms.
+
+**Change:** as PERF-94 states. `FolderEventStream` creates the stream on the main thread from the current event ID, then starts, stops, and receives it on its own serial queue, and hands each batch of events to the main queue. Starting from that ID rather than from when the queue gets to it delivers a change made in between: `FolderChangeWatcherTests` writes a file right after creating the watcher and gets its folder. The replay ends with an event that names the watched folder and carries `kFSEventStreamEventFlagHistoryDone`, which `FolderEventStream.batch` drops, so showing the panel doesn't list the project's top folder and read its changes a second time.
+
+**Measured:** the same probe, before and after, alternating, on an Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4. The machine wasn't isolated: the load average was 7 to 18, and fseventsd stayed near 97% CPU, so how long it takes varied between runs.
+
+| Toggle | Before, second run: longest block, median, and in all | After: longest block, median, and in all |
+| --- | --- | --- |
+| Show Files | 97 ms, 191 ms | 96 ms, 183 ms |
+| Hide Files | 172 ms, 269 ms; once 551 ms | 60 ms, 98 ms; at most 148 ms |
+| Show the sidebar | 92 ms, 189 ms | 90 ms, 163 ms |
+| Hide the sidebar | 64 ms, 121 ms | 95 ms, 179 ms |
+
+Both runs blocked about 460 ms on their ninth toggle, the same moment after launch, in both builds. `sample` of the change while toggling six times: no main-thread samples in starting or stopping a stream, 581 on the stream queue, and 32 in reading the current event ID.
+
+**Conclusion:** hiding the panel no longer waits on fseventsd, and neither does showing it, apart from reading the event ID; both now block about as long as the sidebar's toggle. Showing the panel still builds its views, which the sidebar keeps while hidden; that wasn't changed.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
