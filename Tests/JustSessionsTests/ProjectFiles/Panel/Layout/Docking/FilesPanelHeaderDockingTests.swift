@@ -4,7 +4,7 @@ import Testing
 @testable import JustSessions
 
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .oneSyntheticMouseDragAtATime)
 struct FilesPanelHeaderDockingTests {
     private let size = FilesPanelWindowFixture.size
     private let rightPanelWidth: CGFloat = 360

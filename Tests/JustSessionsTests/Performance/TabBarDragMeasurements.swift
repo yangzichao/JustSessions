@@ -5,7 +5,7 @@ import Testing
 @testable import JustSessions
 
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .oneSyntheticMouseDragAtATime)
 struct TabBarDragMeasurements {
     private static let groupKeys = ["/tmp/app", "/tmp/tools", "/tmp/site"]
     private static let tabsPerGroup = 6
