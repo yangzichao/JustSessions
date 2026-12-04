@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.5.2",
+    "publishedOn": "2026-12-04",
+    "title": {
+      "en": "Tidier Files panel",
+      "zh-Hans": "更整洁的文件面板"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "The Files panel's tabs move into its header, and its search field names the project.",
+            "zh-Hans": "文件面板的标签页移入面板标题栏，搜索框会显示项目名称。"
+          },
+          {
+            "en": "Showing and hiding the Files panel no longer stalls the window for projects on this Mac.",
+            "zh-Hans": "本机项目显示和隐藏文件面板时，窗口不再卡顿。"
+          },
+          {
+            "en": "Tabs past either end of the tab bar fade out instead of being cut off.",
+            "zh-Hans": "标签栏两端放不下的标签页会渐隐，不再被生硬截断。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.5.1",
     "publishedOn": "2026-12-04",
     "title": {
