@@ -14,6 +14,7 @@ struct WorkspaceTabBar: View {
     @State private var groupLabelWidthsByProjectKey: [String: CGFloat] = [:]
     @State private var groupWidthsByProjectKey: [String: CGFloat] = [:]
     @State private var groupDrag = TabBarDragDisplay<String>()
+    @State private var edgeFade = TabBarEdgeFade()
 
     var body: some View {
         let groups = TerminalTabGroup.groups(of: store.terminalSessions, projectDirectoryKey: store.tabGroupKey(of:))
@@ -87,12 +88,18 @@ struct WorkspaceTabBar: View {
                         .reportsTabBarGroupSpan(group.projectDirectoryKey, in: store)
                     }
                 }
-                .padding(.horizontal, WorkspaceTabMetrics.horizontalInset)
                 .padding(.top, WorkspaceTabMetrics.topInset)
                 .animation(ThemeMotion.slide, value: shownTabCount)
                 .onGeometryChange(for: CGFloat.self, of: \.size.width) { _ in keepSelectedTabInSight(scrollProxy) }
+                .onGeometryChange(for: TabBarEdgeFade.Widths.self) { proxy in
+                    TabBarEdgeFade.widths(tabsWidth: proxy.size.width, visibleBounds: proxy.bounds(of: .scrollView) ?? .zero)
+                } action: {
+                    edgeFade.show($0)
+                }
             }
+            .contentMargins(.horizontal, WorkspaceTabMetrics.horizontalInset, for: .scrollContent)
             .scrollIndicators(.never)
+            .mask { TabBarEdgeFadeMask(fade: edgeFade) }
             .contextMenu { TabGroupsBackgroundMenuItems(onNewSession: onNewSession, allGroups: allGroups) }
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { width in
                 barWidth = width
