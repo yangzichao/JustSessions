@@ -17,5 +17,5 @@ jobs:
           sw_vers
           xcodebuild -version
           system_profiler SPDisplaysDataType | grep -E "Resolution|Retina|Looks like" || true
-      - name: Run the Files panel window tests
-        run: caffeinate -d -i -u swift test --filter "FilesPanelHeaderDockingTests|FilesPanelTabGroupsLayoutTests"
+      - name: Test with bundled tmux, as the release run does
+        run: caffeinate -d -i -u make test
