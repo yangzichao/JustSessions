@@ -25,13 +25,16 @@ struct TabBarSelectedTabInSightTests {
     }
 
     private static let windowWidth: CGFloat = 900
-    private static let narrowBarWidth: CGFloat = 400
+    private static let fadeWidth = TabBarEdgeFade.maximumWidth
 
-    @Test func theSelectedTabStaysInSightWhenTheBarNarrows() async throws {
+    @Test(arguments: [(selectedIndex: 19, narrowBarWidth: CGFloat(400)), (selectedIndex: 3, narrowBarWidth: CGFloat(200))])
+    func theSelectedTabStaysInSightClearOfTheEdgeFadesWhenTheBarNarrows(selectedIndex: Int, narrowBarWidth: CGFloat)
+        async throws
+    {
         let settings = try IsolatedUserDefaults()
         let store = ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
         let tabs = (0..<20).map { _ in openTab(in: "/tmp/app", store: store) }
-        let selectedTab = try #require(tabs.last)
+        let selectedTab = tabs[selectedIndex]
         store.selectTerminal(selectedTab.id)
         let barWidth = BarWidth()
         let fixture = ThemeSurfaceRenderingFixture(
@@ -47,13 +50,13 @@ struct TabBarSelectedTabInSightTests {
         let groupKey = store.tabGroupKey(of: selectedTab)
 
         let wideSpan = try await settledSpan(of: selectedTab, inGroup: groupKey, store: store, fixture: fixture)
-        #expect(wideSpan.minX >= 0)
-        #expect(wideSpan.minX + wideSpan.width <= Self.windowWidth)
+        #expect(wideSpan.minX >= Self.fadeWidth)
+        #expect(wideSpan.minX + wideSpan.width <= Self.windowWidth - Self.fadeWidth)
 
-        barWidth.points = Self.narrowBarWidth
+        barWidth.points = narrowBarWidth
         let narrowSpan = try await settledSpan(of: selectedTab, inGroup: groupKey, store: store, fixture: fixture)
-        #expect(narrowSpan.minX >= 0)
-        #expect(narrowSpan.minX + narrowSpan.width <= Self.narrowBarWidth)
+        #expect(narrowSpan.minX >= Self.fadeWidth)
+        #expect(narrowSpan.minX + narrowSpan.width <= narrowBarWidth - Self.fadeWidth)
     }
 
     private func settledSpan(
