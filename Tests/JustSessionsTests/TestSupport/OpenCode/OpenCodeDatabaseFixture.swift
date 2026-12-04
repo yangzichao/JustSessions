@@ -108,6 +108,14 @@ struct OpenCodeDatabaseFixture {
         try run("COMMIT", in: database)
     }
 
+    func execute(_ sql: String, eachOf rows: [[Any?]]) throws {
+        let database = try open()
+        defer { sqlite3_close(database) }
+        try run("BEGIN", in: database)
+        for values in rows { try run(sql, values, in: database) }
+        try run("COMMIT", in: database)
+    }
+
     func execute(_ sql: String, _ values: [Any?] = []) throws {
         let database = try open()
         defer { sqlite3_close(database) }

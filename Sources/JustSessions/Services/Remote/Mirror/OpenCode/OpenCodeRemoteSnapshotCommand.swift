@@ -30,14 +30,18 @@ enum OpenCodeRemoteSnapshotCommand {
         """
         import pathlib, shutil, sqlite3, sys, tempfile
         source = pathlib.Path(sys.argv[1])
-        steps = \(OpenCodeMirrorSnapshotSteps.json)
+        schemas = \(OpenCodeMirrorSnapshotSteps.json)
         snapshot = pathlib.Path(tempfile.mkdtemp(prefix='justsessions-opencode-', dir='/tmp'))
         try:
             target = snapshot / 'opencode.db'
             copy = sqlite3.connect(str(target), uri=True, timeout=5, isolation_level=None)
             copy.execute('ATTACH DATABASE ? AS source', (source.as_uri() + '?mode=ro',))
             copy.execute('BEGIN')
-            for step in steps:
+            def has_source_table(name):
+                return copy.execute("SELECT 1 FROM source.sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone() is not None
+            for step in schemas['sessionV2' if has_source_table('session_v2') else 'legacy']:
+                if 'skippedWithoutSourceTable' in step and not has_source_table(step['skippedWithoutSourceTable']):
+                    continue
                 try:
                     copy.execute(step['statement'])
                 except sqlite3.OperationalError as error:

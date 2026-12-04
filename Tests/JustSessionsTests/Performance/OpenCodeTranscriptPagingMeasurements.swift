@@ -14,37 +14,50 @@ struct OpenCodeTranscriptPagingMeasurements {
         defer { try? FileManager.default.removeItem(at: directory) }
         let database = try OpenCodeDatabaseFixture(file: directory.appendingPathComponent("opencode.db"))
         try Self.addSession(to: database, messageCount: messageCount)
-        let scenario = "OpenCode session of \(messageCount.formatted()) messages"
+        try await Self.measurePaging(
+            database.file, scenario: "OpenCode session of \(messageCount.formatted()) messages", messageCount: messageCount)
+    }
+
+    @Test(arguments: [1_000, 10_000])
+    func pagingALongOpenCode2Session(messageCount: Int) async throws {
+        guard SidebarInteractionMeasurements.isEnabled else { return }
+        let directory = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let database = try OpenCodeSessionV2DatabaseFixture(file: directory.appendingPathComponent("opencode.db"))
+        try OpenCodeSessionV2LongSession.add(Self.sessionID, to: database, messageCount: messageCount)
+        try await Self.measurePaging(
+            database.file, scenario: "OpenCode 2 session of \(messageCount.formatted()) messages", messageCount: messageCount)
+    }
+
+    private static func measurePaging(_ file: URL, scenario: String, messageCount: Int) async throws {
         let middleEntryID = TranscriptPageIdentity.entryID(record: messageCount / 2, part: 0)
+        let source = { TranscriptPageSource(file: file, provider: .opencode, sessionID: sessionID) }
 
         perfReport(
             scenario, "latest page",
             try await Self.median {
-                _ = try await Self.source(database).read(.latest)
+                _ = try await source().read(.latest)
             })
         perfReport(
             scenario, "latest page, then 5 earlier ones",
             try await Self.median {
-                let source = Self.source(database)
+                let source = source()
                 var page = try await source.read(.latest)
                 for _ in 0..<5 { page = try await source.read(.before(page.records.lowerBound)) }
             })
         perfReport(
             scenario, "a page in the middle",
             try await Self.median {
-                _ = try await Self.source(database).read(.around(middleEntryID))
+                _ = try await source().read(.around(middleEntryID))
             })
-        let conversation = Conversation.fixture(provider: .opencode, sessionID: Self.sessionID, sourceFile: database.file)
+        let conversation = Conversation.fixture(provider: .opencode, sessionID: sessionID, sourceFile: file)
         perfReport(
             scenario, "whole session read for message search",
             try await Self.median {
                 _ = try await SessionMessageTextReader.read(conversation)
             })
-        #expect(messageCount > 0)
-    }
-
-    private static func source(_ database: OpenCodeDatabaseFixture) -> TranscriptPageSource {
-        TranscriptPageSource(file: database.file, provider: .opencode, sessionID: sessionID)
+        let page = try await source().read(.latest)
+        #expect(page.records.upperBound == messageCount)
     }
 
     private static func median(_ work: () async throws -> Void) async throws -> Duration {

@@ -19,10 +19,8 @@ enum OpenCodeTranscriptPageSource {
         _ index: OpenCodeTranscriptIndex, in database: OpaquePointer,
         request: TranscriptPageRequest, limits: TranscriptPageLimits
     ) throws -> TranscriptPage {
-        let messages = try OpenCodeTranscriptMessageReader(in: database)
-        defer { messages.close() }
-        let partsStatement = try OpenCodeDatabase.prepare(OpenCodeTranscriptParts.query, in: database)
-        defer { sqlite3_finalize(partsStatement) }
+        let records = try OpenCodeTranscriptRecordReader(schema: index.schema, in: database)
+        defer { records.close() }
         return try TranscriptPageReader.read(request, recordCount: index.recordCount, limits: limits, sourceID: { $0 }) { position in
             try autoreleasepool {
                 var builder = TranscriptBuilder(maximumEntryCount: .max, maximumTextLength: limits.maximumTextLength)
@@ -30,10 +28,8 @@ enum OpenCodeTranscriptPageSource {
                     OpenCodeTranscriptReader.appendUndoneMessagesNote(to: &builder)
                     return (builder.build().entries, 0)
                 }
-                guard let message = try messages.message(id: index.messageIDs[position]) else { return ([], 0) }
-                let read = try OpenCodeTranscriptParts.read(messageID: message.id, with: partsStatement)
-                OpenCodeTranscriptReader().append(message, parts: read.parts, to: &builder)
-                return (builder.build().entries, read.byteCount)
+                let byteCount = try records.appendMessage(id: index.messageIDs[position], to: &builder)
+                return (builder.build().entries, byteCount)
             }
         }
     }

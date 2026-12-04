@@ -37,40 +37,33 @@ enum OpenCodeDatabase {
     }
 
     static func containsTopLevelSession(_ sessionID: String, projectPath: String, in file: URL) throws -> Bool {
-        let database = try open(file)
-        defer { sqlite3_close(database) }
-        let statement = try prepare("SELECT directory FROM session WHERE id = ? AND parent_id IS NULL", in: database)
-        defer { sqlite3_finalize(statement) }
-        bind(sessionID, at: 1, in: statement)
-        switch sqlite3_step(statement) {
-        case SQLITE_ROW: return text(statement, column: 0) == projectPath
-        case SQLITE_DONE: return false
-        default: throw OpenCodeDatabaseError.unreadable
-        }
+        let directory = try firstRow(
+            of: { "SELECT directory FROM \($0) WHERE id = ? AND parent_id IS NULL" }, sessionID: sessionID, in: file
+        ) { text($0, column: 0) }
+        return directory == projectPath
     }
 
     static func containsTopLevelSession(_ sessionID: String, in file: URL) throws -> Bool {
-        let database = try open(file)
-        defer { sqlite3_close(database) }
-        let statement = try prepare("SELECT 1 FROM session WHERE id = ? AND parent_id IS NULL", in: database)
-        defer { sqlite3_finalize(statement) }
-        bind(sessionID, at: 1, in: statement)
-        switch sqlite3_step(statement) {
-        case SQLITE_ROW: return true
-        case SQLITE_DONE: return false
-        default: throw OpenCodeDatabaseError.unreadable
-        }
+        try firstRow(of: { "SELECT 1 FROM \($0) WHERE id = ? AND parent_id IS NULL" }, sessionID: sessionID, in: file) { _ in true }
+            ?? false
     }
 
     static func containsSession(_ sessionID: String, in file: URL) throws -> Bool {
+        try firstRow(of: { "SELECT 1 FROM \($0) WHERE id = ?" }, sessionID: sessionID, in: file) { _ in true } ?? false
+    }
+
+    private static func firstRow<Value>(
+        of queryOfSessionTable: (_ sessionTable: String) -> String, sessionID: String, in file: URL,
+        read: (OpaquePointer) -> Value?
+    ) throws -> Value? {
         let database = try open(file)
         defer { sqlite3_close(database) }
-        let statement = try prepare("SELECT 1 FROM session WHERE id = ?", in: database)
+        let statement = try prepare(queryOfSessionTable(try OpenCodeSchema.of(database).sessionTable), in: database)
         defer { sqlite3_finalize(statement) }
         bind(sessionID, at: 1, in: statement)
         switch sqlite3_step(statement) {
-        case SQLITE_ROW: return true
-        case SQLITE_DONE: return false
+        case SQLITE_ROW: return read(statement)
+        case SQLITE_DONE: return nil
         default: throw OpenCodeDatabaseError.unreadable
         }
     }

@@ -19,6 +19,19 @@ struct OpenCodeDeletionFixture {
         echo "Session $3 deleted"
         """
 
+    /// As OpenCode 2.4.4 deletes: only from its own tables, so a session migrated from 1.x keeps its old rows.
+    static let deletingScriptForOpenCode2 = """
+        #!/bin/sh
+        [ "$1" = session ] && [ "$2" = delete ] || exit 2
+        sessions="SELECT id FROM session_v2 WHERE id = '$3' OR parent_id = '$3'"
+        if [ "$(/usr/bin/sqlite3 "$OPENCODE_DB" "SELECT count(*) FROM session_v2 WHERE id = '$3'")" = 0 ]; then
+          printf 'Session not found: %s\\n' "$3" >&2
+          exit 1
+        fi
+        /usr/bin/sqlite3 "$OPENCODE_DB" "DELETE FROM session_part WHERE session_id IN ($sessions); DELETE FROM session_message WHERE session_id IN ($sessions); DELETE FROM session_v2 WHERE id IN ($sessions);"
+        echo "Session $3 deleted"
+        """
+
     let root: URL
     let projectDirectory: URL
     let database: OpenCodeDatabaseFixture

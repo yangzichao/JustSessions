@@ -12,19 +12,13 @@ struct OpenCodeTranscriptReader {
         try OpenCodeDatabase.execute("BEGIN", in: database)
         defer { try? OpenCodeDatabase.execute("ROLLBACK", in: database) }
         let index = try OpenCodeTranscriptIndex.read(sessionID: sessionID, in: database)
-        let messages = try OpenCodeTranscriptMessageReader(in: database)
-        defer { messages.close() }
-        let partsStatement = try OpenCodeDatabase.prepare(OpenCodeTranscriptParts.query, in: database)
-        defer { sqlite3_finalize(partsStatement) }
+        let records = try OpenCodeTranscriptRecordReader(schema: index.schema, in: database)
+        defer { records.close() }
 
         var builder = TranscriptBuilder(maximumEntryCount: maximumEntryCount, maximumTextLength: maximumTextLength)
         for messageID in index.messageIDs {
             try Task.checkCancellation()
-            try autoreleasepool {
-                guard let message = try messages.message(id: messageID) else { return }
-                let parts = try OpenCodeTranscriptParts.read(messageID: message.id, with: partsStatement).parts
-                append(message, parts: parts, to: &builder)
-            }
+            _ = try autoreleasepool { try records.appendMessage(id: messageID, to: &builder) }
         }
         if index.hasUndoneMessages { Self.appendUndoneMessagesNote(to: &builder) }
         return builder.build()
@@ -64,9 +58,7 @@ struct OpenCodeTranscriptReader {
     }
 
     private func attachmentLabel(for part: [String: Any]) -> String {
-        if (part["mime"] as? String)?.hasPrefix("image/") == true { return "[Image]" }
-        let fileName = (part["filename"] as? String).flatMap { $0.contains { !$0.isWhitespace } ? $0 : nil }
-        return fileName.map { "[File: \($0)]" } ?? "[File]"
+        OpenCodeAttachmentLabel.label(mime: part["mime"] as? String, fileName: part["filename"] as? String)
     }
 
     private func appendAssistantPart(_ part: [String: Any], timestamp: Date, to builder: inout TranscriptBuilder) {
