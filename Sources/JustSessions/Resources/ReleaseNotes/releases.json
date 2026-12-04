@@ -1,5 +1,45 @@
 [
   {
+    "version": "1.5.0",
+    "publishedOn": "2026-12-03",
+    "title": {
+      "en": "Files panel",
+      "zh-Hans": "文件面板"
+    },
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "A Files panel (⌥⌘B) shows a project's files and Git changes beside or below the terminal, including SSH hosts.",
+            "zh-Hans": "文件面板（⌥⌘B）在终端旁边或下方显示项目文件和 Git 更改，也支持 SSH 主机。"
+          },
+          {
+            "en": "Files open in the panel's own tabs with line numbers; code is colored by language, also in conversations.",
+            "zh-Hans": "文件在面板自己的标签页中打开并显示行号；代码按语言着色，对话中的代码块也一样。"
+          }
+        ]
+      },
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "A host with over 30 projects lists those you've used in JustSessions; the rest go under Other projects.",
+            "zh-Hans": "项目超过 30 个的主机只列出你在 JustSessions 里用过的项目，其余收进「其他项目」。"
+          },
+          {
+            "en": "⌘-clicking a file in a terminal previews it in the Files panel by default; change this in Settings → Tabs.",
+            "zh-Hans": "在终端中按住 ⌘ 点击文件，默认在文件面板中预览；可在「设置 → 标签」中更改。"
+          },
+          {
+            "en": "Show All Bookmarks no longer has a shortcut; ⌥⌘B now shows and hides the Files panel.",
+            "zh-Hans": "「显示所有书签」不再有快捷键；⌥⌘B 改为显示和隐藏文件面板。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.4.5",
     "publishedOn": "2026-11-30",
     "title": {
