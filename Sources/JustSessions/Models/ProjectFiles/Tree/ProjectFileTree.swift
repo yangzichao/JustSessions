@@ -53,7 +53,7 @@ struct ProjectFileTree: Equatable {
         guard path.hasPrefix(rootPrefix) else { return [] }
         var folders: [String] = []
         var folder = ProjectFilePath.parent(of: path)
-        while folder.hasPrefix(rootPrefix) {
+        while folder != rootPath, folder.hasPrefix(rootPrefix) {
             folders.insert(folder, at: 0)
             folder = ProjectFilePath.parent(of: folder)
         }
