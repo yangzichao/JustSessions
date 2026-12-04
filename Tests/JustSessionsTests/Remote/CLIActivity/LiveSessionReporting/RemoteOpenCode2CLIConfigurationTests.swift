@@ -3,6 +3,7 @@ import Testing
 
 @testable import JustSessions
 
+@Suite(.oneTmuxSandboxAtATime)
 struct RemoteOpenCode2CLIConfigurationTests {
     @Test func loadsThePluginBesideTheScriptWhereTheHostNamesNoPlugins() throws {
         let home = try makeTemporaryDirectory()

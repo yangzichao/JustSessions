@@ -3,6 +3,7 @@ import Testing
 
 @testable import JustSessions
 
+@Suite(.oneTmuxSandboxAtATime)
 struct OpenCode2LiveSessionPluginTests {
     @Test func reportsTheTopLevelSessionOnScreenAndWhatItsFamilyDoes() throws {
         guard let node = ExtensionHostStandIns.installedNodePath else { return }
