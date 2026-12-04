@@ -9,17 +9,18 @@ struct FilesPanelTabMenuTitlesTests {
     private let size = FilesPanelWindowFixture.size
     private let rightPanelWidth: CGFloat = 360
     private let bottomPanelTop: CGFloat = 300
-    private let tabRowMiddleBelowPanelTop: CGFloat = 48
+    private let headerMiddleBelowPanelTop: CGFloat = 16
+    private let secondGroupTabRowMiddleBelowPanelTop: CGFloat = 48
     private let firstTabMiddleFromGroupsLeadingEdge: CGFloat = 38
 
     private var filesTabAtTheRight: CGPoint {
-        CGPoint(x: size.width - rightPanelWidth + firstTabMiddleFromGroupsLeadingEdge, y: tabRowMiddleBelowPanelTop)
+        CGPoint(x: size.width - rightPanelWidth + firstTabMiddleFromGroupsLeadingEdge, y: headerMiddleBelowPanelTop)
     }
     private var filesTabAtTheBottom: CGPoint {
-        CGPoint(x: firstTabMiddleFromGroupsLeadingEdge, y: bottomPanelTop + tabRowMiddleBelowPanelTop)
+        CGPoint(x: firstTabMiddleFromGroupsLeadingEdge, y: bottomPanelTop + headerMiddleBelowPanelTop)
     }
     private var changesTabInTheRightGroupAtTheBottom: CGPoint {
-        CGPoint(x: size.width / 2 + firstTabMiddleFromGroupsLeadingEdge, y: bottomPanelTop + tabRowMiddleBelowPanelTop)
+        CGPoint(x: size.width / 2 + firstTabMiddleFromGroupsLeadingEdge, y: bottomPanelTop + secondGroupTabRowMiddleBelowPanelTop)
     }
 
     @Test func aTabSplitsDownAtTheRightAndRightAtTheBottom() async throws {

@@ -32,6 +32,8 @@ final class FilesPanelWindowFixture {
         window.isReleasedWhenClosed = false
     }
 
+    var tabItemsByGroup: [[FilesPanelTabItem]] { model.tabGroups.groups.map(\.items) }
+
     var savedPosition: FilesPanelPosition? {
         settings.userDefaults.string(forKey: FilesPanelPosition.userDefaultsKey).flatMap(FilesPanelPosition.init(rawValue:))
     }

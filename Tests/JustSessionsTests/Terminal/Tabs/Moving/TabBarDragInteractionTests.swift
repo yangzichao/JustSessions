@@ -4,7 +4,7 @@ import Testing
 @testable import JustSessions
 
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .oneSyntheticMouseDragAtATime)
 struct TabBarDragInteractionTests {
     @Test func theBarsEmptySpaceMovesTheWindowButItsTabsAndLabelsDont() async throws {
         let fixture = try TabBarWindowFixture()

@@ -10,8 +10,10 @@ struct FilesPanelFileList: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if browser.project != nil, !browser.isHostDisconnected {
-                FilesPanelSearchField(text: $searchText)
+            if let project = browser.project, !browser.isHostDisconnected {
+                FilesPanelSearchField(
+                    text: $searchText, projectName: store.projectDisplayName(forProjectPath: project.key),
+                    sshDestination: project.host.sshDestination)
             }
             ProjectFileTreeView(
                 store: store, browser: browser, shownFile: shownFile, searchText: searchText, onShowFile: onOpenFile,
