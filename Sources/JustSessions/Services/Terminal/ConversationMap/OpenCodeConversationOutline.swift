@@ -30,7 +30,7 @@ enum OpenCodeConversationOutline {
         if let resume = ConversationOutlineBuilder.resumePoint(in: previous.blocks), let saved,
             saved.record == resume.record, saved.record <= index.messageIDs.count
         {
-            try hash(0..<saved.record, sessionID: conversation.sessionID, in: database, into: &hasher)
+            try hash(0..<saved.record, of: index, sessionID: conversation.sessionID, in: database, into: &hasher)
             let checked = hasher
             if Data(checked.finalize()) == saved.digest {
                 let tail = try OpenCodeTranscriptPageSource.read(
@@ -66,7 +66,7 @@ enum OpenCodeConversationOutline {
             hasher = SHA256()
             hashedRecords = 0
         }
-        try hash(hashedRecords..<resume.record, sessionID: conversation.sessionID, in: database, into: &hasher)
+        try hash(hashedRecords..<resume.record, of: index, sessionID: conversation.sessionID, in: database, into: &hasher)
         return Read(
             outline: outline, prefix: Prefix(record: resume.record, digest: Data(hasher.finalize())),
             decodedRecordCount: decodedRecords)
@@ -85,9 +85,37 @@ enum OpenCodeConversationOutline {
         ORDER BY m.time_created, m.id, p.id
         """
 
-    private static func hash(_ records: Range<Int>, sessionID: String, in database: OpaquePointer, into hasher: inout SHA256) throws {
+    private static func sessionV2PrefixQuery(hasSessionPartTable: Bool) -> String {
+        let parts =
+            hasSessionPartTable
+            ? """
+            SELECT message_id, ordinal, \(OpenCodeSessionV2Projection.partData) AS visible_data
+            FROM session_part WHERE \(OpenCodeSessionV2Projection.shownPartTypes)
+            """
+            : "SELECT NULL AS message_id, NULL AS ordinal, NULL AS visible_data WHERE 0"
+        return """
+            SELECT m.id, m.time_created, m.visible_data, p.ordinal, p.visible_data
+            FROM (
+                SELECT id, seq, time_created, \(OpenCodeSessionV2Projection.messageData) AS visible_data
+                FROM session_message WHERE session_id = ? AND \(OpenCodeSessionV2Projection.shownMessageTypes)
+                ORDER BY seq LIMIT ? OFFSET ?
+            ) AS m
+            LEFT JOIN (\(parts)) AS p ON p.message_id = m.id
+            ORDER BY m.seq, p.ordinal
+            """
+    }
+
+    private static func hash(
+        _ records: Range<Int>, of index: OpenCodeTranscriptIndex, sessionID: String, in database: OpaquePointer,
+        into hasher: inout SHA256
+    ) throws {
         guard !records.isEmpty else { return }
-        let statement = try OpenCodeDatabase.prepare(prefixQuery, in: database)
+        let query =
+            switch index.schema {
+            case .legacy: prefixQuery
+            case .sessionV2: sessionV2PrefixQuery(hasSessionPartTable: try OpenCodeSchema.hasSessionPartTable(database))
+            }
+        let statement = try OpenCodeDatabase.prepare(query, in: database)
         defer { sqlite3_finalize(statement) }
         OpenCodeDatabase.bind(sessionID, at: 1, in: statement)
         sqlite3_bind_int64(statement, 2, Int64(records.count))

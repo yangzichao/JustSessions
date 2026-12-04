@@ -1252,6 +1252,27 @@ JUSTSESSIONS_PERF=1 swift test -c release --filter 'SidebarInteractionMeasuremen
 
 **Conclusion:** no measurable change; each tree's two runs differ by more than the trees do. A sidebar with thousands of projects, which the split is for, wasn't measured: the rows under a collapsed **Other projects** aren't built, and the split itself is two passes over a host's projects.
 
+### 41. OpenCode 2 pages
+
+**Question (issue #407):** OpenCode 2 keeps sessions in `session_message` and `session_part` (DSC-61). Its pages are read as item 13's are: the index reads the shown messages' ids in `seq` order, and a page reads the data of its own messages and their parts by id. OpenCode 2's indexes on `session_message` hold `(session_id, seq)` and `(session_id, type, seq)` but not the id, and without statistics SQLite picks `(session_id, seq)`, so the index reads each message's table row for its type and id. Does that keep pages near PERF-68?
+
+**Measured:** `OpenCodeTranscriptPagingMeasurements`, release build, Apple M4 Max, macOS 27.0.1, Swift 6.4, median of five each, two runs. `pagingALongOpenCode2Session` builds the same session as the 1.x case in OpenCode 2's tables, plus the `idle` message OpenCode 2 writes after each turn.
+
+```sh
+JUSTSESSIONS_PERF=1 swift test -c release --filter OpenCodeTranscriptPagingMeasurements
+```
+
+| Measure, 10,000 messages | OpenCode 1.x, two runs | OpenCode 2, two runs |
+| --- | --- | --- |
+| Latest page | 2.9, 2.4 ms | 5.1, 5.1 ms |
+| Latest page, then five earlier ones | 17.6, 14.5 ms | 28.7, 30.9 ms |
+| A page in the middle | 6.1, 3.1 ms | 4.9, 10.8 ms |
+| Whole session read for message search | 336.6, 333.7 ms | 264.4, 269.6 ms |
+
+At 1,000 messages both read the latest page in 1.7–1.9 ms and five more in 11–12 ms.
+
+**Conclusion:** at 10,000 messages an OpenCode 2 page costs about 2.5 ms more than a 1.x page, and message search reads the session faster. The index's query plan is the known difference: it reads a table row for each message, where 1.x's `(session_id, time_created, id)` index covers the query; the extra time wasn't profiled further. No change: the app opens OpenCode's database read-only, so it can't add an index that holds the id.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:

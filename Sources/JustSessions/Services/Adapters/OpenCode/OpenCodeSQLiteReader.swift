@@ -16,6 +16,9 @@ enum OpenCodeSQLiteReader {
     static let sessionsQueryWithoutArchiving = """
         SELECT id, directory, title, time_updated, parent_id FROM session
         """
+    static let sessionV2Query = """
+        SELECT id, directory, title, time_updated, parent_id FROM session_v2 WHERE time_archived IS NULL
+        """
 
     static func sessions(in databaseFile: URL) -> [Session] {
         guard FileManager.default.fileExists(atPath: databaseFile.path) else { return [] }
@@ -27,11 +30,10 @@ enum OpenCodeSQLiteReader {
         defer { sqlite3_close(database) }
         sqlite3_busy_timeout(database, 1_000)
 
+        guard let schema = try? OpenCodeSchema.of(database) else { return [] }
+        let queries = schema == .sessionV2 ? [sessionV2Query] : [sessionsQuery, sessionsQueryWithoutArchiving]
         var statement: OpaquePointer?
-        guard
-            sqlite3_prepare_v2(database, sessionsQuery, -1, &statement, nil) == SQLITE_OK
-                || sqlite3_prepare_v2(database, sessionsQueryWithoutArchiving, -1, &statement, nil) == SQLITE_OK
-        else { return [] }
+        guard queries.contains(where: { sqlite3_prepare_v2(database, $0, -1, &statement, nil) == SQLITE_OK }) else { return [] }
         defer { sqlite3_finalize(statement) }
 
         var sessions: [Session] = []

@@ -37,9 +37,11 @@ enum RemoteOpenCodeConversationDeletion {
         guard let database = try? OpenCodeDatabase.open(databaseFile, writable: true) else { return }
         defer { sqlite3_close(database) }
         guard (try? OpenCodeDatabase.execute("BEGIN IMMEDIATE", in: database)) != nil else { return }
-        for query in [
-            "DELETE FROM part WHERE session_id = ?", "DELETE FROM message WHERE session_id = ?", "DELETE FROM session WHERE id = ?",
-        ] {
+        guard let schema = try? OpenCodeSchema.of(database) else {
+            try? OpenCodeDatabase.execute("ROLLBACK", in: database)
+            return
+        }
+        for query in mirrorRowDeletions(in: schema) {
             guard let statement = try? OpenCodeDatabase.prepare(query, in: database) else {
                 try? OpenCodeDatabase.execute("ROLLBACK", in: database)
                 return
@@ -53,5 +55,17 @@ enum RemoteOpenCodeConversationDeletion {
             }
         }
         try? OpenCodeDatabase.execute("COMMIT", in: database)
+    }
+
+    private static func mirrorRowDeletions(in schema: OpenCodeSchema) -> [String] {
+        switch schema {
+        case .legacy:
+            ["DELETE FROM part WHERE session_id = ?", "DELETE FROM message WHERE session_id = ?", "DELETE FROM session WHERE id = ?"]
+        case .sessionV2:
+            [
+                "DELETE FROM session_part WHERE session_id = ?", "DELETE FROM session_message WHERE session_id = ?",
+                "DELETE FROM session_v2 WHERE id = ?",
+            ]
+        }
     }
 }
