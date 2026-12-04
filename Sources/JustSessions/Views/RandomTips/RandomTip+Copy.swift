@@ -22,7 +22,7 @@ extension RandomTip {
         case .splitView:
             "Put two tabs side by side: right-click a tab for split view."
         case .dragIntoSplitView:
-            "Drag a session or tab onto the terminal: to a side for split view, to the middle to show it alone."
+            "Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone."
         case .selectSeveralSessions:
             "⌘-click to select several sessions, then resume or delete them together."
         case .branch:
@@ -59,6 +59,36 @@ extension RandomTip {
             "Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it."
         case .computerUse:
             "Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions."
+        case .filesPanel:
+            "See a project's files and Git changes beside the terminal: ⌥⌘B shows the Files panel."
+        case .previewFileFromTerminal:
+            "⌘-click a file path in a terminal to preview it in the Files panel."
+        case .filesPanelAtBottom:
+            "Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there."
+        case .reopenClosedTab:
+            "Closed a tab by mistake? ⇧⌘T brings it back."
+        case .splitRightOrDown:
+            "Right-click the current tab and choose **Split right** or **Split down** to open a session or terminal beside it."
+        case .bookmarks:
+            "Bookmark a message with ⌘D in the reader or a CLI tab; ⇧⌘D gives it a label and tags."
+        case .conversationMap:
+            "See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**."
+        case .deleteWhenTabCloses:
+            "Just trying something? In New session (⌘N), tick **Delete the session when its tab closes**."
+        case .searchNamesOnly:
+            "Too many search results? Choose **Names only** under the search field to match project and session names."
+        case .hideCLISessions:
+            "Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions."
+        case .forwardPort:
+            "Open a host's dev server in your browser: **Forward a port…** in the host's ⋯ menu brings it to localhost."
+        case .pasteImage:
+            "Copied a screenshot? ⌘V attaches it in Claude Code, on SSH hosts too."
+        case .selectPrompt:
+            "In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it."
+        case .optionAsMeta:
+            "Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal."
+        case .interfaceSize:
+            "Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance."
         }
     }
 }

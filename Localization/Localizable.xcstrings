@@ -1870,6 +1870,16 @@
         }
       }
     },
+    "Bookmark a message with ⌘D in the reader or a CLI tab; ⇧⌘D gives it a label and tags.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在阅读器或 CLI 标签页中按 ⌘D 为消息添加书签，按 ⇧⌘D 为它添加名称和标签。"
+          }
+        }
+      }
+    },
     "Bookmark the message you're reading, or remove its bookmark": {
       "localizations": {
         "zh-Hans": {
@@ -2004,6 +2014,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法检查"
+          }
+        }
+      }
+    },
+    "Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在终端中打不出方括号等 Option 字符？在 设置 → 终端 中关闭 **将 Option 用作 Meta 键**。"
           }
         }
       }
@@ -2938,6 +2958,16 @@
         }
       }
     },
+    "Closed a tab by mistake? ⇧⌘T brings it back.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不小心关掉了标签页？按 ⇧⌘T 重新打开。"
+          }
+        }
+      }
+    },
     "Closing tabs": {
       "localizations": {
         "zh-Hans": {
@@ -3224,6 +3254,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "已复制"
+          }
+        }
+      }
+    },
+    "Copied a screenshot? ⌘V attaches it in Claude Code, on SSH hosts too.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制了截图？在 Claude Code 中按 ⌘V 即可附上，SSH 主机上也可以。"
           }
         }
       }
@@ -4026,6 +4066,16 @@
         }
       }
     },
+    "Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有用不到的 CLI？在 设置 → 侧栏 的 **显示这些 CLI 的会话** 中关闭它，隐藏它的会话。"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "zh-Hans": {
@@ -4036,12 +4086,12 @@
         }
       }
     },
-    "Drag a session or tab onto the terminal: to a side for split view, to the middle to show it alone.": {
+    "Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把会话或标签页拖到终端上：拖到一侧就是拆分视图，拖到中间就单独显示。"
+            "value": "把会话或标签页拖到终端上：拖到边缘就是拆分视图，拖到中间就单独显示。"
           }
         }
       }
@@ -5313,6 +5363,16 @@
         }
       }
     },
+    "In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在大多数 CLI 标签页中，⌘A 只选中正在输入的文字，方便复制或替换。"
+          }
+        }
+      }
+    },
     "Install `rsync` and the CLIs you use on the host.": {
       "localizations": {
         "zh-Hans": {
@@ -5449,6 +5509,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘[ 回到刚才的标签页或会话，⌘] 前进。"
+          }
+        }
+      }
+    },
+    "Just trying something? In New session (⌘N), tick **Delete the session when its tab closes**.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只是临时试试？在新建会话（⌘N）中勾选 **关闭标签时删除会话**。"
           }
         }
       }
@@ -5902,6 +5972,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘+ / ⌘− 调整终端和对话的文字大小。"
+          }
+        }
+      }
+    },
+    "Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 设置 → 外观 的 **界面大小** 中放大或缩小侧栏、标签页和对话框。"
           }
         }
       }
@@ -6941,6 +7021,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开系统设置"
+          }
+        }
+      }
+    },
+    "Open a host's dev server in your browser: **Forward a port…** in the host's ⋯ menu brings it to localhost.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想在浏览器中打开主机上的开发服务器？在主机的 ⋯ 菜单中选择 **转发端口…**，即可通过 localhost 访问。"
           }
         }
       }
@@ -8269,6 +8359,16 @@
         }
       }
     },
+    "Right-click the current tab and choose **Split right** or **Split down** to open a session or terminal beside it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右键单击当前标签页，选择 **向右拆分** 或 **向下拆分**，在旁边打开会话或终端。"
+          }
+        }
+      }
+    },
     "Run it yourself in Terminal:": {
       "localizations": {
         "zh-Hans": {
@@ -8657,6 +8757,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在搜索…"
+          }
+        }
+      }
+    },
+    "See a project's files and Git changes beside the terminal: ⌥⌘B shows the Files panel.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 ⌥⌘B 打开文件面板，在终端旁查看项目的文件和 Git 更改。"
+          }
+        }
+      }
+    },
+    "See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 **显示 → 显示对话地图**，在每个 CLI 标签页旁看到它的对话，点按消息即可阅读。"
           }
         }
       }
@@ -10585,6 +10705,16 @@
         }
       }
     },
+    "Too many search results? Choose **Names only** under the search field to match project and session names.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索结果太多？在搜索框下选择 **仅名称**，只匹配项目和会话名称。"
+          }
+        }
+      }
+    },
     "Tool": {
       "localizations": {
         "zh-Hans": {
@@ -10879,6 +11009,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "想用 computer use？给 CLI 加一个 computer-use MCP，再在 设置 → 权限 里允许辅助功能。"
+          }
+        }
+      }
+    },
+    "Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想把文件面板放到终端下方？选择 **显示 → 将文件移到底部**，或把它的标题栏拖过去。"
           }
         }
       }
@@ -11308,6 +11448,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘ 点击"
+          }
+        }
+      }
+    },
+    "⌘-click a file path in a terminal to preview it in the Files panel.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在终端中按住 ⌘ 点击文件路径，即可在文件面板中预览。"
           }
         }
       }

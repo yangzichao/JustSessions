@@ -304,6 +304,8 @@
 	<string>Bookmark %@</string>
 	<key>Bookmark %@'s message is no longer in this conversation. This is where it was.</key>
 	<string>Bookmark %@'s message is no longer in this conversation. This is where it was.</string>
+	<key>Bookmark a message with ⌘D in the reader or a CLI tab; ⇧⌘D gives it a label and tags.</key>
+	<string>Bookmark a message with ⌘D in the reader or a CLI tab; ⇧⌘D gives it a label and tags.</string>
 	<key>Bookmark the message you're reading, or remove its bookmark</key>
 	<string>Bookmark the message you're reading, or remove its bookmark</string>
 	<key>Bookmarks</key>
@@ -326,6 +328,8 @@
 	<string>CLIs skip your interactive shell startup, which starts another program</string>
 	<key>Can't check</key>
 	<string>Can't check</string>
+	<key>Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.</key>
+	<string>Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.</string>
 	<key>Cancel</key>
 	<string>Cancel</string>
 	<key>Cancel copying</key>
@@ -492,6 +496,8 @@
 	<string>Close top view</string>
 	<key>Close without asking</key>
 	<string>Close without asking</string>
+	<key>Closed a tab by mistake? ⇧⌘T brings it back.</key>
+	<string>Closed a tab by mistake? ⇧⌘T brings it back.</string>
 	<key>Closing tabs</key>
 	<string>Closing tabs</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
@@ -550,6 +556,8 @@
 	<string>Conversation map</string>
 	<key>Copied</key>
 	<string>Copied</string>
+	<key>Copied a screenshot? ⌘V attaches it in Claude Code, on SSH hosts too.</key>
+	<string>Copied a screenshot? ⌘V attaches it in Claude Code, on SSH hosts too.</string>
 	<key>Copied from %@</key>
 	<string>Copied from %@</string>
 	<key>Copies %@'s sessions to this Mac.</key>
@@ -680,10 +688,12 @@
 	<string>Don't ask again on %@</string>
 	<key>Don't show tips</key>
 	<string>Don't show tips</string>
+	<key>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</key>
+	<string>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</string>
 	<key>Done</key>
 	<string>Done</string>
-	<key>Drag a session or tab onto the terminal: to a side for split view, to the middle to show it alone.</key>
-	<string>Drag a session or tab onto the terminal: to a side for split view, to the middle to show it alone.</string>
+	<key>Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.</key>
+	<string>Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.</string>
 	<key>Drag a tab out of the tab bar to give it its own window.</key>
 	<string>Drag a tab out of the tab bar to give it its own window.</string>
 	<key>Drop files from Finder onto a terminal on this Mac to paste their paths.</key>
@@ -922,6 +932,8 @@
 	<string>In a tab linked to a session, open its reading window at the next bookmark</string>
 	<key>In a tab linked to a session, open its reading window at the previous bookmark</key>
 	<string>In a tab linked to a session, open its reading window at the previous bookmark</string>
+	<key>In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it.</key>
+	<string>In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it.</string>
 	<key>Install `rsync` and the CLIs you use on the host.</key>
 	<string>Install `rsync` and the CLIs you use on the host.</string>
 	<key>Interface language</key>
@@ -950,6 +962,8 @@
 	<string>Its tab closes and its CLI ends first.</string>
 	<key>Jump back to the tab or session you just left with ⌘[, forward with ⌘].</key>
 	<string>Jump back to the tab or session you just left with ⌘[, forward with ⌘].</string>
+	<key>Just trying something? In New session (⌘N), tick **Delete the session when its tab closes**.</key>
+	<string>Just trying something? In New session (⌘N), tick **Delete the session when its tab closes**.</string>
 	<key>JustSessions</key>
 	<string>JustSessions</string>
 	<key>JustSessions Help</key>
@@ -1042,6 +1056,8 @@
 	<string>Looking up the ports %@ listens on…</string>
 	<key>Make text bigger or smaller with ⌘+ and ⌘−, in terminals and conversations.</key>
 	<string>Make text bigger or smaller with ⌘+ and ⌘−, in terminals and conversations.</string>
+	<key>Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance.</key>
+	<string>Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance.</string>
 	<key>Makes the 16 colors that shells and many CLIs pick from stronger or softer. Colors a program sets exactly stay as they are.</key>
 	<string>Makes the 16 colors that shells and many CLIs pick from stronger or softer. Colors a program sets exactly stay as they are.</string>
 	<key>Markdown (.md)…</key>
@@ -1248,6 +1264,8 @@
 	<string>Open Login Items Settings</string>
 	<key>Open System Settings</key>
 	<string>Open System Settings</string>
+	<key>Open a host's dev server in your browser: **Forward a port…** in the host's ⋯ menu brings it to localhost.</key>
+	<string>Open a host's dev server in your browser: **Forward a port…** in the host's ⋯ menu brings it to localhost.</string>
 	<key>Open a new issue on GitHub</key>
 	<string>Open a new issue on GitHub</string>
 	<key>Open a project in your editor straight from its right-click menu.</key>
@@ -1504,6 +1522,8 @@
 	<string>Right-click a session to rename, pin, export, or delete it. ⌘-click or Shift-click to select several at once.</string>
 	<key>Right-click another tab and choose **New split view with current tab**. Drag between the two views to resize them.</key>
 	<string>Right-click another tab and choose **New split view with current tab**. Drag between the two views to resize them.</string>
+	<key>Right-click the current tab and choose **Split right** or **Split down** to open a session or terminal beside it.</key>
+	<string>Right-click the current tab and choose **Split right** or **Split down** to open a session or terminal beside it.</string>
 	<key>Run it yourself in Terminal:</key>
 	<string>Run it yourself in Terminal:</string>
 	<key>Run it yourself: %@</key>
@@ -1576,6 +1596,10 @@
 	<string>Search the text of the conversation you are reading. ⌘F does the same.</string>
 	<key>Searching…</key>
 	<string>Searching…</string>
+	<key>See a project's files and Git changes beside the terminal: ⌥⌘B shows the Files panel.</key>
+	<string>See a project's files and Git changes beside the terminal: ⌥⌘B shows the Files panel.</string>
+	<key>See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**.</key>
+	<string>See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**.</string>
 	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
 	<string>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
@@ -1936,6 +1960,8 @@
 	<string>Tips</string>
 	<key>Too large to preview</key>
 	<string>Too large to preview</string>
+	<key>Too many search results? Choose **Names only** under the search field to match project and session names.</key>
+	<string>Too many search results? Choose **Names only** under the search field to match project and session names.</string>
 	<key>Tool</key>
 	<string>Tool</string>
 	<key>Top view</key>
@@ -1990,6 +2016,8 @@
 	<string>Waiting for you</string>
 	<key>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</key>
 	<string>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</string>
+	<key>Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.</key>
+	<string>Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.</string>
 	<key>Warning</key>
 	<string>Warning</string>
 	<key>Website</key>
@@ -2074,6 +2102,8 @@
 	<string>⇧-click</string>
 	<key>⌘-click</key>
 	<string>⌘-click</string>
+	<key>⌘-click a file path in a terminal to preview it in the Files panel.</key>
+	<string>⌘-click a file path in a terminal to preview it in the Files panel.</string>
 	<key>⌘-click to select several sessions, then resume or delete them together.</key>
 	<string>⌘-click to select several sessions, then resume or delete them together.</string>
 </dict>

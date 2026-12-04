@@ -326,6 +326,8 @@
 	<string>已移除书签 %1$@ · %2$@：%3$@</string>
 	<key>Bookmark %@'s message is no longer in this conversation. This is where it was.</key>
 	<string>书签 %@ 的消息已不在此对话中，这里是它原来的位置。</string>
+	<key>Bookmark a message with ⌘D in the reader or a CLI tab; ⇧⌘D gives it a label and tags.</key>
+	<string>在阅读器或 CLI 标签页中按 ⌘D 为消息添加书签，按 ⇧⌘D 为它添加名称和标签。</string>
 	<key>Bookmark the message you're reading, or remove its bookmark</key>
 	<string>为正在阅读的消息添加书签，或移除它的书签</string>
 	<key>Bookmarks</key>
@@ -350,6 +352,8 @@
 	<string>CLI 会跳过你的交互式 shell 启动配置，因为它会先启动其他程序</string>
 	<key>Can't check</key>
 	<string>无法检查</string>
+	<key>Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.</key>
+	<string>在终端中打不出方括号等 Option 字符？在 设置 → 终端 中关闭 **将 Option 用作 Meta 键**。</string>
 	<key>Cancel</key>
 	<string>取消</string>
 	<key>Cancel copying</key>
@@ -524,6 +528,8 @@
 	<string>关闭上方视图</string>
 	<key>Close without asking</key>
 	<string>直接关闭</string>
+	<key>Closed a tab by mistake? ⇧⌘T brings it back.</key>
+	<string>不小心关掉了标签页？按 ⇧⌘T 重新打开。</string>
 	<key>Closing tabs</key>
 	<string>关闭标签</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
@@ -582,6 +588,8 @@
 	<string>对话地图</string>
 	<key>Copied</key>
 	<string>已复制</string>
+	<key>Copied a screenshot? ⌘V attaches it in Claude Code, on SSH hosts too.</key>
+	<string>复制了截图？在 Claude Code 中按 ⌘V 即可附上，SSH 主机上也可以。</string>
 	<key>Copied from %@</key>
 	<string>复制自 %@</string>
 	<key>Copies %@'s sessions to this Mac.</key>
@@ -726,10 +734,12 @@
 	<string>在 %@ 上不再询问</string>
 	<key>Don't show tips</key>
 	<string>不再显示提示</string>
+	<key>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</key>
+	<string>有用不到的 CLI？在 设置 → 侧栏 的 **显示这些 CLI 的会话** 中关闭它，隐藏它的会话。</string>
 	<key>Done</key>
 	<string>完成</string>
-	<key>Drag a session or tab onto the terminal: to a side for split view, to the middle to show it alone.</key>
-	<string>把会话或标签页拖到终端上：拖到一侧就是拆分视图，拖到中间就单独显示。</string>
+	<key>Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.</key>
+	<string>把会话或标签页拖到终端上：拖到边缘就是拆分视图，拖到中间就单独显示。</string>
 	<key>Drag a tab out of the tab bar to give it its own window.</key>
 	<string>把标签页拖出标签栏，就能放进单独的窗口。</string>
 	<key>Drop files from Finder onto a terminal on this Mac to paste their paths.</key>
@@ -972,6 +982,8 @@
 	<string>在已关联会话的标签页中，在阅读窗口中前往下一个书签</string>
 	<key>In a tab linked to a session, open its reading window at the previous bookmark</key>
 	<string>在已关联会话的标签页中，在阅读窗口中前往上一个书签</string>
+	<key>In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it.</key>
+	<string>在大多数 CLI 标签页中，⌘A 只选中正在输入的文字，方便复制或替换。</string>
 	<key>Install `rsync` and the CLIs you use on the host.</key>
 	<string>在主机上安装 `rsync` 和需要使用的 CLI。</string>
 	<key>Interface language</key>
@@ -1000,6 +1012,8 @@
 	<string>会先关闭它的标签页并结束它的 CLI。</string>
 	<key>Jump back to the tab or session you just left with ⌘[, forward with ⌘].</key>
 	<string>⌘[ 回到刚才的标签页或会话，⌘] 前进。</string>
+	<key>Just trying something? In New session (⌘N), tick **Delete the session when its tab closes**.</key>
+	<string>只是临时试试？在新建会话（⌘N）中勾选 **关闭标签时删除会话**。</string>
 	<key>JustSessions Help</key>
 	<string>JustSessions 帮助</string>
 	<key>JustSessions Website</key>
@@ -1090,6 +1104,8 @@
 	<string>正在查找 %@ 监听的端口…</string>
 	<key>Make text bigger or smaller with ⌘+ and ⌘−, in terminals and conversations.</key>
 	<string>⌘+ / ⌘− 调整终端和对话的文字大小。</string>
+	<key>Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance.</key>
+	<string>在 设置 → 外观 的 **界面大小** 中放大或缩小侧栏、标签页和对话框。</string>
 	<key>Makes the 16 colors that shells and many CLIs pick from stronger or softer. Colors a program sets exactly stay as they are.</key>
 	<string>调浓或调淡 shell 和许多 CLI 使用的 16 种颜色。程序直接指定的颜色保持不变。</string>
 	<key>Match app</key>
@@ -1296,6 +1312,8 @@
 	<string>打开登录项设置</string>
 	<key>Open System Settings</key>
 	<string>打开系统设置</string>
+	<key>Open a host's dev server in your browser: **Forward a port…** in the host's ⋯ menu brings it to localhost.</key>
+	<string>想在浏览器中打开主机上的开发服务器？在主机的 ⋯ 菜单中选择 **转发端口…**，即可通过 localhost 访问。</string>
 	<key>Open a new issue on GitHub</key>
 	<string>在 GitHub 上报告问题</string>
 	<key>Open a project in your editor straight from its right-click menu.</key>
@@ -1556,6 +1574,8 @@
 	<string>右键单击会话可以重命名、置顶、导出或删除。按住 ⌘ 或 Shift 单击可一次选择多个。</string>
 	<key>Right-click another tab and choose **New split view with current tab**. Drag between the two views to resize them.</key>
 	<string>右键单击另一个标签页，选择 **使用当前标签页创建新的拆分视图**。在两个视图之间拖动可调整大小。</string>
+	<key>Right-click the current tab and choose **Split right** or **Split down** to open a session or terminal beside it.</key>
+	<string>右键单击当前标签页，选择 **向右拆分** 或 **向下拆分**，在旁边打开会话或终端。</string>
 	<key>Run it yourself in Terminal:</key>
 	<string>在终端中自行运行：</string>
 	<key>Run it yourself: %@</key>
@@ -1632,6 +1652,10 @@
 	<string>正在搜索消息… %1$lld / %2$lld</string>
 	<key>Searching…</key>
 	<string>正在搜索…</string>
+	<key>See a project's files and Git changes beside the terminal: ⌥⌘B shows the Files panel.</key>
+	<string>按 ⌥⌘B 打开文件面板，在终端旁查看项目的文件和 Git 更改。</string>
+	<key>See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**.</key>
+	<string>选择 **显示 → 显示对话地图**，在每个 CLI 标签页旁看到它的对话，点按消息即可阅读。</string>
 	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
 	<string>想看子代理跑出的会话？在 设置 → 侧栏 中打开。</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
@@ -2006,6 +2030,8 @@
 	<string>提示</string>
 	<key>Too large to preview</key>
 	<string>文件过大，无法预览</string>
+	<key>Too many search results? Choose **Names only** under the search field to match project and session names.</key>
+	<string>搜索结果太多？在搜索框下选择 **仅名称**，只匹配项目和会话名称。</string>
 	<key>Tool</key>
 	<string>工具</string>
 	<key>Top view</key>
@@ -2062,6 +2088,8 @@
 	<string>等待我处理</string>
 	<key>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</key>
 	<string>想用 computer use？给 CLI 加一个 computer-use MCP，再在 设置 → 权限 里允许辅助功能。</string>
+	<key>Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.</key>
+	<string>想把文件面板放到终端下方？选择 **显示 → 将文件移到底部**，或把它的标题栏拖过去。</string>
 	<key>Warning</key>
 	<string>警告</string>
 	<key>Website</key>
@@ -2146,6 +2174,8 @@
 	<string>⇧ 点击</string>
 	<key>⌘-click</key>
 	<string>⌘ 点击</string>
+	<key>⌘-click a file path in a terminal to preview it in the Files panel.</key>
+	<string>在终端中按住 ⌘ 点击文件路径，即可在文件面板中预览。</string>
 	<key>⌘-click to select several sessions, then resume or delete them together.</key>
 	<string>⌘ 单击可多选会话，一次全部继续或删除。</string>
 </dict>
