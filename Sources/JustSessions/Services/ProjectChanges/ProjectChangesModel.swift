@@ -171,11 +171,15 @@ final class ProjectChangesModel {
     }
 
     nonisolated static func mayChangeTheStatus(_ changes: FolderChangeWatcher.Changes) -> Bool {
-        changes.mayHaveMissedChanges
-            || changes.folderPaths.contains { folderPath in
-                folderPath.split(separator: "/").allSatisfy {
-                    !ProjectFileNameSearchResults.skippedFolderNames.contains(String($0)) || $0 == ".git"
-                }
-            }
+        changes.mayHaveMissedChanges || changes.folderPaths.contains(where: mayChangeTheStatus(inFolder:))
+    }
+
+    /// With `core.fsmonitor` on, every `git status` writes a cookie in `.git/fsmonitor--daemon/cookies`.
+    private nonisolated static func mayChangeTheStatus(inFolder folderPath: String) -> Bool {
+        let gitMonitorFolder = "/.git/fsmonitor--daemon"
+        if folderPath.hasSuffix(gitMonitorFolder) || folderPath.contains(gitMonitorFolder + "/") { return false }
+        return folderPath.split(separator: "/").allSatisfy {
+            !ProjectFileNameSearchResults.skippedFolderNames.contains(String($0)) || $0 == ".git"
+        }
     }
 }
