@@ -1,0 +1,21 @@
+name: CI probe
+
+on:
+  push:
+    branches: [ci-probe-files-panel]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Describe the runner
+        run: |
+          sw_vers
+          xcodebuild -version
+          system_profiler SPDisplaysDataType | grep -E "Resolution|Retina|Looks like" || true
+      - name: Run the Files panel window tests
+        run: caffeinate -d -i -u swift test --filter "FilesPanelHeaderDockingTests|FilesPanelTabGroupsLayoutTests"
