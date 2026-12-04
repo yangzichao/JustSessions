@@ -92,4 +92,11 @@ struct ProjectFileTreeTests {
         #expect(tree.expandFolders(leadingTo: "/elsewhere/notes.md").isEmpty)
         #expect(tree.expandedFolders == ["/p/src", "/p/src/lib"])
     }
+
+    @Test func revealingAFileInAProjectAtTheDisksRootStopsAtTheRoot() {
+        var tree = ProjectFileTree(rootPath: "/")
+
+        #expect(tree.expandFolders(leadingTo: "/etc/ssh/sshd_config") == ["/etc", "/etc/ssh"])
+        #expect(tree.expandFolders(leadingTo: "/hosts").isEmpty)
+    }
 }

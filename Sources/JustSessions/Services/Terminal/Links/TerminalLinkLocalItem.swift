@@ -17,7 +17,7 @@ struct TerminalLinkLocalItem: Equatable {
     }
 
     var isRegularFile: Bool {
-        kind == .file && (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true
+        kind == .file && (try? url.resolvingSymlinksInPath().resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true
     }
 
     /// The path followed by the line and column, as VS Code's `--goto` takes it: `/path/main.swift:42:7`.

@@ -95,7 +95,7 @@ struct ProjectChangesModelTests {
         #expect(model.changes == nil)
     }
 
-    @Test func aChangeOnThisMacReadsAgainUnlessOnlyABuildFolderChanged() async throws {
+    @Test func aChangeOnThisMacReadsAgainUnlessOnlyABuildFolderOrGitsMonitorChanged() async throws {
         fake.changesByProjectPath[project.path] = .success(FakeProjectChangesReader.changes(["a.swift"]))
         let watching = FakeFolderWatching()
         let model = makeModel(folderWatching: watching.folderWatching)
@@ -105,6 +105,8 @@ struct ProjectChangesModelTests {
 
         watching.reportChange(in: "/work/app/.build/debug")
         watching.reportChange(in: "/work/app/node_modules/pkg")
+        watching.reportChange(in: "/work/app/.git/fsmonitor--daemon/cookies")
+        watching.reportChange(in: "/work/app/.git/fsmonitor--daemon")
         try await Task.sleep(for: .milliseconds(50))
         #expect(fake.changesReads.count == 1)
         watching.reportChange(in: "/work/app/.git")

@@ -45,6 +45,18 @@ struct TerminalTabLinkOpeningTests {
         #expect(scenario.fixture.store.filesPanelPreviewRequest == nil)
     }
 
+    @Test func aLinkToAFilePreviewsInTheFilesPanelLikeTheFile() throws {
+        let scenario = try Scenario(files: ["AGENTS.md"])
+        defer { scenario.tearDown() }
+        try FileManager.default.createSymbolicLink(at: scenario.url("CLAUDE.md"), withDestinationURL: scenario.url("AGENTS.md"))
+
+        scenario.click("CLAUDE.md")
+
+        #expect(scenario.fixture.store.filesPanelPreviewRequest?.file.path == scenario.url("CLAUDE.md").path)
+        #expect(scenario.openedURLs.isEmpty)
+        #expect(scenario.menuItems(for: "CLAUDE.md").map(\.title).contains("Preview in Files Panel"))
+    }
+
     @Test func openingInTheDefaultAppLeavesOutTheLine() throws {
         let scenario = try Scenario(files: ["plan.md"], choice: .defaultApp)
         defer { scenario.tearDown() }

@@ -53,12 +53,17 @@ extension ConversationSidebarView {
 }
 
 struct OtherProjectsShownSessionReveal: ViewModifier {
-    let shownConversationID: String?
+    struct Trigger: Equatable {
+        let shownConversationID: String?
+        let listsOtherProjects: Bool
+    }
+
+    let trigger: Trigger
     let reveal: (String?) -> Void
 
     func body(content: Content) -> some View {
-        content.onChange(of: shownConversationID, initial: true) { _, conversationID in
-            reveal(conversationID)
+        content.onChange(of: trigger, initial: true) { _, trigger in
+            reveal(trigger.shownConversationID)
         }
     }
 }
