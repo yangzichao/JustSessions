@@ -25,17 +25,9 @@ struct LiveSessionReporting: Sendable {
             guard Self.write(PiLiveSessionExtension.source, to: extensionFile) else { return nil }
             return LiveSessionReporterLaunch(arguments: ["--extension", extensionFile.path], environment: reportsVariable)
         case .opencode:
-            guard environment[OpenCodeLiveSessionPlugin.tuiConfigurationVariable] == nil else { return nil }
-            let pluginFile = directory.appendingPathComponent("opencode/\(OpenCodeLiveSessionPlugin.fileName)")
-            let tuiConfigurationFile = directory.appendingPathComponent("opencode/tui.json")
-            guard Self.write(OpenCodeLiveSessionPlugin.source, to: pluginFile),
-                let tuiConfiguration = OpenCodeLiveSessionPlugin.tuiConfiguration(loading: pluginFile),
-                Self.write(tuiConfiguration, to: tuiConfigurationFile)
-            else { return nil }
-            return LiveSessionReporterLaunch(
-                arguments: [],
-                environment: reportsVariable.merging([OpenCodeLiveSessionPlugin.tuiConfigurationVariable: tuiConfigurationFile.path]) { $1 }
-            )
+            let pluginEnvironment = openCodeLaunchEnvironment(from: environment)
+            guard !pluginEnvironment.isEmpty else { return nil }
+            return LiveSessionReporterLaunch(arguments: [], environment: reportsVariable.merging(pluginEnvironment) { $1 })
         case .claude, .codex, .antigravity, .kiro:
             return nil
         }
@@ -61,7 +53,7 @@ struct LiveSessionReporting: Sendable {
         }
     }
 
-    private static func write(_ contents: String, to file: URL) -> Bool {
+    static func write(_ contents: String, to file: URL) -> Bool {
         let data = Data(contents.utf8)
         if (try? Data(contentsOf: file)) == data { return true }
         do {

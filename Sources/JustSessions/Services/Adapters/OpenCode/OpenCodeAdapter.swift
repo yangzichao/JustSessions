@@ -57,12 +57,24 @@ struct OpenCodeAdapter: ConversationAdapter {
 
     private static let placeholderTitlePrefixes = ["New session - ", "Child session - "]
 
+    /// OpenCode 2's TUI has no `--fork`, so a branch of an OpenCode 2 session starts it on its home screen, and the app's
+    /// plugin forks the session there (`OpenCode2LiveSessionPlugin`). The database the session was listed from tells
+    /// which OpenCode wrote it, on an SSH host its local copy.
     func arguments(for conversation: Conversation, action: ConversationAction) -> [String] {
         switch action {
         case .new: []
         case .resume: ["--session", conversation.sessionID]
-        case .branch: ["--session", conversation.sessionID, "--fork"]
+        case .branch: Self.isOpenCode2Session(conversation) ? [] : ["--session", conversation.sessionID, "--fork"]
         }
+    }
+
+    func environment(for conversation: Conversation, action: ConversationAction) -> [String: String] {
+        guard action == .branch, Self.isOpenCode2Session(conversation) else { return [:] }
+        return [OpenCode2LiveSessionPlugin.branchFromSessionVariable: conversation.sessionID]
+    }
+
+    private static func isOpenCode2Session(_ conversation: Conversation) -> Bool {
+        OpenCodeSchema.ofDatabase(at: conversation.sourceFile) == .sessionV2
     }
 
     func delete(_ conversation: Conversation) throws {

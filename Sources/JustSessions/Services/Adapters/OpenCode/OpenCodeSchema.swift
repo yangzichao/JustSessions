@@ -12,6 +12,12 @@ enum OpenCodeSchema: Equatable {
         try hasTable(named: "session_v2", in: database) ? .sessionV2 : .legacy
     }
 
+    static func ofDatabase(at file: URL) -> Self? {
+        guard let database = try? OpenCodeDatabase.open(file) else { return nil }
+        defer { sqlite3_close(database) }
+        return try? of(database)
+    }
+
     /// OpenCode 2.2.1 added `session_part`; before it, an assistant message kept its text and tool calls in its data.
     static func hasSessionPartTable(_ database: OpaquePointer) throws -> Bool {
         try hasTable(named: "session_part", in: database)

@@ -42,4 +42,24 @@ struct OpenCodeSessionV2AdapterTests {
         #expect(try !OpenCodeDatabase.containsTopLevelSession("ses_toplevel00001", projectPath: "/Users/me/other", in: database.file))
         #expect(try !OpenCodeDatabase.containsTopLevelSession("ses_deletedin2x01", projectPath: "/Users/me/app", in: database.file))
     }
+
+    /// OpenCode 2's TUI has no `--fork`, and an unknown option makes it print its help and quit.
+    @Test func anOpenCode2SessionBranchesThroughTheAppsPluginAndA1xSessionWithFork() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let openCode2 = try OpenCodeSessionV2DatabaseFixture(file: root.appendingPathComponent("opencode-2.db"))
+        let openCode1 = try OpenCodeDatabaseFixture(file: root.appendingPathComponent("opencode-1.db"))
+        let adapter = OpenCodeAdapter()
+        let openCode2Session = Conversation.fixture(provider: .opencode, sessionID: "ses_toplevel00001", sourceFile: openCode2.file)
+        let openCode1Session = Conversation.fixture(provider: .opencode, sessionID: "ses_toplevel00002", sourceFile: openCode1.file)
+
+        #expect(adapter.arguments(for: openCode2Session, action: .branch).isEmpty)
+        #expect(
+            adapter.environment(for: openCode2Session, action: .branch)
+                == [OpenCode2LiveSessionPlugin.branchFromSessionVariable: "ses_toplevel00001"])
+        #expect(adapter.arguments(for: openCode2Session, action: .resume) == ["--session", "ses_toplevel00001"])
+        #expect(adapter.environment(for: openCode2Session, action: .resume).isEmpty)
+        #expect(adapter.arguments(for: openCode1Session, action: .branch) == ["--session", "ses_toplevel00002", "--fork"])
+        #expect(adapter.environment(for: openCode1Session, action: .branch).isEmpty)
+    }
 }

@@ -20,10 +20,15 @@ protocol ConversationAdapter: Sendable {
     var provider: ConversationProvider { get }
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation]
     func arguments(for conversation: Conversation, action: ConversationAction) -> [String]
+    func environment(for conversation: Conversation, action: ConversationAction) -> [String: String]
     func delete(_ conversation: Conversation) throws
 }
 
 extension ConversationAdapter {
+    func environment(for conversation: Conversation, action: ConversationAction) -> [String: String] {
+        [:]
+    }
+
     func discover() throws -> [Conversation] {
         try discover(cancellation: .never)
     }

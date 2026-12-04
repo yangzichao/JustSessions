@@ -44,6 +44,7 @@ struct NativeCLICommandResolver: Sendable {
             provider: conversation.provider,
             projectPath: conversation.projectPath,
             arguments: adapter.arguments(for: conversation, action: action),
+            launchEnvironment: adapter.environment(for: conversation, action: action),
             startCommand: startCommand
         )
     }
@@ -53,13 +54,14 @@ struct NativeCLICommandResolver: Sendable {
         projectPath: String,
         startCommand: String? = nil
     ) throws -> NativeCLICommand {
-        try resolve(provider: provider, projectPath: projectPath, arguments: [], startCommand: startCommand)
+        try resolve(provider: provider, projectPath: projectPath, arguments: [], launchEnvironment: [:], startCommand: startCommand)
     }
 
     private func resolve(
         provider: ConversationProvider,
         projectPath: String,
         arguments: [String],
+        launchEnvironment: [String: String],
         startCommand: String?
     ) throws -> NativeCLICommand {
         try requireProjectDirectory(projectPath)
@@ -77,6 +79,7 @@ struct NativeCLICommandResolver: Sendable {
         environment["PATH"] = pathEnvironmentValue
         let reporterLaunch = liveSessionReporting?.launchAdditions(for: provider, environment: environment)
         environment.merge(reporterLaunch?.environment ?? [:]) { _, reporterValue in reporterValue }
+        environment.merge(launchEnvironment) { _, launchValue in launchValue }
         // Codex names the thread its CLI is in only in the terminal title, and only when asked.
         let followingArguments = provider == .codex ? CodexThreadTitle.launchArguments : reporterLaunch?.arguments ?? []
 

@@ -20,7 +20,7 @@ struct RemoteLiveSessionReportingTests {
         #expect(try String(contentsOf: extensionFile, encoding: .utf8) == PiLiveSessionExtension.source)
     }
 
-    @Test func openCodeLoadsThePluginThroughATUIConfigurationBesideIt() throws {
+    @Test func openCodeLoadsThePluginOfEitherVersionFromBesideIt() throws {
         guard let tmuxDirectory = TmuxSandbox.installedTmuxDirectory else { return }
         let sandbox = try TmuxSandbox(tmuxDirectory: tmuxDirectory)
         defer { sandbox.tearDown() }
@@ -38,6 +38,28 @@ struct RemoteLiveSessionReportingTests {
                 == #"{"plugin":["./justsessions-live-session.js"]}"# + "\n")
         let pluginFile = folder.appendingPathComponent(OpenCodeLiveSessionPlugin.fileName)
         #expect(try String(contentsOf: pluginFile, encoding: .utf8) == OpenCodeLiveSessionPlugin.source)
+        let openCode2Plugin = folder.appendingPathComponent(OpenCode2LiveSessionPlugin.directoryName)
+        #expect(launch.cliConfiguration == #"{"plugins":["\#(openCode2Plugin.path)"]}"#)
+        #expect(
+            try String(contentsOf: openCode2Plugin.appendingPathComponent(OpenCode2LiveSessionPlugin.entryFileName), encoding: .utf8)
+                == OpenCode2LiveSessionPlugin.source)
+    }
+
+    @Test func aHostWhoseCLIConfigurationNamesPluginsKeepsItForOpenCode2() throws {
+        guard let tmuxDirectory = TmuxSandbox.installedTmuxDirectory else { return }
+        let sandbox = try TmuxSandbox(tmuxDirectory: tmuxDirectory)
+        defer { sandbox.tearDown() }
+        try sandbox.addProgram(named: "opencode", script: Self.recordingLaunch)
+        let configurationFolder = sandbox.root.appendingPathComponent(".config/opencode")
+        try FileManager.default.createDirectory(at: configurationFolder, withIntermediateDirectories: true)
+        try #"{ "plugins": ["acme-tools"] }"#.write(
+            to: configurationFolder.appendingPathComponent("cli.json"), atomically: true, encoding: .utf8)
+        let client = try sandbox.startClient(Self.tabCommand(.opencode, in: sandbox))
+        defer { client.terminate() }
+
+        let launch = try #require(Self.waitForLaunch(in: sandbox))
+        #expect(launch.cliConfiguration.isEmpty)
+        #expect(launch.tuiConfiguration == Self.hostFolder(of: .opencode, in: sandbox).appendingPathComponent("tui.json").path)
     }
 
     /// Pi would refuse to start with an extension that isn't there.
@@ -55,6 +77,7 @@ struct RemoteLiveSessionReportingTests {
         #expect(launch.arguments == ["--session", "abc"])
         #expect(launch.activityOption.isEmpty)
         #expect(launch.tuiConfiguration.isEmpty)
+        #expect(launch.cliConfiguration.isEmpty)
     }
 
     @Test func piTellsTheTabWhatItDoes() throws {
@@ -113,10 +136,33 @@ struct RemoteLiveSessionReportingTests {
             })
     }
 
+    @Test func openCode2TellsTheTabWhatTheSessionOnScreenDoes() throws {
+        guard let tmuxDirectory = TmuxSandbox.installedTmuxDirectory,
+            let node = ExtensionHostStandIns.installedNodePath
+        else { return }
+        let sandbox = try TmuxSandbox(tmuxDirectory: tmuxDirectory)
+        defer { sandbox.tearDown() }
+        try Self.addStandIn(named: "opencode", running: ExtensionHostStandIns.openCode2, with: node, to: sandbox)
+        let output = sandbox.root.appendingPathComponent("client.log")
+        let client = try sandbox.startClient(Self.tabCommand(.opencode, in: sandbox), recordingOutputTo: output)
+        defer { client.terminate() }
+
+        let steps: [(String, CLIActivity)] = [
+            (#"{"session":"ses_1","status":"running","permissions":0}"#, .working),
+            (#"{"session":"ses_1","status":"running","permissions":1}"#, .needsInput(reason: "permission")),
+            (#"{"session":"ses_1","status":"idle","permissions":0}"#, .idle),
+        ]
+        for index in steps.indices {
+            try Self.setSteps(steps[...index].map(\.0), in: sandbox)
+            let activity = steps[index].1
+            #expect(sandbox.waitUntil { TerminalTitlesSent.lastActivity(inOutputFile: output, of: .opencode) == activity }, "\(activity)")
+        }
+    }
+
     private static let recordingLaunch = #"""
         {
           printf '%s\n' "$@"
-          printf 'option=%s\ntui=%s\n' "$JUSTSESSIONS_TMUX_ACTIVITY_OPTION" "$OPENCODE_TUI_CONFIG"
+          printf 'option=%s\ntui=%s\ncli=%s\n' "$JUSTSESSIONS_TMUX_ACTIVITY_OPTION" "$OPENCODE_TUI_CONFIG" "$OPENCODE_CLI_CONFIG_CONTENT"
         } > "$HOME/launch.partial" && mv "$HOME/launch.partial" "$HOME/launch"
         exec sleep 600
         """#
@@ -125,6 +171,7 @@ struct RemoteLiveSessionReportingTests {
         let arguments: [String]
         let activityOption: String
         let tuiConfiguration: String
+        let cliConfiguration: String
     }
 
     private static func waitForLaunch(in sandbox: TmuxSandbox) -> Launch? {
@@ -133,11 +180,12 @@ struct RemoteLiveSessionReportingTests {
             let text = try? String(contentsOf: file, encoding: .utf8)
         else { return nil }
         let lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init).dropLast()
-        guard lines.count >= 2 else { return nil }
+        guard lines.count >= 3 else { return nil }
         return Launch(
-            arguments: Array(lines.dropLast(2)),
-            activityOption: String(lines[lines.endIndex - 2].dropFirst("option=".count)),
-            tuiConfiguration: String(lines[lines.endIndex - 1].dropFirst("tui=".count))
+            arguments: Array(lines.dropLast(3)),
+            activityOption: String(lines[lines.endIndex - 3].dropFirst("option=".count)),
+            tuiConfiguration: String(lines[lines.endIndex - 2].dropFirst("tui=".count)),
+            cliConfiguration: String(lines[lines.endIndex - 1].dropFirst("cli=".count))
         )
     }
 

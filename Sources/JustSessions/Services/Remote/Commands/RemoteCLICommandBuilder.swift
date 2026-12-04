@@ -20,6 +20,7 @@ struct RemoteCLICommandBuilder {
         provider: ConversationProvider,
         projectPath: String,
         arguments: [String],
+        launchEnvironment: [String: String] = [:],
         tmuxSessionName: String? = nil,
         usesHostTmuxPrefix: Bool,
         startCommand: String? = nil
@@ -30,6 +31,7 @@ struct RemoteCLICommandBuilder {
                 provider: provider,
                 projectPath: projectPath,
                 arguments: arguments,
+                launchEnvironment: launchEnvironment,
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: usesHostTmuxPrefix,
                 startCommand: startCommand,
@@ -77,6 +79,7 @@ struct RemoteCLICommandBuilder {
         provider: ConversationProvider,
         projectPath: String,
         arguments: [String],
+        launchEnvironment: [String: String] = [:],
         tmuxSessionName: String? = nil,
         usesHostTmuxPrefix: Bool = false,
         startCommand: String? = nil,
@@ -103,8 +106,9 @@ struct RemoteCLICommandBuilder {
                 )
         }
         let directCommand = cliStartCommand(after: titleArguments)
+        let launchAssignments = launchEnvironment.sorted { $0.key < $1.key }.map { "\($0.key)=\(ShellQuoting.quoted($0.value))" }
         func inLoginShell(_ command: String, environment: [String] = []) -> String {
-            shellStartup.command(running: command, environment: terminalEnvironment + environment)
+            shellStartup.command(running: command, environment: terminalEnvironment + launchAssignments + environment)
         }
         guard let tmuxSessionName else { return inLoginShell(directCommand) }
         let paneCommand =
