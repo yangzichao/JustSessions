@@ -132,6 +132,8 @@
 	<string>%lld 次工具调用</string>
 	<key>%lld+ matches</key>
 	<string>%lld+ 个匹配项</string>
+	<key>**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.</key>
+	<string>**文件** 用来浏览这个项目，**更改** 列出 Git 发现的改动和每个文件的 diff。在终端中按住 ⌘ 点击路径，也会在这里打开。</string>
 	<key>**Open tabs** lists every tab with what its CLI is doing. ⌘1 to ⌘8 go to a tab by its position, and ⌘9 to the last.</key>
 	<string>**已打开** 列出每个标签页及其 CLI 正在做什么。⌘1 到 ⌘8 按位置切换标签页，⌘9 切换到最后一个。</string>
 	<key>**Resume** continues this conversation in its CLI, in its original folder. Double-clicking the session in the sidebar does the same.</key>
@@ -318,6 +320,8 @@
 	<string>回到之前显示的标签页或会话</string>
 	<key>Background</key>
 	<string>背景</string>
+	<key>Beside or below the terminal</key>
+	<string>放在终端旁边或下方</string>
 	<key>Bookmark %@</key>
 	<string>书签 %@</string>
 	<key>Bookmark %@ added · %@: %@</key>
@@ -812,6 +816,8 @@
 	<string>文件列表宽度</string>
 	<key>Files</key>
 	<string>文件</string>
+	<key>Files and Git changes</key>
+	<string>文件和 Git 更改</string>
 	<key>Files panel height</key>
 	<string>文件面板高度</string>
 	<key>Files panel width</key>
@@ -2006,6 +2012,8 @@
 	<string>此二进制文件已更改，没有可显示的行。</string>
 	<key>This bookmark was removed in another window.</key>
 	<string>此书签已在另一个窗口中移除。</string>
+	<key>This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same.</key>
+	<string>这个按钮把面板移到终端下方，或移回右侧。把标题栏的空白处拖到窗口底部或右侧边缘也可以。</string>
 	<key>This changes the display name in JustSessions.</key>
 	<string>仅修改 JustSessions 中的显示名称。</string>
 	<key>This file is %@. Files on an SSH host preview up to %@.</key>

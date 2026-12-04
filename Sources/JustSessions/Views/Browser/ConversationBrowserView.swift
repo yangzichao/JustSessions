@@ -257,6 +257,7 @@ struct ConversationBrowserView: View {
                 listsProjectWithSessions: filteredProjection.projects.contains { !$0.conversations.isEmpty },
                 focusedConversation: focusedConversation,
                 isSidebarShown: !isSidebarHidden,
+                showsFilesPanelProject: isFilesPanelShown && projectFilesPanel.browser.project != nil,
                 isReadyForTips: workspaceTabCommandsEnabled,
                 onStartTour: { isSidebarHidden = false }
             ))

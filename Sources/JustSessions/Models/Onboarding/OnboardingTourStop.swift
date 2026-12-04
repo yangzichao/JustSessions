@@ -13,6 +13,8 @@ enum OnboardingTourStop: CaseIterable, Sendable {
     case hideSidebar
     case openTabs
     case splitView
+    case filesPanelTabs
+    case filesPanelPosition
 
     static func tour(listsProjectWithSessions: Bool, selectedTabCanKeepRunning: Bool) -> [OnboardingTourStop] {
         var stops: [OnboardingTourStop] = listsProjectWithSessions ? [.projects, .sessions] : [.noSessionsYet]
@@ -25,7 +27,7 @@ enum OnboardingTourStop: CaseIterable, Sendable {
         switch self {
         case .noSessionsYet, .projects, .sessions: true
         case .newSession, .sshHosts, .keepRunning, .resume, .findInConversation, .sessionMenu, .searchSessions, .tabGroup,
-            .hideSidebar, .openTabs, .splitView:
+            .hideSidebar, .openTabs, .splitView, .filesPanelTabs, .filesPanelPosition:
             false
         }
     }
@@ -41,6 +43,7 @@ enum OnboardingTourStop: CaseIterable, Sendable {
         case .hideSidebar: context.hasSelectedTab && context.isSidebarShown
         case .openTabs: context.openTabCount > 1 && context.isSidebarShown
         case .splitView: context.hasSelectedTab && context.openTabCount > 1 && !context.isSelectedTabInSplit
+        case .filesPanelTabs, .filesPanelPosition: context.showsFilesPanelProject
         }
     }
 }

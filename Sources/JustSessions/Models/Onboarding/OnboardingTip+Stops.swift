@@ -31,6 +31,8 @@ extension OnboardingTip {
             stops = [.openTabs]
         case .splitView:
             stops = [.splitView]
+        case .filesPanel:
+            stops = [.filesPanelTabs, .filesPanelPosition]
         }
         return stops.filter { $0.canShow(in: context) }
     }

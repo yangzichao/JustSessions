@@ -46,6 +46,13 @@ struct OnboardingTourStopTests {
         #expect(OnboardingTourStop.tabGroup.canShow(in: sidebarHidden))
     }
 
+    @Test func filesPanelStopsLeaveWhenThePanelHidesOrHasNoProject() {
+        for stop in [OnboardingTourStop.filesPanelTabs, .filesPanelPosition] {
+            #expect(stop.canShow(in: OnboardingWindowContext(showsFilesPanelProject: true)))
+            #expect(!stop.canShow(in: OnboardingWindowContext(showsFilesPanelProject: false)))
+        }
+    }
+
     @Test func splitViewStopShowsOnlyWhileAnotherTabCouldJoinTheSelectedOne() {
         #expect(OnboardingTourStop.splitView.canShow(in: OnboardingWindowContext(hasSelectedTab: true, openTabCount: 2)))
         #expect(!OnboardingTourStop.splitView.canShow(in: OnboardingWindowContext(hasSelectedTab: true, openTabCount: 1)))
