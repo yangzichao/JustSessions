@@ -1546,12 +1546,12 @@
 	<string>Scanning conversations</string>
 	<key>Scanning sessions…</key>
 	<string>Scanning sessions…</string>
+	<key>Search %@</key>
+	<string>Search %@</string>
 	<key>Search bookmarks</key>
 	<string>Search bookmarks</string>
 	<key>Search covers the entries shown in this preview.</key>
 	<string>Search covers the entries shown in this preview.</string>
-	<key>Search file names</key>
-	<string>Search file names</string>
 	<key>Search in</key>
 	<string>Search in</string>
 	<key>Search labels, tags, and messages, or type #tag. Choose a bookmark to read it.</key>

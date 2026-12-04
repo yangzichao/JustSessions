@@ -1,17 +1,16 @@
 import SwiftUI
 
-struct FilesPanelHeader<Accessory: View>: View {
-    let store: ConversationStore
+struct FilesPanelHeader<Tabs: View, Accessory: View>: View {
     let browser: ProjectFileBrowser
     var refreshLabel: LocalizedStringKey = "Refresh files"
     var onRefresh: (() -> Void)?
+    @ViewBuilder let tabs: () -> Tabs
     @ViewBuilder let accessory: () -> Accessory
 
     var body: some View {
         HStack(spacing: 6) {
-            if let project = browser.project {
-                projectLabel(project)
-                Spacer(minLength: 4)
+            if browser.project != nil {
+                tabs()
                 Button {
                     if let onRefresh { onRefresh() } else { browser.refresh() }
                 } label: {
@@ -28,39 +27,19 @@ struct FilesPanelHeader<Accessory: View>: View {
                 Text("Files")
                     .font(ThemeFont.callout.weight(.semibold))
                     .foregroundStyle(ThemePalette.secondaryText)
+                    .padding(.leading, 12)
+                    .allowsHitTesting(false)
                 Spacer(minLength: 4)
             }
             accessory()
         }
-        .padding(.leading, 12)
         .padding(.trailing, 6)
         .frame(height: InterfaceScale.points(32))
         .background {
-            ZStack(alignment: .bottom) {
-                Rectangle().fill(ThemePalette.sidebarSurface)
-                ThemeDivider()
-            }
+            Rectangle()
+                .fill(ThemePalette.sidebarSurface)
+                .filesPanelDocking()
         }
-    }
-
-    private func projectLabel(_ project: ProjectLocation) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: "folder")
-                .font(ThemeFont.glyph(.control))
-                .foregroundStyle(ThemePalette.secondaryText)
-            Text(verbatim: store.projectDisplayName(forProjectPath: project.key))
-                .font(ThemeFont.callout.weight(.semibold))
-                .lineLimit(1)
-                .truncationMode(.middle)
-            if let destination = project.host.sshDestination {
-                Text(verbatim: destination)
-                    .font(ThemeFont.detail)
-                    .foregroundStyle(ThemePalette.secondaryText)
-                    .lineLimit(1)
-            }
-        }
-        .help(Text(verbatim: project.copyablePath))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("filesPanel.project")
+        .overlay(alignment: .bottom) { ThemeDivider() }
     }
 }

@@ -27,7 +27,9 @@ struct FilesPanelTabGroupsLayoutTests {
         }
 
         var view: some View {
-            FilesPanelTabGroupsView(store: store, model: model, searchText: .constant(""), onShowInFileList: { _ in }, drag: drag)
+            FilesPanel(
+                store: store, model: model, tabArrangement: .constant(.standard), searchText: .constant(""),
+                isExpanded: .constant(false), drag: drag)
         }
 
         func dragged(_ item: FilesPanelTabItem) -> FilesPanelTabDrag.Dragged {
@@ -52,9 +54,11 @@ struct FilesPanelTabGroupsLayoutTests {
         let upperContent = try #require(panel.drag.frames.contents[groups[0].id])
         let lowerStrip = try #require(panel.drag.frames.strips[groups[1].id])
         let lowerContent = try #require(panel.drag.frames.contents[groups[1].id])
+        let splitLine = upperStrip.maxY + 0.4 * (panelSize.height - upperStrip.maxY)
         #expect(upperStrip.minY == 0)
-        #expect(abs(upperContent.maxY - 240) <= 1)
-        #expect(abs(lowerStrip.minY - 240) <= 1)
+        #expect(abs(upperContent.minY - upperStrip.maxY) <= 1)
+        #expect(abs(upperContent.maxY - splitLine) <= 1)
+        #expect(abs(lowerStrip.minY - splitLine) <= 1)
         #expect(abs(lowerContent.maxY - panelSize.height) <= 1)
         #expect(lowerStrip.width == panelSize.width)
     }
@@ -77,6 +81,7 @@ struct FilesPanelTabGroupsLayoutTests {
         defer { panel.close() }
         panel.model.openFile(readme, keepsOpen: true)
         panel.model.openFile(notes, keepsOpen: true)
+        panel.model.selectTab(.files)
         let fixture = try PanelLayoutRenderingFixture(size: panelSize, content: panel.view)
         defer { fixture.close() }
         try await fixture.settle()
@@ -135,6 +140,7 @@ struct FilesPanelTabGroupsLayoutTests {
         defer { panel.close() }
         panel.model.openFile(readme, keepsOpen: true)
         panel.model.openFile(notes, keepsOpen: true)
+        panel.model.selectTab(.files)
         let fixture = try PanelLayoutRenderingFixture(size: panelSize, content: panel.view)
         defer { fixture.close() }
         try await fixture.settle()
@@ -225,13 +231,16 @@ struct FilesPanelTabGroupsLayoutTests {
         try await fixture.settle()
 
         let groups = panel.model.tabGroups.groups
-        let leftStrip = try #require(panel.drag.frames.strips[groups[0].id])
+        let headerStrip = try #require(panel.drag.frames.strips[groups[0].id])
+        let leftContent = try #require(panel.drag.frames.contents[groups[0].id])
         let rightStrip = try #require(panel.drag.frames.strips[groups[1].id])
-        #expect(leftStrip.minX == 0)
-        #expect(abs(leftStrip.maxX - bottomPanel.width / 2) <= 1)
+        #expect(leftContent.minX == 0)
+        #expect(abs(leftContent.maxX - bottomPanel.width / 2) <= 1)
         #expect(abs(rightStrip.minX - (bottomPanel.width / 2 + 1)) <= 1)
         #expect(abs(rightStrip.maxX - bottomPanel.width) <= 1)
-        #expect(rightStrip.minY == leftStrip.minY)
+        #expect(headerStrip.minY == 0)
+        #expect(abs(rightStrip.minY - headerStrip.maxY) <= 1)
+        #expect(abs(leftContent.minY - headerStrip.maxY) <= 1)
         #expect(try during.colorValue(atX: rightHalf.x, y: rightHalf.y) != before.colorValue(atX: rightHalf.x, y: rightHalf.y))
         #expect(try during.colorValue(atX: leftHalf.x, y: leftHalf.y) == before.colorValue(atX: leftHalf.x, y: leftHalf.y))
     }

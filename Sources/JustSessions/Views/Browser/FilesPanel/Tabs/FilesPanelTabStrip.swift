@@ -9,6 +9,8 @@ struct FilesPanelTabStrip: View {
     let onShowInFileList: (ProjectFileReference) -> Void
     let onError: @MainActor (String) -> Void
 
+    @State private var tabsWidth = CGFloat.infinity
+
     var body: some View {
         ScrollViewReader { scrollProxy in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -19,18 +21,19 @@ struct FilesPanelTabStrip: View {
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { tabsWidth = $0 }
             }
             .onAppear { scrollProxy.scrollTo(group.selectedItem) }
             .onChange(of: group.selectedItem) { _, selectedItem in
                 withAnimation(ThemeMotion.disclosure) { scrollProxy.scrollTo(selectedItem) }
             }
         }
-        .background(ThemePalette.sidebarSurface)
-        .onGeometryChange(for: CGRect.self) { proxy in
-            proxy.frame(in: .global)
-        } action: { frame in
-            drag.frames.strips[group.id] = frame
-        }
+        .frame(maxWidth: tabsWidth)
+    }
+
+    static func changesTabCount(of changes: ProjectChanges?) -> Int? {
+        guard let changedFiles = changes?.changes, !changedFiles.isEmpty else { return nil }
+        return changedFiles.count
     }
 
     @ViewBuilder
@@ -45,7 +48,7 @@ struct FilesPanelTabStrip: View {
             .filesPanelTabDragging(.init(item: item, title: Text("Files"), systemImage: "folder"), drag: drag, model: model)
         case .changes:
             FilesPanelTabChip(
-                title: "Changes", systemImage: "plusminus", count: model.changes.changes?.changes.count,
+                title: "Changes", systemImage: "plusminus", count: Self.changesTabCount(of: model.changes.changes),
                 isSelected: group.selectedItem == item
             ) {
                 model.selectTab(item)

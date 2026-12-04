@@ -2,12 +2,14 @@ import SwiftUI
 
 struct FilesPanelSearchField: View {
     @Binding var text: String
+    let projectName: String
+    let sshDestination: String?
 
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(ThemePalette.secondaryText)
-            TextField("Search file names", text: $text)
+            TextField(text: $text, prompt: prompt) { prompt }
                 .textFieldStyle(.plain)
                 .onExitCommand { text = "" }
                 .accessibilityLabel("Search the project's file names")
@@ -26,9 +28,16 @@ struct FilesPanelSearchField: View {
         .font(ThemeFont.callout)
         .padding(.horizontal, 8)
         .frame(height: InterfaceScale.points(26))
-        .background(ThemePalette.raisedSurface, in: RoundedRectangle(.control))
-        .overlay(RoundedRectangle(.control).strokeBorder(ThemePalette.hairline))
+        .background(ThemePalette.trackFill, in: RoundedRectangle(.control))
         .padding(.horizontal, 8)
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
+    }
+
+    private var prompt: Text {
+        if let sshDestination {
+            Text("Search \(projectName) on \(sshDestination)")
+        } else {
+            Text("Search \(projectName)")
+        }
     }
 }

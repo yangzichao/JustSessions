@@ -5,15 +5,18 @@ struct FilesPanelTabGroupView: View {
     let model: ProjectFilesPanelModel
     let group: FilesPanelTabGroup
     let drag: FilesPanelTabDrag
+    let showsTabRow: Bool
     let isFileListShownElsewhere: Bool
     @Binding var searchText: String
     let onShowInFileList: (ProjectFileReference) -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            FilesPanelTabStrip(
-                model: model, group: group, drag: drag, onShowInFileList: onShowInFileList, onError: store.showError)
-            ThemeDivider()
+            if showsTabRow {
+                FilesPanelTabRow(
+                    model: model, group: group, drag: drag, onShowInFileList: onShowInFileList, onError: store.showError)
+                ThemeDivider()
+            }
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .onGeometryChange(for: CGRect.self) { proxy in

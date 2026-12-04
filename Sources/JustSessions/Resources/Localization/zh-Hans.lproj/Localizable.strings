@@ -1598,12 +1598,14 @@
 	<string>正在扫描对话</string>
 	<key>Scanning sessions…</key>
 	<string>正在扫描会话…</string>
+	<key>Search %@</key>
+	<string>搜索 %@</string>
+	<key>Search %@ on %@</key>
+	<string>搜索 %2$@ 上的 %1$@</string>
 	<key>Search bookmarks</key>
 	<string>搜索书签</string>
 	<key>Search covers the entries shown in this preview.</key>
 	<string>搜索范围为此预览中显示的记录。</string>
-	<key>Search file names</key>
-	<string>搜索文件名</string>
 	<key>Search in</key>
 	<string>搜索范围</string>
 	<key>Search labels, tags, and messages, or type #tag. Choose a bookmark to read it.</key>

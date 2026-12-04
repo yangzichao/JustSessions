@@ -8479,6 +8479,32 @@
         }
       }
     },
+    "Search %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索 %@"
+          }
+        }
+      }
+    },
+    "Search %@ on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Search %1$@ on %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索 %2$@ 上的 %1$@"
+          }
+        }
+      }
+    },
     "Search bookmarks": {
       "localizations": {
         "zh-Hans": {
@@ -8495,16 +8521,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索范围为此预览中显示的记录。"
-          }
-        }
-      }
-    },
-    "Search file names": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜索文件名"
           }
         }
       }

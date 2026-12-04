@@ -11,7 +11,9 @@ struct FilesPanelHeaderDockingTests {
     private let bottomPanelHeight: CGFloat = 300
     private let headerMiddle: CGFloat = 16
 
-    private var rightHeaderEmptySpace: CGPoint { CGPoint(x: size.width - rightPanelWidth + 180, y: headerMiddle) }
+    private var rightPanelLeadingEdge: CGFloat { size.width - rightPanelWidth }
+    private var rightHeaderEmptySpace: CGPoint { CGPoint(x: size.width - 130, y: headerMiddle) }
+    private var changesTabInTheRightHeader: CGPoint { CGPoint(x: rightPanelLeadingEdge + 110, y: headerMiddle) }
     private var bottomHeaderEmptySpace: CGPoint { CGPoint(x: size.width / 2, y: size.height - bottomPanelHeight + headerMiddle) }
 
     @Test func draggingTheHeaderToTheBottomMovesThePanelThereAndBack() async throws {
@@ -31,6 +33,17 @@ struct FilesPanelHeaderDockingTests {
         try await fixture.show()
 
         try await fixture.drag(from: rightHeaderEmptySpace, to: CGPoint(x: size.width / 3, y: size.height / 2))
+        #expect(fixture.savedPosition == nil)
+    }
+
+    @Test func draggingATabInTheHeaderMovesTheTabAndLeavesThePanel() async throws {
+        let fixture = try FilesPanelWindowFixture()
+        defer { fixture.close() }
+        try await fixture.show()
+
+        try await fixture.drag(from: changesTabInTheRightHeader, to: CGPoint(x: rightPanelLeadingEdge + 12, y: headerMiddle))
+        #expect(fixture.tabItemsByGroup == [[.changes, .files]])
+        try await fixture.drag(from: changesTabInTheRightHeader, to: CGPoint(x: size.width / 2, y: size.height - 20))
         #expect(fixture.savedPosition == nil)
     }
 }
