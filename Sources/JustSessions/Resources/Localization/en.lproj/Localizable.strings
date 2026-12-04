@@ -118,6 +118,8 @@
 	<string>%lld tool calls</string>
 	<key>%lld+ matches</key>
 	<string>%lld+ matches</string>
+	<key>**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.</key>
+	<string>**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.</string>
 	<key>**Open tabs** lists every tab with what its CLI is doing. ⌘1 to ⌘8 go to a tab by its position, and ⌘9 to the last.</key>
 	<string>**Open tabs** lists every tab with what its CLI is doing. ⌘1 to ⌘8 go to a tab by its position, and ⌘9 to the last.</string>
 	<key>**Resume** continues this conversation in its CLI, in its original folder. Double-clicking the session in the sidebar does the same.</key>
@@ -300,6 +302,8 @@
 	<string>Back to the tab or session shown before</string>
 	<key>Background</key>
 	<string>Background</string>
+	<key>Beside or below the terminal</key>
+	<string>Beside or below the terminal</string>
 	<key>Bookmark %@</key>
 	<string>Bookmark %@</string>
 	<key>Bookmark %@'s message is no longer in this conversation. This is where it was.</key>
@@ -762,6 +766,8 @@
 	<string>File list width</string>
 	<key>Files</key>
 	<string>Files</string>
+	<key>Files and Git changes</key>
+	<string>Files and Git changes</string>
 	<key>Files panel height</key>
 	<string>Files panel height</string>
 	<key>Files panel width</key>
@@ -1938,6 +1944,8 @@
 	<string>This binary file changed. It has no lines to show.</string>
 	<key>This bookmark was removed in another window.</key>
 	<string>This bookmark was removed in another window.</string>
+	<key>This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same.</key>
+	<string>This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same.</string>
 	<key>This changes the display name in JustSessions.</key>
 	<string>This changes the display name in JustSessions.</string>
 	<key>This file isn't an iTerm2 color preset.</key>

@@ -7,4 +7,5 @@ struct OnboardingWindowContext: Equatable {
     var isSelectedTabInSplit = false
     var openTabCount = 0
     var isSidebarShown = true
+    var showsFilesPanelProject = false
 }

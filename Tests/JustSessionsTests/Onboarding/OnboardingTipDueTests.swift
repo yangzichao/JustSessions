@@ -81,6 +81,16 @@ struct OnboardingTipDueTests {
         #expect(dueStops(in: alreadySplit, among: [.splitView]).isEmpty)
     }
 
+    @Test func filesPanelShowingAProjectPointsAtItsTabsThenWhereItSits() {
+        let dueTips = OnboardingTip.due(in: OnboardingWindowContext(showsFilesPanelProject: true), among: everyTipButTheTour)
+        #expect(dueTips.map(\.tip) == [.filesPanel])
+        #expect(dueTips.flatMap(\.stops) == [.filesPanelTabs, .filesPanelPosition])
+    }
+
+    @Test func filesPanelTipWaitsForThePanelToShowAProject() {
+        #expect(dueStops(in: OnboardingWindowContext(showsFilesPanelProject: false), among: [.filesPanel]).isEmpty)
+    }
+
     @Test func shownTipsAreNotDueAgain() {
         let context = OnboardingWindowContext(hasSelectedTab: true, selectedTabCanKeepRunning: true, openTabCount: 2)
         #expect(dueStops(in: context, among: [.readingSession, .browsingSessions]).isEmpty)

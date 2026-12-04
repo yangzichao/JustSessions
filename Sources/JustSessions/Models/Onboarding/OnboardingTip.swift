@@ -6,4 +6,5 @@ enum OnboardingTip: String, CaseIterable, Sendable {
     case keepRunning
     case openTabs
     case splitView
+    case filesPanel
 }

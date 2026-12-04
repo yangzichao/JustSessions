@@ -20,5 +20,6 @@ struct FilesPanelPositionButton: View {
         .help(label)
         .accessibilityLabel(label)
         .accessibilityIdentifier("filesPanel.position")
+        .onboardingTourStop(.filesPanelPosition)
     }
 }

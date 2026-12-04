@@ -17,6 +17,8 @@ extension OnboardingTourStop {
         case .hideSidebar: "More room for the terminal"
         case .openTabs: "Every open tab in one list"
         case .splitView: "Two tabs side by side"
+        case .filesPanelTabs: "Files and Git changes"
+        case .filesPanelPosition: "Beside or below the terminal"
         }
     }
 
@@ -50,12 +52,18 @@ extension OnboardingTourStop {
             "**Open tabs** lists every tab with what its CLI is doing. ⌘1 to ⌘8 go to a tab by its position, and ⌘9 to the last."
         case .splitView:
             "Right-click another tab and choose **New split view with current tab**. Drag between the two views to resize them."
+        case .filesPanelTabs:
+            "**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here."
+        case .filesPanelPosition:
+            "This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same."
         }
     }
 
     var tipEdge: Edge {
         switch self {
-        case .newSession, .keepRunning, .resume, .findInConversation, .searchSessions, .tabGroup, .hideSidebar, .splitView: .bottom
+        case .newSession, .keepRunning, .resume, .findInConversation, .searchSessions, .tabGroup, .hideSidebar, .splitView,
+            .filesPanelTabs, .filesPanelPosition:
+            .bottom
         case .noSessionsYet, .projects, .sessions, .sshHosts, .sessionMenu, .openTabs: .trailing
         }
     }

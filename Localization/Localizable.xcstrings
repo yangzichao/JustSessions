@@ -846,6 +846,16 @@
         }
       }
     },
+    "**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**文件** 用来浏览这个项目，**更改** 列出 Git 发现的改动和每个文件的 diff。在终端中按住 ⌘ 点击路径，也会在这里打开。"
+          }
+        }
+      }
+    },
     "**Open tabs** lists every tab with what its CLI is doing. ⌘1 to ⌘8 go to a tab by its position, and ⌘9 to the last.": {
       "localizations": {
         "zh-Hans": {
@@ -1814,6 +1824,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "背景"
+          }
+        }
+      }
+    },
+    "Beside or below the terminal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放在终端旁边或下方"
           }
         }
       }
@@ -4488,6 +4508,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件"
+          }
+        }
+      }
+    },
+    "Files and Git changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件和 Git 更改"
           }
         }
       }
@@ -10575,6 +10605,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此书签已在另一个窗口中移除。"
+          }
+        }
+      }
+    },
+    "This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个按钮把面板移到终端下方，或移回右侧。把标题栏的空白处拖到窗口底部或右侧边缘也可以。"
           }
         }
       }

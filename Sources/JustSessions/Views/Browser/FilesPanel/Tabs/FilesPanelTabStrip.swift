@@ -55,6 +55,7 @@ struct FilesPanelTabStrip: View {
             }
             .contextMenu { FilesPanelTabGroupMenuItems(item: item, model: model) }
             .accessibilityIdentifier("filesPanel.tab.changes")
+            .onboardingTourStop(.filesPanelTabs)
             .filesPanelTabDragging(.init(item: item, title: Text("Changes"), systemImage: "plusminus"), drag: drag, model: model)
         case .file(let file):
             OpenFileTabChip(
