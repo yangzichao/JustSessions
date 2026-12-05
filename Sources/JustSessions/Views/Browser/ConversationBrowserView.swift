@@ -181,6 +181,7 @@ struct ConversationBrowserView: View {
                 isEnabled: workspaceTabCommandsEnabled
             )
         )
+        .helpTagLayer()
         .focusedSceneValue(\.isSidebarHidden, $isSidebarHidden)
         .focusedSceneValue(\.isFilesPanelShown, $isFilesPanelShown)
         .background(SelectedTabTextZoomTarget(store: store))

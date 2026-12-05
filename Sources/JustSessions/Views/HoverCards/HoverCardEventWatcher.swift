@@ -1,24 +1,32 @@
 import AppKit
 import SwiftUI
 
-struct TabHoverCardEventWatcher: NSViewRepresentable {
-    let controller: TabHoverCardController
+@MainActor
+protocol HoverCardEventHandling: AnyObject {
+    func mouseDown()
+    func mouseUp()
+    func dismiss()
+    func reset()
+}
 
-    func makeNSView(context: Context) -> TabHoverCardEventWatcherView {
-        TabHoverCardEventWatcherView()
+struct HoverCardEventWatcher: NSViewRepresentable {
+    let handler: any HoverCardEventHandling
+
+    func makeNSView(context: Context) -> HoverCardEventWatcherView {
+        HoverCardEventWatcherView()
     }
 
-    func updateNSView(_ view: TabHoverCardEventWatcherView, context: Context) {
-        view.controller = controller
+    func updateNSView(_ view: HoverCardEventWatcherView, context: Context) {
+        view.handler = handler
     }
 
-    static func dismantleNSView(_ view: TabHoverCardEventWatcherView, coordinator: ()) {
+    static func dismantleNSView(_ view: HoverCardEventWatcherView, coordinator: ()) {
         view.stopWatching()
     }
 }
 
-final class TabHoverCardEventWatcherView: NSView {
-    weak var controller: TabHoverCardController?
+final class HoverCardEventWatcherView: NSView {
+    weak var handler: (any HoverCardEventHandling)?
     private var eventMonitor: Any?
     private var resignActiveObserver: NSObjectProtocol?
 
@@ -39,7 +47,7 @@ final class TabHoverCardEventWatcherView: NSView {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.controller?.reset() }
+            MainActor.assumeIsolated { self?.handler?.reset() }
         }
     }
 
@@ -52,9 +60,9 @@ final class TabHoverCardEventWatcherView: NSView {
 
     private func report(_ event: NSEvent) {
         switch event.type {
-        case .leftMouseDown: controller?.mouseDown()
-        case .leftMouseUp: controller?.mouseUp()
-        default: controller?.dismiss()
+        case .leftMouseDown: handler?.mouseDown()
+        case .leftMouseUp: handler?.mouseUp()
+        default: handler?.dismiss()
         }
     }
 }

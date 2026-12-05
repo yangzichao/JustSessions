@@ -48,7 +48,7 @@ struct ProjectFileDiffHeader: View {
                 .menuIndicator(.hidden)
                 .buttonStyle(ThemePlainButtonStyle())
                 .fixedSize()
-                .help("More actions")
+                .helpTag("More actions")
                 .accessibilityLabel("More actions")
             }
             iconButton("xmark", label: "Close diff", action: changesModel.clearSelection)
@@ -61,7 +61,7 @@ struct ProjectFileDiffHeader: View {
             iconLabel(systemImage)
         }
         .buttonStyle(ThemePlainButtonStyle())
-        .help(label)
+        .helpTag(label)
         .accessibilityLabel(label)
     }
 

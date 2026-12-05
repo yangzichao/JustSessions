@@ -10,6 +10,7 @@ final class JustSessionsAppDelegate: NSObject, NSApplicationDelegate {
     /// the menu items.
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = false
+        AppToolTipDelay.shorten()
         decideTipsFromSettingsSavedBeforeThisLaunch()
         AppAppearanceStore.shared.applyToApplication()
         SessionNotificationCenter.shared.startHandlingClicks()

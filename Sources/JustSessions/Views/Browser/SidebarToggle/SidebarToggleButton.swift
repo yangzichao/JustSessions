@@ -24,7 +24,7 @@ struct SidebarToggleButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle())
-        .help(helpText)
+        .helpTag(helpText)
         .accessibilityLabel(actionName)
         .onboardingTourStop(isSidebarHidden ? nil : .hideSidebar)
     }

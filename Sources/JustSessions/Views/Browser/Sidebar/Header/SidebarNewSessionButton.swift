@@ -12,7 +12,7 @@ struct SidebarNewSessionButton: View {
                 .background(ThemePalette.trackFill, in: RoundedRectangle(.control))
         }
         .buttonStyle(ThemePlainButtonStyle(cornerRadius: .control))
-        .help("New session (⌘N)")
+        .helpTag("New session (⌘N)")
         .accessibilityLabel("New session")
     }
 }

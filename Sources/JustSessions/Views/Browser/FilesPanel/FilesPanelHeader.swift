@@ -21,7 +21,7 @@ struct FilesPanelHeader<Tabs: View, Accessory: View>: View {
                 .buttonStyle(ThemePlainButtonStyle())
                 .foregroundStyle(ThemePalette.secondaryText)
                 .disabled(browser.isHostDisconnected)
-                .help(refreshLabel)
+                .helpTag(refreshLabel)
                 .accessibilityLabel(refreshLabel)
             } else {
                 Text("Files")

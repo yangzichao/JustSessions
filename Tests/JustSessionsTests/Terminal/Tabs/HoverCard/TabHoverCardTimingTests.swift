@@ -11,7 +11,7 @@ struct TabHoverCardTimingTests {
     private let start = ContinuousClock.now
 
     @Test func theFirstCardWaitsForThePointerToRest() {
-        var timing = TabHoverCardTiming()
+        var timing = HoverCardTiming<TabHoverCardTarget>()
 
         let wait = timing.pointerEntered(firstTab, at: start, showDelay: delay)
 
@@ -22,7 +22,7 @@ struct TabHoverCardTimingTests {
     }
 
     @Test func aPointerThatMovedOnBeforeTheDelayShowsNoCardForTheTabItLeft() {
-        var timing = TabHoverCardTiming()
+        var timing = HoverCardTiming<TabHoverCardTarget>()
         _ = timing.pointerEntered(firstTab, at: start, showDelay: delay)
         _ = timing.pointerExited(firstTab)
 
@@ -55,7 +55,7 @@ struct TabHoverCardTimingTests {
         var timing = shownOn(firstTab)
 
         let wait = timing.pointerExited(firstTab)
-        #expect(wait == .hide(after: TabHoverCardTiming.hideDelay))
+        #expect(wait == .hide(after: HoverCardTiming<TabHoverCardTarget>.hideDelay))
         _ = timing.pointerEntered(group, at: start, showDelay: delay)
         timing.hideDelayElapsed(at: start)
 
@@ -130,7 +130,7 @@ struct TabHoverCardTimingTests {
     }
 
     @Test func aPendingCardDoesNotShowOnceTheButtonGoesDown() {
-        var timing = TabHoverCardTiming()
+        var timing = HoverCardTiming<TabHoverCardTarget>()
         _ = timing.pointerEntered(firstTab, at: start, showDelay: delay)
 
         timing.mouseDown()
@@ -149,8 +149,8 @@ struct TabHoverCardTimingTests {
         #expect(timing.pointerEntered(firstTab, at: start, showDelay: delay) == .show(firstTab, after: delay))
     }
 
-    private func shownOn(_ target: TabHoverCardTarget) -> TabHoverCardTiming {
-        var timing = TabHoverCardTiming()
+    private func shownOn(_ target: TabHoverCardTarget) -> HoverCardTiming<TabHoverCardTarget> {
+        var timing = HoverCardTiming<TabHoverCardTarget>()
         _ = timing.pointerEntered(target, at: start, showDelay: delay)
         timing.showDelayElapsed(for: target)
         return timing

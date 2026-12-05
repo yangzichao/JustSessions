@@ -22,7 +22,7 @@ struct SidebarSearchField: View {
             }
             .buttonStyle(ThemePlainButtonStyle(horizontalPadding: 2, verticalPadding: 2))
             .foregroundStyle(ThemePalette.tertiaryText)
-            .help("Close search")
+            .helpTag("Close search")
             .accessibilityLabel("Close search")
         }
         .font(ThemeFont.callout)
