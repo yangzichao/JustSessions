@@ -17,7 +17,7 @@ struct FilesPanelPositionButton: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .foregroundStyle(ThemePalette.secondaryText)
-        .help(label)
+        .helpTag(label)
         .accessibilityLabel(label)
         .accessibilityIdentifier("filesPanel.position")
         .onboardingTourStop(.filesPanelPosition)

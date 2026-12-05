@@ -87,7 +87,7 @@ struct SidebarHeader: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle())
-        .help(searchLabel)
+        .helpTag(searchLabel)
         .accessibilityLabel(searchLabel)
         .onboardingTourStop(searchTourStop)
     }

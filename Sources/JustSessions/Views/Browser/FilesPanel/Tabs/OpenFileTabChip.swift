@@ -45,7 +45,7 @@ struct OpenFileTabChip<MenuItems: View>: View {
             }
             .buttonStyle(ThemePlainButtonStyle(cornerRadius: .small))
             .opacity(isSelected || isHovering ? 1 : 0)
-            .help("Close tab")
+            .helpTag("Close tab")
             .accessibilityLabel("Close \(file.name)")
             .padding(.trailing, 4)
         }

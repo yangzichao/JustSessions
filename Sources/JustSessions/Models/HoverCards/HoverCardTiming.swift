@@ -1,22 +1,22 @@
 import Foundation
 
-struct TabHoverCardTiming {
-    static let showWithoutDelayWindow: Duration = .milliseconds(300)
-    static let hideDelay: Duration = .milliseconds(100)
+struct HoverCardTiming<Target: Hashable> {
+    static var showWithoutDelayWindow: Duration { .milliseconds(300) }
+    static var hideDelay: Duration { .milliseconds(100) }
 
     enum Wait: Equatable {
         case nothing
-        case show(TabHoverCardTarget, after: Duration)
+        case show(Target, after: Duration)
         case hide(after: Duration)
     }
 
-    private(set) var shownTarget: TabHoverCardTarget?
-    private(set) var hoveredTarget: TabHoverCardTarget?
-    private var dismissedTarget: TabHoverCardTarget?
+    private(set) var shownTarget: Target?
+    private(set) var hoveredTarget: Target?
+    private var dismissedTarget: Target?
     private var isMouseDown = false
     private var lastHiddenAt: ContinuousClock.Instant?
 
-    mutating func pointerEntered(_ target: TabHoverCardTarget, at now: ContinuousClock.Instant, showDelay: Duration) -> Wait {
+    mutating func pointerEntered(_ target: Target, at now: ContinuousClock.Instant, showDelay: Duration) -> Wait {
         hoveredTarget = target
         if isMouseDown { dismissedTarget = target }
         guard dismissedTarget != target else { return .nothing }
@@ -28,14 +28,14 @@ struct TabHoverCardTiming {
         return .show(target, after: showDelay)
     }
 
-    mutating func pointerExited(_ target: TabHoverCardTarget) -> Wait {
+    mutating func pointerExited(_ target: Target) -> Wait {
         if dismissedTarget == target { dismissedTarget = nil }
         guard hoveredTarget == target else { return .nothing }
         hoveredTarget = nil
         return shownTarget == nil ? .nothing : .hide(after: Self.hideDelay)
     }
 
-    mutating func showDelayElapsed(for target: TabHoverCardTarget) {
+    mutating func showDelayElapsed(for target: Target) {
         guard hoveredTarget == target, dismissedTarget != target, !isMouseDown else { return }
         shownTarget = target
     }
@@ -62,6 +62,6 @@ struct TabHoverCardTiming {
     }
 
     mutating func reset() {
-        self = TabHoverCardTiming()
+        self = HoverCardTiming()
     }
 }

@@ -17,7 +17,7 @@ struct FilesPanelExpandButton: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .foregroundStyle(ThemePalette.secondaryText)
-        .help(label)
+        .helpTag(label)
         .accessibilityLabel(label)
         .accessibilityIdentifier("filesPanel.expand")
     }

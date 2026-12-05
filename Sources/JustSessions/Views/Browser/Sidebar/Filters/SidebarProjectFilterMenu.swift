@@ -95,7 +95,7 @@ struct SidebarProjectFilterMenu: View {
                 Circle().fill(.foreground).frame(width: InterfaceScale.points(4), height: InterfaceScale.points(4))
             }
         }
-        .help(isFiltering ? "Project filters are active" : "Filter project sessions")
+        .helpTag(isFiltering ? "Project filters are active" : "Filter project sessions")
         .accessibilityLabel("Filter project sessions")
         .accessibilityValue(isFiltering ? Text("Filters active") : Text("All sessions"))
         .accessibilityIdentifier("sidebar.projectFilters")

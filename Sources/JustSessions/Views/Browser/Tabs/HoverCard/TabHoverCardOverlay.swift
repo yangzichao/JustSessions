@@ -8,7 +8,7 @@ struct TabHoverCardOverlay: View {
         GeometryReader { geometry in
             if let shownCard = controller.shownCard {
                 let overlayOrigin = geometry.frame(in: .global).origin
-                let anchorFrame = shownCard.anchorFrame.offsetBy(dx: -overlayOrigin.x, dy: -overlayOrigin.y)
+                let anchorFrame = shownCard.anchor.offsetBy(dx: -overlayOrigin.x, dy: -overlayOrigin.y)
                 let leadingEdge = min(
                     max(anchorFrame.minX, TabHoverCardMetrics.windowMargin),
                     geometry.size.width - TabHoverCardMetrics.width - TabHoverCardMetrics.windowMargin

@@ -26,7 +26,7 @@ struct FilesPanelToggleButton: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .windowMoveZoneExclusion()
-        .help(helpText)
+        .helpTag(helpText)
         .accessibilityLabel(actionName)
         .accessibilityIdentifier("filesPanel.toggle")
     }

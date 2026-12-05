@@ -58,6 +58,6 @@ struct WorkspaceTabBarLayout<Content: View>: View {
         .ignoresSafeArea(edges: .top)
         .environment(\.tabHoverCards, hoverCards)
         .overlay { TabHoverCardOverlay(store: store, controller: hoverCards) }
-        .background(TabHoverCardEventWatcher(controller: hoverCards))
+        .background(HoverCardEventWatcher(handler: hoverCards))
     }
 }

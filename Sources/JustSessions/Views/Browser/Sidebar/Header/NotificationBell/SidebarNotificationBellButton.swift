@@ -25,7 +25,7 @@ struct SidebarNotificationBellButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(ThemePlainButtonStyle())
-        .help("Waiting for you")
+        .helpTag("Waiting for you")
         .accessibilityLabel("Waiting for you")
         .accessibilityValue(Text("\(entries.count) sessions"))
         .popover(isPresented: $isShowingList, arrowEdge: .bottom) {

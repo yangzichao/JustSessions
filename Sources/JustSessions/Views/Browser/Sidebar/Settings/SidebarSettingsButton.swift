@@ -13,7 +13,7 @@ struct SidebarSettingsButton: View {
                 .frame(height: InterfaceScale.points(30))
                 .contentShape(Rectangle())
         }
-        .help("Settings (⌘,)")
+        .helpTag("Settings (⌘,)")
         .accessibilityLabel("Settings")
         .accessibilityIdentifier("sidebar.settings")
     }

@@ -42,7 +42,7 @@ struct WorkspaceNavigationButtons: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .disabled(destinations.isEmpty)
-        .help(helpText)
+        .helpTag(helpText)
         .accessibilityLabel(actionName)
         .contextMenu {
             ForEach(destinations.prefix(Self.menuDestinationLimit)) { destination in

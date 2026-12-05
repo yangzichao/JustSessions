@@ -21,7 +21,7 @@ struct FilesPanelSearchField: View {
                 }
                 .buttonStyle(ThemePlainButtonStyle(horizontalPadding: 2, verticalPadding: 2))
                 .foregroundStyle(ThemePalette.tertiaryText)
-                .help("Clear search")
+                .helpTag("Clear search")
                 .accessibilityLabel("Clear search")
             }
         }

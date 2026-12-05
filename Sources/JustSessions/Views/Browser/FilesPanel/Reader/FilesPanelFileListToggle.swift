@@ -24,7 +24,7 @@ struct FilesPanelFileListToggle: View {
         }
         .buttonStyle(ThemePlainButtonStyle())
         .disabled(!fits)
-        .help(fits ? Text(label) : Text("Widen the panel to show the file list beside the file"))
+        .helpTag(fits ? Text(label) : Text("Widen the panel to show the file list beside the file"))
         .accessibilityLabel(Text(label))
         .accessibilityIdentifier("filePreview.fileListToggle")
     }
