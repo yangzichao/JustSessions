@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.5.3",
+    "publishedOn": "2026-12-05",
+    "title": {
+      "en": "Quicker tooltips",
+      "zh-Hans": "更快的按钮提示"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "Tooltips on icon buttons such as Hide sidebar now show every time the pointer rests 0.4 seconds.",
+            "zh-Hans": "「隐藏侧栏」等图标按钮的提示，现在指针每次停留 0.4 秒都会出现。"
+          },
+          {
+            "en": "On first use, a tip shows the Files panel's Changes tab and how to dock it below the terminal.",
+            "zh-Hans": "首次使用文件面板时，会有提示介绍「更改」标签页，以及如何把面板移到终端下方。"
+          },
+          {
+            "en": "The sidebar's random tips now cover features from recent releases.",
+            "zh-Hans": "侧栏的随机提示新增了近期版本功能的介绍。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.5.2",
     "publishedOn": "2026-12-04",
     "title": {
