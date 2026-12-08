@@ -41,6 +41,7 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Services/Windows/DraggingTabs/`: moves dragged tabs from one window's store to another's as they are, their terminals and CLIs still running, and keeps each window's selection and saved tabs right.
 - `Services/Activity/`: reads what each CLI on this Mac is doing, from Claude Code's live registry, Codex session files, Antigravity's conversation databases, and the reports of the app's Pi and OpenCode extensions. `Codex/AppServer/` asks Codex's shared background server, over its Unix socket, which threads wait for your approval. `UnseenTurns/` marks a session after each sync and clears the mark once its tab is on screen.
 - `Services/Notifications/`: posts notifications through macOS, opens the session a clicked one or a bell row is about, and saves which moments notify. `Bell/` lists the sessions waiting for you across the windows for the sidebar's bell, and times each wait after the activity sync.
+- `Services/PhoneAccess/`: the phone server behind **Settings → Phone access**. `Server/` listens and advertises on Bonjour, runs the encrypted handshake for each connection, and routes each paired phone's messages; `Pairing/`, `PairedPhones/`, and `Identity/` hold the one-time code, the paired phones' file, and the Mac's key; `Sessions/` lists the running sessions; `Transcript/` follows the one a phone opens; `Tmux/` sends its text and keys; `Terminal/` attaches a tmux client for the phone's terminal; `Push/` sends encrypted pushes through the relay; `Power/` keeps the Mac awake on power. See [Phone access](phone-access.md).
 - `Services/Onboarding/`: saves which onboarding tips have shown, and whether the install shows them at all, decided once from whether it was fresh; Help's Take the tour shows them all again.
 - `Services/RandomTips/`: whether the sidebar shows a random tip, set in Settings → Help, the tip this launch shows, and the tips shown so far. A launch that shows the onboarding tour shows no random tip.
 - `Services/Permissions/`: reads each permission's status without asking for it, and the System Settings page that changes it.
@@ -77,6 +78,9 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Services/Tmux/ThisMac/`: bundled runtime discovery, terminal database environment, compatible server selection, and local persistence.
 - `Cloudflare/Feedback/`: the Worker that stores feedback sent from the Guide's form, which **Settings → Send feedback** opens in the browser, after checking its Cloudflare Turnstile token. See [Feedback](website.md#feedback).
 - `Cloudflare/UpdateFeed/`: the Worker at the app's `SUFeedURL`, which counts update checks per day and app version and redirects to the appcast on GitHub. See [Counting update checks](update-checks.md).
+- `Cloudflare/PushRelay/`: the Worker that passes a Mac's encrypted push to Apple for a paired iPhone, keeping nothing. See [Phone access](phone-access.md#push-goes-through-a-relay-that-cannot-read-it).
+- `PhoneProtocol/`: the Swift package the Mac app and the iPhone app share: the encrypted channel, the pairing link, and the messages.
+- `PhoneApp/`: the iPhone app, an XcodeGen project with one folder per feature in `Sources/`, the push decrypting extension in `NotificationService/`, and its tests in `Tests/`.
 - `Scripts/Release/`: release checks, such as opening the packaged app without the build machine's resource bundles.
 - `Scripts/check-dead-code.sh`: the `make verify` check for unused Swift, with Periphery.
 - `Scripts/TrackedFiles/`: the `make verify` check that fails when git tracks coding agent state or skills, or machine-local output.
@@ -162,6 +166,7 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Views/Settings/Appearance/`: the app's appearance, interface size, and theme in `App/`, with the editor for the theme's colors in `App/Customization/`.
 - `Views/Settings/Terminal/`: the Terminal page: the preview, colors, font, the Option key, and the engine, with the color scheme and iTerm2 import menus in `Colors/`.
 - `Views/Settings/Permissions/`: each permission's status and a link to its page in System Settings.
+- `Views/Settings/PhoneAccess/`: the Phone access page: the switches, the pairing QR code and the **Allow** or **Deny** request, and the paired phones.
 - `Models/Localization/`, `Services/Localization/`, `Views/Localization/`: resource-driven language selection, native string resolution, and the shared SwiftUI locale. See [localization](localization.md).
 - `Localization/Localizable.xcstrings`: the authoritative String Catalog. `Sources/JustSessions/Resources/Localization/` contains generated SwiftPM resources. `Localization/InfoPlist/` holds the hand-written `Info.plist` translations.
 - `Views/Settings/Help/`: the Help page, one `HelpSection` each: the tour and user guide with the switch for the sidebar's random tip, how each part of the window works, SSH setup, what to check when a session is missing, and the keyboard shortcut list (`Shortcuts/`). `Models/App/AppLinks.swift` holds the destinations of Help and About.

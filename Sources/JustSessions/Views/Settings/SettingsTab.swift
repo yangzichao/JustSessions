@@ -5,6 +5,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case tabs
     case sidebar
     case notifications
+    case phoneAccess
     case appearance
     case terminal
     case permissions
@@ -13,7 +14,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case releaseNotes
 
     static let sidebarGroups: [[SettingsTab]] = [
-        [.general, .tabs, .sidebar, .notifications],
+        [.general, .tabs, .sidebar, .notifications, .phoneAccess],
         [.appearance, .terminal],
         [.permissions],
         [.help, .about],
@@ -33,6 +34,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .tabs: "Tabs"
         case .sidebar: "Sidebar"
         case .notifications: "Notifications"
+        case .phoneAccess: "Phone access"
         case .appearance: "Appearance"
         case .terminal: "Terminal"
         case .permissions: "Permissions"
@@ -48,6 +50,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .tabs: "rectangle.on.rectangle"
         case .sidebar: "sidebar.left"
         case .notifications: "bell"
+        case .phoneAccess: "iphone"
         case .appearance: "circle.lefthalf.filled"
         case .terminal: "terminal"
         case .permissions: "hand.raised"

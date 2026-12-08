@@ -2,7 +2,7 @@
 
 [Back to documentation](../README.md) · [Feature requirements](../requirements/README.md) · [Source layout](source-layout.md)
 
-**Status:** proposed, not built. Work starts once open questions 1 to 3 are answered. This proposal changes [PRD-02](../requirements/product-principles.md); the other rules it will change are listed under [Rules this changes](#rules-this-changes).
+**Status:** version 1 is built, with open questions 1 to 3 answered as recommended: the Mac's phone server in `Sources/JustSessions/Services/PhoneAccess/`, the iPhone app in `PhoneApp/`, the shared protocol in `PhoneProtocol/`, and the relay in `Cloudflare/PushRelay/`. Its behavior is listed as [PHN](../requirements/phone/phone-access.md). Before release, the relay needs an APNs key and a deploy, and the iPhone app needs a real-device test and a TestFlight build. One change from this proposal: connections are encrypted in the app instead of with TLS, as [The Mac serves the phone from inside the app](#the-mac-serves-the-phone-from-inside-the-app) explains.
 
 We propose a native iPhone app that pairs with the Mac by scanning a QR code and then works the Mac's running sessions over the local network, Tailscale, or the user's own VPN, with no JustSessions account. The phone shows which sessions wait for you, a chat view of each conversation, and the CLI's own terminal as a fallback, and it can send messages and the keys a CLI's menus need. Version 1 leaves out starting or resuming sessions, deleting anything, and sessions on SSH hosts. The main cost is one new service: a push relay on Cloudflare that forwards notifications the Mac encrypted for a paired phone, keeps none of them, and cannot read them.
 
@@ -72,7 +72,7 @@ The phone shows one of these states at the top of every screen:
 | Session ended | The chat stays readable; the compose box and keys are disabled. |
 | View only | The compose box and keys are hidden; "This phone can only view. Change it on your Mac." |
 
-On the Mac, the **Phone access** page lists each paired phone with its name, when it last connected and over which route, a **Can type** switch, and **Remove**, which asks first (PRD-26). The page also shows the addresses the phone can use: the local network address, the Tailscale address when Tailscale runs, and an **Other addresses** field for a VPN or dynamic DNS name.
+On the Mac, the **Phone access** page lists each paired phone with its name, when it last connected and over which route, a **Can type** switch, and **Remove**, which asks first (PRD-26). The pairing code lists the addresses the phone can use: the local network addresses, then the Tailscale address when Tailscale runs. A VPN that gives the Mac an address of its own adds it to that list.
 
 ### How it flows
 
@@ -81,8 +81,8 @@ The Mac app itself serves the phone, so the phone sees exactly the sessions, tit
 ```text
  iPhone app (new)                              JustSessions on the Mac
  ┌────────────────────────┐                   ┌──────────────────────────────────────────┐
- │ sessions · chat ·      │ - TLS, pinned - - │ phone server (new)                       │
- │ terminal · quick keys  │   cert + device   │   session list  ◄── sidebar, bell (untouched)
+ │ sessions · chat ·      │ - encrypted - - - │ phone server (new)                       │
+ │ terminal · quick keys  │   Mac key, device │   session list  ◄── sidebar, bell (untouched)
  │                        │   token; LAN,     │   chat          ◄── conversation reader (untouched)
  │ notification extension │   Tailscale, VPN  │   input         ──► tmux paste-buffer, send-keys
  │ decrypts each push     │                   │   terminal      ──► tmux attach -f ignore-size
@@ -96,25 +96,26 @@ The Mac app itself serves the phone, so the phone sees exactly the sessions, tit
  └────────────────────────┘
 ```
 
-Three boundaries matter. First, session content crosses the network only between the Mac and a paired phone, inside TLS that the phone checks against the Mac's pinned certificate. Second, the relay receives a push token and a ciphertext it has no key for. Third, Apple sees the push token, the time, and the payload's size, and Tailscale's coordination server sees which devices are online; neither sees content.
+Three boundaries matter. First, session content crosses the network only between the Mac and a paired phone, encrypted with keys that only a phone holding the Mac's public key from the QR code can derive. Second, the relay receives a push token and a ciphertext it has no key for. Third, Apple sees the push token, the time, and the payload's size, and Tailscale's coordination server sees which devices are online; neither sees content.
 
 ### The Mac serves the phone from inside the app
 
-A new phone server in the Mac app listens for the phone while **Phone access** is on and closes when it is turned off; Orca similarly keeps its server on 127.0.0.1 until its pairing QR code is shown. The server listens on TCP port 47800 on every network interface, because the phone may arrive over Wi-Fi, Tailscale, or a VPN. IANA has not assigned port 47800, and a fixed default lets a VPN or firewall rule name the port, and the port can be changed in Settings. The server also advertises itself over Bonjour as `_justsessions._tcp` so the phone finds it on the local network.
+A new phone server in the Mac app listens for the phone while **Phone access** is on and closes when it is turned off; Orca similarly keeps its server on 127.0.0.1 until its pairing QR code is shown. The server listens on TCP port 47800 on every network interface, because the phone may arrive over Wi-Fi, Tailscale, or a VPN. IANA has not assigned port 47800, and a fixed port lets a VPN or firewall rule name it. The server also advertises itself over Bonjour as `_justsessions._tcp` so the phone finds it on the local network.
 
-Every connection uses TLS with a certificate the Mac creates the first time access is turned on and keeps in its Keychain. The certificate is self-signed, so the phone trusts it only because the QR code carried its SHA-256 fingerprint. Orca instead encrypts each message inside a plain WebSocket, because its relay must pass messages it cannot read; with no relay on the session path, TLS gives the same protection with the encryption macOS and iOS already ship. Then the phone must present a device token before the server answers anything. A connection that sends neither a valid token nor a pairing code within 10 seconds is closed; the handshake and first message take under a second on a working route, so 10 seconds leaves room for a slow cellular path. [verify: whether the macOS firewall or local network privacy prompts the signed app before it can listen and advertise.]
+Every connection is encrypted by the app, as Orca's are, inside a plain WebSocket. The Mac makes an X25519 key pair the first time access is turned on and keeps it in a file only the user can read, and the QR code carries its public key. The phone sends a fresh public key and a random nonce as the first text message, and the Mac answers with a fresh key and a nonce of its own. Both sides then derive two ChaCha20-Poly1305 keys, one per direction, with HKDF-SHA256 over two X25519 results: the phone's fresh key with the Mac's long-term key, which proves the Mac, and the two fresh keys, which keeps recorded traffic safe if the Mac's key leaks later. Every later message is a binary frame sealed with its sequence number as the nonce, so a replayed, reordered, or changed frame closes the connection. This proposal first chose TLS with a pinned self-signed certificate, but on macOS 14 a self-signed TLS identity has to go through the Keychain, while CryptoKit gives the same protection with no Keychain item. Then the phone must present a device token before the server answers anything. A connection that sends neither a valid token nor a pairing code within 10 seconds is closed; the handshake and first message take under a second on a working route, so 10 seconds leaves room for a slow cellular path. [verify: whether the macOS firewall or local network privacy prompts the signed app before it can listen and advertise.]
 
-The phone talks to the server with WebSocket messages over that connection. A control socket carries JSON messages, and each open terminal gets its own socket for raw bytes. These are the control messages:
+The phone talks to the server with frames over that connection. A frame's first byte says whether it holds a JSON message or terminal bytes. A control connection carries the messages, and each open terminal gets a connection of its own for raw bytes. A session's ID is its tmux session name. These are the control messages:
 
 ```json
-→ {"type": "hello", "deviceID": "…", "token": "…", "appVersion": "1.0"}
-← {"type": "welcome", "macName": "…", "canType": true, "endpoints": ["192.168.1.20", "100.101.102.103"]}
-← {"type": "sessions", "sessions": [{"id": "claude/1f75…", "tool": "claude", "title": "Refactor the tab model",
-     "project": "JustSessions", "status": "waiting", "waitReason": "permission", "waitingSince": "2026-12-07T12:10:00Z"}]}
-→ {"type": "followTranscript", "sessionID": "claude/1f75…"}
-← {"type": "transcript", "sessionID": "claude/1f75…", "messages": [{"role": "assistant", "text": "…"}]}
-→ {"type": "sendText", "sessionID": "claude/1f75…", "text": "Yes, push it."}
-→ {"type": "sendKey", "sessionID": "claude/1f75…", "key": "Down"}
+→ {"type": "hello", "hello": {"deviceID": "…", "token": "…", "appVersion": "1.0", "push": {"deviceToken": "…", "environment": "production"}}}
+← {"type": "welcome", "welcome": {"macName": "…", "canType": true, "endpoints": ["192.168.1.20", "100.101.102.103"]}}
+← {"type": "sessions", "sessions": [{"id": "justsessions-claude-1f75…", "toolName": "Claude Code", "title": "Refactor the tab model",
+     "projectName": "JustSessions", "status": "waiting", "wait": {"reason": "Run git push?", "since": "2026-12-07T12:10:00Z"}}]}
+→ {"type": "followTranscript", "sessionID": "justsessions-claude-1f75…"}
+← {"type": "transcript", "sessionID": "justsessions-claude-1f75…", "messages": [{"role": "assistant", "text": "…"}]}
+← {"type": "screen", "sessionID": "justsessions-claude-1f75…", "lines": ["❯ 1. Yes", "  2. No"]}
+→ {"type": "sendText", "sessionID": "justsessions-claude-1f75…", "text": "Yes, push it."}
+→ {"type": "sendKey", "sessionID": "justsessions-claude-1f75…", "key": "down"}
 ```
 
 The server pushes a new `sessions` message whenever the list or a status changes, so the phone never polls. The message types live in one Swift package that the Mac app and the iPhone app both build, so a change to the protocol changes both sides in the same pull request.
@@ -125,28 +126,28 @@ Pairing proves the phone was in front of the Mac, then hands it a secret only th
 
 ```text
 justsessions://pair?v=1&mac=Zichao%27s%20MacBook%20Pro&port=47800
-  &addrs=192.168.1.20,100.101.102.103&fp=<certificate SHA-256, base64url>&code=<128-bit one-time code>
+  &addrs=192.168.1.20,100.101.102.103&pk=<Mac's X25519 public key, base64url>&code=<128-bit one-time code>
 ```
 
-The phone connects to one of the addresses, checks that the certificate's fingerprint matches `fp`, and sends the code with its device name. The code works once and expires after 5 minutes; 5 minutes leaves time to unlock the phone and open the app, and a photo of the code is useless after that. A 128-bit code cannot be guessed over the network. The Mac then asks **Allow "iPhone"?**, so a QR code that leaked in a screenshot still needs a click at the Mac. Orca puts the device token itself in its QR code, valid for 10 minutes, and shows a notice with **Revoke** after the phone connects; the code and the question here cost one click and keep a photo of the QR code from granting access.
+The phone connects to one of the addresses, runs the handshake against the key in `pk`, and sends the code with its device name. The code works once and expires after 5 minutes; 5 minutes leaves time to unlock the phone and open the app, and a photo of the code is useless after that. A 128-bit code cannot be guessed over the network. The Phone access page then shows **“iPhone” wants to use this Mac** with **Allow** and **Deny**, so a QR code that leaked in a screenshot still needs a click at the Mac. Orca puts the device token itself in its QR code, valid for 10 minutes, and shows a notice with **Revoke** after the phone connects; the code and the question here cost one click and keep a photo of the QR code from granting access.
 
-After **Allow**, the Mac sends the phone three things: a device ID, a device token of 256 random bits, and a push key of 256 random bits for encrypting that phone's notifications. The Mac keeps the token's SHA-256 hash, never the token, with the device's name, its **Can type** setting, and its push token, as Zellij keeps its web tokens. The push key stays in the Mac's Keychain. The phone keeps all three in its Keychain, readable after first unlock so that its notification extension can decrypt while the phone is locked.
+After **Allow**, the Mac sends the phone three things: a device ID, a device token of 256 random bits, and a push key of 256 random bits for encrypting that phone's notifications. The Mac keeps the token's SHA-256 hash, never the token, with the device's name, its **Can type** setting, and its push token, as Zellij keeps its web tokens. The push key is kept beside the hash, in a file only the user can read under Application Support. The phone keeps all three in its Keychain, readable after first unlock so that its notification extension can decrypt while the phone is locked.
 
-**Remove** on the Mac deletes the device's record and closes its live connections at once, as Zellij does. Turning **Can type** off makes the server reject input from that phone and attach its terminals read-only.
+**Remove** on the Mac deletes the device's record and closes its live connections at once, as Zellij does. **Unpair** on a connected phone sends an `unpair` message that does the same on the Mac; a phone that unpairs while it cannot reach the Mac tells the user to remove it there. Turning **Can type** off makes the server refuse text, keys, and terminal input from that phone.
 
 ### The phone tries every route and keeps the first that answers
 
-The phone needs no setting to pick a route, because it tries all of them and the certificate check decides. It keeps a list of candidate addresses: the Bonjour service on the current network, the addresses from the QR code, the addresses the Mac sent in its last `welcome`, and any **Other addresses** set on the Mac. The `welcome` list keeps the phone current when the Mac's address changes or Tailscale starts after pairing.
+The phone needs no setting to pick a route, because it tries all of them and the handshake decides: only the Mac holding the key from the QR code can answer. It keeps a list of candidate addresses: the Bonjour service on the current network, the addresses from the QR code, and the addresses the Mac sent in its last `welcome`. The `welcome` list keeps the phone current when the Mac's address changes or Tailscale starts after pairing.
 
-On each connect the phone starts a TLS connection to each candidate, 250 ms apart as Happy Eyeballs (RFC 8305) staggers its attempts, and keeps the first whose certificate matches. It starts over when iOS reports a network change or the connection drops, waiting 0.5, 1, 2, 4, 8, 15, 30, then 60 seconds between rounds and every 90 seconds after 12 rounds, the schedule Orca uses. Orca puts one address in its QR code and never moves between the local network and Tailscale by itself; racing every route costs a few extra connection attempts, and the owner chose it so the phone moves between routes with no setting. In the running example, the phone at lunch finds no Bonjour service and no answer on 192.168.1.20, and connects over 100.101.102.103 through Tailscale.
+On each connect the phone opens a connection to each candidate, 250 ms apart as Happy Eyeballs (RFC 8305) staggers its attempts, and keeps the first whose handshake succeeds. It starts over when iOS reports a network change or the connection drops, waiting 0.5, 1, 2, 4, 8, 15, 30, then 60 seconds between rounds and every 90 seconds after 12 rounds, the schedule Orca uses. Orca puts one address in its QR code and never moves between the local network and Tailscale by itself; racing every route costs a few extra connection attempts, and the owner chose it so the phone moves between routes with no setting. In the running example, the phone at lunch finds no Bonjour service and no answer on 192.168.1.20, and connects over 100.101.102.103 through Tailscale.
 
-The same TLS connection and token run on every route, so the server needs no Tailscale identity headers and no `tailscale serve` entry. The cost is that the phone must reach the Mac's address directly: Tailscale or a VPN on both devices is the user's job, and the app says so in the "Can't reach the Mac" checklist.
+The same handshake and token run on every route, so the server needs no Tailscale identity headers and no `tailscale serve` entry. The cost is that the phone must reach the Mac's address directly: Tailscale or a VPN on both devices is the user's job, and the app says so in the "Can't reach the Mac" checklist.
 
 ### The chat view reads the conversation; input goes through tmux
 
-The chat view shows what the Mac's conversation reader already parses, so it needs no new parser. For a session the phone follows, the server sends the last 200 messages. For CLIs that write one JSON record per line, it parses only the last 2 MB of the file, because each line stands alone; for the others it runs the reader as the Mac does. [verify: which of the six formats can be read from the end, in milestone 2.] The limit exists because, in the prototype, parsing whole files for 22 running sessions, 3.3 GB in total, timed out. [estimate: time the 2 MB parse on the largest single transcript, and check it holds 200 messages.] The server sends the messages again when the session file changes, checked once a second while a phone follows it, the same interval as the Claude Code activity relay (SSH-90).
+The chat view shows what the Mac's conversation reader already parses, so it needs no new parser. For a session the phone follows, the server reads the latest page with the reader the Mac's preview uses (`TranscriptPageSource`), limited to 200 entries and 2 MB, and sends its messages. The page reader indexes a file once and then reads only its end; the prototype, which parsed whole files for 22 running sessions, 3.3 GB in total, timed out. [estimate: time the latest page on the largest single transcript.] The server reads the page again when the session file's size or modification time changes, checked once a second while a phone follows it, the same interval as the Claude Code activity relay (SSH-90), and at least every 5 seconds for CLIs that keep their sessions in a database.
 
-The screen card covers what a session file lacks: a pending menu's options exist only on the CLI's screen. While a session waits, the server reads the bottom 15 lines of its screen with `tmux capture-pane -p` and sends them again after each quick key. [estimate: 15 lines holds the tallest permission menu; measure each CLI's in milestone 3.]
+The screen card covers what a session file lacks: a pending menu's options exist only on the CLI's screen. While a session waits, and for 5 seconds after the phone sends input, the server reads the bottom 15 lines of its screen with `tmux capture-pane -p` once a second and sends them when they change. [estimate: 15 lines holds the tallest permission menu; measure each CLI's in milestone 3.]
 
 A message from the compose box reaches the CLI as a paste followed by Return. The server loads the text into a tmux buffer and pastes it with `paste-buffer -p`, which wraps it in bracketed-paste codes when the CLI asked for them, so a newline inside the message stays a newline. It then sends Return as a separate key 150 ms later. [verify: the delay each CLI needs, in milestone 2.] The text goes through the phone's own keyboard first, so the Chinese input method and dictation work as in any iPhone app.
 
@@ -160,9 +161,9 @@ Each quick key maps to a tmux key name the server sends with `send-keys`, and ea
 
 ### The terminal view is a second tmux client that never resizes the Mac tab
 
-Each open terminal on the phone is its own tmux client, so the Mac tab keeps running untouched. The server starts `tmux -L justsessions attach-session -f ignore-size -t <session>` in a pseudo-terminal, sends its output to the phone, and writes the phone's keys into it. With `ignore-size`, tmux leaves the client out when it sizes the window, so the Mac tab keeps its width (checked on the bundled tmux 3.7c). When the connection drops, the phone attaches again and tmux redraws the whole screen, so nothing is replayed.
+Each open terminal on the phone is its own tmux client, so the Mac tab keeps running untouched. The server starts `tmux -L justsessions attach-session -f ignore-size -t <session>` in a pseudo-terminal, sends its output to the phone, and writes the phone's keys into it. With `ignore-size`, tmux leaves the client out when it sizes the window, so the Mac tab keeps its width (checked on the bundled tmux 3.7c). When no Mac tab has the session open, the phone attaches without the flag and the window takes the phone's size. The server checks the other clients every second and sets or clears the flag on the phone's client with `refresh-client -f`, so a Mac tab that opens later gets its width back. When the connection drops, the phone attaches again and tmux redraws the whole screen, so nothing is replayed.
 
-The phone's client takes the window's size while the Mac tab is attached, and the phone draws it scaled down to the screen's width, with pinch to zoom and drag to pan, as Orca's desktop mode does. When no Mac client is attached, as after closing a tab with **Keep running**, the client takes the phone's size and the window follows it. The price is small text: a Mac tab 160 columns wide fits a 390-point-wide screen only at about 2.4 points per column, so reading on the phone is the chat view's job, and the terminal is for menus and moments the chat view cannot cover. [verify: SwiftTerm on iOS draws at a scale, or the view needs a transform.]
+The phone's client takes the window's size while the Mac tab is attached, the Mac sends that size in a `terminalSize` message whenever it changes, and the phone draws it scaled down to the screen's width, with pinch to zoom and drag to pan, as Orca's desktop mode does. When no Mac client is attached, as after closing a tab with **Keep running**, the client takes the phone's size and the window follows it. The price is small text: a Mac tab 160 columns wide fits a 390-point-wide screen only at about 2.4 points per column, so reading on the phone is the chat view's job, and the terminal is for menus and moments the chat view cannot cover. [verify: SwiftTerm on iOS draws at a scale, or the view needs a transform.]
 
 ### Push goes through a relay that cannot read it
 
@@ -194,7 +195,7 @@ Each failure below leaves the Mac's sessions running, because the phone only att
 | JustSessions is not running on the Mac | "Can't reach the Mac", no pushes | Open the app; **Launch JustSessions at login** (SET-21) keeps it running. |
 | The phone is on cellular without Tailscale or a VPN | "Can't reach the Mac" with the Tailscale hint | Turn Tailscale on, or join the Mac's Wi-Fi. |
 | iOS local network permission was denied | "Can't reach the Mac" naming the permission | A button opens the app's iOS settings. |
-| The Mac removed the phone, or its certificate changed | "Not trusted any more" | Pair again. |
+| The Mac removed the phone, or its key changed | "Not trusted any more" | Pair again. |
 | The session's CLI exits while open | "Session ended"; the chat stays readable | Go back to the list. |
 | `tmux attach` fails | The terminal tab shows the error; the chat view keeps working | Retry, or use the chat view. |
 | The push relay or Apple is down | No pushes; the app works when opened | None needed; pushes resume with the service. |
@@ -233,9 +234,9 @@ This would solve problem case 1 with the smallest build. But Apple delivers a pu
 
 ### Privacy and security
 
-Session content leaves the Mac only for paired phones, over TLS pinned to the Mac's certificate. The push relay receives push tokens, ciphertext, and the Mac's IP address, and keeps none of them. Apple receives push tokens, times, and payload sizes. Tailscale's coordination server, when the user runs Tailscale, sees device names and online times.
+Session content leaves the Mac only for paired phones, encrypted with keys only that phone can derive. The push relay receives push tokens, ciphertext, and the Mac's IP address, and keeps none of them. Apple receives push tokens, times, and payload sizes. Tailscale's coordination server, when the user runs Tailscale, sees device names and online times.
 
-The new risk is a listening port on the local network. A device on the same Wi-Fi can open a TLS connection, but it gets no answer without a device token or a live pairing code, and the connection closes after 10 seconds. A lost phone is cut off by **Remove** on the Mac.
+The new risk is a listening port on the local network. A device on the same Wi-Fi can open a connection, but it gets no answer without a device token or a live pairing code, and the connection closes after 10 seconds. A lost phone is cut off by **Remove** on the Mac.
 
 A paired phone that can type has the power of a person at the Mac's keyboard in those sessions. It can approve a command a CLI asks about, or ask a CLI to run anything the CLI's own permission settings allow. It cannot open a shell, because the phone lists CLI sessions only, never the app's plain terminals, and it cannot start, resume, or delete sessions. So **Can type** is on by default, because answering is the point, and the phone app asks for Face ID or the passcode each time it opens after the phone was locked, also on by default, so an unlocked phone left on a table does not drive the Mac's CLIs.
 
@@ -266,7 +267,7 @@ Success is measured in three ways. First, push latency: 90% of 40 pushes, 20 on 
 
 ## Rollout and rollback
 
-Phone access ships off by default behind its Settings switch. Turning it off closes the listener, stops the Bonjour advertisement, ends every phone connection and terminal client, and releases the power assertion. Paired phones stay listed until removed, and **Remove all phones** deletes their records and Keychain items.
+Phone access ships off by default behind its Settings switch. Turning it off closes the listener, stops the Bonjour advertisement, ends every phone connection and terminal client, and releases the power assertion. Paired phones stay listed until **Remove…** deletes each one's record.
 
 The iPhone app ships through TestFlight to the owner's iPhone first, then to outside testers, then to the App Store, from a `phone-v*` tag. The relay deploys from `Cloudflare/PushRelay/`, and taking it down only stops pushes; the app keeps working when opened.
 
@@ -275,7 +276,7 @@ The iPhone app ships through TestFlight to the owner's iPhone first, then to out
 Each milestone can land and be checked alone, and the riskiest comes first. The durations are estimates scaled from the prototype, which took one day for a list, chat view, and terminal over the Mac's own loopback address.
 
 1. **Push relay probe**, 1 day. A Worker sends pushes through Apple to the owner's iPhone. Done when the banner appears and 10 pushes show the 10-second target is reachable.
-2. **Mac phone server**, 1 week, behind a hidden setting: TLS, pairing, the device list, sessions, the chat feed, input, and terminal clients. Done when tests and a scripted client pass on the protocol, as the prototype's probe did.
+2. **Mac phone server**, 1 week, behind a hidden setting: encryption, pairing, the device list, sessions, the chat feed, input, and terminal clients. Done when tests and a scripted client pass on the protocol, as the prototype's probe did.
 3. **iPhone app on the local network**, 2 weeks: pairing, the list, the chat view, compose, quick keys, and the terminal. Done when the real-device checklist passes for all six CLIs.
 4. **Routes**, 3 days: Tailscale, other addresses, switching, and the "Can't reach the Mac" checklist. Done when a session survives a move from Wi-Fi to cellular with Tailscale on.
 5. **Push end to end** with the notification extension, 3 days. Done when a locked phone shows the real title, the 40-push latency target holds, and `wrangler tail` shows no plain text.

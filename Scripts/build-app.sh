@@ -104,6 +104,8 @@ cat >"$app_directory/Contents/Info.plist" <<'PLIST'
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSMicrophoneUsageDescription</key><string>A program running within JustSessions would like to use your microphone.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>JustSessions lets the iPhone you pair in Settings, Phone access, reach this Mac on your network.</string>
+    <key>NSBonjourServices</key><array><string>_justsessions._tcp</string></array>
     <key>SUFeedURL</key><string>https://justsessions-update-feed.noether-lab.workers.dev/appcast.xml</string>
     <key>SUPublicEDKey</key><string>pTbuztMtV4TVr5xOu9ON8B3L2xsJJRf8q5zyMg7SaD8=</string>
     <key>SUEnableAutomaticChecks</key><true/>

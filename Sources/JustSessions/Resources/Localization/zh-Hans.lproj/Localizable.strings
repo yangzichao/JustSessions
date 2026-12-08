@@ -170,6 +170,8 @@
 	<string>端口要写在 `~/.ssh/config` 中。把下面几行加进去，再输入 %@。</string>
 	<key>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</key>
 	<string>若会话的子代理运行了自己的会话，该会话图标前会出现一个箭头。点击它即可在该会话下列出并阅读这些会话。不列出 Kiro 的子代理会话；SSH 主机上仅列出 Codex 和 Antigravity 的。</string>
+	<key>A sleeping Mac can't answer the phone or send it notifications.</key>
+	<string>睡眠中的 Mac 无法回应手机，也无法给它发通知。</string>
 	<key>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</key>
 	<string>子代理为启动它的会话运行了此会话。可以在这里阅读，但不能单独继续或删除。</string>
 	<key>About</key>
@@ -222,6 +224,8 @@
 	<string>添加标签 %@</string>
 	<key>Added</key>
 	<string>已添加</string>
+	<key>Addresses: %@</key>
+	<string>地址：%@</string>
 	<key>Adjusted to stay readable</key>
 	<string>已调整为易读的颜色</string>
 	<key>All</key>
@@ -236,6 +240,8 @@
 	<string>全部时间</string>
 	<key>All tools</key>
 	<string>所有工具</string>
+	<key>Allow</key>
+	<string>允许</string>
 	<key>Allow JustSessions in macOS Login Items to finish enabling automatic launch.</key>
 	<string>请在 macOS 的“登录项”中允许 JustSessions，以完成自动启动设置。</string>
 	<key>Allowed</key>
@@ -354,6 +360,8 @@
 	<string>CLI 使用 %@ 运行于 %@ 上，因此关闭标签页或连接断开时它们会继续运行。</string>
 	<key>CLIs skip your interactive shell startup, which starts another program</key>
 	<string>CLI 会跳过你的交互式 shell 启动配置，因为它会先启动其他程序</string>
+	<key>Can type</key>
+	<string>可以输入</string>
 	<key>Can't check</key>
 	<string>无法检查</string>
 	<key>Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.</key>
@@ -570,6 +578,8 @@
 	<string>重新连接；仍在主机 tmux 中运行的 CLI 或 shell 会重新接入</string>
 	<key>Connect and refresh sessions on %@</key>
 	<string>连接并刷新 %@ 的会话</string>
+	<key>Connected</key>
+	<string>已连接</string>
 	<key>Connecting to %@…</key>
 	<string>正在连接 %@…</string>
 	<key>Connecting…</key>
@@ -674,6 +684,8 @@
 	<string>找不到 iTerm2 的默认 Profile。动态 Profile 无法导入。</string>
 	<key>Couldn't sign in on %@</key>
 	<string>无法在 %@ 上验证身份</string>
+	<key>Couldn't start: %@</key>
+	<string>无法启动：%@</string>
 	<key>Create folder and add</key>
 	<string>创建文件夹并添加</string>
 	<key>Create folder and open terminal</key>
@@ -722,6 +734,8 @@
 	<string>关闭标签时删除</string>
 	<key>Deletion progress</key>
 	<string>删除进度</string>
+	<key>Deny</key>
+	<string>拒绝</string>
 	<key>Detached at %@</key>
 	<string>分离于 %@</string>
 	<key>Disconnect</key>
@@ -1046,6 +1060,8 @@
 	<string>保持运行会让这些 CLI 继续在 tmux 中运行；点击会话即可重新连接。结束会话会停止这些 CLI。其他标签的 CLI 和 shell 无论如何都会停止。</string>
 	<key>Keep session</key>
 	<string>保留会话</string>
+	<key>Keep this Mac awake while on power</key>
+	<string>接通电源时让这台 Mac 保持唤醒</string>
 	<key>Keyboard and engine</key>
 	<string>键盘与引擎</string>
 	<key>Keyboard shortcuts</key>
@@ -1062,6 +1078,8 @@
 	<string>最近 7 天</string>
 	<key>Last Tab</key>
 	<string>最后一个标签</string>
+	<key>Last connected %@</key>
+	<string>上次连接：%@</string>
 	<key>Last tab</key>
 	<string>最后一个标签页</string>
 	<key>Latest message</key>
@@ -1074,6 +1092,8 @@
 	<string>左侧标签组宽度</string>
 	<key>Left view</key>
 	<string>左侧视图</string>
+	<key>Let paired phones use this Mac</key>
+	<string>允许已配对的手机使用这台 Mac</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
 	<string>让 JustSessions 在会话需要你的输入或完成本轮回复时通知你。在 设置 → 通知 中选择通知哪些情况。</string>
 	<key>Light</key>
@@ -1084,6 +1104,8 @@
 	<string>列出可通过 SSH 连接的另一台机器上的会话</string>
 	<key>Listening on %@</key>
 	<string>%@ 上正在监听的端口</string>
+	<key>Listening on port %@</key>
+	<string>正在监听端口 %@</string>
 	<key>Listing the folder on %@ did not finish within 30 seconds.</key>
 	<string>列出 %@ 上的文件夹未能在 30 秒内完成。</string>
 	<key>Lists the monospaced fonts installed on this Mac.</key>
@@ -1174,6 +1196,8 @@
 	<string>需要你的输入</string>
 	<key>Nerd Font icons</key>
 	<string>Nerd Font 图标</string>
+	<key>Never connected</key>
+	<string>从未连接</string>
 	<key>New</key>
 	<string>新增</string>
 	<key>New Session…</key>
@@ -1384,12 +1408,18 @@
 	<string>其他项目</string>
 	<key>Other projects, %lld</key>
 	<string>其他项目，%lld 个</string>
+	<key>Pair a phone</key>
+	<string>配对手机</string>
+	<key>Paired phones</key>
+	<string>已配对的手机</string>
 	<key>Paste</key>
 	<string>粘贴</string>
 	<key>Path on the host, such as ~/code/app</key>
 	<string>主机上的路径，例如 ~/code/app</string>
 	<key>Permissions</key>
 	<string>权限</string>
+	<key>Phone access</key>
+	<string>手机访问</string>
 	<key>Pick up where you left off</key>
 	<string>从上次停下的地方继续</string>
 	<key>Picks the light or dark version of color schemes that have both.</key>
@@ -1518,6 +1548,10 @@
 	<string>移除书签 %@</string>
 	<key>Remove host</key>
 	<string>移除主机</string>
+	<key>Remove “%@”?</key>
+	<string>移除“%@”？</string>
+	<key>Remove…</key>
+	<string>移除…</string>
 	<key>Rename</key>
 	<string>重命名</string>
 	<key>Rename conversation</key>
@@ -1620,6 +1654,8 @@
 	<string>保存</string>
 	<key>Save messages and tool-call summaries to a file</key>
 	<string>将消息和工具调用摘要保存到文件</string>
+	<key>Scan this code with the JustSessions app on your iPhone.</key>
+	<string>用 iPhone 上的 JustSessions App 扫描这个二维码。</string>
 	<key>Scanning conversations</key>
 	<string>正在扫描对话</string>
 	<key>Scanning sessions…</key>
@@ -1730,6 +1766,8 @@
 	<string>显示 %lld 个子代理会话</string>
 	<key>Show All Bookmarks…</key>
 	<string>显示所有书签…</string>
+	<key>Show Code</key>
+	<string>显示二维码</string>
 	<key>Show Conversation Map</key>
 	<string>显示对话地图</string>
 	<key>Show Files</key>
@@ -1738,6 +1776,8 @@
 	<string>显示 Markdown 源码</string>
 	<key>Show Sidebar</key>
 	<string>显示侧栏</string>
+	<key>Show a code for your iPhone to scan</key>
+	<string>显示二维码供 iPhone 扫描</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
 	<string>每次打开 JustSessions 时在侧栏显示一条提示</string>
 	<key>Show archived</key>
@@ -1846,6 +1886,8 @@
 	<string>开始会话</string>
 	<key>Start something new</key>
 	<string>开始新的工作</string>
+	<key>Starting…</key>
+	<string>正在启动…</string>
 	<key>Starts a CLI whose first message is this report, so it can find out why and fix it with you. It's told to ask you before it ends sessions or changes the host's setup.</key>
 	<string>启动一个 CLI，并把此报告作为它的第一条消息，让它找出原因并与你一起修复。它会被要求在结束会话或更改主机设置之前先征得你的同意。</string>
 	<key>Starts in %@ on %@, outside tmux.</key>
@@ -1958,6 +2000,10 @@
 	<string>该文件夹会列在侧边栏的 %@ 下，可直接在其中新建会话。</string>
 	<key>The host needs:</key>
 	<string>主机需要：</string>
+	<key>The phone asks to pair, and you allow it here.</key>
+	<string>手机发起配对后，在这里允许即可。</string>
+	<key>The phone disconnects now and has to pair again to use this Mac.</key>
+	<string>这台手机会立即断开，需要重新配对才能使用这台 Mac。</string>
 	<key>The project folder is no longer at %@. Move it back there to resume this session.</key>
 	<string>项目文件夹已不在 %@。把它移回原处即可继续这个会话。</string>
 	<key>The project folder no longer exists</key>
@@ -2094,6 +2140,8 @@
 	<string>等待中</string>
 	<key>Waiting for you</key>
 	<string>等待我处理</string>
+	<key>Waiting for your answer</key>
+	<string>等待你的回答</string>
 	<key>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</key>
 	<string>想用 computer use？给 CLI 加一个 computer-use MCP，再在 设置 → 权限 里允许辅助功能。</string>
 	<key>Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.</key>
@@ -2118,12 +2166,16 @@
 	<string>加宽面板，即可在文件旁显示文件列表</string>
 	<key>Without a check command, sign in every</key>
 	<string>没有检查命令时，验证身份的频率</string>
+	<key>Works once, for %@.</key>
+	<string>只能使用一次，剩余 %@。</string>
 	<key>Works with SSH keys, or with a password or code.</key>
 	<string>支持 SSH 密钥，也支持密码或验证码。</string>
 	<key>Yes</key>
 	<string>是</string>
 	<key>You</key>
 	<string>你</string>
+	<key>Your iPhone reaches this Mac on the same Wi-Fi, over Tailscale, or over your own VPN. No account is needed.</key>
+	<string>iPhone 可以在同一 Wi-Fi 下、通过 Tailscale 或你自己的 VPN 连接这台 Mac，无需账号。</string>
 	<key>Your login shell, with no CLI</key>
 	<string>你的登录 shell，不运行 CLI</string>
 	<key>Your messages</key>
@@ -2178,6 +2230,8 @@
 	<string>%@ 上的 tmux 返回了错误。</string>
 	<key>tmux on %@ can't reach the tmux server running there, so its sessions can't be opened: %@</key>
 	<string>%1$@ 上的 tmux 无法连接到那里正在运行的 tmux 服务器，因此无法打开其中的会话：%2$@</string>
+	<key>“%@” wants to use this Mac</key>
+	<string>“%@”想要使用这台 Mac</string>
 	<key>⇧-click</key>
 	<string>⇧ 点击</string>
 	<key>⌘-click</key>

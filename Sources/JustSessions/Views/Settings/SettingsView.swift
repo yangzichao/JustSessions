@@ -51,6 +51,8 @@ struct SettingsView: View {
             SidebarSettingsView(store: conversationStore)
         case .notifications:
             NotificationSettingsView(settingsStore: notificationSettingsStore)
+        case .phoneAccess:
+            PhoneAccessSettingsView(service: .shared)
         case .appearance:
             AppearanceSettingsView(
                 appAppearanceStore: appAppearanceStore,

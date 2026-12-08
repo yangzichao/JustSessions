@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "justsessions-push-relay",
+  // zichao.yang.phys@gmail.com's account; Wrangler refuses to deploy while signed in to another one.
+  "account_id": "8b165b15e729dc4442baca8094edc756",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "vars": {
+    "APNS_TEAM_ID": "Y646LMR36U",
+    "APNS_TOPIC": "dev.zichaoyang.justsessions.phone"
+  },
+  // Set with `wrangler secret put APNS_PRIVATE_KEY` (the .p8 file's text) and `wrangler secret put APNS_KEY_ID`.
+  "ratelimits": [
+    {
+      "name": "PUSH_RATE_LIMITER",
+      "namespace_id": "1801",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  // Persisted request logs would keep push tokens; the relay keeps nothing. Use `wrangler tail` to watch live errors.
+  "observability": { "enabled": false }
+}

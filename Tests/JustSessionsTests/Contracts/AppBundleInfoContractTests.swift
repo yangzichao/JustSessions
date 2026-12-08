@@ -1,4 +1,5 @@
 import Foundation
+import JustSessionsPhoneProtocol
 import Testing
 
 @testable import JustSessions
@@ -84,6 +85,18 @@ struct AppBundleInfoContractTests {
         #expect(translation.contains("JustSessions"))
         #expect(translation.contains("麦克风"))
         #expect(try RepositoryFiles.contents(of: "Scripts/build-app.sh").contains("Localization/InfoPlist/*.lproj/InfoPlist.strings"))
+    }
+
+    @Test func phoneAccessDeclaresItsLocalNetworkUseAndBonjourService() throws {
+        let infoPlist = try Self.infoPlistTemplate()
+        #expect((infoPlist["NSLocalNetworkUsageDescription"] as? String)?.contains("Phone access") == true)
+        #expect(infoPlist["NSBonjourServices"] as? [String] == [PhoneAccessConstants.bonjourServiceType])
+        let translations = try #require(
+            try PropertyListSerialization.propertyList(
+                from: Data(try RepositoryFiles.contents(of: "Localization/InfoPlist/zh-Hans.lproj/InfoPlist.strings").utf8),
+                format: nil
+            ) as? [String: String])
+        #expect(translations["NSLocalNetworkUsageDescription"]?.contains("手机访问") == true)
     }
 
     @Test func everyKeyTheScriptFillsInIsInTheTemplate() throws {

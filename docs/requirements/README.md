@@ -40,6 +40,7 @@ Each requirement states the current behavior, not its history. When a later comm
 | tmux, closing, reopening (`TMX`) | [terminal/lifecycle-and-tmux.md](terminal/lifecycle-and-tmux.md) |
 | SSH hosts (`SSH`) | [remote/ssh-hosts.md](remote/ssh-hosts.md) |
 | CLI activity and notifications (`ACT`) | [activity/status-and-notifications.md](activity/status-and-notifications.md) |
+| Phone access (`PHN`) | [phone/phone-access.md](phone/phone-access.md) |
 | Settings and appearance (`SET`) | [app/settings-and-appearance.md](app/settings-and-appearance.md) |
 | Onboarding, help, feedback, crashes, updates (`HLP`) | [app/help-feedback-updates.md](app/help-feedback-updates.md) |
 | Performance budgets (`PERF`) | [performance/budgets.md](performance/budgets.md) |

@@ -2,10 +2,24 @@ import Foundation
 
 extension ConversationStore {
     func notifyOfSessionsWantingAttention(_ events: [SessionAttentionEvent]) {
-        for event in events where !isInView(event.source) {
+        for event in events {
             guard let notification = sessionNotification(for: event) else { continue }
-            sessionNotifier.notify(notification)
+            let isInView = isInView(event.source)
+            if let tmuxSessionName = thisMacTmuxSessionName(for: event.source) {
+                PhoneAccessService.shared.sessionWantsAttention(notification, tmuxSessionName: tmuxSessionName, isInView: isInView)
+            }
+            if !isInView { sessionNotifier.notify(notification) }
         }
+    }
+
+    private func thisMacTmuxSessionName(for source: SessionAttentionSource) -> String? {
+        if let tab = runningTab(for: source) {
+            return tab.host == .thisMac ? tab.tmuxSessionName : nil
+        }
+        guard let conversationID = source.conversationID, let conversation = conversation(withID: conversationID),
+            conversation.host == .thisMac
+        else { return nil }
+        return TmuxSessionName.forConversation(conversation)
     }
 
     func showTab(notifiedAbout source: SessionAttentionSource) -> Bool {
