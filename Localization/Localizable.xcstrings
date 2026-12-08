@@ -1036,6 +1036,16 @@
         }
       }
     },
+    "A sleeping Mac can't answer the phone or send it notifications.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠中的 Mac 无法回应手机，也无法给它发通知。"
+          }
+        }
+      }
+    },
     "A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.": {
       "localizations": {
         "zh-Hans": {
@@ -1299,6 +1309,16 @@
         }
       }
     },
+    "Addresses: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地址：%@"
+          }
+        }
+      }
+    },
     "Adjusted to stay readable": {
       "localizations": {
         "zh-Hans": {
@@ -1365,6 +1385,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有工具"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许"
           }
         }
       }
@@ -2024,6 +2054,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CLI 会跳过你的交互式 shell 启动配置，因为它会先启动其他程序"
+          }
+        }
+      }
+    },
+    "Can type": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以输入"
           }
         }
       }
@@ -3168,6 +3208,16 @@
         }
       }
     },
+    "Connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接"
+          }
+        }
+      }
+    },
     "Connecting to %@…": {
       "localizations": {
         "zh-Hans": {
@@ -3730,6 +3780,16 @@
         }
       }
     },
+    "Couldn't start: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动：%@"
+          }
+        }
+      }
+    },
     "Create folder and add": {
       "localizations": {
         "zh-Hans": {
@@ -4002,6 +4062,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除进度"
+          }
+        }
+      }
+    },
+    "Deny": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝"
           }
         }
       }
@@ -5686,6 +5756,16 @@
         }
       }
     },
+    "Keep this Mac awake while on power": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接通电源时让这台 Mac 保持唤醒"
+          }
+        }
+      }
+    },
     "Keyboard and engine": {
       "localizations": {
         "zh-Hans": {
@@ -5766,6 +5846,16 @@
         }
       }
     },
+    "Last connected %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次连接：%@"
+          }
+        }
+      }
+    },
     "Last tab": {
       "localizations": {
         "zh-Hans": {
@@ -5826,6 +5916,16 @@
         }
       }
     },
+    "Let paired phones use this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许已配对的手机使用这台 Mac"
+          }
+        }
+      }
+    },
     "Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.": {
       "localizations": {
         "zh-Hans": {
@@ -5872,6 +5972,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 上正在监听的端口"
+          }
+        }
+      }
+    },
+    "Listening on port %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在监听端口 %@"
           }
         }
       }
@@ -6325,6 +6435,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nerd Font 图标"
+          }
+        }
+      }
+    },
+    "Never connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从未连接"
           }
         }
       }
@@ -7385,6 +7505,26 @@
         }
       }
     },
+    "Pair a phone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对手机"
+          }
+        }
+      }
+    },
+    "Paired phones": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已配对的手机"
+          }
+        }
+      }
+    },
     "Paste": {
       "localizations": {
         "zh-Hans": {
@@ -7411,6 +7551,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "权限"
+          }
+        }
+      }
+    },
+    "Phone access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机访问"
           }
         }
       }
@@ -8061,6 +8211,26 @@
         }
       }
     },
+    "Remove “%@”?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除“%@”？"
+          }
+        }
+      }
+    },
+    "Remove…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除…"
+          }
+        }
+      }
+    },
     "Rename": {
       "localizations": {
         "zh-Hans": {
@@ -8585,6 +8755,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "将消息和工具调用摘要保存到文件"
+          }
+        }
+      }
+    },
+    "Scan this code with the JustSessions app on your iPhone.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 iPhone 上的 JustSessions App 扫描这个二维码。"
           }
         }
       }
@@ -9175,6 +9355,16 @@
         }
       }
     },
+    "Show Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示二维码"
+          }
+        }
+      }
+    },
     "Show Conversation Map": {
       "localizations": {
         "zh-Hans": {
@@ -9211,6 +9401,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示侧栏"
+          }
+        }
+      }
+    },
+    "Show a code for your iPhone to scan": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示二维码供 iPhone 扫描"
           }
         }
       }
@@ -9757,6 +9957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始新的工作"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动…"
           }
         }
       }
@@ -10323,6 +10533,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "主机需要："
+          }
+        }
+      }
+    },
+    "The phone asks to pair, and you allow it here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机发起配对后，在这里允许即可。"
+          }
+        }
+      }
+    },
+    "The phone disconnects now and has to pair again to use this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台手机会立即断开，需要重新配对才能使用这台 Mac。"
           }
         }
       }
@@ -11043,6 +11273,16 @@
         }
       }
     },
+    "Waiting for your answer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待你的回答"
+          }
+        }
+      }
+    },
     "Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.": {
       "localizations": {
         "zh-Hans": {
@@ -11163,6 +11403,16 @@
         }
       }
     },
+    "Works once, for %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只能使用一次，剩余 %@。"
+          }
+        }
+      }
+    },
     "Works with SSH keys, or with a password or code.": {
       "localizations": {
         "zh-Hans": {
@@ -11189,6 +11439,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你"
+          }
+        }
+      }
+    },
+    "Your iPhone reaches this Mac on the same Wi-Fi, over Tailscale, or over your own VPN. No account is needed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 可以在同一 Wi-Fi 下、通过 Tailscale 或你自己的 VPN 连接这台 Mac，无需账号。"
           }
         }
       }
@@ -11471,6 +11731,16 @@
     },
     "·": {
       "shouldTranslate": false
+    },
+    "“%@” wants to use this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”想要使用这台 Mac"
+          }
+        }
+      }
     },
     "⇧-click": {
       "localizations": {

@@ -6,9 +6,9 @@
 APP_BUNDLE_PATH ?= dist/JustSessions.app
 INSTALLER_PATH ?= dist/JustSessions.dmg
 # swift format reads .swift-format and only touches .swift files under these paths.
-SWIFT_FORMAT_PATHS := Package.swift Sources Tests Scripts
+SWIFT_FORMAT_PATHS := Package.swift Sources Tests Scripts PhoneProtocol/Package.swift PhoneProtocol/Sources PhoneApp/Sources PhoneApp/NotificationService PhoneApp/Tests
 
-.PHONY: build dev run check test verify format lint dead-code-check tracked-files-check release-notes-check release-check dmg website website-check website-traffic-test website-traffic-deploy website-traffic feedback-test feedback-deploy feedback localization localization-check update-feed-test update-feed-deploy update-checks help
+.PHONY: build dev run check test verify format lint dead-code-check tracked-files-check release-notes-check release-check dmg website website-check website-traffic-test website-traffic-deploy website-traffic feedback-test feedback-deploy feedback localization localization-check update-feed-test update-feed-deploy update-checks push-relay-test push-relay-deploy phone-test help
 
 build: lint
 	./Scripts/build-app.sh "$(APP_BUNDLE_PATH)"
@@ -31,7 +31,7 @@ test:
 	JUSTSESSIONS_TEST_TMUX_RUNTIME="$$runtime_directory" swift test
 
 # Website deployment checks do not replace local app verification before delivering or tagging.
-verify: tracked-files-check lint dead-code-check release-notes-check website-check update-feed-test test localization-check build
+verify: tracked-files-check lint dead-code-check release-notes-check website-check update-feed-test push-relay-test test localization-check build
 	./Scripts/Release/check-app-launches.sh "$(APP_BUNDLE_PATH)"
 
 dead-code-check:
@@ -94,6 +94,21 @@ update-feed-deploy: update-feed-test
 update-checks:
 	./Cloudflare/UpdateFeed/show-daily-update-checks.sh
 
+push-relay-test:
+	node --test Cloudflare/PushRelay/tests/*.test.js
+
+push-relay-deploy: push-relay-test
+	cd Cloudflare/PushRelay && wrangler deploy
+
+PHONE_SIMULATOR ?= iPhone 17 Pro
+
+phone-test:
+	cd PhoneApp && xcodegen generate --quiet
+	simulator_id=$$(xcrun simctl list devices available | sed -nE 's/^ +$(PHONE_SIMULATOR) \(([0-9A-F-]+)\).*/\1/p' | head -1); \
+	test -n "$$simulator_id" || { echo 'No available simulator named $(PHONE_SIMULATOR); set PHONE_SIMULATOR' >&2; exit 1; }; \
+	xcodebuild -project PhoneApp/JustSessions.xcodeproj -scheme JustSessions -destination "id=$$simulator_id" \
+		-derivedDataPath PhoneApp/build/DerivedData -skipPackagePluginValidation -quiet test
+
 help:
 	@printf '%s\n' \
 		'make           Build dist/JustSessions.app with bundled tmux' \
@@ -121,5 +136,8 @@ help:
 		'make localization-check  Check UI strings, translations, and resources' \
 		'make update-feed-test    Test the Cloudflare Worker that counts update checks' \
 		'make update-feed-deploy  Apply its database migrations and deploy it' \
+		'make push-relay-test     Test the Cloudflare Worker that forwards phone notifications' \
+		'make push-relay-deploy   Deploy it' \
+		'make phone-test          Build the iPhone app and run its tests in the Simulator' \
 		'make update-checks       Show update checks per day for the last 30 days' \
 		'Override output paths with APP_BUNDLE_PATH=... and INSTALLER_PATH=...'

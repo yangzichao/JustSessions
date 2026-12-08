@@ -1,0 +1,83 @@
+import JustSessionsPhoneProtocol
+import SwiftUI
+
+struct SessionDetailView: View {
+    let connection: MacConnectionModel
+    let sessionID: String
+    @State private var mode: SessionDetailMode = .chat
+
+    var body: some View {
+        let state = connection.sessionState
+        let session = state.lastKnownSession(withID: sessionID)
+        let hasEnded = state.hasEnded(sessionID: sessionID)
+        Group {
+            switch mode {
+            case .chat:
+                ChatTranscriptView(
+                    session: session, messages: state.transcripts[sessionID] ?? [], screenLines: state.screens[sessionID] ?? [],
+                    hasEnded: hasEnded)
+            case .terminal:
+                SessionTerminalTab(connection: connection, sessionID: sessionID, hasEnded: hasEnded)
+            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if !connection.connectionState.isConnected {
+                SessionConnectionBanner(state: connection.connectionState)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            SessionInputPanel(
+                mode: mode, hasEnded: hasEnded, canType: connection.canType, isConnected: connection.connectionState.isConnected,
+                onSendText: { text in connection.send(text: text, to: sessionID) },
+                onSendKey: { key in connection.send(key: key, to: sessionID) })
+        }
+        .navigationTitle(session?.title ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Picker("View", selection: $mode) {
+                    ForEach(SessionDetailMode.allCases) { mode in
+                        Text(mode.label).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .frame(width: 210)
+            }
+        }
+        .toolbarBackground(.visible, for: .navigationBar)
+        .onAppear {
+            connection.follow(sessionID: sessionID)
+            #if DEBUG
+                if LaunchOptions.opensTerminal, LaunchOptions.sessionToOpen == sessionID { mode = .terminal }
+            #endif
+        }
+        .onDisappear { connection.follow(sessionID: nil) }
+        .alert("This session isn't running any more.", isPresented: sessionNotFoundAlertIsPresented) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private var sessionNotFoundAlertIsPresented: Binding<Bool> {
+        Binding(get: { connection.lastRefusal == .sessionNotFound }, set: { if !$0 { connection.clearLastRefusal() } })
+    }
+}
+
+struct SessionConnectionBanner: View {
+    let state: MacConnectionState
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if state == .unreachable {
+                Image(systemName: "wifi.exclamationmark")
+            } else {
+                ProgressView().controlSize(.mini)
+            }
+            Text(state == .unreachable ? "Can't reach the Mac" : "Reconnecting…")
+        }
+        .font(.footnote.weight(.medium))
+        .foregroundStyle(state == .unreachable ? Color.orange : Color.secondary)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 6)
+        .background(.bar)
+    }
+}

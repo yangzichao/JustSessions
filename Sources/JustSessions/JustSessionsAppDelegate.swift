@@ -29,6 +29,7 @@ final class JustSessionsAppDelegate: NSObject, NSApplicationDelegate {
         HostAutoRefresher.shared.start()
         RemoteTabReconnector.shared.start()
         SSHPortForwards.shared.start()
+        PhoneAccessService.shared.start()
         DispatchQueue.global(qos: .utility).async {
             SSHLoginConnections.closeLoginsOfEndedApps()
             SSHPortForwardConnection.closeConnectionsOfEndedApps()
@@ -38,6 +39,7 @@ final class JustSessionsAppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         for store in WorkspaceWindowRegistry.shared.stores { store.prepareTabsForTermination() }
         SSHPortForwards.shared.endAll()
+        PhoneAccessService.shared.stop()
         SSHLoginConnections.shared.disconnectAll()
     }
 

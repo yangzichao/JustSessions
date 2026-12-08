@@ -156,6 +156,8 @@
 	<string>A port goes in `~/.ssh/config`. Add these lines there, then enter %@.</string>
 	<key>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</key>
 	<string>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</string>
+	<key>A sleeping Mac can't answer the phone or send it notifications.</key>
+	<string>A sleeping Mac can't answer the phone or send it notifications.</string>
 	<key>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</key>
 	<string>A subagent ran this session for the session that started it. It can be read here, but not resumed or deleted on its own.</string>
 	<key>A+</key>
@@ -210,6 +212,8 @@
 	<string>Add tag %@</string>
 	<key>Added</key>
 	<string>Added</string>
+	<key>Addresses: %@</key>
+	<string>Addresses: %@</string>
 	<key>Adjusted to stay readable</key>
 	<string>Adjusted to stay readable</string>
 	<key>All</key>
@@ -224,6 +228,8 @@
 	<string>All time</string>
 	<key>All tools</key>
 	<string>All tools</string>
+	<key>Allow</key>
+	<string>Allow</string>
 	<key>Allow JustSessions in macOS Login Items to finish enabling automatic launch.</key>
 	<string>Allow JustSessions in macOS Login Items to finish enabling automatic launch.</string>
 	<key>Allowed</key>
@@ -330,6 +336,8 @@
 	<string>CLIs run in %@ on %@, so they keep running when a tab closes or the connection drops.</string>
 	<key>CLIs skip your interactive shell startup, which starts another program</key>
 	<string>CLIs skip your interactive shell startup, which starts another program</string>
+	<key>Can type</key>
+	<string>Can type</string>
 	<key>Can't check</key>
 	<string>Can't check</string>
 	<key>Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal.</key>
@@ -538,6 +546,8 @@
 	<string>Connect again; a CLI or shell still running in tmux on the host is reattached</string>
 	<key>Connect and refresh sessions on %@</key>
 	<string>Connect and refresh sessions on %@</string>
+	<key>Connected</key>
+	<string>Connected</string>
 	<key>Connecting to %@…</key>
 	<string>Connecting to %@…</string>
 	<key>Connecting…</key>
@@ -632,6 +642,8 @@
 	<string>Couldn't find iTerm2's default profile. A dynamic profile can't be imported.</string>
 	<key>Couldn't sign in on %@</key>
 	<string>Couldn't sign in on %@</string>
+	<key>Couldn't start: %@</key>
+	<string>Couldn't start: %@</string>
 	<key>Create folder and add</key>
 	<string>Create folder and add</string>
 	<key>Create folder and open terminal</key>
@@ -676,6 +688,8 @@
 	<string>Deleting when the tab closes</string>
 	<key>Deletion progress</key>
 	<string>Deletion progress</string>
+	<key>Deny</key>
+	<string>Deny</string>
 	<key>Detached at %@</key>
 	<string>Detached at %@</string>
 	<key>Disconnect</key>
@@ -998,6 +1012,8 @@
 	<string>Keep running leaves their CLIs running in tmux; click a session to reattach. End sessions stops them. The other tabs' CLIs and shells stop either way.</string>
 	<key>Keep session</key>
 	<string>Keep session</string>
+	<key>Keep this Mac awake while on power</key>
+	<string>Keep this Mac awake while on power</string>
 	<key>Keyboard and engine</key>
 	<string>Keyboard and engine</string>
 	<key>Keyboard shortcuts</key>
@@ -1014,6 +1030,8 @@
 	<string>Last 7 days</string>
 	<key>Last Tab</key>
 	<string>Last Tab</string>
+	<key>Last connected %@</key>
+	<string>Last connected %@</string>
 	<key>Last tab</key>
 	<string>Last tab</string>
 	<key>Latest message</key>
@@ -1026,6 +1044,8 @@
 	<string>Left tab group width</string>
 	<key>Left view</key>
 	<string>Left view</string>
+	<key>Let paired phones use this Mac</key>
+	<string>Let paired phones use this Mac</string>
 	<key>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</key>
 	<string>Lets JustSessions tell you when a session needs your input or finishes its turn. Choose which in Settings → Notifications.</string>
 	<key>Light</key>
@@ -1036,6 +1056,8 @@
 	<string>List the sessions on another machine you reach with ssh</string>
 	<key>Listening on %@</key>
 	<string>Listening on %@</string>
+	<key>Listening on port %@</key>
+	<string>Listening on port %@</string>
 	<key>Listing the folder on %@ did not finish within 30 seconds.</key>
 	<string>Listing the folder on %@ did not finish within 30 seconds.</string>
 	<key>Lists the monospaced fonts installed on this Mac.</key>
@@ -1128,6 +1150,8 @@
 	<string>Needs your input</string>
 	<key>Nerd Font icons</key>
 	<string>Nerd Font icons</string>
+	<key>Never connected</key>
+	<string>Never connected</string>
 	<key>New</key>
 	<string>New</string>
 	<key>New Session…</key>
@@ -1336,12 +1360,18 @@
 	<string>Other projects</string>
 	<key>Other projects, %lld</key>
 	<string>Other projects, %lld</string>
+	<key>Pair a phone</key>
+	<string>Pair a phone</string>
+	<key>Paired phones</key>
+	<string>Paired phones</string>
 	<key>Paste</key>
 	<string>Paste</string>
 	<key>Path on the host, such as ~/code/app</key>
 	<string>Path on the host, such as ~/code/app</string>
 	<key>Permissions</key>
 	<string>Permissions</string>
+	<key>Phone access</key>
+	<string>Phone access</string>
 	<key>Pick up where you left off</key>
 	<string>Pick up where you left off</string>
 	<key>Picks the light or dark version of color schemes that have both.</key>
@@ -1468,6 +1498,10 @@
 	<string>Remove bookmark %@</string>
 	<key>Remove host</key>
 	<string>Remove host</string>
+	<key>Remove “%@”?</key>
+	<string>Remove “%@”?</string>
+	<key>Remove…</key>
+	<string>Remove…</string>
 	<key>Rename</key>
 	<string>Rename</string>
 	<key>Rename conversation</key>
@@ -1568,6 +1602,8 @@
 	<string>Save</string>
 	<key>Save messages and tool-call summaries to a file</key>
 	<string>Save messages and tool-call summaries to a file</string>
+	<key>Scan this code with the JustSessions app on your iPhone.</key>
+	<string>Scan this code with the JustSessions app on your iPhone.</string>
 	<key>Scanning conversations</key>
 	<string>Scanning conversations</string>
 	<key>Scanning sessions…</key>
@@ -1670,6 +1706,8 @@
 	<string>Show %lld more sessions</string>
 	<key>Show All Bookmarks…</key>
 	<string>Show All Bookmarks…</string>
+	<key>Show Code</key>
+	<string>Show Code</string>
 	<key>Show Conversation Map</key>
 	<string>Show Conversation Map</string>
 	<key>Show Files</key>
@@ -1678,6 +1716,8 @@
 	<string>Show Markdown source</string>
 	<key>Show Sidebar</key>
 	<string>Show Sidebar</string>
+	<key>Show a code for your iPhone to scan</key>
+	<string>Show a code for your iPhone to scan</string>
 	<key>Show a tip in the sidebar each time JustSessions opens</key>
 	<string>Show a tip in the sidebar each time JustSessions opens</string>
 	<key>Show archived</key>
@@ -1784,6 +1824,8 @@
 	<string>Start session</string>
 	<key>Start something new</key>
 	<string>Start something new</string>
+	<key>Starting…</key>
+	<string>Starting…</string>
 	<key>Starts a CLI whose first message is this report, so it can find out why and fix it with you. It's told to ask you before it ends sessions or changes the host's setup.</key>
 	<string>Starts a CLI whose first message is this report, so it can find out why and fix it with you. It's told to ask you before it ends sessions or changes the host's setup.</string>
 	<key>Starts in your home folder on this Mac, outside tmux, and reaches %@ with ssh.</key>
@@ -1894,6 +1936,10 @@
 	<string>The folder is listed under %@ in the sidebar, ready for new sessions.</string>
 	<key>The host needs:</key>
 	<string>The host needs:</string>
+	<key>The phone asks to pair, and you allow it here.</key>
+	<string>The phone asks to pair, and you allow it here.</string>
+	<key>The phone disconnects now and has to pair again to use this Mac.</key>
+	<string>The phone disconnects now and has to pair again to use this Mac.</string>
 	<key>The project folder is no longer at %@. Move it back there to resume this session.</key>
 	<string>The project folder is no longer at %@. Move it back there to resume this session.</string>
 	<key>The project folder no longer exists</key>
@@ -2022,6 +2068,8 @@
 	<string>Waiting</string>
 	<key>Waiting for you</key>
 	<string>Waiting for you</string>
+	<key>Waiting for your answer</key>
+	<string>Waiting for your answer</string>
 	<key>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</key>
 	<string>Want computer use? Add a computer-use MCP server to your CLI, then allow Accessibility in Settings → Permissions.</string>
 	<key>Want the Files panel below the terminal? Choose **View → Move Files to Bottom**, or drag its header there.</key>
@@ -2046,12 +2094,16 @@
 	<string>Widen the panel to show the file list beside the file</string>
 	<key>Without a check command, sign in every</key>
 	<string>Without a check command, sign in every</string>
+	<key>Works once, for %@.</key>
+	<string>Works once, for %@.</string>
 	<key>Works with SSH keys, or with a password or code.</key>
 	<string>Works with SSH keys, or with a password or code.</string>
 	<key>Yes</key>
 	<string>Yes</string>
 	<key>You</key>
 	<string>You</string>
+	<key>Your iPhone reaches this Mac on the same Wi-Fi, over Tailscale, or over your own VPN. No account is needed.</key>
+	<string>Your iPhone reaches this Mac on the same Wi-Fi, over Tailscale, or over your own VPN. No account is needed.</string>
 	<key>Your login shell, with no CLI</key>
 	<string>Your login shell, with no CLI</string>
 	<key>Your messages</key>
@@ -2106,6 +2158,8 @@
 	<string>tmux on %@ answered with an error.</string>
 	<key>·</key>
 	<string>·</string>
+	<key>“%@” wants to use this Mac</key>
+	<string>“%@” wants to use this Mac</string>
 	<key>⇧-click</key>
 	<string>⇧-click</string>
 	<key>⌘-click</key>
