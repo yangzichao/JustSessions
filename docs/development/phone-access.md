@@ -269,7 +269,7 @@ Success is measured in three ways. First, push latency: 90% of 40 pushes, 20 on 
 
 Phone access ships off by default behind its Settings switch. Turning it off closes the listener, stops the Bonjour advertisement, ends every phone connection and terminal client, and releases the power assertion. Paired phones stay listed until **Remove…** deletes each one's record.
 
-The iPhone app ships through TestFlight to the owner's iPhone first, then to outside testers, then to the App Store, from a `phone-v*` tag. The relay deploys from `Cloudflare/PushRelay/`, and taking it down only stops pushes; the app keeps working when opened.
+The iPhone app ships through TestFlight to the owner's iPhone first, then to outside testers, then to the App Store, from a `phone-v*` tag. The relay deploys from `Cloudflare/PushRelay/` with `make push-relay-deploy`, and taking it down only stops pushes; the app keeps working when opened. Its APNs key is two Worker secrets, set there with `wrangler secret put APNS_PRIVATE_KEY` (the `.p8` file's text) and `wrangler secret put APNS_KEY_ID`; they are never committed.
 
 ## Plan
 

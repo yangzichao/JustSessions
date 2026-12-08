@@ -1,9 +1,6 @@
 // Apple refuses a provider token older than an hour and one renewed more often than every 20 minutes.
 export const tokenLifetimeSeconds = 50 * 60;
 
-/**
- * Signs and reuses the ES256 provider token APNs takes in place of a certificate.
- */
 export class APNsTokenSigner {
     /**
      * @param {{ privateKeyPEM: string, keyID: string, teamID: string }} credentials

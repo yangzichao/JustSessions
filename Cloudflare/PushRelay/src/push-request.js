@@ -5,7 +5,6 @@ const base64Pattern = /^[A-Za-z0-9+/]+={0,2}$/;
 const environments = new Set(["sandbox", "production"]);
 
 /**
- * Reads a push the Mac asks for, or returns null when any field is missing or malformed.
  * @param {unknown} body
  * @returns {{ pushToken: string, environment: "sandbox" | "production", ciphertext: string } | null}
  */
@@ -18,18 +17,13 @@ export function readPushRequest(body) {
     return { pushToken: pushToken.toLowerCase(), environment: /** @type {"sandbox" | "production"} */ (environment), ciphertext };
 }
 
-/**
- * The alert Apple shows until the phone's notification extension replaces it with the text it decrypts from `c`.
- * @param {string} ciphertext
- */
-export function apnsPayload(ciphertext) {
+const placeholderAlert = { title: "JustSessions", body: "A session needs you" };
+
+/** @param {string} sealedContent */
+export function placeholderAlertPayload(sealedContent) {
     return {
-        aps: {
-            alert: { title: "JustSessions", body: "A session needs you" },
-            sound: "default",
-            "mutable-content": 1,
-        },
-        c: ciphertext,
+        aps: { alert: placeholderAlert, sound: "default", "mutable-content": 1 },
+        sealedContent,
     };
 }
 

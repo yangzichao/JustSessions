@@ -1,5 +1,5 @@
 import { APNsTokenSigner } from "./apns-token.js";
-import { apnsHost, apnsPayload, readPushRequest } from "./push-request.js";
+import { apnsHost, placeholderAlertPayload, readPushRequest } from "./push-request.js";
 
 export const pushPath = "/v1/push";
 export const maximumBodyLength = 4096;
@@ -19,7 +19,6 @@ let signer = null;
 
 export default {
     /**
-     * Forwards one encrypted notification from a Mac to Apple for a paired phone. Keeps nothing.
      * @param {Request} request
      * @param {Env} env
      */
@@ -64,7 +63,7 @@ export async function relayPush(request, env, dependencies) {
             "apns-expiration": String(dependencies.nowSeconds() + 3600),
             "content-type": "application/json",
         },
-        body: JSON.stringify(apnsPayload(push.ciphertext)),
+        body: JSON.stringify(placeholderAlertPayload(push.ciphertext)),
     });
     if (response.ok) return new Response(null, { status: 204 });
     if (response.status === 400 || response.status === 410) return new Response("Push token rejected\n", { status: 410 });
