@@ -66,7 +66,7 @@ test("forwards the ciphertext to Apple behind a placeholder alert", async () => 
     const payload = JSON.parse(sent[0].init.body);
     assert.deepEqual(payload, {
         aps: { alert: { title: "JustSessions", body: "A session needs you" }, sound: "default", "mutable-content": 1 },
-        c: ciphertext,
+        sealedContent: ciphertext,
     });
 });
 

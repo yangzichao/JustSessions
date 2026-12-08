@@ -10,7 +10,6 @@
     "APNS_TEAM_ID": "Y646LMR36U",
     "APNS_TOPIC": "dev.zichaoyang.justsessions.phone"
   },
-  // Set with `wrangler secret put APNS_PRIVATE_KEY` (the .p8 file's text) and `wrangler secret put APNS_KEY_ID`.
   "ratelimits": [
     {
       "name": "PUSH_RATE_LIMITER",
@@ -18,6 +17,5 @@
       "simple": { "limit": 60, "period": 60 }
     }
   ],
-  // Persisted request logs would keep push tokens; the relay keeps nothing. Use `wrangler tail` to watch live errors.
   "observability": { "enabled": false }
 }

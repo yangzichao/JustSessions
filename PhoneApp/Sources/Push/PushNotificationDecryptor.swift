@@ -3,7 +3,7 @@ import JustSessionsPhoneProtocol
 import UserNotifications
 
 enum PushNotificationDecryptor {
-    static let sealedContentKey = "c"
+    static let sealedContentKey = "sealedContent"
     static let sessionIDKey = "sessionID"
 
     static func decryptedContent(of content: UNNotificationContent, pushKey: Data) -> UNNotificationContent? {
