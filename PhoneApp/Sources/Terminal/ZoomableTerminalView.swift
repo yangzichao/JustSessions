@@ -1,11 +1,10 @@
+import JustSessionsAppearance
 import JustSessionsPhoneProtocol
 import SwiftTerm
 import UIKit
 
 final class ZoomableTerminalView: UIView, UIScrollViewDelegate {
     static let baseFont = UIFont.monospacedSystemFont(ofSize: 12, weight: .regular)
-    static let backgroundColor = UIColor(white: 0.02, alpha: 1)
-    static let terminalBackgroundColor = UIColor(white: 0.09, alpha: 1)
     private static let maximumZoomScale: CGFloat = 2.5
     private static let minimumColumns = 20
     private static let minimumRows = 5
@@ -20,18 +19,18 @@ final class ZoomableTerminalView: UIView, UIScrollViewDelegate {
 
     init() {
         super.init(frame: .zero)
-        backgroundColor = Self.backgroundColor
+        backgroundColor = ThemePalette.contentSurface.uiColor
         scrollView.delegate = self
         scrollView.bouncesZoom = true
-        scrollView.indicatorStyle = .white
         scrollView.contentInsetAdjustmentBehavior = .never
-        scrollView.backgroundColor = Self.backgroundColor
+        scrollView.backgroundColor = ThemePalette.contentSurface.uiColor
         addSubview(scrollView)
         terminalView.isScrollEnabled = false
-        terminalView.nativeBackgroundColor = Self.terminalBackgroundColor
-        terminalView.nativeForegroundColor = UIColor(white: 0.9, alpha: 1)
-        terminalView.keyboardAppearance = .dark
         scrollView.addSubview(terminalView)
+        applyTheme()
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: ZoomableTerminalView, _) in
+            view.applyTheme()
+        }
     }
 
     @available(*, unavailable)
@@ -64,6 +63,11 @@ final class ZoomableTerminalView: UIView, UIScrollViewDelegate {
         self.remoteSize = remoteSize
         guard cellSize != .zero else { return }
         layoutTerminal(for: remoteSize)
+    }
+
+    private func applyTheme() {
+        TerminalThemeStyling.apply(
+            PhoneTheme.colors(isDark: traitCollection.userInterfaceStyle == .dark).terminalPalette, to: terminalView)
     }
 
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {

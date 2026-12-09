@@ -17,17 +17,17 @@ struct PairingProgressView: View {
                     .multilineTextAlignment(.center)
                 Text(message)
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
             }
             Spacer()
             Button("Cancel", role: .cancel, action: onCancel)
-                .buttonStyle(.bordered)
+                .buttonStyle(QuietBorderedButtonStyle())
                 .controlSize(.large)
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -36,7 +36,7 @@ struct PairingSuccessView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            PairingHeroIcon(systemName: "checkmark", tint: .green)
+            PairingHeroIcon(systemName: "checkmark", tint: ThemePalette.live)
                 .symbolEffect(.bounce, value: macName)
             Text("Paired with \(macName)")
                 .font(.title2.weight(.semibold))
@@ -44,7 +44,7 @@ struct PairingSuccessView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -62,7 +62,7 @@ struct PairingConfirmationView: View {
                     .font(.title2.weight(.semibold))
                     .multilineTextAlignment(.center)
                 Text("Continue only if you just opened this pairing link from your own Mac.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
             }
             Spacer()
@@ -70,7 +70,7 @@ struct PairingConfirmationView: View {
                 Button(action: onPair) {
                     Text("Pair").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ThemeProminentButtonStyle())
                 Button("Cancel", role: .cancel, action: onCancel)
                     .buttonStyle(.borderless)
             }
@@ -78,6 +78,6 @@ struct PairingConfirmationView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }

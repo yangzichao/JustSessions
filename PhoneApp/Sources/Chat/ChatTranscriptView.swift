@@ -19,7 +19,7 @@ struct ChatTranscriptView: View {
                     if messages.isEmpty {
                         Text("No messages yet.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(ThemePalette.secondaryText)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 40)
                     }
@@ -52,20 +52,21 @@ struct ChatSessionHeader: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            ToolBadgeView(toolName: session.toolName, size: 34)
+            ProviderBadgeView(toolName: session.toolName, size: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.title)
                     .font(.headline)
+                    .foregroundStyle(ThemePalette.ink)
                     .lineLimit(2)
                 Text("\(session.projectName) · \(session.toolName)")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
             }
             Spacer(minLength: 0)
             if hasEnded {
                 Text("Ended")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
             } else {
                 SessionStatusLabel(status: session.status)
             }

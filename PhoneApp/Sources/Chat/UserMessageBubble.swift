@@ -8,10 +8,10 @@ struct UserMessageBubble: View {
             Spacer(minLength: 48)
             Text(text)
                 .font(.body)
-                .foregroundStyle(.white)
+                .foregroundStyle(ThemePalette.ink)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
-                .background(Color.accentColor.gradient, in: .rect(cornerRadius: 18, style: .continuous))
+                .background(ThemePalette.userMessageSurface, in: RoundedRectangle(.panel))
                 .textSelection(.enabled)
         }
     }

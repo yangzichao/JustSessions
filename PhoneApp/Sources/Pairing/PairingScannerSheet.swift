@@ -61,7 +61,7 @@ struct CameraAccessDeniedView: View {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(ThemeProminentButtonStyle())
         }
     }
 }
@@ -84,7 +84,7 @@ struct ScannerUnavailableView: View {
                         .autocorrectionDisabled()
                         .font(.system(.footnote, design: .monospaced))
                     Button("Pair") { onPairingLinkEntered(pairingLinkText) }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(ThemeProminentButtonStyle())
                         .disabled(pairingLinkText.isEmpty)
                 }
                 .padding(.horizontal, 24)

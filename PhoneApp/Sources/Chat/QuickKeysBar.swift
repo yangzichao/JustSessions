@@ -30,7 +30,9 @@ struct QuickKeysBar: View {
                         .fixedSize()
                         .frame(minWidth: 40, maxWidth: fillsWidth ? .infinity : nil, minHeight: 36)
                         .padding(.horizontal, fillsWidth ? 0 : 6)
-                        .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 9, style: .continuous))
+                        .foregroundStyle(ThemePalette.ink)
+                        .background(ThemePalette.raisedSurface, in: RoundedRectangle(.control))
+                        .overlay(RoundedRectangle(.control).stroke(ThemePalette.hairline, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(key.accessibilityName)

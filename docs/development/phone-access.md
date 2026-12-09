@@ -59,6 +59,8 @@ Opening a session shows the chat view by default and a **Terminal** tab beside i
 
 The **Terminal** tab shows the CLI's own interface, drawn by SwiftTerm, the engine the Mac app already uses. It shows the Mac tab's full width scaled to the screen, and you use it when the screen card is not enough, such as for a long menu or a full-screen view. It accepts the phone keyboard and the same quick keys.
 
+The phone looks like the Mac app in its default JustSessions theme, light or dark as the device is set: the same warm surfaces, Ink for primary buttons and switches, each CLI's icon on its tinted badge, and the terminal's colors. Both apps take these colors from the `Appearance/` package, so a change to the theme reaches both (PHN-36). The phone keeps iOS's layout: a list grouped by status, a sidebar on iPad, and system navigation.
+
 The phone shows one of these states at the top of every screen:
 
 | State | What the phone shows |

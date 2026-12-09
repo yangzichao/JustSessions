@@ -10,7 +10,7 @@ struct SessionTerminalTab: View {
 
     var body: some View {
         ZStack {
-            Color(uiColor: ZoomableTerminalView.backgroundColor)
+            ThemePalette.contentSurface.color
             if let candidate = connection.connectedCandidate, !hasEnded {
                 RemoteTerminalView(
                     endpoint: candidate.endpoint, macPublicKey: connection.pairedMac.macPublicKey, hello: connection.makeHello(),
@@ -20,7 +20,6 @@ struct SessionTerminalTab: View {
             }
             statusOverlay
         }
-        .environment(\.colorScheme, .dark)
         .onChange(of: connection.connectedCandidate) { status = .attaching }
     }
 
@@ -34,8 +33,7 @@ struct SessionTerminalTab: View {
             switch status {
             case .attaching:
                 ProgressView("Attaching…")
-                    .tint(.white)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
             case .attached:
                 EmptyView()
             case .unavailable(let refusal):
@@ -71,14 +69,14 @@ struct TerminalStatusMessage: View {
         VStack(spacing: 12) {
             Image(systemName: systemImage)
                 .font(.title)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(ThemePalette.secondaryText)
             Text(text)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(ThemePalette.secondaryText)
                 .multilineTextAlignment(.center)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .buttonStyle(.bordered)
+                    .buttonStyle(QuietBorderedButtonStyle())
             }
         }
         .padding(24)

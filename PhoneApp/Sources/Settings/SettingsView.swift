@@ -11,33 +11,39 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Mac") {
-                    LabeledContent("Name", value: connection.pairedMac.macName)
-                    LabeledContent("Connection") {
-                        SettingsConnectionValue(state: connection.connectionState)
+                Group {
+                    Section("Mac") {
+                        LabeledContent("Name", value: connection.pairedMac.macName)
+                        LabeledContent("Connection") {
+                            SettingsConnectionValue(state: connection.connectionState)
+                        }
+                        LabeledContent("Typing") {
+                            Text(connection.canType ? "Allowed" : "View only")
+                        }
                     }
-                    LabeledContent("Typing") {
-                        Text(connection.canType ? "Allowed" : "View only")
+                    Section {
+                        Toggle(unlockMethod.requireToggleLabel, isOn: $requiresUnlock)
+                            .toggleStyle(ThemedSwitchToggleStyle())
+                    } footer: {
+                        Text(unlockMethod.lockExplanation(deviceModel: ThisDevice.model))
+                    }
+                    Section {
+                        Button("Unpair from \(connection.pairedMac.macName)", role: .destructive) {
+                            unpairConfirmationIsPresented = true
+                        }
+                    } footer: {
+                        Text(
+                            "The Mac forgets this \(ThisDevice.model) too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access."
+                        )
+                    }
+                    Section("About") {
+                        LabeledContent("Version", value: AppVersion.current)
                     }
                 }
-                Section {
-                    Toggle(unlockMethod.requireToggleLabel, isOn: $requiresUnlock)
-                } footer: {
-                    Text(unlockMethod.lockExplanation(deviceModel: ThisDevice.model))
-                }
-                Section {
-                    Button("Unpair from \(connection.pairedMac.macName)", role: .destructive) {
-                        unpairConfirmationIsPresented = true
-                    }
-                } footer: {
-                    Text(
-                        "The Mac forgets this \(ThisDevice.model) too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access."
-                    )
-                }
-                Section("About") {
-                    LabeledContent("Version", value: AppVersion.current)
-                }
+                .listRowBackground(ThemePalette.raisedSurface.color)
             }
+            .scrollContentBackground(.hidden)
+            .background(ThemePalette.sidebarSurface)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

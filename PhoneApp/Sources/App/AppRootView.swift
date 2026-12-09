@@ -19,6 +19,7 @@ struct AppRootView: View {
             }
         }
         .animation(.default, value: appModel.appLock.isLocked)
+        .tint(ThemePalette.ink)
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active:

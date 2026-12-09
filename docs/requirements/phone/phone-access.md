@@ -27,6 +27,7 @@
 | PHN-33 | The notification extension decrypts each push with the pairing's push key and shows the Mac's title and body; tapping it opens that session. Without the key, the notification keeps the relay's fixed text. | [design](../../development/phone-access.md) | `PushNotificationDecryptorTests` |
 | PHN-34 | **Require Face ID**, on by default, locks the app whenever the device locks; Face ID or the passcode opens it. A device with Touch ID instead says **Require Touch ID**, and one with neither says **Require passcode**. | [design](../../development/phone-access.md) | Manual |
 | PHN-35 | On a regular-width screen, such as an iPad, the session list stays in a sidebar beside the open session, and choosing another row switches the session the Mac sends. On an iPhone a session opens full screen, and going back tells the Mac to stop sending it. Text that names the device says iPhone or iPad from the device's model. | [design](../../development/phone-access.md) | Manual |
+| PHN-36 | The app draws with the Mac's JustSessions theme, light or dark as the device is set: the same surfaces, Ink for primary buttons and switches, each CLI's icon and tint, and the terminal's colors. The theme's colors come from the package the Mac uses, so the two can't drift apart. | [design](../../development/phone-access.md) | `PhoneThemeTests`, `ProviderBrandTests`, manual |
 
 ## Push relay
 

@@ -11,6 +11,8 @@ packages:
     exactVersion: 1.20.0-justsessions.3
   JustSessionsPhoneProtocol:
     path: ../PhoneProtocol
+  JustSessionsAppearance:
+    path: ../Appearance
 settings:
   base:
     DEVELOPMENT_TEAM: Y646LMR36U
@@ -35,6 +37,8 @@ targets:
       - package: SwiftTerm
       - package: JustSessionsPhoneProtocol
         product: JustSessionsPhoneProtocol
+      - package: JustSessionsAppearance
+        product: JustSessionsAppearance
       - target: JustSessionsNotificationService
         embed: true
     settings:
@@ -70,6 +74,8 @@ targets:
       - target: JustSessions
       - package: JustSessionsPhoneProtocol
         product: JustSessionsPhoneProtocol
+      - package: JustSessionsAppearance
+        product: JustSessionsAppearance
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.zichaoyang.justsessions.phone.tests

@@ -1,4 +1,4 @@
-/* Matches justSessionsLight in Models/Appearance/Themes/ThemeColors/JustSessionsThemeColors.swift. */
+/* Matches justSessionsLight in Appearance/Sources/JustSessionsAppearance/Themes/Seeds/JustSessionsThemeSeeds.swift. */
 :root {
   color-scheme: light;
   --paper: #fcfbf8;

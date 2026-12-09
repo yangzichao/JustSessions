@@ -13,25 +13,24 @@ struct ScreenCardView: View {
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Text("On screen")
-                    .foregroundStyle(Color(white: 0.55))
+                    .foregroundStyle(ThemePalette.secondaryText)
             }
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.orange)
+            .foregroundStyle(ThemePalette.warningText)
             .padding(.horizontal, 12)
             .padding(.vertical, 9)
-            Rectangle().fill(Color(white: 0.2)).frame(height: 1)
+            Rectangle().fill(ThemePalette.hairline).frame(height: 1)
             ScrollView(.horizontal, showsIndicators: false) {
                 Text(lines.joined(separator: "\n"))
-                    .font(.custom("Menlo", size: 12, relativeTo: .caption))
-                    .foregroundStyle(Color(white: 0.9))
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(ThemePalette.terminalForeground)
                     .lineSpacing(0)
                     .fixedSize()
                     .padding(12)
             }
         }
-        .background(Color(white: 0.09), in: .rect(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.orange.opacity(0.35)))
-        .environment(\.colorScheme, .dark)
+        .background(ThemePalette.raisedSurface, in: RoundedRectangle(.panel))
+        .overlay(RoundedRectangle(.panel).strokeBorder(ThemePalette.warning.opacity(0.45), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }

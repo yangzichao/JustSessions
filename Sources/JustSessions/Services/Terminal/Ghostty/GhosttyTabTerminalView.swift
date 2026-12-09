@@ -2,6 +2,7 @@ import AppKit
 import Carbon.HIToolbox
 import Combine
 import GhosttyTerminal
+import JustSessionsAppearance
 import SwiftTerm
 
 final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {

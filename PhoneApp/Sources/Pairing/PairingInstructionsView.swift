@@ -13,7 +13,7 @@ struct PairingInstructionsView: View {
                         .font(.largeTitle.weight(.bold))
                     Text("Answer your Mac's CLIs from your \(ThisDevice.model), over Wi-Fi, Tailscale, or your own VPN.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(ThemePalette.secondaryText)
                         .multilineTextAlignment(.center)
                 }
                 VStack(alignment: .leading, spacing: 18) {
@@ -23,13 +23,14 @@ struct PairingInstructionsView: View {
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+                .background(ThemePalette.raisedSurface, in: RoundedRectangle(.panel))
+                .overlay(RoundedRectangle(.panel).stroke(ThemePalette.hairline, lineWidth: 1))
             }
             .padding(.horizontal, 24)
             .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 12) {
                 Button(action: onScan) {
@@ -38,18 +39,18 @@ struct PairingInstructionsView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ThemeProminentButtonStyle())
                 .controlSize(.large)
                 Text("No account needed. Your sessions travel only between your Mac and this \(ThisDevice.model).")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 12)
             .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
-            .background(Color(.systemGroupedBackground))
+            .background(ThemePalette.sidebarSurface)
         }
     }
 }
@@ -62,11 +63,12 @@ struct PairingInstructionStep: View {
         HStack(alignment: .firstTextBaseline, spacing: 14) {
             Text(number, format: .number)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ThemePalette.inkForeground)
                 .frame(width: 26, height: 26)
-                .background(.tint, in: .circle)
+                .background(ThemePalette.ink, in: .circle)
             Text(text)
                 .font(.body)
+                .foregroundStyle(ThemePalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -74,7 +76,7 @@ struct PairingInstructionStep: View {
 
 struct PairingHeroIcon: View {
     let systemName: String
-    var tint: Color = .accentColor
+    var tint = ThemePalette.ink
 
     var body: some View {
         Image(systemName: systemName)
