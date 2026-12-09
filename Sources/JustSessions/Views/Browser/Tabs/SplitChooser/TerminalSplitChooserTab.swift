@@ -15,7 +15,7 @@ struct TerminalSplitChooserTab: View {
     let onSelect: () -> Void
     let onClose: () -> Void
 
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
     @Environment(\.colorScheme) private var colorScheme
     @State private var isHovered = false
 

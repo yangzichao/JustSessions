@@ -7,7 +7,7 @@ struct WorkspaceSplitMiniToolbar: View {
     let onSelect: () -> Void
     let onClose: () -> Void
 
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     private static let titleMaximumWidth: CGFloat = 140
 

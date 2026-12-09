@@ -10,7 +10,7 @@ struct ConversationMapView: View {
     var editor: MessageBookmarkEditorRequests? = nil
     @State private var isWindowVisible = false
     @State private var offsetFromTop: CGFloat?
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
     @Environment(\.displayScale) private var displayScale
     @Environment(\.locale) private var locale
 

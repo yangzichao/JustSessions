@@ -7,7 +7,7 @@ struct TerminalSplitChooserPane: View {
     let isSelected: Bool
     let onNewSession: () -> Void
 
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
     @FocusState private var hasKeyboard: Bool
     @State private var highlightedTabID: UUID?
 

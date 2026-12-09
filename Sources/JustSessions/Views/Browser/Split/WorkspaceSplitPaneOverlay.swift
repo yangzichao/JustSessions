@@ -8,7 +8,7 @@ struct WorkspaceSplitPaneOverlay: View {
     let onSelect: () -> Void
     let onClose: () -> Void
 
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
     @State private var miniToolbarSize: CGSize?
 
     var body: some View {
@@ -25,7 +25,7 @@ struct WorkspaceSplitPaneOverlay: View {
 }
 
 struct WorkspaceSplitAreaBackground: View {
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     var body: some View {
         Rectangle()

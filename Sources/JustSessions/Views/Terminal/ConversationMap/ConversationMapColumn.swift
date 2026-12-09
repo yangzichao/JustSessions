@@ -10,7 +10,7 @@ struct ConversationMapColumn: View, Equatable {
     let hover: ConversationMapHover
     var editor: MessageBookmarkEditorRequests? = nil
     @AppStorage(ConversationMapVisibility.userDefaultsKey) private var showsMap = ConversationMapVisibility.isShownByDefault
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     nonisolated static func == (first: Self, second: Self) -> Bool {
         first.model === second.model && first.conversation == second.conversation && first.provider == second.provider
