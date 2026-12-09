@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 WEBSITE_URL = "https://yangzichao.github.io/JustSessions/"
-PUBLIC_PAGE_PATHS = ("", "guide.html", "compare.html", "release-notes.html")
+PUBLIC_PAGE_PATHS = ("", "guide.html", "compare.html", "release-notes.html", "privacy.html")
 
 
 def validate_metadata(documents, website_directory: Path):

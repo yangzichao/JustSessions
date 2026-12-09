@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.6.0",
+    "publishedOn": "2026-12-08",
+    "title": {
+      "en": "Phone access",
+      "zh-Hans": "手机访问"
+    },
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "Settings → Phone access lets a paired iPhone read and answer this Mac's sessions over Wi-Fi, Tailscale, or a VPN.",
+            "zh-Hans": "「设置 → 手机访问」：配对的 iPhone 可经 Wi-Fi、Tailscale 或 VPN 查看并回复会话。"
+          },
+          {
+            "en": "Pairing needs the JustSessions iPhone app, which is not on the App Store yet.",
+            "zh-Hans": "配对需要 JustSessions iPhone 应用，该应用尚未在 App Store 上架。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.5.3",
     "publishedOn": "2026-12-05",
     "title": {

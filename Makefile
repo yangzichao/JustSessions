@@ -8,7 +8,7 @@ INSTALLER_PATH ?= dist/JustSessions.dmg
 # swift format reads .swift-format and only touches .swift files under these paths.
 SWIFT_FORMAT_PATHS := Package.swift Sources Tests Scripts PhoneProtocol/Package.swift PhoneProtocol/Sources PhoneApp/Sources PhoneApp/NotificationService PhoneApp/Tests
 
-.PHONY: build dev run check test verify format lint dead-code-check tracked-files-check release-notes-check release-check dmg website website-check website-traffic-test website-traffic-deploy website-traffic feedback-test feedback-deploy feedback localization localization-check update-feed-test update-feed-deploy update-checks push-relay-test push-relay-deploy phone-test help
+.PHONY: build dev run check test verify format lint dead-code-check tracked-files-check release-notes-check release-check dmg website website-check website-traffic-test website-traffic-deploy website-traffic feedback-test feedback-deploy feedback localization localization-check update-feed-test update-feed-deploy update-checks push-relay-test push-relay-deploy phone-test phone-upload help
 
 build: lint
 	./Scripts/build-app.sh "$(APP_BUNDLE_PATH)"
@@ -102,6 +102,10 @@ push-relay-deploy: push-relay-test
 
 PHONE_SIMULATOR ?= iPhone 17 Pro
 
+phone-upload:
+	@test -n "$(PHONE_APP_VERSION)" || { echo 'Set PHONE_APP_VERSION, such as make phone-upload PHONE_APP_VERSION=0.1.0' >&2; exit 1; }
+	Scripts/Release/upload-phone-app.sh "$(PHONE_APP_VERSION)"
+
 phone-test:
 	cd PhoneApp && xcodegen generate --quiet
 	simulator_id=$$(xcrun simctl list devices available | sed -nE 's/^ +$(PHONE_SIMULATOR) \(([0-9A-F-]+)\).*/\1/p' | head -1); \
@@ -139,5 +143,6 @@ help:
 		'make push-relay-test     Test the Cloudflare Worker that forwards phone notifications' \
 		'make push-relay-deploy   Deploy it' \
 		'make phone-test          Build the iPhone app and run its tests in the Simulator' \
+		'make phone-upload PHONE_APP_VERSION=X.Y.Z  Archive the iPhone app and upload it to App Store Connect' \
 		'make update-checks       Show update checks per day for the last 30 days' \
 		'Override output paths with APP_BUNDLE_PATH=... and INSTALLER_PATH=...'

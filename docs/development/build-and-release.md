@@ -193,3 +193,25 @@ git push origin vX.Y.Z
 ```
 
 Tag the exact commit that passed local `make verify`. The release workflow reruns the tests, checks localization, and runs the same launch check on the signed app before notarizing it. A test failure there is a warning on the run and doesn't stop the release: the 3-vCPU runner stalls for a minute or more now and then, which times out whichever tests are waiting (v1.4.5 needed three attempts, and v1.5.0 failed twice on waits it never touched). The localization and launch checks still stop it. Each release includes the notarized `JustSessions.dmg`, plus `appcast.xml` and the Sparkle-signed `JustSessions.zip` used for updates. Apps fetch that appcast through the update feed Worker, which counts checks per day; see [Counting update checks](update-checks.md). CI signing uses the repository secrets `APPLE_CERTIFICATE_P12_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_NOTARY_KEY`, `APPLE_NOTARY_ISSUER_ID`, `APPLE_NOTARY_KEY_ID`, and `SPARKLE_EDDSA_PRIVATE_KEY`.
+
+### iPhone app
+
+The iPhone app has its own version and its own tags. Pushing a `phone-vX.Y.Z` tag runs the `Publish iPhone app` workflow, which the Mac workflow's `v*` filter does not match. The workflow runs `make phone-test` in the runner's first iPhone Simulator, archives the app, and uploads the build to App Store Connect. The tag sets the version. The build number is the UTC upload time as `YYYYMMDD.HHMM`, so a rerun uploads a new build. `MARKETING_VERSION` in `PhoneApp/project.yml` names only development builds.
+
+```sh
+# Run make verify and make phone-test on the commit first.
+git tag phone-vX.Y.Z
+git push origin phone-vX.Y.Z
+```
+
+`make phone-upload PHONE_APP_VERSION=X.Y.Z` does the same archive and upload from a Mac, signed in through Xcode's account settings. Both paths need an active Apple Developer Program membership and the app record for `dev.zichaoyang.justsessions.phone` in App Store Connect.
+
+Signing is automatic. The archive is signed with an Apple Development certificate, and the export re-signs it with Apple's cloud-managed distribution certificate. A fresh runner has no certificate, so the workflow imports the owner's Apple Development certificate into a temporary keychain first. The App Store Connect API key fetches the profiles and does the cloud signing. Give it the Admin role: forum reports say Developer and App Manager keys fail with "Cloud signing permission error" ([thread](https://developer.apple.com/forums/thread/698117)).
+
+The workflow reads five repository secrets:
+
+- `APP_STORE_CONNECT_API_KEY`: the text of the API key's `.p8` file.
+- `APP_STORE_CONNECT_API_KEY_ID` and `APP_STORE_CONNECT_API_ISSUER_ID`: from App Store Connect → Users and Access → Integrations.
+- `PHONE_DEVELOPMENT_CERTIFICATE_P12_BASE64` and `PHONE_DEVELOPMENT_CERTIFICATE_PASSWORD`: the Apple Development certificate and its private key, exported from Keychain Access as `.p12`. Export it again when the certificate expires.
+
+An uploaded build appears in App Store Connect's TestFlight tab after processing. Answer its export compliance question there; until then TestFlight shows it as missing compliance. The owner installs it from TestFlight as an internal tester, which needs no review, then picks the build on the version page and submits it for App Store review. The listing copy, privacy answers, and review notes are in [iPhone App Store listing](phone-app-store.md).
