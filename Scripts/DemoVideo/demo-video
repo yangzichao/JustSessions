@@ -39,7 +39,7 @@ usage: demo-video <command>
   setup [app|home|remote|editing|sessions]   prepare this Mac and the VM; no step runs all five
   services start|stop|status                 the canned model server and the loopback forward
   reset                                      put the app and every sample session back to the start
-  record <take>|all                          record one take from recording/takes, or all five in order
+  record <take>|all                          record one take from recording/takes, or all six in order
   clicks                                     find the pointer at every click in the takes
   voiceover [voice] [speed] [line ids]       speak editing/voiceover/lines.json with Kokoro
   render                                     build the master in \$DEMO_WORK/output

@@ -17,7 +17,7 @@ TAKE_NAMES = sorted({scene["take"] for scene in SCENES if "take" in scene})
 PRESS_LENGTH = 0.16
 # The arrow's tip in the reference frame, found by eye: take A at 3.80 s, clicking the Claude Code row.
 # After re-recording take A, find a frame where the arrow sits on a light area and update this.
-REFERENCE = ("A-sessions", 3.80, (339, 512))
+REFERENCE = ("A-sessions", 3.80, (340, 516))
 # The arrow's fill is 0-15 gray; the darkest interface text is 32 and up, so it never joins the match.
 CURSOR_BLACK = 16
 

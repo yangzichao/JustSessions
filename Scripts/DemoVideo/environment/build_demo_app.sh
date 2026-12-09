@@ -33,6 +33,7 @@ defaults write $DEMO_BUNDLE_IDENTIFIER showsRandomTips -bool false
 defaults write $DEMO_BUNDLE_IDENTIFIER offersCrashReportsAtLaunch -bool false
 defaults write $DEMO_BUNDLE_IDENTIFIER reopensTabsAtLaunch -bool false
 defaults write $DEMO_BUNDLE_IDENTIFIER remoteHosts -array $DEMO_SSH_ALIAS
+defaults write $DEMO_BUNDLE_IDENTIFIER filesPanelWidth -float 540
 defaults write $DEMO_BUNDLE_IDENTIFIER sessionNotifications -data \
   "$(printf '{"notifiesWhenInputNeeded":false,"notifiesWhenTurnFinishes":false}' | xxd -p | tr -d '\n')"
 echo "built $DEMO_APP from $DEMO_SOURCE_APP ($(plutil -extract CFBundleShortVersionString raw $info))"

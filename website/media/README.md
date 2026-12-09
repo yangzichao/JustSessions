@@ -1,10 +1,10 @@
 # Homepage demo video
 
-`justsessions-demo.mp4` is the homepage's narrated demo. It runs 52.6 seconds at 1920 × 1080 and 60 fps. Video is H.264 (`yuv420p`, CRF 24), audio is AAC 128 kbps, and the file uses `+faststart`. `justsessions-demo.jpg` is its poster: the split-view moment at 28.0 seconds, rendered without its caption.
+`justsessions-demo.mp4` is the homepage's narrated demo. It runs 60.5 seconds at 1920 × 1080 and 60 fps. Video is H.264 (`yuv420p`, CRF 24), audio is AAC 128 kbps, and the file uses `+faststart`. `justsessions-demo.jpg` is its poster: the split-view moment at 34.4 seconds, rendered without its caption.
 
 ## Recording
 
-The video was recorded on October 11, 2026 from an isolated build of v1.2.6 (`59d6a1771eabc8af0ad27e9abf20ef2ebdb6787c`). That build has its own bundle ID, home folder, and tmux socket. Every click and drag is a real action in the production app. The five takes cover sessions and Resume, search, tabs and split view, dragging a tab into a new window, and SSH.
+The video was recorded on December 9, 2026 from an isolated build of `main` after v1.6.0 (`e22716185ebb8385c6f23676aec78604b898ff95`). That build has its own bundle ID, home folder, and tmux socket. Every click and drag is a real action in the production app. The six takes cover sessions and Resume, search, the Files panel's changes and diffs, tabs and split view, dragging a tab into a new window, and SSH.
 
 - **Sample data:** the projects, sessions, and conversations are made up.
 - **Local CLIs:** the CLIs are real: Claude Code, Codex, OpenCode, and Pi. Codex, OpenCode, and Pi got their saved history from a canned local model server. No reply shown came from a live model.
@@ -13,7 +13,7 @@ The video was recorded on October 11, 2026 from an isolated build of v1.2.6 (`59
 
 ## Editing
 
-Idle time is cut, and some segments play faster, at 1.15× to 3.2×. Camera moves zoom into the 2× captures. Click rings, captions, and the title and end cards are added.
+Idle time is cut, and some segments play faster, at 1.15× to 4×. Camera moves zoom into the 2× captures. Click rings, captions, and the title and end cards are added.
 
 - **Narration:** generated locally with Kokoro (`kokoro-v1.0`, voice `af_heart`, Apache-2.0 weights).
 - **Captions:** burned in from the narration's sentence timing. The cards show their narration as on-screen text.
@@ -30,10 +30,11 @@ The chapter buttons in `index.html` jump to these points, and must match the vid
 | Chapter | Seconds |
 | --- | --- |
 | Sessions | 3–9.5 |
-| Agents | 9.5–15.8 |
-| Search | 15.8–22.29 |
-| Tabs & split | 22.29–28.05 |
-| New window | 28.05–32.88 |
-| SSH | 32.88–47.23 |
+| Agents | 9.5–15.94 |
+| Search | 15.94–22.83 |
+| Files | 22.83–29.07 |
+| Tabs & split | 29.07–35.46 |
+| New window | 35.46–40.66 |
+| SSH | 40.66–55.11 |
 
-The title card runs from 0 to 3 seconds, and the end card from 47.23 seconds to the end.
+The title card runs from 0 to 3 seconds, and the end card from 55.11 seconds to the end.

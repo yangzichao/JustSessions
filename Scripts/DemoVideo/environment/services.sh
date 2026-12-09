@@ -19,8 +19,9 @@ start_one() {
 case $1 in
   start)
     start_one canned-model-server python3 $DEMO_VIDEO_TOOLS/environment/canned_model_server.py $DEMO_MODEL_PORT
-    vm_address=$(ssh -G $DEMO_VM_ADMIN_ALIAS 2>/dev/null | awk '$1 == "hostname" { print $2 }')
-    start_one loopback-forward python3 $DEMO_VIDEO_TOOLS/environment/loopback_forward.py $DEMO_LOOPBACK_PORT $vm_address
+    # Local Network privacy can stop Homebrew's python3 reaching the VM with "No route to host"; ssh still reaches it.
+    start_one loopback-forward ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes \
+      -L 127.0.0.1:$DEMO_LOOPBACK_PORT:127.0.0.1:22 $DEMO_VM_ADMIN_ALIAS
     ;;
   stop)
     for name in canned-model-server loopback-forward; do

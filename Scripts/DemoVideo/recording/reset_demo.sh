@@ -28,14 +28,18 @@ sqlite3 $opencode_database "pragma journal_mode=delete;" >/dev/null
 (cd $DEMO_VIDEO_TOOLS/fixtures && python3 reset_session_times.py > /dev/null)
 
 defaults delete $DEMO_BUNDLE_IDENTIFIER terminalTabsToReopen >/dev/null 2>&1 || true
-open -g $DEMO_APP
+# open hands the caller's environment to the app, which passes it to every tab; start it as the Dock would.
+env -i HOME=$HOME USER=$USER LOGNAME=$LOGNAME SHELL=$SHELL TMPDIR=$TMPDIR LANG=en_US.UTF-8 SSH_AUTH_SOCK=$SSH_AUTH_SOCK \
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin open -g $DEMO_APP
 for _ in {1..40}; do $driver windows 2>/dev/null | grep -q AXWindow && break; sleep 0.3; done
 sleep 2
 $driver setframe 0 ${=DEMO_WINDOW_FRAME} >/dev/null
-for project in orbit-web orbit-api ingest-service; do $driver press "Expand $project" AXButton >/dev/null 2>&1 || true; done
+for project in orbit-web orbit-api; do $driver press "Expand $project" AXButton >/dev/null 2>&1 || true; done
 # The first scan after launch can miss OpenCode's database; a refresh lists it.
 sleep 1
 $driver press "Refresh sessions on this Mac" AXButton >/dev/null
+for _ in {1..60}; do $driver press "Expand ingest-service" AXButton >/dev/null 2>&1 && break; sleep 0.5; done
 sleep 2
+$driver dump 0 30 | grep -q "Speed up ingest worker, Claude Code" || echo "WARNING: devbox session not listed"
 $driver dump 0 30 | grep -q "E2E tests for sign-in, OpenCode" || echo "WARNING: OpenCode session not listed"
 echo "demo reset"

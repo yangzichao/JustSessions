@@ -8,7 +8,7 @@ uv venv -q --allow-existing --python 3.12 $DEMO_WORK/.venv
 uv pip install -q --python $DEMO_WORK/.venv/bin/python -r ${0:A:h}/requirements.txt
 
 models=$DEMO_WORK/models/kokoro
-release=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+release=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
 mkdir -p $models
 for file checksum in \
   kokoro-v1.0.onnx beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a \

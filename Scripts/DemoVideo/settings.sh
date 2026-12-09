@@ -46,6 +46,7 @@ demo_isolated_environment=(
   CODEX_HOME=$DEMO_HOME/.codex
   KIRO_HOME=$DEMO_HOME/.kiro
   PI_CODING_AGENT_DIR=$DEMO_HOME/.pi/agent
+  PI_OFFLINE=1
   XDG_DATA_HOME=$DEMO_HOME/.local/share
   XDG_CONFIG_HOME=$DEMO_HOME/.config
   XDG_STATE_HOME=$DEMO_HOME/.local/state

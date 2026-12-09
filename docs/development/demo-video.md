@@ -30,7 +30,7 @@ Scripts/DemoVideo/demo-video help
 | `editing` | Makes the edit's Python environment and downloads the Kokoro narration model, about 340 MB, checked against its published checksums. | `$DEMO_WORK/.venv` and `$DEMO_WORK/models`. |
 | `sessions` | Starts the background services, then runs Codex, OpenCode, and Pi once each in the demo home, names their sessions, and snapshots them. Run it again after a CLI update changes its session format. | `$DEMO_HOME`; `$DEMO_WORK/session-snapshot`. |
 
-The background services are a canned model server on `127.0.0.1:18765` and a forward from `127.0.0.1:2222` to the VM's SSH port. `demo-video services start|stop|status` manages them. The demo app reaches the VM through that loopback forward because macOS Local Network privacy blocks a newly signed app from reaching the VM's address.
+The background services are a canned model server on `127.0.0.1:18765` and an `ssh -L` forward from `127.0.0.1:2222` to the VM's SSH port. `demo-video services start|stop|status` manages them. The demo app reaches the VM through that loopback forward because macOS Local Network privacy blocks a newly signed app from reaching the VM's address.
 
 `$DEMO_WORK` defaults to the ignored `dist/demo-video/`. Keep its path short: the app's tmux socket lives in it, and macOS limits a socket path to 103 bytes. The scripts stop with a message when the path is too long.
 
@@ -40,11 +40,11 @@ The background services are a canned model server on `127.0.0.1:18765` and a for
 Scripts/DemoVideo/demo-video record all
 ```
 
-This records five takes into `$DEMO_WORK/takes`, each with the recorder's and driver's timestamped logs. The takes move the pointer and type, so turn on Do Not Disturb and leave the Mac alone until the last take reports. Each input step checks that the demo app is in front and aborts the take otherwise.
+This records six takes into `$DEMO_WORK/takes`, each with the recorder's and driver's timestamped logs. The takes move the pointer and type, so turn on Do Not Disturb and leave the Mac alone until the last take reports. Each input step checks that the demo app is in front and aborts the take otherwise.
 
-The takes build on each other. Sessions, search, and split view run on from one reset; new window replays those three unrecorded, shrinks the window, and records the drag; SSH starts from its own reset. `demo-video reset` puts the app and every sample session back to the start, so take A or E can be recorded alone with `demo-video reset` and then `demo-video record A-sessions`. Re-record B, C, or D with `record all`.
+The takes build on each other. Sessions, search, files, and split view run on from one reset; new window replays those four unrecorded, shrinks the window, and records the drag; SSH starts from its own reset. `demo-video reset` puts the app and every sample session back to the start, so take A or F can be recorded alone with `demo-video reset` and then `demo-video record A-sessions`. Re-record B, C, D, or E with `record all`.
 
-Each take is a JSON list of steps in `Scripts/DemoVideo/recording/takes/`. Clicks find their controls by accessibility label, so a layout change rarely breaks a take; D's drag ends at a fixed point set for its window frame. The edit's times and camera points follow the recorded takes, so check them with stills after re-recording.
+Each take is a JSON list of steps in `Scripts/DemoVideo/recording/takes/`. Clicks find their controls by accessibility label, so a layout change rarely breaks a take; D's and E's drags end at fixed points set for their window frames. The edit's times and camera points follow the recorded takes, so check them with stills after re-recording.
 
 ## Edit
 

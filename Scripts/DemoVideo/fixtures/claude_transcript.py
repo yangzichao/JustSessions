@@ -1,4 +1,5 @@
 """Writes Claude Code session files in the record shape Claude Code itself saves."""
+import difflib
 import json
 import uuid
 from datetime import timedelta, timezone
@@ -71,25 +72,20 @@ class ClaudeTranscript:
                                             "numLines": len(content.splitlines()), "startLine": 1,
                                             "totalLines": len(content.splitlines())}})
 
+    def write(self, relative_path, content):
+        file_path = str(Path(self.cwd) / relative_path)
+        self.tool("Write", {"file_path": file_path, "content": content},
+                  f"File created successfully at: {file_path}",
+                  {"type": "create", "filePath": file_path, "content": content, "structuredPatch": []})
+
     def edit(self, relative_path, original_file, old_string, new_string):
         file_path = str(Path(self.cwd) / relative_path)
-        old_lines = original_file.splitlines()
-        start = original_file[: original_file.index(old_string)].count("\n") + 1
-        old_block = old_string.splitlines()
-        new_block = new_string.splitlines()
-        context_before = old_lines[max(0, start - 3): start - 1]
-        context_after = old_lines[start - 1 + len(old_block): start - 1 + len(old_block) + 2]
-        patch_lines = ([" " + line for line in context_before] + ["-" + line for line in old_block]
-                       + ["+" + line for line in new_block] + [" " + line for line in context_after])
-        hunk_start = start - len(context_before)
-        patch = [{"oldStart": hunk_start, "oldLines": len(context_before) + len(old_block) + len(context_after),
-                  "newStart": hunk_start, "newLines": len(context_before) + len(new_block) + len(context_after),
-                  "lines": patch_lines}]
+        updated_file = original_file.replace(old_string, new_string, 1)
         self.tool("Edit", {"file_path": file_path, "old_string": old_string, "new_string": new_string},
                   f"The file {file_path} has been updated successfully.",
                   {"filePath": file_path, "oldString": old_string, "newString": new_string,
-                   "originalFile": original_file, "structuredPatch": patch, "userModified": False,
-                   "replaceAll": False})
+                   "originalFile": original_file, "structuredPatch": structured_patch(original_file, updated_file),
+                   "userModified": False, "replaceAll": False})
 
     def save(self, claude_directory, title=None):
         if title:
@@ -99,6 +95,25 @@ class ClaudeTranscript:
         path = folder / f"{self.session_id}.jsonl"
         path.write_text("".join(json.dumps(record) + "\n" for record in self.records))
         return path
+
+
+def structured_patch(original_file, updated_file):
+    """Hunks with three lines of context, in the shape Claude Code records an edit's structuredPatch."""
+    old_lines = original_file.splitlines()
+    new_lines = updated_file.splitlines()
+    hunks = []
+    for group in difflib.SequenceMatcher(None, old_lines, new_lines).get_grouped_opcodes(3):
+        lines = []
+        for tag, old_start, old_end, new_start, new_end in group:
+            if tag == "equal":
+                lines += [" " + line for line in old_lines[old_start:old_end]]
+            else:
+                lines += ["-" + line for line in old_lines[old_start:old_end]]
+                lines += ["+" + line for line in new_lines[new_start:new_end]]
+        first, last = group[0], group[-1]
+        hunks.append({"oldStart": first[1] + 1, "oldLines": last[2] - first[1],
+                      "newStart": first[3] + 1, "newLines": last[4] - first[3], "lines": lines})
+    return hunks
 
 
 def short_session(cwd, session_id, started_at, prompt, reply):
