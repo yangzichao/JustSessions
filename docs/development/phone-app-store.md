@@ -82,7 +82,7 @@ Answer "Data Not Collected". Apple counts data as collected when it leaves the d
 
 ## Export compliance
 
-This needs the owner's decision before the first build can reach TestFlight. The app encrypts its own channel to the Mac with CryptoKit: Curve25519 key agreement, HKDF-SHA256, and ChaChaPoly. It uses no other encryption beyond what iOS provides. Apple's guidance did not settle whether a custom channel built only from the operating system's CryptoKit counts as exempt. Once the answer is decided, set `ITSAppUsesNonExemptEncryption` in `PhoneApp/Support/App-Info.plist`, so later builds skip the question.
+The owner answered "None of the algorithms mentioned above" for build 20261209.0717 on 2026-12-09. The app encrypts its own channel to the Mac only through CryptoKit, which is part of iOS: Curve25519 key agreement, HKDF-SHA256, and ChaChaPoly. It uses the Security framework only for the Keychain and bundles no encryption library. `PhoneApp/Support/App-Info.plist` sets `ITSAppUsesNonExemptEncryption` to false, so later builds skip the question. Recheck this answer before adding an encryption library or an algorithm that iOS does not provide.
 
 ## Notes for App Review
 
