@@ -4,7 +4,9 @@ import SwiftUI
 struct SessionDetailView: View {
     let connection: MacConnectionModel
     let sessionID: String
-    @State private var mode: SessionDetailMode = .chat
+    @Binding var mode: SessionDetailMode
+    let onShowAllSessions: () -> Void
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         let state = connection.sessionState
@@ -45,14 +47,14 @@ struct SessionDetailView: View {
                 .pickerStyle(.segmented)
                 .frame(width: 210)
             }
+            if horizontalSizeClass == .compact {
+                ToolbarItem(placement: .topBarTrailing) {
+                    TabCountButton(count: state.tabList.switchingOrder.count, action: onShowAllSessions)
+                }
+            }
         }
         .toolbarBackground(ThemePalette.sidebarSurface, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .onAppear {
-            #if DEBUG
-                if LaunchOptions.opensTerminal, LaunchOptions.sessionToOpen == sessionID { mode = .terminal }
-            #endif
-        }
         .alert("This session isn't running any more.", isPresented: sessionNotFoundAlertIsPresented) {
             Button("OK", role: .cancel) {}
         }

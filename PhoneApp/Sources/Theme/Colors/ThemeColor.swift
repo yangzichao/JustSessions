@@ -19,6 +19,7 @@ struct ThemeColor: ShapeStyle {
         case selectedRow(ProviderBrand?)
         case terminalForeground
         case status(AdaptiveHexColor)
+        case tabGroup(Int)
     }
 
     let role: Role
@@ -60,6 +61,13 @@ struct ThemeColor: ShapeStyle {
         case .selectedRow(let brand): colors.selectedRowSurfaces[brand] ?? colors.sidebarSurface
         case .terminalForeground: colors.terminal.foreground
         case .status(let hexColor): hexColor.value(isDark: isDark)
+        case .tabGroup(let index): colors.tabGroupHexColors[index.wrapped(toCount: colors.tabGroupHexColors.count)]
         }
+    }
+}
+
+extension Int {
+    fileprivate func wrapped(toCount count: Int) -> Int {
+        (self % count + count) % count
     }
 }

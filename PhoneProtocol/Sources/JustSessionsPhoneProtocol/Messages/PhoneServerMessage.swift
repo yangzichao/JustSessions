@@ -1,7 +1,7 @@
 public enum PhoneServerMessage: Equatable, Sendable {
     case welcome(PhoneWelcome)
     case paired(PhonePairingGrant)
-    case sessions([PhoneSessionSummary])
+    case sessions([PhoneSessionSummary], tabs: PhoneTabLayout?)
     case transcript(sessionID: String, messages: [PhoneTranscriptMessage])
     case screen(sessionID: String, lines: [String])
     case refused(PhoneRefusal)
@@ -14,7 +14,7 @@ extension PhoneServerMessage: Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case type, welcome, grant, sessions, sessionID, messages, lines, reason, size
+        case type, welcome, grant, sessions, tabs, sessionID, messages, lines, reason, size
     }
 
     public init(from decoder: any Decoder) throws {
@@ -25,7 +25,10 @@ extension PhoneServerMessage: Codable {
         case .paired:
             self = .paired(try container.decode(PhonePairingGrant.self, forKey: .grant))
         case .sessions:
-            self = .sessions(try container.decode([PhoneSessionSummary].self, forKey: .sessions))
+            self = .sessions(
+                try container.decode([PhoneSessionSummary].self, forKey: .sessions),
+                tabs: try? container.decodeIfPresent(PhoneTabLayout.self, forKey: .tabs)
+            )
         case .transcript:
             self = .transcript(
                 sessionID: try container.decode(String.self, forKey: .sessionID),
@@ -50,9 +53,10 @@ extension PhoneServerMessage: Codable {
         case .paired(let grant):
             try container.encode(Kind.paired, forKey: .type)
             try container.encode(grant, forKey: .grant)
-        case .sessions(let sessions):
+        case .sessions(let sessions, let tabs):
             try container.encode(Kind.sessions, forKey: .type)
             try container.encode(sessions, forKey: .sessions)
+            try container.encodeIfPresent(tabs, forKey: .tabs)
         case .transcript(let sessionID, let messages):
             try container.encode(Kind.transcript, forKey: .type)
             try container.encode(sessionID, forKey: .sessionID)

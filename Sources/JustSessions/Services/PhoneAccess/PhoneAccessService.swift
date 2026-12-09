@@ -33,6 +33,7 @@ final class PhoneAccessService: ObservableObject {
     private var clients: [ObjectIdentifier: PhoneAccessClient] = [:]
     private var refreshTask: Task<Void, Never>?
     private(set) var runningSessions: [PhoneRunningSession] = []
+    private(set) var tabLayout = PhoneTabLayout(windows: [])
     var pendingPairingAnswer: AsyncStream<Bool>.Continuation?
     var recentPushKeys: [String: Date] = [:]
     private let sleepAssertion = PhoneAccessSleepAssertion()
@@ -147,11 +148,14 @@ final class PhoneAccessService: ObservableObject {
 
     private func refresh() {
         refreshCount += 1
-        let sessions = PhoneSessionCatalog.runningSessions(in: WorkspaceWindowRegistry.shared.stores)
-        let summariesChanged = sessions.map(\.summary) != runningSessions.map(\.summary)
+        let stores = WorkspaceWindowRegistry.shared.stores
+        let sessions = PhoneSessionCatalog.runningSessions(in: stores)
+        let layout = PhoneTabLayoutCatalog.layout(in: stores, openableSessionIDs: Set(sessions.map(\.tmuxSessionName)))
+        let sessionsChanged = sessions.map(\.summary) != runningSessions.map(\.summary) || layout != tabLayout
         runningSessions = sessions
+        tabLayout = layout
         for client in clients.values {
-            if summariesChanged { client.sendSessions() }
+            if sessionsChanged { client.sendSessions() }
             client.refresh()
         }
         if let pairingOffer, pairingOffer.isExpired(at: .now) { self.pairingOffer = nil }

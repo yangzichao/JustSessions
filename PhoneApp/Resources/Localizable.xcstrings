@@ -34,8 +34,38 @@
         }
       }
     },
+    "%@ tab group" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 标签组"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "shouldTranslate" : false
+    },
+    "%@ · Not in a tab" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 不在标签中"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        }
+      }
     },
     "About" : {
       "localizations" : {
@@ -177,6 +207,34 @@
         }
       }
     },
+    "Collapsed, %lld tabs" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Collapsed, %lld tab"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Collapsed, %lld tabs"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已折叠，%lld 个标签"
+          }
+        }
+      }
+    },
     "Connecting" : {
       "localizations" : {
         "zh-Hans" : {
@@ -273,6 +331,44 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esc 键"
+          }
+        }
+      }
+    },
+    "Expanded, %lld tabs" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Expanded, %lld tab"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Expanded, %lld tabs"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已展开，%lld 个标签"
+          }
+        }
+      }
+    },
+    "Finished its turn, not seen yet" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成这一轮，还没看"
           }
         }
       }
@@ -417,6 +513,26 @@
         }
       }
     },
+    "Needs your input" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要你的输入"
+          }
+        }
+      }
+    },
+    "Next session" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个会话"
+          }
+        }
+      }
+    },
     "No CLIs are running on %@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -457,12 +573,42 @@
         }
       }
     },
+    "Not in a tab" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不在标签中"
+          }
+        }
+      }
+    },
     "Not paired" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "未配对"
+          }
+        }
+      }
+    },
+    "Not started" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未启动"
+          }
+        }
+      }
+    },
+    "Not started · open on the Mac" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未启动 · 请在 Mac 上打开"
           }
         }
       }
@@ -497,6 +643,16 @@
         }
       }
     },
+    "On %@ · open on the Mac" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 上 · 请在 Mac 上打开"
+          }
+        }
+      }
+    },
     "On screen" : {
       "localizations" : {
         "zh-Hans" : {
@@ -523,6 +679,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开设置"
+          }
+        }
+      }
+    },
+    "Open on the Mac" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在 Mac 上打开"
           }
         }
       }
@@ -613,6 +779,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "对准 Mac 上“手机访问”页面中的配对码。"
+          }
+        }
+      }
+    },
+    "Previous session" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一个会话"
           }
         }
       }
@@ -747,6 +923,44 @@
         }
       }
     },
+    "Show all %lld sessions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show all %lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示全部 %lld 个会话"
+          }
+        }
+      }
+    },
+    "Shown on the Mac" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac 上正在显示"
+          }
+        }
+      }
+    },
     "Start a session in JustSessions on your Mac and it shows up here." : {
       "localizations" : {
         "zh-Hans" : {
@@ -769,6 +983,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "终端"
+          }
+        }
+      }
+    },
+    "Terminal · open on the Mac" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "终端 · 请在 Mac 上打开"
           }
         }
       }
@@ -833,6 +1057,16 @@
         }
       }
     },
+    "The phone can't open this tab. Open it on the Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手机打不开这个标签，请在 Mac 上打开。"
+          }
+        }
+      }
+    },
     "The terminal disconnected." : {
       "localizations" : {
         "zh-Hans" : {
@@ -893,6 +1127,16 @@
         }
       }
     },
+    "This is a plain terminal tab. The phone opens CLI sessions only, so open this one on the Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是一个普通终端标签。手机只能打开 CLI 会话，请在 Mac 上打开它。"
+          }
+        }
+      }
+    },
     "This phone can only view. Change it on your Mac." : {
       "localizations" : {
         "zh-Hans" : {
@@ -929,6 +1173,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这个会话已不再运行。"
+          }
+        }
+      }
+    },
+    "This tab runs on %@ over SSH. The phone opens sessions on the Mac itself, so open this one on the Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个标签通过 SSH 运行在 %@ 上。手机只能打开 Mac 本机的会话，请在 Mac 上打开它。"
+          }
+        }
+      }
+    },
+    "This tab's CLI has ended, so there is nothing to open." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个标签的 CLI 已结束，没有可打开的内容。"
+          }
+        }
+      }
+    },
+    "This tab's CLI starts when you show the tab on the Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上显示这个标签时，它的 CLI 才会启动。"
           }
         }
       }
@@ -1079,6 +1353,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wi-Fi"
+          }
+        }
+      }
+    },
+    "Window %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "窗口 %lld"
           }
         }
       }

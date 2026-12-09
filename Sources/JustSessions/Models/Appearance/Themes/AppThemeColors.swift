@@ -42,9 +42,7 @@ struct AppThemeColors: Equatable, Sendable {
         warningText = interface.warningText
         errorText = interface.errorText
         providerTextHexColors = interface.providerTextHexColors
-        tabGroupHexColors = Self.tabGroupColors(
-            terminal: seeds.terminal, labelSurfaces: [interface.contentSurface, interface.sidebarSurface]
-        )
+        tabGroupHexColors = interface.tabGroupHexColors
         let diffHexColors = Self.diffColors(
             contentSurface: interface.contentSurface, secondaryText: interface.secondaryText, isDark: interface.isDark)
         self.diffHexColors = diffHexColors

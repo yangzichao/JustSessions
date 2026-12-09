@@ -1,11 +1,11 @@
-import JustSessionsAppearance
-import JustSessionsPhoneProtocol
 import SwiftUI
 
 struct HomeView: View {
     let connection: MacConnectionModel
     let onUnpair: () -> Void
     @State private var selectedSessionID: String?
+    @State private var detailMode: SessionDetailMode = .chat
+    @State private var sessionSwitchEdge: Edge = .trailing
     @State private var settingsArePresented = false
     @State private var openRequests = SessionOpenRequests.shared
 
@@ -27,8 +27,17 @@ struct HomeView: View {
                 }
         } detail: {
             if let selectedSessionID {
-                SessionDetailView(connection: connection, sessionID: selectedSessionID)
+                ZStack {
+                    SessionDetailView(
+                        connection: connection, sessionID: selectedSessionID, mode: $detailMode,
+                        onShowAllSessions: { self.selectedSessionID = nil }
+                    )
                     .id(selectedSessionID)
+                    .transition(.push(from: sessionSwitchEdge))
+                }
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    SessionTabBar(connection: connection, sessionID: selectedSessionID, onSwitch: switchSession(to:))
+                }
             } else {
                 ContentUnavailableView("Choose a session", systemImage: "text.bubble")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -49,9 +58,17 @@ struct HomeView: View {
         .onAppear(perform: applyLaunchOptions)
     }
 
+    private func switchSession(to sessionID: String) {
+        let switchingOrder = connection.sessionState.tabList.switchingOrder
+        let currentIndex = selectedSessionID.flatMap(switchingOrder.firstIndex(of:)) ?? 0
+        sessionSwitchEdge = (switchingOrder.firstIndex(of: sessionID) ?? 0) >= currentIndex ? .trailing : .leading
+        withAnimation(.snappy) { selectedSessionID = sessionID }
+    }
+
     private func applyLaunchOptions() {
         #if DEBUG
             if let sessionID = LaunchOptions.sessionToOpen, selectedSessionID == nil { selectedSessionID = sessionID }
+            if LaunchOptions.opensTerminal { detailMode = .terminal }
             if LaunchOptions.showsSettings { settingsArePresented = true }
         #endif
     }
@@ -69,57 +86,15 @@ struct HomeContentView: View {
                 NotTrustedView(macName: connection.pairedMac.macName, onPairAgain: onPairAgain)
             } else if state.sessions.isEmpty, connection.connectionState == .connecting {
                 ConnectingView(macName: connection.pairedMac.macName)
-            } else if state.sessions.isEmpty, connection.connectionState.isConnected, state.hasReceivedSessions {
+            } else if state.sessions.isEmpty, state.tabList.windows.isEmpty, connection.connectionState.isConnected,
+                state.hasReceivedSessions
+            {
                 NoSessionsView(macName: connection.pairedMac.macName)
             } else {
-                sessionList(state)
+                MacTabListView(connection: connection, selectedSessionID: $selectedSessionID)
             }
         }
         .refreshable { await reconnectAndWait() }
-    }
-
-    private func sessionList(_ state: MacSessionState) -> some View {
-        List(selection: $selectedSessionID) {
-            if connection.connectionState == .unreachable {
-                Section {
-                    UnreachableCard(macName: connection.pairedMac.macName, onRetry: connection.reconnectNow)
-                        .listRowBackground(ThemePalette.raisedSurface.color)
-                }
-            }
-            if !state.waitingSessions.isEmpty {
-                Section {
-                    ForEach(state.waitingSessions) { session in
-                        sessionRow(session)
-                    }
-                } header: {
-                    Text("Waiting for you")
-                        .foregroundStyle(ThemePalette.secondaryText)
-                }
-            }
-            if !state.runningSessions.isEmpty {
-                Section {
-                    ForEach(state.runningSessions) { session in
-                        sessionRow(session)
-                    }
-                } header: {
-                    Text("Running")
-                        .foregroundStyle(ThemePalette.secondaryText)
-                }
-            }
-        }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(ThemePalette.sidebarSurface)
-        .opacity(connection.connectionState.isConnected || state.sessions.isEmpty ? 1 : 0.92)
-        .animation(.default, value: state.sessions)
-    }
-
-    private func sessionRow(_ session: PhoneSessionSummary) -> some View {
-        NavigationLink(value: session.id) { SessionRowView(session: session) }
-            .listRowBackground(
-                selectedSessionID == session.id
-                    ? ThemeColor(role: .selectedRow(ProviderBrand(rawValue: session.toolName))).color
-                    : ThemePalette.raisedSurface.color)
     }
 
     private func reconnectAndWait() async {

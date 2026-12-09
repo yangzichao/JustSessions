@@ -15,6 +15,7 @@ public struct ThemeInterfaceColors: Equatable, Sendable {
     public let warningText: UInt32
     public let errorText: UInt32
     public let providerTextHexColors: [ProviderBrand: UInt32]
+    public let tabGroupHexColors: [UInt32]
 
     public init(seeds: AppThemeSeeds) {
         sidebarSurface = seeds.sidebarSurface
@@ -56,5 +57,6 @@ public struct ThemeInterfaceColors: Equatable, Sendable {
             uniqueKeysWithValues: ProviderBrand.allCases.map { provider in
                 (provider, readable(provider.tintHexColor.value(isDark: isDark)))
             })
+        tabGroupHexColors = TabGroupHexColors.readableColors(terminal: seeds.terminal, labelSurfaces: [contentSurface, sidebarSurface])
     }
 }
