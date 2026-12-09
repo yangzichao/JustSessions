@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { APNsTokenSigner, tokenLifetimeSeconds } from "../src/apns-token.js";
 import { readPushRequest } from "../src/push-request.js";
-import { relayPush } from "../src/worker.js";
+import worker, { relayPush } from "../src/worker.js";
 
 const pushToken = "a".repeat(64);
 const ciphertext = Buffer.from("sealed notification").toString("base64");
@@ -12,7 +12,7 @@ async function makeSigner() {
     const keys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
     const der = Buffer.from(await crypto.subtle.exportKey("pkcs8", keys.privateKey)).toString("base64");
     const privateKeyPEM = `-----BEGIN PRIVATE KEY-----\n${der.match(/.{1,64}/g).join("\n")}\n-----END PRIVATE KEY-----\n`;
-    return { signer: new APNsTokenSigner({ privateKeyPEM, keyID: "KEY123", teamID: "TEAM456" }), publicKey: keys.publicKey };
+    return { signer: new APNsTokenSigner({ privateKeyPEM, keyID: "KEY123", teamID: "TEAM456" }), publicKey: keys.publicKey, privateKeyPEM };
 }
 
 function makeEnv({ allows = true } = {}) {
@@ -41,7 +41,7 @@ function pushRequest(body, { method = "POST", path = "/v1/push" } = {}) {
     });
 }
 
-async function relay(request, { env = makeEnv().env, status = 200 } = {}) {
+async function relay(request, { env = makeEnv().env, status = 200, appleBody = null } = {}) {
     const { signer } = await makeSigner();
     const sent = [];
     const response = await relayPush(request, env, {
@@ -49,7 +49,7 @@ async function relay(request, { env = makeEnv().env, status = 200 } = {}) {
         nowSeconds: () => 1_800_000_000,
         fetchAPNs: async (url, init) => {
             sent.push({ url, init });
-            return new Response(null, { status });
+            return new Response(appleBody, { status });
         },
     });
     return { response, sent };
@@ -129,4 +129,31 @@ test("signs a provider token Apple can verify and reuses it for 50 minutes", asy
 
 test("lowercases push tokens so one phone has one rate limit", () => {
     assert.equal(readPushRequest({ pushToken: "AB".repeat(32), environment: "production", ciphertext }).pushToken, "ab".repeat(32));
+});
+
+test("calls the runtime's fetch without a receiver, which Workers requires", async () => {
+    const { privateKeyPEM } = await makeSigner();
+    const { env } = makeEnv();
+    env.APNS_PRIVATE_KEY = privateKeyPEM;
+    const runtimeFetch = globalThis.fetch;
+    let sentTo = null;
+    globalThis.fetch = function (url) {
+        if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+        sentTo = url;
+        return Promise.resolve(new Response(null, { status: 200 }));
+    };
+    try {
+        const response = await worker.fetch(pushRequest({ pushToken, environment: "production", ciphertext }), env);
+        assert.equal(response.status, 204);
+        assert.equal(sentTo, `https://api.push.apple.com/3/device/${pushToken}`);
+    } finally {
+        globalThis.fetch = runtimeFetch;
+    }
+});
+
+test("tells the Mac why Apple refused a push", async () => {
+    const appleBody = JSON.stringify({ reason: "InvalidProviderToken" });
+    const { response } = await relay(pushRequest({ pushToken, environment: "production", ciphertext }), { status: 403, appleBody });
+    assert.equal(response.status, 502);
+    assert.equal(await response.text(), "Apple refused the push: 403 InvalidProviderToken\n");
 });

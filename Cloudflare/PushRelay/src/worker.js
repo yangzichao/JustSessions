@@ -23,7 +23,7 @@ export default {
      * @param {Env} env
      */
     async fetch(request, env) {
-        return relayPush(request, env, { fetchAPNs: fetch, nowSeconds: () => Math.floor(Date.now() / 1000) });
+        return relayPush(request, env, { fetchAPNs: (url, init) => fetch(url, init), nowSeconds: () => Math.floor(Date.now() / 1000) });
     },
 };
 
@@ -67,5 +67,6 @@ export async function relayPush(request, env, dependencies) {
     });
     if (response.ok) return new Response(null, { status: 204 });
     if (response.status === 400 || response.status === 410) return new Response("Push token rejected\n", { status: 410 });
-    return new Response("Apple refused the push\n", { status: 502 });
+    const { reason } = await response.json().catch(() => ({}));
+    return new Response(`Apple refused the push: ${response.status} ${reason ?? "without a reason"}\n`, { status: 502 });
 }
