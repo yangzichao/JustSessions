@@ -3,8 +3,9 @@ import SwiftUI
 struct SettingsView: View {
     let connection: MacConnectionModel
     let onUnpair: () -> Void
-    @AppStorage(AppLockModel.requiresFaceIDKey) private var requiresFaceID = true
+    @AppStorage(AppLockModel.requiresUnlockKey) private var requiresUnlock = true
     @State private var unpairConfirmationIsPresented = false
+    private let unlockMethod = DeviceUnlockMethod.current
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -20,9 +21,9 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Toggle("Require Face ID", isOn: $requiresFaceID)
+                    Toggle(unlockMethod.requireToggleLabel, isOn: $requiresUnlock)
                 } footer: {
-                    Text("JustSessions locks when your iPhone locks, and Face ID or your passcode opens it again.")
+                    Text(unlockMethod.lockExplanation(deviceModel: ThisDevice.model))
                 }
                 Section {
                     Button("Unpair from \(connection.pairedMac.macName)", role: .destructive) {
@@ -30,7 +31,7 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text(
-                        "The Mac forgets this iPhone too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access."
+                        "The Mac forgets this \(ThisDevice.model) too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access."
                     )
                 }
                 Section("About") {
@@ -52,7 +53,8 @@ struct SettingsView: View {
                     onUnpair()
                 }
             } message: {
-                Text("This iPhone stops showing sessions and notifications from this Mac. To connect again, pair from the Mac.")
+                Text(
+                    "This \(ThisDevice.model) stops showing sessions and notifications from this Mac. To connect again, pair from the Mac.")
             }
         }
     }

@@ -108,7 +108,7 @@ phone-upload:
 
 phone-test:
 	cd PhoneApp && xcodegen generate --quiet
-	simulator_id=$$(xcrun simctl list devices available | sed -nE 's/^ +$(PHONE_SIMULATOR) \(([0-9A-F-]+)\).*/\1/p' | head -1); \
+	simulator_id=$$(xcrun simctl list devices available | awk -v name='$(PHONE_SIMULATOR)' '{ sub(/^ +/, "") } index($$0, name " (") == 1 { split(substr($$0, length(name) + 3), rest, ")"); print rest[1]; exit }'); \
 	test -n "$$simulator_id" || { echo 'No available simulator named $(PHONE_SIMULATOR); set PHONE_SIMULATOR' >&2; exit 1; }; \
 	xcodebuild -project PhoneApp/JustSessions.xcodeproj -scheme JustSessions -destination "id=$$simulator_id" \
 		-derivedDataPath PhoneApp/build/DerivedData -skipPackagePluginValidation -quiet test

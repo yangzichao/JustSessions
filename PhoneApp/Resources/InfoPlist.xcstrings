@@ -38,13 +38,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "JustSessions uses Face ID to unlock your sessions after your iPhone locks."
+            "value": "JustSessions uses Face ID to unlock your sessions after the screen locks."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone 锁定后，JustSessions 使用面容 ID 解锁你的会话。"
+            "value": "屏幕锁定后，JustSessions 使用面容 ID 解锁你的会话。"
           }
         }
       }

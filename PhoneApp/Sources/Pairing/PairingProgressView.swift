@@ -8,7 +8,7 @@ struct PairingProgressView: View {
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
-            PairingHeroIcon(systemName: "macbook.and.iphone")
+            PairingHeroIcon(systemName: ThisDevice.besideMacSymbolName)
             ProgressView()
                 .controlSize(.large)
             VStack(spacing: 8) {

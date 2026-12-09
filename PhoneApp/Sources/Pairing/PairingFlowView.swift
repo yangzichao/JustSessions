@@ -17,7 +17,8 @@ struct PairingFlowView: View {
                         onCancel: model.showInstructions)
                 case .waitingForApproval(let macName):
                     PairingProgressView(
-                        title: "Waiting for \(macName) to allow this iPhone…", message: "Click Allow on your Mac to finish pairing.",
+                        title: "Waiting for \(macName) to allow this \(ThisDevice.model)…",
+                        message: "Click Allow on your Mac to finish pairing.",
                         onCancel: model.showInstructions)
                 case .paired(let macName):
                     PairingSuccessView(macName: macName)

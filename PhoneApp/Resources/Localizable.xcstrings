@@ -24,12 +24,12 @@
         }
       }
     },
-    "%@ removed this iPhone, or was reset. Pair again to keep using it." : {
+    "%@ removed this %@, or was reset. Pair again to keep using it." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 移除了这台 iPhone，或已被重置。重新配对后才能继续使用。"
+            "value" : "%1$@ 移除了这台 %2$@，或已被重置。重新配对后才能继续使用。"
           }
         }
       }
@@ -67,12 +67,12 @@
         }
       }
     },
-    "Answer your Mac's CLIs from your iPhone, over Wi-Fi, Tailscale, or your own VPN." : {
+    "Answer your Mac's CLIs from your %@, over Wi-Fi, Tailscale, or your own VPN." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过 Wi-Fi、Tailscale 或你自己的 VPN，在 iPhone 上回应 Mac 上的 CLI。"
+            "value" : "通过 Wi-Fi、Tailscale 或你自己的 VPN，在 %@ 上回应 Mac 上的 CLI。"
           }
         }
       }
@@ -143,6 +143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "对话"
+          }
+        }
+      }
+    },
+    "Choose a session" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个会话"
           }
         }
       }
@@ -307,12 +317,32 @@
         }
       }
     },
-    "JustSessions locks when your iPhone locks, and Face ID or your passcode opens it again." : {
+    "JustSessions locks when your %@ locks, and Face ID or your passcode opens it again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone 锁定时 JustSessions 也会锁定，需用面容 ID 或密码重新打开。"
+            "value" : "%@ 锁定时 JustSessions 也会锁定，需用面容 ID 或密码重新打开。"
+          }
+        }
+      }
+    },
+    "JustSessions locks when your %@ locks, and Touch ID or your passcode opens it again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 锁定时 JustSessions 也会锁定，需用触控 ID 或密码重新打开。"
+          }
+        }
+      }
+    },
+    "JustSessions locks when your %@ locks, and your passcode opens it again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 锁定时 JustSessions 也会锁定，需用密码重新打开。"
           }
         }
       }
@@ -357,12 +387,12 @@
         }
       }
     },
-    "Make sure this iPhone is on the same Wi-Fi as the Mac, or that Tailscale or your VPN is on, and that JustSessions may use the local network." : {
+    "Make sure this %@ is on the same Wi-Fi as the Mac, or that Tailscale or your VPN is on, and that JustSessions may use the local network." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请确认这台 iPhone 与 Mac 在同一 Wi-Fi 下，或已开启 Tailscale 或你的 VPN，并允许 JustSessions 使用本地网络。"
+            "value" : "请确认这台 %@ 与 Mac 在同一 Wi-Fi 下，或已开启 Tailscale 或你的 VPN，并允许 JustSessions 使用本地网络。"
           }
         }
       }
@@ -397,12 +427,12 @@
         }
       }
     },
-    "No account needed. Your sessions travel only between your Mac and this iPhone." : {
+    "No account needed. Your sessions travel only between your Mac and this %@." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需账户。你的会话只在 Mac 和这台 iPhone 之间传输。"
+            "value" : "无需账户。你的会话只在 Mac 和这台 %@ 之间传输。"
           }
         }
       }
@@ -497,12 +527,12 @@
         }
       }
     },
-    "Open the pairing link from your Mac on this iPhone instead." : {
+    "Open the pairing link from your Mac on this %@ instead." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请改为在这台 iPhone 上打开 Mac 提供的配对链接。"
+            "value" : "请改为在这台 %@ 上打开 Mac 提供的配对链接。"
           }
         }
       }
@@ -613,6 +643,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要面容 ID"
+          }
+        }
+      }
+    },
+    "Require Touch ID" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要触控 ID"
+          }
+        }
+      }
+    },
+    "Require passcode" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要密码"
           }
         }
       }
@@ -743,12 +793,12 @@
         }
       }
     },
-    "The Mac forgets this iPhone too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access." : {
+    "The Mac forgets this %@ too when it can be reached. Otherwise, remove it on the Mac in Settings → Phone access." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "能连上 Mac 时，Mac 也会移除这台 iPhone。连不上时，请在 Mac 上打开“设置 → 手机访问”移除。"
+            "value" : "能连上 Mac 时，Mac 也会移除这台 %@。连不上时，请在 Mac 上打开“设置 → 手机访问”移除。"
           }
         }
       }
@@ -793,52 +843,52 @@
         }
       }
     },
+    "This %@ couldn't store the pairing in its keychain. Try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 %@ 无法把配对保存到钥匙串。请重试。"
+          }
+        }
+      }
+    },
+    "This %@ is on the Mac's Wi-Fi, or Tailscale or your VPN is on" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 %@ 连接着 Mac 所在的 Wi-Fi，或已开启 Tailscale 或你的 VPN"
+          }
+        }
+      }
+    },
+    "This %@ stops showing sessions and notifications from this Mac. To connect again, pair from the Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 %@ 将不再显示这台 Mac 的会话和通知。要重新连接，请从 Mac 上配对。"
+          }
+        }
+      }
+    },
+    "This %@ works with one Mac at a time. Pairing with a new Mac unpairs %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 %1$@ 一次只能配对一台 Mac。与新的 Mac 配对会取消与 %2$@ 的配对。"
+          }
+        }
+      }
+    },
     "This device can't scan codes" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台设备无法扫描配对码"
-          }
-        }
-      }
-    },
-    "This iPhone couldn't store the pairing in its keychain. Try again." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这台 iPhone 无法把配对保存到钥匙串。请重试。"
-          }
-        }
-      }
-    },
-    "This iPhone is on the Mac's Wi-Fi, or Tailscale or your VPN is on" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这台 iPhone 连接着 Mac 所在的 Wi-Fi，或已开启 Tailscale 或你的 VPN"
-          }
-        }
-      }
-    },
-    "This iPhone stops showing sessions and notifications from this Mac. To connect again, pair from the Mac." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这台 iPhone 将不再显示这台 Mac 的会话和通知。要重新连接，请从 Mac 上配对。"
-          }
-        }
-      }
-    },
-    "This iPhone works with one Mac at a time. Pairing with a new Mac unpairs %@." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这台 iPhone 一次只能配对一台 Mac。与新的 Mac 配对会取消与 %@ 的配对。"
           }
         }
       }
@@ -993,12 +1043,12 @@
         }
       }
     },
-    "Waiting for %@ to allow this iPhone…" : {
+    "Waiting for %@ to allow this %@…" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在等待 %@ 允许这台 iPhone…"
+            "value" : "正在等待 %1$@ 允许这台 %2$@…"
           }
         }
       }

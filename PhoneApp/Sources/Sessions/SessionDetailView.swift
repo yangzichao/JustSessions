@@ -46,12 +46,10 @@ struct SessionDetailView: View {
         }
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
-            connection.follow(sessionID: sessionID)
             #if DEBUG
                 if LaunchOptions.opensTerminal, LaunchOptions.sessionToOpen == sessionID { mode = .terminal }
             #endif
         }
-        .onDisappear { connection.follow(sessionID: nil) }
         .alert("This session isn't running any more.", isPresented: sessionNotFoundAlertIsPresented) {
             Button("OK", role: .cancel) {}
         }

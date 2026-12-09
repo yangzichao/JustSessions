@@ -59,11 +59,11 @@ struct PairingFailureView: View {
         switch failure {
         case .declined: "The Mac said no. Show a new code on the Mac and scan it again."
         case .unreachable:
-            "Make sure this iPhone is on the same Wi-Fi as the Mac, or that Tailscale or your VPN is on, and that JustSessions may use the local network."
+            "Make sure this \(ThisDevice.model) is on the same Wi-Fi as the Mac, or that Tailscale or your VPN is on, and that JustSessions may use the local network."
         case .timedOut: "Nobody clicked Allow on the Mac within two minutes. Show a new code and try again."
         case .connectionLost: "The pairing code may have expired. Show a new code on the Mac and scan it again."
         case .unreadableCode: "Scan the code from Settings → Phone access → Pair a phone on your Mac."
-        case .couldNotSave: "This iPhone couldn't store the pairing in its keychain. Try again."
+        case .couldNotSave: "This \(ThisDevice.model) couldn't store the pairing in its keychain. Try again."
         }
     }
 }

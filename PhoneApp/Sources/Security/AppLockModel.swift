@@ -5,7 +5,7 @@ import UIKit
 @MainActor
 @Observable
 final class AppLockModel {
-    static let requiresFaceIDKey = "requireFaceID"
+    static let requiresUnlockKey = "requireUnlock"
 
     private(set) var isLocked = false
     private(set) var isAuthenticating = false
@@ -20,11 +20,11 @@ final class AppLockModel {
     }
 
     static func registerDefaults() {
-        UserDefaults.standard.register(defaults: [requiresFaceIDKey: true])
+        UserDefaults.standard.register(defaults: [requiresUnlockKey: true])
     }
 
     func lockIfRequired() {
-        if UserDefaults.standard.bool(forKey: Self.requiresFaceIDKey) { isLocked = true }
+        if UserDefaults.standard.bool(forKey: Self.requiresUnlockKey) { isLocked = true }
     }
 
     func unlock() async {
