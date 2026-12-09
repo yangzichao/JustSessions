@@ -1,0 +1,4 @@
+# GitHub's hosted xcode-27 runner is newer than actionlint 1.7.12's label list.
+self-hosted-runner:
+  labels:
+    - xcode-27

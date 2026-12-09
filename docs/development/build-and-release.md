@@ -196,7 +196,7 @@ Tag the exact commit that passed local `make verify`. The release workflow rerun
 
 ### iPhone app
 
-The iPhone app has its own version and its own tags. Pushing a `phone-vX.Y.Z` tag runs the `Publish iPhone app` workflow, which the Mac workflow's `v*` filter does not match. The workflow runs `make phone-test` in the runner's first iPhone Simulator, archives the app, and uploads the build to App Store Connect. The tag sets the version. The build number is the UTC upload time as `YYYYMMDD.HHMM`, so a rerun uploads a new build. `MARKETING_VERSION` in `PhoneApp/project.yml` names only development builds.
+The iPhone app has its own version and its own tags. Pushing a `phone-vX.Y.Z` tag runs the `Publish iPhone app` workflow, which the Mac workflow's `v*` filter does not match. The workflow runs `make phone-test` in the runner's first iPhone Simulator, archives the app, and uploads the build to App Store Connect. It runs on GitHub's `xcode-27` runner, whose default Xcode 27.1 builds with the iOS 27 SDK. From April 2027, App Store Connect refuses builds made with an older SDK; the 0.1.0 build came from `macos-latest` with Xcode 26.6 and drew the ITMS-90725 warning. The tag sets the version. The build number is the UTC upload time as `YYYYMMDD.HHMM`, so a rerun uploads a new build. `MARKETING_VERSION` in `PhoneApp/project.yml` names only development builds.
 
 ```sh
 # Run make verify and make phone-test on the commit first.
