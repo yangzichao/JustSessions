@@ -6,7 +6,7 @@
 APP_BUNDLE_PATH ?= dist/JustSessions.app
 INSTALLER_PATH ?= dist/JustSessions.dmg
 # swift format reads .swift-format and only touches .swift files under these paths.
-SWIFT_FORMAT_PATHS := Package.swift Sources Tests Scripts PhoneProtocol/Package.swift PhoneProtocol/Sources PhoneApp/Sources PhoneApp/NotificationService PhoneApp/Tests
+SWIFT_FORMAT_PATHS := Package.swift Sources Tests Scripts Appearance/Package.swift Appearance/Sources PhoneProtocol/Package.swift PhoneProtocol/Sources PhoneApp/Sources PhoneApp/NotificationService PhoneApp/Tests
 
 .PHONY: build dev run check test verify format lint dead-code-check tracked-files-check release-notes-check release-check dmg website website-check website-traffic-test website-traffic-deploy website-traffic feedback-test feedback-deploy feedback localization localization-check update-feed-test update-feed-deploy update-checks push-relay-test push-relay-deploy phone-test phone-upload help
 

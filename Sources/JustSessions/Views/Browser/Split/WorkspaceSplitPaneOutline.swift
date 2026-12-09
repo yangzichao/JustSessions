@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import SwiftUI
 
 enum WorkspaceSplitPaneMetrics {

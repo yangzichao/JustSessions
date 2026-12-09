@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import Foundation
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions

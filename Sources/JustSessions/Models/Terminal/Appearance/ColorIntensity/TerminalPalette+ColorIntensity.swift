@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 extension TerminalPalette {
     func withANSIColorIntensity(percent: Int) -> TerminalPalette {
         guard percent != TerminalColorIntensity.defaultPercent else { return self }

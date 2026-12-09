@@ -1,4 +1,5 @@
 import Foundation
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions
@@ -31,7 +32,7 @@ struct AppThemeReadabilityTests {
                     ("warning", colors.warningText),
                     ("error", colors.errorText),
                 ]
-                textColors += ConversationProvider.allCases.map { ($0.rawValue, colors.providerTextHexColors[$0] ?? 0) }
+                textColors += ConversationProvider.allCases.map { ($0.rawValue, colors.providerTextHexColors[$0.brand] ?? 0) }
                 for (name, textColor) in textColors {
                     for surface in colors.textSurfaces {
                         let ratio = contrastRatio(textColor, surface)
@@ -56,7 +57,7 @@ struct AppThemeReadabilityTests {
         let colors = AppTheme.atomOne.colors(isDark: false)
         let hoveredRow = ThemeColorContrast.blend(colors.sidebarSurface, with: colors.line, fraction: ThemeFillOpacity.hover)
         let selectedClaudeRow = ThemeColorContrast.blend(
-            colors.sidebarSurface, with: ConversationProvider.claude.tintHexColor.light, fraction: ThemeFillOpacity.selectedRow
+            colors.sidebarSurface, with: ConversationProvider.claude.brand.tintHexColor.light, fraction: ThemeFillOpacity.selectedRow
         )
 
         #expect(colors.textSurfaces.contains(colors.sidebarSurface))

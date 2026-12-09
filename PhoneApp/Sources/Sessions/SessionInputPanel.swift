@@ -11,7 +11,7 @@ struct SessionInputPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Divider()
+            Rectangle().fill(ThemePalette.hairline).frame(height: 1)
             Group {
                 if hasEnded {
                     SessionPanelNote(systemImage: "stop.circle", text: "This session has ended. Its chat stays readable.")
@@ -28,7 +28,7 @@ struct SessionInputPanel: View {
                 }
             }
         }
-        .background(.bar)
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -39,7 +39,7 @@ struct SessionPanelNote: View {
     var body: some View {
         Label(text, systemImage: systemImage)
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(ThemePalette.secondaryText)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 16)
             .padding(.vertical, 14)

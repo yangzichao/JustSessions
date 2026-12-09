@@ -26,7 +26,7 @@ The JustSessions mark is three comic speech bubbles stacked with ink outlines: p
 | White | `#FFFFFF` |
 | Paper | `#F4EFE4` |
 
-The default light app theme and website use warm neutral surfaces: content `#FCFBF8`, sidebar `#F3F1EC`, raised controls `#FFFFFF`, and user messages `#F1EDE6`. Primary actions use Ink. App theme values live in `Sources/JustSessions/Models/Appearance/Themes/ThemeColors/JustSessionsThemeColors.swift`; the website mirrors them in `website/styles/app-theme.css`.
+The default light app theme and website use warm neutral surfaces: content `#FCFBF8`, sidebar `#F3F1EC`, raised controls `#FFFFFF`, and user messages `#F1EDE6`. Primary actions use Ink. App theme values live in `Appearance/Sources/JustSessionsAppearance/Themes/Seeds/JustSessionsThemeSeeds.swift`; the website mirrors them in `website/styles/app-theme.css`.
 
 Additional CLI tints are Kiro `#E0408A`, OpenCode `#12A08F`, and Pi `#3F9F2F`. These identify tools; they do not replace the app's neutral theme.
 

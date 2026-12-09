@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import SwiftUI
 
 struct WorkspaceSplitResizeArea: View {
@@ -8,7 +9,7 @@ struct WorkspaceSplitResizeArea: View {
 
     @State private var dragStartFraction: CGFloat?
     @State private var isHovering = false
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     private static let handleSize = CGSize(width: 4, height: 24)
     private static let handleColor = ThemeColor(role: .line, opacity: 0.4)

@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import SwiftUI
 
 struct TerminalSplitDropHighlight: View {
@@ -5,7 +6,7 @@ struct TerminalSplitDropHighlight: View {
     let area: TerminalSplitDropArea
 
     @ObservedObject private var splitDropTargets = TabDragBetweenWindows.shared.splitDropTargets
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     private static let outlineWidth: CGFloat = 2
 

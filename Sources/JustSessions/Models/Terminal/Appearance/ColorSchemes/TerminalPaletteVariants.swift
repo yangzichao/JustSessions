@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 enum TerminalPaletteVariants: Codable, Equatable, Sendable {
     case single(TerminalPalette)
     case lightAndDark(light: TerminalPalette, dark: TerminalPalette)

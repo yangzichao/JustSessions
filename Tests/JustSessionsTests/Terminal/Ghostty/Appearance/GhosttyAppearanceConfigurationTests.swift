@@ -1,5 +1,6 @@
 import CoreText
 import GhosttyTerminal
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions

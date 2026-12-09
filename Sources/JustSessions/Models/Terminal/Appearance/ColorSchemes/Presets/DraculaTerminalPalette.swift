@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 /// Dracula has only a dark version. Colors from dracula/ghostty b0e6459, which follows the Dracula spec.
 extension TerminalPalette {
     static let dracula = TerminalPalette(

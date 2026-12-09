@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import SwiftTerm
 
 extension TerminalPalette {

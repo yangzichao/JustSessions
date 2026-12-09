@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions

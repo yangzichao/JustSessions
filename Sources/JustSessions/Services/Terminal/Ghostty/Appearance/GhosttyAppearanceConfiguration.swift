@@ -1,5 +1,6 @@
 import AppKit
 import GhosttyTerminal
+import JustSessionsAppearance
 
 @MainActor
 struct GhosttyAppearanceConfiguration {

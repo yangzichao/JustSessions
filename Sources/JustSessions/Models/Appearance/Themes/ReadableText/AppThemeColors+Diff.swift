@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 extension AppThemeColors {
     static func diffColors(contentSurface: UInt32, secondaryText: UInt32, isDark: Bool) -> DiffHexColors {
         func tinted(by tint: AdaptiveHexColor, fraction: Double) -> UInt32 {

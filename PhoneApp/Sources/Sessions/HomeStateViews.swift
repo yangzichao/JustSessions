@@ -8,10 +8,10 @@ struct ConnectingView: View {
             ProgressView().controlSize(.large)
             Text("Connecting to \(macName)…")
                 .font(.headline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(ThemePalette.secondaryText)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -27,7 +27,7 @@ struct NoSessionsView: View {
             }
             .padding(.top, 120)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -42,9 +42,9 @@ struct NotTrustedView: View {
             Text("\(macName) removed this \(ThisDevice.model), or was reset. Pair again to keep using it.")
         } actions: {
             Button("Pair Again", action: onPairAgain)
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ThemeProminentButtonStyle())
         }
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 }
 
@@ -60,7 +60,7 @@ struct UnreachableCard: View {
                     .font(.headline)
             } icon: {
                 Image(systemName: "wifi.exclamationmark")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(ThemePalette.warningText)
             }
             VStack(alignment: .leading, spacing: 8) {
                 UnreachableChecklistItem(text: "This \(ThisDevice.model) is on the Mac's Wi-Fi, or Tailscale or your VPN is on")
@@ -70,11 +70,11 @@ struct UnreachableCard: View {
             }
             HStack {
                 Button("Try Again", action: onRetry)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(ThemeProminentButtonStyle())
                 Button("Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(QuietBorderedButtonStyle())
             }
             .controlSize(.small)
             .padding(.top, 2)
@@ -90,10 +90,10 @@ struct UnreachableChecklistItem: View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: "circle")
                 .font(.system(size: 7, weight: .bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(ThemePalette.secondaryText)
             Text(text)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(ThemePalette.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

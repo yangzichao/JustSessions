@@ -19,6 +19,7 @@ struct AssistantMessageView: View {
                 }
             }
         }
+        .foregroundStyle(ThemePalette.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
         .textSelection(.enabled)
     }
@@ -39,6 +40,7 @@ struct CodeBlockView: View {
                 .padding(12)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 10, style: .continuous))
+        .background(ThemePalette.raisedSurface, in: RoundedRectangle(.panel))
+        .overlay(RoundedRectangle(.panel).stroke(ThemePalette.hairline, lineWidth: 1))
     }
 }

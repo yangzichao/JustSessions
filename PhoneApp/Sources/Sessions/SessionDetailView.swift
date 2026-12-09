@@ -15,7 +15,9 @@ struct SessionDetailView: View {
             case .chat:
                 ChatTranscriptView(
                     session: session, messages: state.transcripts[sessionID] ?? [], screenLines: state.screens[sessionID] ?? [],
-                    hasEnded: hasEnded)
+                    hasEnded: hasEnded
+                )
+                .background(ThemePalette.contentSurface)
             case .terminal:
                 SessionTerminalTab(connection: connection, sessionID: sessionID, hasEnded: hasEnded)
             }
@@ -44,6 +46,7 @@ struct SessionDetailView: View {
                 .frame(width: 210)
             }
         }
+        .toolbarBackground(ThemePalette.sidebarSurface, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             #if DEBUG
@@ -73,9 +76,10 @@ struct SessionConnectionBanner: View {
             Text(state == .unreachable ? "Can't reach the Mac" : "Reconnecting…")
         }
         .font(.footnote.weight(.medium))
-        .foregroundStyle(state == .unreachable ? Color.orange : Color.secondary)
+        .foregroundStyle(state == .unreachable ? ThemePalette.warningText : ThemePalette.secondaryText)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
-        .background(.bar)
+        .background(ThemePalette.sidebarSurface)
+        .overlay(alignment: .bottom) { Rectangle().fill(ThemePalette.hairline).frame(height: 1) }
     }
 }

@@ -17,7 +17,7 @@ struct ConnectionStatusPill: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
         .background(dotColor.opacity(0.14), in: .capsule)
-        .foregroundStyle(.primary)
+        .foregroundStyle(ThemePalette.ink)
         .fixedSize()
         .accessibilityElement(children: .combine)
     }
@@ -31,12 +31,12 @@ struct ConnectionStatusPill: View {
         }
     }
 
-    private var dotColor: Color {
+    private var dotColor: ThemeColor {
         switch state {
-        case .connecting: .secondary
-        case .connected: .green
-        case .unreachable: .orange
-        case .notTrusted: .red
+        case .connecting: ThemePalette.secondaryText
+        case .connected: ThemePalette.live
+        case .unreachable: ThemePalette.warning
+        case .notTrusted: ThemePalette.error
         }
     }
 }

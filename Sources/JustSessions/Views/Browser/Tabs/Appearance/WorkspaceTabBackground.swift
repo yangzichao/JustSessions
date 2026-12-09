@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import SwiftUI
 
 struct WorkspaceTabBackground: View {
@@ -7,7 +8,7 @@ struct WorkspaceTabBackground: View {
     let groupColor: ThemeColor
     var splitSide: TerminalSplit.Side?
 
-    @Environment(\.tabBarTerminalPalette) private var terminalPalette
+    @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
 
     private static let separatorColor = ThemeColor(role: .line, opacity: 0.18)
 

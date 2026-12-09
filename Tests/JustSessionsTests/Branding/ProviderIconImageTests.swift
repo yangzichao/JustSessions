@@ -1,4 +1,5 @@
 import AppKit
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions
@@ -9,7 +10,7 @@ struct ProviderIconImageTests {
     private static let pixelsPerPoint: CGFloat = 4
 
     @Test func codexHexagonIsFilledAroundAClearPrompt() throws {
-        let image = CodexPromptHexagonIcon.image(size: Self.gridSide)
+        let image = ProviderIconDrawing.codexPromptHexagon.templateImage(size: Self.gridSide)
         #expect(image.isTemplate)
         let bitmap = try Self.render(image)
 
@@ -21,7 +22,7 @@ struct ProviderIconImageTests {
     }
 
     @Test func openCodeRingIsFilledAroundAClearHole() throws {
-        let image = OpenCodeBlockRingIcon.image(size: Self.gridSide)
+        let image = ProviderIconDrawing.openCodeBlockRing.templateImage(size: Self.gridSide)
         #expect(image.isTemplate)
         let bitmap = try Self.render(image)
 

@@ -19,10 +19,10 @@ struct ToolCallRow: View {
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(ThemePalette.secondaryText)
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
-            .background(Color(.secondarySystemBackground).opacity(0.7), in: .rect(cornerRadius: 8, style: .continuous))
+            .background(ThemePalette.trackFill, in: RoundedRectangle(.card))
         }
         .buttonStyle(.plain)
     }

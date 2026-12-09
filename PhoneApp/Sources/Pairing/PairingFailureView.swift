@@ -8,13 +8,13 @@ struct PairingFailureView: View {
     var body: some View {
         VStack(spacing: 22) {
             Spacer()
-            PairingHeroIcon(systemName: symbolName, tint: .orange)
+            PairingHeroIcon(systemName: symbolName, tint: ThemePalette.warning)
             VStack(spacing: 10) {
                 Text(title)
                     .font(.title2.weight(.semibold))
                     .multilineTextAlignment(.center)
                 Text(message)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
             }
             Spacer()
@@ -23,7 +23,7 @@ struct PairingFailureView: View {
                     Label("Scan Again", systemImage: "qrcode.viewfinder")
                         .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ThemeProminentButtonStyle())
                 Button("Back", action: onDismiss)
                     .buttonStyle(.borderless)
             }
@@ -31,7 +31,7 @@ struct PairingFailureView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(ThemePalette.sidebarSurface)
     }
 
     private var symbolName: String {

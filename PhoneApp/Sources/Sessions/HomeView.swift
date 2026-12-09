@@ -1,3 +1,4 @@
+import JustSessionsAppearance
 import JustSessionsPhoneProtocol
 import SwiftUI
 
@@ -30,6 +31,8 @@ struct HomeView: View {
                     .id(selectedSessionID)
             } else {
                 ContentUnavailableView("Choose a session", systemImage: "text.bubble")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(ThemePalette.contentSurface)
             }
         }
         .sheet(isPresented: $settingsArePresented) {
@@ -80,30 +83,43 @@ struct HomeContentView: View {
             if connection.connectionState == .unreachable {
                 Section {
                     UnreachableCard(macName: connection.pairedMac.macName, onRetry: connection.reconnectNow)
+                        .listRowBackground(ThemePalette.raisedSurface.color)
                 }
             }
             if !state.waitingSessions.isEmpty {
                 Section {
                     ForEach(state.waitingSessions) { session in
-                        NavigationLink(value: session.id) { SessionRowView(session: session) }
+                        sessionRow(session)
                     }
                 } header: {
                     Text("Waiting for you")
+                        .foregroundStyle(ThemePalette.secondaryText)
                 }
             }
             if !state.runningSessions.isEmpty {
                 Section {
                     ForEach(state.runningSessions) { session in
-                        NavigationLink(value: session.id) { SessionRowView(session: session) }
+                        sessionRow(session)
                     }
                 } header: {
                     Text("Running")
+                        .foregroundStyle(ThemePalette.secondaryText)
                 }
             }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(ThemePalette.sidebarSurface)
         .opacity(connection.connectionState.isConnected || state.sessions.isEmpty ? 1 : 0.92)
         .animation(.default, value: state.sessions)
+    }
+
+    private func sessionRow(_ session: PhoneSessionSummary) -> some View {
+        NavigationLink(value: session.id) { SessionRowView(session: session) }
+            .listRowBackground(
+                selectedSessionID == session.id
+                    ? ThemeColor(role: .selectedRow(ProviderBrand(rawValue: session.toolName))).color
+                    : ThemePalette.raisedSurface.color)
     }
 
     private func reconnectAndWait() async {

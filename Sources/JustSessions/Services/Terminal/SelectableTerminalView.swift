@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import JustSessionsAppearance
 import SwiftTerm
 
 final class SelectableTerminalView: LocalProcessTerminalView {

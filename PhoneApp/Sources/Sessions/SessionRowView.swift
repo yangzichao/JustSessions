@@ -6,14 +6,15 @@ struct SessionRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            ToolBadgeView(toolName: session.toolName)
+            ProviderBadgeView(toolName: session.toolName)
             VStack(alignment: .leading, spacing: 3) {
                 Text(session.title)
                     .font(.body.weight(.semibold))
+                    .foregroundStyle(ThemePalette.ink)
                     .lineLimit(2)
                 Text("\(session.projectName) · \(session.toolName)")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .lineLimit(1)
                 if let wait = session.wait {
                     SessionWaitLine(wait: wait)
@@ -46,7 +47,7 @@ struct SessionWaitLine: View {
                     .monospacedDigit()
             }
             .font(.footnote.weight(.medium))
-            .foregroundStyle(.orange)
+            .foregroundStyle(ThemePalette.warningText)
         }
     }
 }
@@ -58,16 +59,16 @@ struct SessionStatusLabel: View {
         switch status {
         case .working:
             HStack(spacing: 5) {
-                Circle().fill(.green).frame(width: 7, height: 7)
+                Circle().fill(ThemePalette.live).frame(width: 7, height: 7)
                     .symbolEffect(.pulse)
                 Text("Working")
             }
             .font(.caption.weight(.medium))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(ThemePalette.secondaryText)
         case .idle:
             Text("Idle")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(ThemePalette.tertiaryText)
         case .waiting:
             EmptyView()
         }

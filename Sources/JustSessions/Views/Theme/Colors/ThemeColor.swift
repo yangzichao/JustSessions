@@ -58,9 +58,9 @@ struct ThemeColor: ShapeStyle {
         case .tertiaryText: colors.tertiaryText
         case .warningText: colors.warningText
         case .errorText: colors.errorText
-        case .providerText(let provider): colors.providerTextHexColors[provider, default: colors.ink]
+        case .providerText(let provider): colors.providerTextHexColors[provider.brand, default: colors.ink]
         case .line: colors.line
-        case .selectedRow(let provider): colors.selectedRowSurfaces[provider, default: colors.sidebarSurface]
+        case .selectedRow(let provider): colors.selectedRowSurfaces[provider?.brand, default: colors.sidebarSurface]
         case .tabGroup(let index): colors.tabGroupHexColors[index]
         case .terminalForeground: colors.terminal.foreground
         case .terminalANSI(let index): colors.terminal.ansiHexColors[index]

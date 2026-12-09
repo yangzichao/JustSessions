@@ -6,7 +6,7 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 
 - `Models/Activity/`: what a running CLI is doing, and a project's running CLIs summed up. `UnseenTurns/` holds the CLIs that finished a turn while their terminal was off screen, until you look, and which running CLIs wait on you: stopped for your answer, or done with a turn you have not seen.
 - `Models/Appearance/`: the app's System, Light, or Dark appearance.
-- `Models/Appearance/Themes/`: the named themes, with each theme's light and dark colors in `ThemeColors/`, the CLI and status hues every theme shares in `Hues/`, and in `ReadableText/` the text colors each theme prepares so text stays at 4.5 contrast on every surface it sits on. `Customization/` holds your changes to a theme's colors, which `ResolvedAppTheme` applies to its light and dark colors, and the check that refuses a surface color text can't stay readable on.
+- `Models/Appearance/Themes/`: the named themes. Each theme's light and dark seed colors, the CLI and status hues every theme shares, and the interface text colors that stay at 4.5 contrast on every surface come from the shared `Appearance/` package; `AppThemeColors` adds the Mac-only colors in `ReadableText/`: diff lines, code, and tab groups. `Customization/` holds your changes to a theme's colors, which `ResolvedAppTheme` applies to its light and dark colors, and the check that refuses a surface color text can't stay readable on.
 - `Models/Conversations/`: the session model, its CLI, and the New, Resume, and Branch actions.
 - `Models/Transcript/`: the reading width, a readable column or the full window, and the reading text size, both shared by the preview and every reading window.
 - `Models/Transcript/Markdown/`: parsed prose, fenced code, and table blocks used by conversation reading.
@@ -80,7 +80,8 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Cloudflare/UpdateFeed/`: the Worker at the app's `SUFeedURL`, which counts update checks per day and app version and redirects to the appcast on GitHub. See [Counting update checks](update-checks.md).
 - `Cloudflare/PushRelay/`: the Worker that passes a Mac's encrypted push to Apple for a paired iPhone, keeping nothing. See [Phone access](phone-access.md#push-goes-through-a-relay-that-cannot-read-it).
 - `PhoneProtocol/`: the Swift package the Mac app and the iPhone app share: the encrypted channel, the pairing link, and the messages.
-- `PhoneApp/`: the iPhone app, an XcodeGen project with one folder per feature in `Sources/`, the push decrypting extension in `NotificationService/`, and its tests in `Tests/`.
+- `Appearance/`: the Swift package with the look the Mac app and the iPhone app share: every theme's seed colors and the interface colors derived from them (`Themes/`), the contrast math (`Contrast/`), status hues (`Hues/`), and each CLI's tint and icon (`Providers/`, with the drawn icons' paths in `IconPaths/`).
+- `PhoneApp/`: the iPhone app, an XcodeGen project with one folder per feature in `Sources/`, the JustSessions theme's colors, buttons, switch, and CLI badges in `Sources/Theme/`, the push decrypting extension in `NotificationService/`, and its tests in `Tests/`.
 - `Scripts/Release/`: release checks, such as opening the packaged app without the build machine's resource bundles.
 - `Scripts/check-dead-code.sh`: the `make verify` check for unused Swift, with Periphery.
 - `Scripts/TrackedFiles/`: the `make verify` check that fails when git tracks coding agent state or skills, or machine-local output.
@@ -174,6 +175,6 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Views/HelpPopover/`: the ? beside a heading or control that opens its explanation in a popover, in Settings, the New session sheet, and the archived projects sheet.
 - `Views/Theme/`: the values every view draws with, grouped by kind: `Colors/` (the chosen theme's `ThemePalette`, and `SyntaxTokenColors` for colored code), `Typography/` (`ThemeFont` and `ThemeGlyphSize`), `Shapes/` (`ThemeCornerRadius`), `Buttons/` and `Controls/` (button, checkbox, switch, field, and divider styles), `SegmentedPicker/` (`ThemeSegmentedPicker`, used in place of the system segmented picker, whose selected segment barely shows on dark theme surfaces), `Sheets/` (`ThemeSheetLayout`), `Elevation/` (`ThemeShadow`), and `Motion/` (`ThemeMotion`). The contract tests in `Tests/JustSessionsTests/Contracts/UIStyle/` hold views to them; see [UI style](ui-style.md).
 - `Views/Branding/`: the app mark drawn in the sidebar header.
-- `Views/Branding/Providers/`: each CLI's icon. Codex, Kiro, and OpenCode draw their own template images on a 16-point grid; the rest are SF Symbols.
+- `Views/Branding/Providers/`: each CLI's icon as an `NSImage`. `ProviderBrand.icon` in `Appearance/` names an SF Symbol or one of the paths Codex, Kiro, and OpenCode draw on a 16-point grid, which become template images here.
 
 The product website is separate from the app: `website/` contains static pages and focused stylesheets, and `Scripts/Website/` assembles and validates its Pages artifact. Documentation is indexed in [docs/README.md](../README.md). See [website development](website.md) for page metadata, app colors, and publishing.

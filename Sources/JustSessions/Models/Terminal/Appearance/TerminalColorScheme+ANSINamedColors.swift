@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 extension TerminalColorScheme {
     var ansiRed: UInt32 { ansiHexColors[1] }
     var ansiGreen: UInt32 { ansiHexColors[2] }

@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 /// Nord has only a dark version. Colors from nordtheme/iterm2 233a246, converted from its calibrated RGB to sRGB.
 extension TerminalPalette {
     static let nord = TerminalPalette(
