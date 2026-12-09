@@ -1,0 +1,19 @@
+[
+  {"do": "activate"},
+  {"do": "wait", "seconds": 0.8},
+  {"do": "mark", "text": "show-files"},
+  {"do": "click", "find": "Show files", "role": "AXButton", "speed": 0.8},
+  {"do": "wait", "seconds": 1.4},
+  {"do": "mark", "text": "open-changes"},
+  {"do": "click", "find": "filesPanel.tab.changes", "role": "AXButton", "speed": 0.6},
+  {"do": "wait", "seconds": 1.2},
+  {"do": "mark", "text": "open-diff"},
+  {"do": "click", "find": "src/routes/uploads.ts", "role": "AXButton", "speed": 0.6},
+  {"do": "wait", "seconds": 3.0},
+  {"do": "mark", "text": "open-new-file"},
+  {"do": "click", "find": "src/middleware/rateLimit.ts", "role": "AXButton", "speed": 0.5},
+  {"do": "wait", "seconds": 2.6},
+  {"do": "mark", "text": "hide-files"},
+  {"do": "click", "find": "Hide files", "role": "AXButton", "speed": 0.8},
+  {"do": "wait", "seconds": 1.0}
+]

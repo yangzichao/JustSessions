@@ -157,8 +157,21 @@ let keyCodes: [String: CGKeyCode] = [
     "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9, "b": 11, "q": 12, "w": 13, "e": 14,
     "r": 15, "y": 16, "t": 17, "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23, "9": 25, "7": 26, "8": 28, "0": 29,
     "o": 31, "u": 32, "i": 34, "p": 35, "l": 37, "j": 38, "k": 40, "n": 45, "m": 46, "\\": 42, ",": 43, "/": 44, ".": 47,
-    "[": 33, "]": 30,
+    "[": 33, "]": 30, "-": 27, "=": 24, "'": 39, ";": 41, "`": 50, " ": 49,
 ]
+
+let shiftedCharacterBaseKeys: [Character: String] = [
+    "!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0", "_": "-",
+    "+": "=", "?": "/", ":": ";", "\"": "'", "<": ",", ">": ".", "{": "[", "}": "]", "|": "\\", "~": "`",
+]
+
+/// The U.S. key that types `character`. A terminal reporting keys as CSI u sends the key, not the text, so Claude
+/// Code's `!` only starts bash mode when it arrives as Shift-1.
+func usKey(for character: Character) -> (code: CGKeyCode, shift: Bool) {
+    if let code = keyCodes[String(character).lowercased()] { return (code, character.isUppercase) }
+    if let base = shiftedCharacterBaseKeys[character], let code = keyCodes[base] { return (code, true) }
+    return (0, false)
+}
 
 func pressKey(_ combination: String) {
     var flags: CGEventFlags = []
@@ -188,8 +201,10 @@ func pressKey(_ combination: String) {
 func typeText(_ text: String, charactersPerSecond: Double) {
     for character in text {
         var units = Array(String(character).utf16)
+        let key = usKey(for: character)
         for isDown in [true, false] {
-            let event = CGEvent(keyboardEventSource: eventSource, virtualKey: 0, keyDown: isDown)!
+            let event = CGEvent(keyboardEventSource: eventSource, virtualKey: key.code, keyDown: isDown)!
+            if key.shift { event.flags = .maskShift }
             event.keyboardSetUnicodeString(stringLength: units.count, unicodeString: &units)
             event.post(tap: .cghidEventTap)
         }

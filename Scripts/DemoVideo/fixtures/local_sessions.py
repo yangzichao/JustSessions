@@ -7,10 +7,9 @@ from datetime import datetime, timedelta, timezone
 from claude_transcript import ClaudeTranscript, short_session
 from cli_configs import write_claude_config, write_shell_config
 from demo_paths import CLAUDE_DIRECTORY
-from sample_projects import CHECKOUT_TEST, ORBIT_API, ORBIT_WEB, RATE_LIMIT_BEFORE, write_sample_projects
-
-RATE_LIMIT_OLD = """uploads.post("/upload", async (request, response) => {"""
-RATE_LIMIT_NEW = """uploads.post("/upload", rateLimit({ perMinute: 30 }), async (request, response) => {"""
+from sample_projects import (CHECKOUT_TEST, ORBIT_API, ORBIT_WEB, RATE_LIMIT_BEFORE, RATE_LIMIT_IMPORT_AFTER,
+                             RATE_LIMIT_IMPORT_BEFORE, RATE_LIMIT_MIDDLEWARE, RATE_LIMIT_ROUTE_AFTER,
+                             RATE_LIMIT_ROUTE_BEFORE, UPLOADS_TEST_AFTER, UPLOADS_TEST_BEFORE, write_sample_projects)
 
 
 def rate_limit_session(started_at):
@@ -19,12 +18,18 @@ def rate_limit_session(started_at):
     transcript.text("I'll look at the upload route first.")
     transcript.read("src/routes/uploads.ts", RATE_LIMIT_BEFORE)
     transcript.text("There's no limiter yet. I'll add one per API key and return 429 with a Retry-After header.")
-    transcript.edit("src/routes/uploads.ts", RATE_LIMIT_BEFORE, RATE_LIMIT_OLD, RATE_LIMIT_NEW)
+    transcript.write("src/middleware/rateLimit.ts", RATE_LIMIT_MIDDLEWARE)
+    transcript.edit("src/routes/uploads.ts", RATE_LIMIT_BEFORE, RATE_LIMIT_IMPORT_BEFORE, RATE_LIMIT_IMPORT_AFTER)
+    with_import = RATE_LIMIT_BEFORE.replace(RATE_LIMIT_IMPORT_BEFORE, RATE_LIMIT_IMPORT_AFTER)
+    transcript.edit("src/routes/uploads.ts", with_import, RATE_LIMIT_ROUTE_BEFORE, RATE_LIMIT_ROUTE_AFTER)
+    last_test_end = "  expect(response.status).toBe(201);\n});\n"
+    transcript.edit("src/routes/uploads.test.ts", UPLOADS_TEST_BEFORE, last_test_end,
+                    last_test_end + UPLOADS_TEST_AFTER.removeprefix(UPLOADS_TEST_BEFORE))
     transcript.bash("npm test -- uploads", "Run the upload tests",
-                    "> orbit-api@2.4.0 test\n> vitest run uploads\n\n ✓ uploads.test.ts (6 tests) 412ms\n\n"
-                    " Test Files  1 passed (1)\n      Tests  6 passed (6)")
+                    "> orbit-api@2.4.0 test\n> vitest run uploads\n\n ✓ uploads.test.ts (2 tests) 412ms\n\n"
+                    " Test Files  1 passed (1)\n      Tests  2 passed (2)")
     transcript.text("Done. `/upload` now allows 30 requests per minute per API key. The 31st gets **429 Too Many "
-                    "Requests** with `Retry-After`. All 6 upload tests pass.")
+                    "Requests** with `Retry-After`. Both upload tests pass, including a new one for the limit.")
     return transcript
 
 

@@ -108,11 +108,14 @@
 .demo-chapter[aria-current] .demo-chapter-track { background: rgb(255 255 255 / 18%); }
 .demo-chapter[aria-current] .demo-chapter-fill { background: var(--provider-claude); }
 
+@container demo-video (max-width: 1000px) {
+  .demo-tab-strip { --tab-height: 36px; gap: 4px; padding-inline: 8px; }
+  .demo-chapter { gap: 4px; padding-inline: 5px; font-size: 13px; }
+}
+
 /* Narrow windows keep one strip: tabs show only their icons, and the playing tab widens to show its name. These follow
    the window's own width, which also shrinks with the browser window's height. */
 @container demo-video (max-width: 880px) {
-  .demo-tab-strip { --tab-height: 36px; gap: 4px; padding-inline: 8px; }
-  .demo-chapter { padding-inline: 5px; font-size: 13px; }
   .demo-chapter-label { display: none; }
   .demo-chapter[aria-current] .demo-chapter-label { display: block; }
   .demo-chapters li:has(> [aria-current]) { flex-grow: 4; }

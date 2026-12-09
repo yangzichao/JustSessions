@@ -7,12 +7,13 @@
   {"id": "s1-pi", "text": "Pi."},
   {"id": "s2-search", "text": "Search every message."},
   {"id": "s2-resume", "text": "Then jump right back in."},
-  {"id": "s3-tabs", "text": "Tabs, like a browser."},
-  {"id": "s3-split", "text": "Two agents, side by side."},
-  {"id": "s4-window", "text": "Drag a tab out, and it's a new window. Nothing restarts."},
-  {"id": "s5-ssh", "text": "Your servers too. SSH sessions sit right next to local ones."},
-  {"id": "s5-job", "text": "Start a long job."},
-  {"id": "s5-close", "text": "Close the tab, and it keeps running on the server."},
-  {"id": "s5-back", "text": "Click, and you're back."},
-  {"id": "s6-end", "text": "No account. No import. Nothing extra. Just sessions."}
+  {"id": "s3-files", "text": "See what it changed, right beside the terminal."},
+  {"id": "s4-tabs", "text": "Tabs, like a browser."},
+  {"id": "s4-split", "text": "Two agents, side by side."},
+  {"id": "s5-window", "text": "Drag a tab out, and it's a new window. Nothing restarts."},
+  {"id": "s6-ssh", "text": "Your servers too. SSH sessions sit right next to local ones."},
+  {"id": "s6-job", "text": "Start a long job."},
+  {"id": "s6-close", "text": "Close the tab, and it keeps running on the server."},
+  {"id": "s6-back", "text": "Click, and you're back."},
+  {"id": "s7-end", "text": "No account. No import. Nothing extra. Just sessions."}
 ]

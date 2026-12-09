@@ -1,0 +1,11 @@
+[
+  {"do": "activate"},
+  {"do": "wait", "seconds": 0.8},
+  {"do": "mark", "text": "select-codex-tab"},
+  {"do": "click", "find": "prompt, Split settings page", "role": "AXButton", "speed": 0.6},
+  {"do": "wait", "seconds": 1.4},
+  {"do": "mark", "text": "drag-claude-tab"},
+  {"do": "drag", "find": "prompt, Rate-limit uploads", "role": "AXButton", "speed": 0.6,
+   "to": {"x": 1420, "y": 620}, "dragSpeed": 1.0},
+  {"do": "wait", "seconds": 3.4}
+]
