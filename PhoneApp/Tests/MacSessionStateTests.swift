@@ -11,11 +11,25 @@ struct MacSessionStateTests {
     private let workingSession = PhoneSessionSummary(
         id: "codex/2", toolName: "Codex", title: "Add retries", projectName: "Worker", status: .working, wait: nil)
 
-    @Test func sessionsSplitIntoWaitingAndRunningInMacOrder() {
+    @Test func sessionsFromAMacWithoutTabsSplitIntoWaitingAndRunningInMacOrder() {
         var state = MacSessionState()
-        _ = state.apply(.sessions([workingSession, waitingSession]))
-        #expect(state.waitingSessions.map(\.id) == ["claude/1"])
-        #expect(state.runningSessions.map(\.id) == ["codex/2"])
+        _ = state.apply(.sessions([workingSession, waitingSession], tabs: nil))
+        #expect(!state.tabList.mirrorsMacTabs)
+        #expect(state.tabList.waitingSessions.map(\.id) == ["claude/1"])
+        #expect(state.tabList.sessionsOutsideTabs.map(\.id) == ["codex/2"])
+    }
+
+    @Test func sessionsKeepTheTabsTheMacSent() {
+        var state = MacSessionState()
+        let tab = PhoneTab(id: "tab", title: "Add retries", toolName: "Codex", sessionID: "codex/2", status: .working)
+        let layout = PhoneTabLayout(windows: [
+            PhoneTabWindow(
+                groups: [PhoneTabGroup(id: "/w", projectName: "Worker", sshDestination: nil, colorIndex: 2, tabs: [tab])],
+                selectedTabID: "tab")
+        ])
+        _ = state.apply(.sessions([workingSession], tabs: layout))
+        #expect(state.tabLayout == layout)
+        #expect(state.tabList.mirrorsMacTabs)
     }
 
     @Test func welcomeSetsTypingPermission() {
@@ -46,15 +60,15 @@ struct MacSessionStateTests {
 
     @Test func sessionMissingFromTheListHasEndedButKeepsItsSummary() {
         var state = MacSessionState()
-        _ = state.apply(.sessions([waitingSession]))
-        _ = state.apply(.sessions([]))
+        _ = state.apply(.sessions([waitingSession], tabs: nil))
+        _ = state.apply(.sessions([], tabs: nil))
         #expect(state.hasEnded(sessionID: "claude/1"))
         #expect(state.lastKnownSession(withID: "claude/1") == waitingSession)
     }
 
     @Test func disconnectingDoesNotEndSessions() {
         var state = MacSessionState()
-        _ = state.apply(.sessions([]))
+        _ = state.apply(.sessions([], tabs: nil))
         state.markDisconnected()
         #expect(!state.hasEnded(sessionID: "claude/1"))
     }

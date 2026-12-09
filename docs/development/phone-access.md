@@ -47,19 +47,19 @@ These could have been goals, and version 1 leaves them out on purpose:
 
 ## Design
 
-The design runs outside in: what you see on both devices, how data flows between them, then each part in turn (the Mac's phone server, pairing, finding the Mac, the chat view and input, the terminal view, and push), and last what happens when something fails.
+The design runs outside in: what you see on both devices, how data flows between them, then each part in turn (the Mac's phone server, pairing, finding the Mac, the chat view and input, the terminal view, the list of the Mac's tabs, and push), and last what happens when something fails.
 
 ### What you see
 
 You pair once, then the phone opens on the sessions that wait for you. On the Mac, **Settings → Phone access** turns access on (it is off by default) and **Pair a phone** shows a QR code. You scan it with the JustSessions app on the iPhone, the Mac asks **Allow "iPhone" to use your sessions?**, and you click **Allow**. From then on the phone connects by itself whenever it can reach the Mac.
 
-The phone's home screen lists the Mac's running sessions, waiting ones first, as the bell orders them. Each row shows the CLI, the session's title, its project, its status, and, for a waiting session, why and for how long. In the running example the top row reads "Claude Code · Refactor the tab model · JustSessions · waiting for permission · 10 min". On an iPad the list stays in a sidebar, and the session you open fills the rest of the screen.
+The phone's home screen lists the sessions that wait for you first, as the bell orders them. Each of these rows shows the CLI, the session's title, its project, its status, and why and for how long it waits. In the running example the top row reads "Claude Code · Refactor the tab model · JustSessions · waiting for permission · 10 min". Below them the phone repeats the Mac's open tabs, grouped by project in the Mac's colors, as [The phone mirrors the Mac's tabs](#the-phone-mirrors-the-macs-tabs) describes. On an iPad the list stays in a sidebar, and the session you open fills the rest of the screen.
 
 Opening a session shows the chat view by default and a **Terminal** tab beside it. The chat view shows your messages, the agent's replies as Markdown, and tool calls as one-line entries. Below it sit a compose box and a row of quick keys: Esc, ↑, ↓, ⏎, Tab, ⇧Tab, and ^C. When the session waits, the chat ends with a screen card that shows the bottom of the CLI's screen. In the running example the chat ends with the pending `git push` call, and the card shows Claude Code's permission menu; you tap ↓ to move to "Yes", tap ⏎, and the card updates. Typing a follow-up and tapping send delivers it to the CLI as if you had typed it on the Mac.
 
 The **Terminal** tab shows the CLI's own interface, drawn by SwiftTerm, the engine the Mac app already uses. It shows the Mac tab's full width scaled to the screen, and you use it when the screen card is not enough, such as for a long menu or a full-screen view. It accepts the phone keyboard and the same quick keys.
 
-The phone looks like the Mac app in its default JustSessions theme, light or dark as the device is set: the same warm surfaces, Ink for primary buttons and switches, each CLI's icon on its tinted badge, and the terminal's colors. Both apps take these colors from the `Appearance/` package, so a change to the theme reaches both (PHN-36). The phone keeps iOS's layout: a list grouped by status, a sidebar on iPad, and system navigation.
+The phone looks like the Mac app in its default JustSessions theme, light or dark as the device is set: the same warm surfaces, Ink for primary buttons and switches, each CLI's icon on its tinted badge, and the terminal's colors. Both apps take these colors from the `Appearance/` package, so a change to the theme reaches both (PHN-36). The phone keeps iOS's layout: a grouped list, a sidebar on iPad, and system navigation.
 
 The phone shows one of these states at the top of every screen:
 
@@ -167,6 +167,16 @@ Each open terminal on the phone is its own tmux client, so the Mac tab keeps run
 
 The phone's client takes the window's size while the Mac tab is attached, the Mac sends that size in a `terminalSize` message whenever it changes, and the phone draws it scaled down to the screen's width, with pinch to zoom and drag to pan, as Orca's desktop mode does. When no Mac client is attached, as after closing a tab with **Keep running**, the client takes the phone's size and the window follows it. The price is small text: a Mac tab 160 columns wide fits a 390-point-wide screen only at about 2.4 points per column, so reading on the phone is the chat view's job, and the terminal is for menus and moments the chat view cannot cover. [verify: SwiftTerm on iOS draws at a scale, or the view needs a transform.]
 
+### The phone mirrors the Mac's tabs
+
+The phone's list follows the Mac's **Open tabs** list (SBL-48), as the Mac follows Chrome's tab model (PRD-25), so a session sits in the same place on both. With every session list, the Mac sends each window's tabs in tab order, grouped by project, with the group's color index, SSH host, each tab's CLI, title, and status, and the tab the window shows (PHN-11). The phone draws **Waiting for you** first, then the groups, then **Not in a tab** for sessions in tmux with no tab (PHN-37). It titles each window only when the Mac has more than one, and it rings the tab each window shows.
+
+Tabs the phone can't open stay in their place, dimmed, with the reason (PHN-38). The phone opens only CLI sessions in this Mac's tmux, so it can't open a plain terminal, a tab on an SSH host, a tab whose CLI has not started, or an ended tab. Leaving them out would make the phone's groups differ from the Mac's, and the user would have to find a session again in a shorter list.
+
+Switching sessions follows Chrome for iOS. On an iPhone, a header above the session swipes to the next or previous session in the Mac's tab order, and a count button returns to the list, as Chrome's toolbar swipe and tab count button do (PHN-40). Chrome for iPad shows a tab strip only at regular width, and the phone app does the same, drawing the Mac's tab bar above the session (PHN-41). The header and the strip sit outside the session view, so switching keeps the strip's scroll position and the **Chat** or **Terminal** choice.
+
+The tabs travel as an optional `tabs` key on the existing `sessions` message, and the protocol version stays 1. The handshake checks the version exactly, so a new version would refuse every phone running 0.1.0. A 0.1.0 phone ignores the key, because its decoder skips keys it does not know. A newer phone that gets no `tabs` key, or one it can't read, such as one with a status added later, shows the plain **Waiting for you** and **Running** list.
+
 ### Push goes through a relay that cannot read it
 
 A push needs Apple's push service, and Apple accepts a push only from a server that holds the developer account's APNs key, which cannot ship inside the Mac app, so a relay is unavoidable. The relay is a Cloudflare Worker in `Cloudflare/PushRelay/`, beside the Workers this repository already deploys. It holds the APNs key, keeps nothing, and turns off persisted Workers logs, as the update feed Worker does.
@@ -206,7 +216,7 @@ Each failure below leaves the Mac's sessions running, because the phone only att
 
 ## Alternatives considered
 
-Each alternative below does something well, and each fails a problem case or a rule.
+Each alternative below does something well, and each fails a problem case, a rule, or, for alternatives 7 and 8 about the list of the Mac's tabs, the reader of a small screen.
 
 ### Alternative 1: do nothing and point to the CLIs' remote features
 
@@ -231,6 +241,14 @@ Mirroring the terminal, as cmux and VibeTunnel do, works for any CLI with no par
 ### Alternative 6: only the push relay, with a phone SSH app for answering
 
 This would solve problem case 1 with the smallest build. But Apple delivers a push only to the app its bundle identifier names, so a relay cannot push to Blink or Termius, and push alone still needs an iPhone app of our own. Once that app exists, the session list and chat view add the Mac's phone server and two screens, and they spare the user Remote Login and the `-f ignore-size` flag that alternative 4 needs.
+
+### Alternative 7: a tab grid, as Chrome for iOS shows
+
+Chrome's grid of page thumbnails works because pictures tell web pages apart. A CLI session's thumbnail is a screen of small text, so a grid tells sessions apart only by title, and it spends most of each card on the thumbnail. Every comparable phone app checked in December 2026, Happy, Orca, Codex, Cursor, Claude, and Termius, lists sessions vertically with the ones that need you first.
+
+### Alternative 8: a tab strip on the iPhone
+
+A strip like the Mac's tab bar shows two or three tabs at an iPhone's width. Orca shipped a tab strip in its phone app and replaced it with a list (Orca issue #49979). Its users also asked for fewer taps to switch sessions (#45134) and for the phone to follow the tab the desktop shows (#59203). The swiping header switches in one gesture, and the ring marks the tab the Mac shows.
 
 ## Cross-cutting concerns
 
@@ -261,7 +279,7 @@ This pull request changes PRD-02 so it names the push relay as the only JustSess
 
 ### SSH hosts
 
-Version 1 serves only sessions on this Mac. A later version can serve SSH hosts' sessions through the Mac: the Mac would attach to the host's tmux over its existing SSH connection and read the host's transcripts from the copy it already keeps. The phone would never hold SSH keys.
+Version 1 serves only sessions on this Mac, and the phone shows an SSH host's tabs dimmed in their groups. A later version can serve SSH hosts' sessions through the Mac: the Mac would attach to the host's tmux over its existing SSH connection and read the host's transcripts from the copy it already keeps. The phone would never hold SSH keys.
 
 ### How success is measured
 
@@ -297,3 +315,4 @@ During implementation:
 4. **Keep the Mac awake by default.** Recommended: on while phone access is on and the Mac is on power, because idle sleep on battery protects the battery more than it costs a missed push. Orca's keep-awake setting is off by default and follows running agents, not phone connections.
 5. **The minimum iOS version.** Recommended: iOS 17, which the prototype used for SwiftUI's Observation. It leaves out the iPhone X and older; Orca supports iOS 16.
 6. **A "Fit to phone" button in the terminal view** that resizes the Mac tab to the phone while it shows, as Orca's automatic mode and Zellij do. Recommended: not in version 1, because the chat view covers reading and the scaled view covers menus.
+7. **Finished turns in Waiting for you.** The Mac's bell also lists a turn that finished unseen, and the phone's **Waiting for you** lists only sessions that need input. Recommended: keep it so until the phone can mark a turn seen, because a finished turn the phone can't clear would stay listed until someone looks on the Mac.

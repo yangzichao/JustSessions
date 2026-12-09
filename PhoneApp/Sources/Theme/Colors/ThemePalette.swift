@@ -21,5 +21,6 @@ enum ThemePalette {
 
     static let live = ThemeColor(role: .status(StatusHexColors.live))
     static let warning = ThemeColor(role: .status(StatusHexColors.warning))
+    static let unseenTurn = ThemeColor(role: .status(StatusHexColors.unseenTurn))
     static let error = ThemeColor(role: .status(StatusHexColors.error))
 }

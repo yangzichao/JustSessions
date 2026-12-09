@@ -22,10 +22,8 @@ struct SessionRowView: View {
                 }
             }
             Spacer(minLength: 4)
-            if session.wait == nil {
-                SessionStatusLabel(status: session.status)
-                    .padding(.top, 2)
-            }
+            SessionStatusMark(status: PhoneTabStatus(session.status))
+                .padding(.top, 2)
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
@@ -48,29 +46,6 @@ struct SessionWaitLine: View {
             }
             .font(.footnote.weight(.medium))
             .foregroundStyle(ThemePalette.warningText)
-        }
-    }
-}
-
-struct SessionStatusLabel: View {
-    let status: PhoneSessionStatus
-
-    var body: some View {
-        switch status {
-        case .working:
-            HStack(spacing: 5) {
-                Circle().fill(ThemePalette.live).frame(width: 7, height: 7)
-                    .symbolEffect(.pulse)
-                Text("Working")
-            }
-            .font(.caption.weight(.medium))
-            .foregroundStyle(ThemePalette.secondaryText)
-        case .idle:
-            Text("Idle")
-                .font(.caption.weight(.medium))
-                .foregroundStyle(ThemePalette.tertiaryText)
-        case .waiting:
-            EmptyView()
         }
     }
 }

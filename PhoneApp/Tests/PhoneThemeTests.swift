@@ -28,6 +28,14 @@ struct PhoneThemeTests {
         #expect(ThemeColor(role: .selectedRow(nil)).hexValue(isDark: false) == PhoneTheme.light.selectedRowSurfaces[nil])
     }
 
+    @Test(arguments: [false, true]) func tabGroupsUseTheMacsColorsAndWrapIndicesFromANewerMac(isDark: Bool) {
+        let colors = PhoneTheme.colors(isDark: isDark).tabGroupHexColors
+        #expect(colors.count == TabGroupHexColors.count)
+        #expect((0..<colors.count).map { ThemeColor(role: .tabGroup($0)).hexValue(isDark: isDark) } == colors)
+        #expect(ThemeColor(role: .tabGroup(colors.count)).hexValue(isDark: isDark) == colors[0])
+        #expect(ThemeColor(role: .tabGroup(-1)).hexValue(isDark: isDark) == colors[colors.count - 1])
+    }
+
     private static func hexValue(of color: UIColor) -> UInt32 {
         var red: CGFloat = 0
         var green: CGFloat = 0

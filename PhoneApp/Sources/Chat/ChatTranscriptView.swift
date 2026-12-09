@@ -13,9 +13,6 @@ struct ChatTranscriptView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
-                    if let session {
-                        ChatSessionHeader(session: session, hasEnded: hasEnded)
-                    }
                     if messages.isEmpty {
                         Text("No messages yet.")
                             .font(.subheadline)
@@ -43,35 +40,6 @@ struct ChatTranscriptView: View {
                 withAnimation(.snappy) { proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom) }
             }
         }
-    }
-}
-
-struct ChatSessionHeader: View {
-    let session: PhoneSessionSummary
-    let hasEnded: Bool
-
-    var body: some View {
-        HStack(spacing: 12) {
-            ProviderBadgeView(toolName: session.toolName, size: 34)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(session.title)
-                    .font(.headline)
-                    .foregroundStyle(ThemePalette.ink)
-                    .lineLimit(2)
-                Text("\(session.projectName) · \(session.toolName)")
-                    .font(.footnote)
-                    .foregroundStyle(ThemePalette.secondaryText)
-            }
-            Spacer(minLength: 0)
-            if hasEnded {
-                Text("Ended")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(ThemePalette.secondaryText)
-            } else {
-                SessionStatusLabel(status: session.status)
-            }
-        }
-        .padding(.bottom, 6)
     }
 }
 

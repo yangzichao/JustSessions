@@ -9,14 +9,14 @@ struct MacSessionState: Equatable {
     }
 
     private(set) var sessions: [PhoneSessionSummary] = []
+    private(set) var tabLayout: PhoneTabLayout?
     private(set) var hasReceivedSessions = false
     private(set) var transcripts: [String: [PhoneTranscriptMessage]] = [:]
     private(set) var screens: [String: [String]] = [:]
     private(set) var canType = true
     private(set) var lastKnownSessions: [String: PhoneSessionSummary] = [:]
 
-    var waitingSessions: [PhoneSessionSummary] { sessions.filter { $0.status == .waiting } }
-    var runningSessions: [PhoneSessionSummary] { sessions.filter { $0.status != .waiting } }
+    var tabList: MacTabList { MacTabList(sessions: sessions, layout: tabLayout) }
 
     func session(withID sessionID: String) -> PhoneSessionSummary? {
         sessions.first { $0.id == sessionID }
@@ -38,8 +38,9 @@ struct MacSessionState: Equatable {
         case .paired(let grant):
             canType = grant.welcome.canType
             return nil
-        case .sessions(let summaries):
+        case .sessions(let summaries, let tabs):
             sessions = summaries
+            tabLayout = tabs
             hasReceivedSessions = true
             for summary in summaries { lastKnownSessions[summary.id] = summary }
             return nil

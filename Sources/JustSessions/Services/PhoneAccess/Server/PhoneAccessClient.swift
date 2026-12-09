@@ -32,7 +32,7 @@ final class PhoneAccessClient {
 
     func sendSessions() {
         guard phoneID != nil, let service else { return }
-        connection.send(.sessions(service.runningSessions.map(\.summary)))
+        connection.send(.sessions(service.runningSessions.map(\.summary), tabs: service.tabLayout))
     }
 
     func refresh() {
