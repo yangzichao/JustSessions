@@ -1,4 +1,5 @@
 import AppKit
+import JustSessionsAppearance
 import SwiftUI
 
 enum ThemePalette {

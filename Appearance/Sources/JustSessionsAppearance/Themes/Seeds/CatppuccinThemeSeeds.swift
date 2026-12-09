@@ -1,5 +1,5 @@
-extension AppThemeColors {
-    static let catppuccinLatte = AppThemeColors(
+extension AppThemeSeeds {
+    public static let catppuccinLatte = AppThemeSeeds(
         sidebarSurface: 0xE6E9EF,
         contentSurface: 0xEFF1F5,
         // A shade above base, which is the lightest color Latte has.
@@ -21,7 +21,7 @@ extension AppThemeColors {
         )
     )
 
-    static let catppuccinMocha = AppThemeColors(
+    public static let catppuccinMocha = AppThemeSeeds(
         sidebarSurface: 0x181825,
         contentSurface: 0x1E1E2E,
         raisedSurface: 0x313244,

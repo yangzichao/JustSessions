@@ -2,7 +2,7 @@ import SwiftUI
 
 extension ConversationProvider {
     var tintColor: Color {
-        .adaptive(tintHexColor)
+        .adaptive(brand.tintHexColor)
     }
 
     var textColor: ThemeColor {

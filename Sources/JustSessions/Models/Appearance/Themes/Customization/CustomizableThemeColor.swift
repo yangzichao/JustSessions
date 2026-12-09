@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 enum CustomizableThemeColor: String, CaseIterable, Identifiable, Sendable {
     case contentSurface
     case sidebarSurface

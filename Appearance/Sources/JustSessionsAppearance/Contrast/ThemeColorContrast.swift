@@ -1,10 +1,10 @@
 import Foundation
 
-enum ThemeColorContrast {
+public enum ThemeColorContrast {
     /// WCAG's minimum for body text.
-    static let minimumTextRatio = 4.5
+    public static let minimumTextRatio = 4.5
 
-    static func readableText(_ text: UInt32, on surfaces: [UInt32]) -> UInt32 {
+    public static func readableText(_ text: UInt32, on surfaces: [UInt32]) -> UInt32 {
         let contrastTarget: UInt32 = isDark(surfaces[0]) ? 0xFFFFFF : 0x000000
         for step in 0...100 {
             let foreground = blend(text, with: contrastTarget, fraction: Double(step) / 100)
@@ -13,7 +13,7 @@ enum ThemeColorContrast {
         return contrastTarget
     }
 
-    static func readableAccent(_ accent: UInt32, on surfaces: [UInt32]) -> UInt32 {
+    public static func readableAccent(_ accent: UInt32, on surfaces: [UInt32]) -> UInt32 {
         let contrastTarget: UInt32 = isDark(surfaces[0]) ? 0xFFFFFF : 0x000000
         for step in 0...100 {
             let foreground = blend(accent, with: contrastTarget, fraction: Double(step) / 100)
@@ -25,7 +25,7 @@ enum ThemeColorContrast {
         return contrastTarget
     }
 
-    static func distinguishableFill(_ fill: UInt32, on surface: UInt32, minimumRatio: Double) -> UInt32 {
+    public static func distinguishableFill(_ fill: UInt32, on surface: UInt32, minimumRatio: Double) -> UInt32 {
         guard ratio(fill, surface) < minimumRatio else { return fill }
         let contrastTarget: UInt32 = isDark(surface) ? 0xFFFFFF : 0x000000
         for step in 1...100 {
@@ -35,11 +35,11 @@ enum ThemeColorContrast {
         return contrastTarget
     }
 
-    static func isDark(_ surface: UInt32) -> Bool {
+    public static func isDark(_ surface: UInt32) -> Bool {
         ratio(0xFFFFFF, surface) > ratio(0x000000, surface)
     }
 
-    static func blend(_ first: UInt32, with second: UInt32, fraction: Double) -> UInt32 {
+    public static func blend(_ first: UInt32, with second: UInt32, fraction: Double) -> UInt32 {
         [16, 8, 0].reduce(0) { result, shift in
             let firstChannel = Double((first >> shift) & 0xFF)
             let secondChannel = Double((second >> shift) & 0xFF)
@@ -48,7 +48,7 @@ enum ThemeColorContrast {
         }
     }
 
-    static func ratio(_ first: UInt32, _ second: UInt32) -> Double {
+    public static func ratio(_ first: UInt32, _ second: UInt32) -> Double {
         let firstLuminance = relativeLuminance(first)
         let secondLuminance = relativeLuminance(second)
         return (max(firstLuminance, secondLuminance) + 0.05) / (min(firstLuminance, secondLuminance) + 0.05)

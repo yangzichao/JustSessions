@@ -1,4 +1,5 @@
 import AppKit
+import JustSessionsAppearance
 import SwiftTerm
 import Testing
 

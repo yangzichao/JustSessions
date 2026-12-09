@@ -1,5 +1,6 @@
 import AppKit
 import GhosttyTerminal
+import JustSessionsAppearance
 import Testing
 
 @testable import JustSessions

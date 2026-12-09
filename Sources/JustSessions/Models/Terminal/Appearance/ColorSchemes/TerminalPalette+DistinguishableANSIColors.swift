@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 extension TerminalPalette {
     static let minimumANSIFillRatio = 1.2
 

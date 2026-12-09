@@ -1,5 +1,5 @@
-extension AppThemeColors {
-    static let atomOneLight = AppThemeColors(
+extension AppThemeSeeds {
+    public static let atomOneLight = AppThemeSeeds(
         sidebarSurface: 0xEAEAEB,
         contentSurface: 0xFAFAFA,
         raisedSurface: 0xFFFFFF,
@@ -20,7 +20,7 @@ extension AppThemeColors {
         )
     )
 
-    static let atomOneDark = AppThemeColors(
+    public static let atomOneDark = AppThemeSeeds(
         sidebarSurface: 0x21252B,
         contentSurface: 0x282C34,
         raisedSurface: 0x353B45,

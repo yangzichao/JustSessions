@@ -1,4 +1,5 @@
 import AppKit
+import JustSessionsAppearance
 
 enum ITermColorsReader {
     static let lightSuffix = " (Light)"

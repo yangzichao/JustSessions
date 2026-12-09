@@ -1,5 +1,5 @@
-extension AppThemeColors {
-    static let justSessionsLight = AppThemeColors(
+extension AppThemeSeeds {
+    public static let justSessionsLight = AppThemeSeeds(
         sidebarSurface: 0xF3F1EC,
         contentSurface: 0xFCFBF8,
         raisedSurface: 0xFFFFFF,
@@ -20,7 +20,7 @@ extension AppThemeColors {
         )
     )
 
-    static let justSessionsDark = AppThemeColors(
+    public static let justSessionsDark = AppThemeSeeds(
         sidebarSurface: 0x19191C,
         contentSurface: 0x1F1F23,
         raisedSurface: 0x2C2C31,

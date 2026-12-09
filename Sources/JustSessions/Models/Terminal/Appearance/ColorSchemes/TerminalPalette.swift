@@ -1,3 +1,5 @@
+import JustSessionsAppearance
+
 struct TerminalPalette: Codable, Equatable, Sendable {
     let background: UInt32
     let scheme: TerminalColorScheme

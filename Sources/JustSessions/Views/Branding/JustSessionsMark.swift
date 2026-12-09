@@ -44,7 +44,7 @@ struct JustSessionsMark: View {
                     width: 2 * Self.dotRadius,
                     height: 2 * Self.dotRadius
                 )
-                context.fill(Path(ellipseIn: dotBounds), with: .color(Color(nsColor: NSColor(hexValue: provider.tintHexColor.light))))
+                context.fill(Path(ellipseIn: dotBounds), with: .color(Color(nsColor: NSColor(hexValue: provider.brand.tintHexColor.light))))
             }
         }
         .aspectRatio(Self.designBounds.size, contentMode: .fit)

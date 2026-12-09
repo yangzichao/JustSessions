@@ -1,5 +1,5 @@
-extension AppThemeColors {
-    static let gruvboxLight = AppThemeColors(
+extension AppThemeSeeds {
+    public static let gruvboxLight = AppThemeSeeds(
         sidebarSurface: 0xF2E5BC,
         contentSurface: 0xFBF1C7,
         raisedSurface: 0xF9F5D7,
@@ -20,7 +20,7 @@ extension AppThemeColors {
         )
     )
 
-    static let gruvboxDark = AppThemeColors(
+    public static let gruvboxDark = AppThemeSeeds(
         sidebarSurface: 0x1D2021,
         contentSurface: 0x282828,
         raisedSurface: 0x3C3836,

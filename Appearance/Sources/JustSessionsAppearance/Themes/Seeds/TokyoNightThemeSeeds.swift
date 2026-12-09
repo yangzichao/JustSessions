@@ -1,5 +1,5 @@
-extension AppThemeColors {
-    static let tokyoNightDay = AppThemeColors(
+extension AppThemeSeeds {
+    public static let tokyoNightDay = AppThemeSeeds(
         sidebarSurface: 0xD0D5E3,
         contentSurface: 0xE1E2E7,
         // A shade above bg, which is the lightest color Day has.
@@ -21,7 +21,7 @@ extension AppThemeColors {
         )
     )
 
-    static let tokyoNightNight = AppThemeColors(
+    public static let tokyoNightNight = AppThemeSeeds(
         sidebarSurface: 0x16161E,
         contentSurface: 0x1A1B26,
         raisedSurface: 0x292E42,

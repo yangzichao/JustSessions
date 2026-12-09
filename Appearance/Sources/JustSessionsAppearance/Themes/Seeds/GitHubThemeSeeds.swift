@@ -1,8 +1,8 @@
 /// GitHub Light and Dark, with the surfaces and ANSI colors from @primer/primitives 11.10.0. The sidebar is Primer's
 /// inset background, raised controls its selected side-nav item, and your messages its muted background. Primer's
 /// selection colors are translucent, so each is laid over its background here.
-extension AppThemeColors {
-    static let gitHubLight = AppThemeColors(
+extension AppThemeSeeds {
+    public static let gitHubLight = AppThemeSeeds(
         sidebarSurface: 0xF6F8FA,
         contentSurface: 0xFFFFFF,
         raisedSurface: 0xFFFFFF,
@@ -23,7 +23,7 @@ extension AppThemeColors {
         )
     )
 
-    static let gitHubDark = AppThemeColors(
+    public static let gitHubDark = AppThemeSeeds(
         sidebarSurface: 0x010409,
         contentSurface: 0x0D1117,
         raisedSurface: 0x212830,

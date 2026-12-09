@@ -17,6 +17,7 @@ let package = Package(
         .package(url: "https://github.com/cucumberswift/CucumberSwift.git", exact: "6.3.0"),
         .package(url: "https://github.com/yangzichao/swift-syntax-tint.git", exact: "0.2.0"),
         .package(path: "PhoneProtocol"),
+        .package(path: "Appearance"),
     ],
     targets: [
         .executableTarget(
@@ -27,6 +28,7 @@ let package = Package(
                 .product(name: "GhosttyTerminal", package: "libghostty-spm"),
                 .product(name: "SyntaxTint", package: "swift-syntax-tint"),
                 .product(name: "JustSessionsPhoneProtocol", package: "PhoneProtocol"),
+                .product(name: "JustSessionsAppearance", package: "Appearance"),
             ],
             // `Resources/Guides` links to `docs/guides`. The native build system, which the release workflow's tests
             // use, would `.copy` the link itself, leading nowhere in the bundle; `.process` copies the guides, to the
@@ -43,6 +45,7 @@ let package = Package(
                 .product(name: "CucumberSwift", package: "CucumberSwift"),
                 .product(name: "SyntaxTint", package: "swift-syntax-tint"),
                 .product(name: "JustSessionsPhoneProtocol", package: "PhoneProtocol"),
+                .product(name: "JustSessionsAppearance", package: "Appearance"),
             ],
             // CucumberSwift reads the Gherkin features from a resource folder that must be named Features.
             resources: [.copy("Gherkin/Features")]
