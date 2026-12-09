@@ -23,7 +23,7 @@ When code needs a comment to be understood, rename, extract, or retype it instea
 
 ## Checks before you push
 
-App release Actions run when a version tag is pushed. Website changes pushed to `main` run the independent website tests, build, and deployment; the website can also be deployed manually from `main`. Pull requests and other branch pushes do not run CI, and website Actions do not replace the required local app checks. Developers and coding agents must complete the checks locally:
+App release Actions run when a version tag is pushed; a `phone-vX.Y.Z` tag uploads the iPhone app instead, as [iPhone app releases](docs/development/build-and-release.md#iphone-app) describes. Website changes pushed to `main` run the independent website tests, build, and deployment; the website can also be deployed manually from `main`. Pull requests and other branch pushes do not run CI, and website Actions do not replace the required local app checks. Developers and coding agents must complete the checks locally:
 
 ```sh
 make verify

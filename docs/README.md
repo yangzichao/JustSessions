@@ -14,13 +14,14 @@
 
 | Guide | Covers |
 | --- | --- |
-| [Build and release](development/build-and-release.md) | Swift builds, tests, signed installers, notarization, and Sparkle updates. |
+| [Build and release](development/build-and-release.md) | Swift builds, tests, signed installers, notarization, Sparkle updates, and iPhone uploads. |
 | [SSH development testing](development/ssh-testing.md) | A local Ubuntu test host for Mac contributors, macOS coverage, and live SSH checks. |
 | [Source layout](development/source-layout.md) | Feature folders and responsibilities. |
 | [Feature requirements](requirements/README.md) | Behavior, UI, and performance the project chose on purpose, with origins and tests; check it to avoid regressions. |
 | [Performance](development/performance.md) | Profiling baseline, known hotspots, the status of each optimization, and how to profile. |
 | [November 2026 performance and bug audit](development/performance-and-bug-audit-2026-11-07.md) | Findings, fix status, measured scaling problems, and verification evidence. |
 | [Phone access](development/phone-access.md) | Proposal: a native iPhone app that pairs by QR code and works running sessions over the local network, Tailscale, or a VPN, with an encrypted push relay. |
+| [iPhone App Store listing](development/phone-app-store.md) | The iPhone app's store copy, privacy answers, review notes, and first release order. |
 | [Counting update checks](development/update-checks.md) | The Cloudflare Worker that counts daily update checks, what it stores, and how to read the numbers. |
 | [UI style](development/ui-style.md) | Theme colors, type scale, corner radii, button and sheet rules, and the contract tests that enforce them. |
 | [Interface localization](development/localization.md) | String Catalog, language discovery, adding translations, and automated checks. |

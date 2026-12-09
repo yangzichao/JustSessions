@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>JustSessions Privacy Policy</title>
+  <meta name="description" content="JustSessions and its iPhone app need no account and collect no personal data. Here is everything that leaves your Mac or iPhone, and what is kept.">
+  <link rel="canonical" href="https://yangzichao.github.io/JustSessions/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JustSessions">
+  <meta property="og:title" content="JustSessions Privacy Policy">
+  <meta property="og:description" content="JustSessions and its iPhone app need no account and collect no personal data. Here is everything that leaves your Mac or iPhone, and what is kept.">
+  <meta property="og:url" content="https://yangzichao.github.io/JustSessions/privacy.html">
+  <meta property="og:image" content="https://yangzichao.github.io/JustSessions/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JustSessions — Nothing extra. Just sessions. Claude Code and Codex side by side in split view, with local projects and an SSH host in the sidebar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JustSessions Privacy Policy">
+  <meta name="twitter:description" content="JustSessions and its iPhone app need no account and collect no personal data. Here is everything that leaves your Mac or iPhone, and what is kept.">
+  <meta name="twitter:image" content="https://yangzichao.github.io/JustSessions/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="JustSessions — Nothing extra. Just sessions. Claude Code and Codex side by side in split view, with local projects and an SSH host in the sidebar.">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="apple-touch-icon" href="./assets/app-icon-256.png">
+  <link rel="stylesheet" href="./styles/app-theme.css">
+  <link rel="stylesheet" href="./styles/foundation.css">
+  <link rel="stylesheet" href="./styles/site-header.css">
+  <link rel="stylesheet" href="./styles/site-footer.css">
+  <link rel="stylesheet" href="./styles/responsive.css">
+</head>
+<body>
+  <!-- partial: site-header -->
+
+  <main id="main" class="page-width section-space">
+    <h1>Privacy policy</h1>
+    <p>Updated December 8, 2026. This policy covers the JustSessions Mac app, the JustSessions iPhone app, and this website.</p>
+    <p>JustSessions has no account and collects no personal data. Your sessions stay on your Mac and on the SSH hosts you add. Nothing is sold, and nothing is shared beyond what this page describes.</p>
+
+    <section id="mac-app" aria-labelledby="mac-app-title">
+      <h2 id="mac-app-title">The Mac app</h2>
+      <p>The Mac app reads each coding CLI's own session files on your Mac and on the SSH hosts you add, and keeps what it shows on your Mac. <a href="https://github.com/yangzichao/JustSessions/blob/main/docs/guides/session-storage.md">Session storage</a> lists every file it reads.</p>
+      <p>When it checks for updates, the update service adds one to a count for that day and app version. It stores no IP address or other identifier.</p>
+      <p>Feedback you choose to send from the app or the guide is stored with the app and macOS versions and, if you give one, a way to contact you. It is deleted after a year.</p>
+    </section>
+
+    <section id="iphone-app" aria-labelledby="iphone-app-title">
+      <h2 id="iphone-app-title">The iPhone app</h2>
+      <p>The iPhone app connects only to the Mac you pair it with, over your network, Tailscale, or your own VPN. Session content travels between them encrypted with keys only that iPhone and that Mac hold. The camera is used only to scan the pairing code, and Face ID only on the iPhone to unlock the app.</p>
+      <p>Notifications pass through a relay JustSessions runs, because Apple delivers notifications only from a server that holds the app's key. Your Mac encrypts each notification for your iPhone before sending it. The relay receives the encrypted notification, your iPhone's push token, and your Mac's IP address, forwards the notification to Apple, and keeps none of them; it cannot read the notification. Apple sees the push token, the time, and the size of the notification.</p>
+    </section>
+
+    <section id="website" aria-labelledby="website-title">
+      <h2 id="website-title">This website</h2>
+      <p>The website counts page views per day by page, referring site, country, and device type. It stores no IP address, cookie, or other identifier.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Questions</h2>
+      <p>Ask in <a href="https://github.com/yangzichao/JustSessions/issues">GitHub issues</a>.</p>
+    </section>
+  </main>
+
+  <!-- partial: site-footer -->
+</body>
+</html>
