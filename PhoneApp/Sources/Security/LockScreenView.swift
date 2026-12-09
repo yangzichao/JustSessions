@@ -15,7 +15,7 @@ struct LockScreenView: View {
                 Button {
                     Task { await appLock.unlock() }
                 } label: {
-                    Label("Unlock", systemImage: "faceid")
+                    Label("Unlock", systemImage: DeviceUnlockMethod.current.unlockSymbolName)
                         .frame(minWidth: 160)
                 }
                 .buttonStyle(.borderedProminent)

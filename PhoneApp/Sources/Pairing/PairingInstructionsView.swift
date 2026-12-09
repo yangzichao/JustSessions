@@ -6,12 +6,12 @@ struct PairingInstructionsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 28) {
-                PairingHeroIcon(systemName: "laptopcomputer.and.iphone")
+                PairingHeroIcon(systemName: ThisDevice.withMacSymbolName)
                     .padding(.top, 36)
                 VStack(spacing: 10) {
                     Text("Pair with your Mac")
                         .font(.largeTitle.weight(.bold))
-                    Text("Answer your Mac's CLIs from your iPhone, over Wi-Fi, Tailscale, or your own VPN.")
+                    Text("Answer your Mac's CLIs from your \(ThisDevice.model), over Wi-Fi, Tailscale, or your own VPN.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -40,7 +40,7 @@ struct PairingInstructionsView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                Text("No account needed. Your sessions travel only between your Mac and this iPhone.")
+                Text("No account needed. Your sessions travel only between your Mac and this \(ThisDevice.model).")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

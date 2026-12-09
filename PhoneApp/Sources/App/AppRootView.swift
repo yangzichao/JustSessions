@@ -38,7 +38,8 @@ struct AppRootView: View {
             Button("Cancel", role: .cancel) {}
         } message: { _ in
             Text(
-                "This iPhone works with one Mac at a time. Pairing with a new Mac unpairs \(appModel.connection?.pairedMac.macName ?? "").")
+                "This \(ThisDevice.model) works with one Mac at a time. Pairing with a new Mac unpairs \(appModel.connection?.pairedMac.macName ?? "")."
+            )
         }
     }
 

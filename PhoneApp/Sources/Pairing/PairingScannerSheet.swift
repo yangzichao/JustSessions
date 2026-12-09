@@ -74,7 +74,7 @@ struct ScannerUnavailableView: View {
         ContentUnavailableView {
             Label("This device can't scan codes", systemImage: "qrcode.viewfinder")
         } description: {
-            Text("Open the pairing link from your Mac on this iPhone instead.")
+            Text("Open the pairing link from your Mac on this \(ThisDevice.model) instead.")
         } actions: {
             #if DEBUG
                 VStack(spacing: 10) {

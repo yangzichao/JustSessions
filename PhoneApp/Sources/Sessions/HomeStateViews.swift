@@ -39,7 +39,7 @@ struct NotTrustedView: View {
         ContentUnavailableView {
             Label("Not trusted any more", systemImage: "lock.trianglebadge.exclamationmark")
         } description: {
-            Text("\(macName) removed this iPhone, or was reset. Pair again to keep using it.")
+            Text("\(macName) removed this \(ThisDevice.model), or was reset. Pair again to keep using it.")
         } actions: {
             Button("Pair Again", action: onPairAgain)
                 .buttonStyle(.borderedProminent)
@@ -63,7 +63,7 @@ struct UnreachableCard: View {
                     .foregroundStyle(.orange)
             }
             VStack(alignment: .leading, spacing: 8) {
-                UnreachableChecklistItem(text: "This iPhone is on the Mac's Wi-Fi, or Tailscale or your VPN is on")
+                UnreachableChecklistItem(text: "This \(ThisDevice.model) is on the Mac's Wi-Fi, or Tailscale or your VPN is on")
                 UnreachableChecklistItem(text: "The Mac is awake")
                 UnreachableChecklistItem(text: "JustSessions is open with Phone access on")
                 UnreachableChecklistItem(text: "JustSessions may use the local network")

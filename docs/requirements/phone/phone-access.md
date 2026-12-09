@@ -17,15 +17,16 @@
 | PHN-09 | Each paired phone with a push token gets a push at the moments a Mac notification posts, for the kinds Settings → Notifications allows (ACT-43), and also for a tab on screen while the Mac's screen is locked or it has had no input for 60 seconds. The Mac encrypts the title, body, and session with the phone's push key. One session pushes one reason at most once in 10 seconds, however many windows see it. | [design](../../development/phone-access.md) | `PhonePushTests` |
 | PHN-10 | **Keep this Mac awake while on power**, on by default, stops idle sleep while phone access is on and the Mac runs on its power adapter. | [design](../../development/phone-access.md) | Manual |
 
-## On the iPhone
+## On the iPhone and iPad
 
 | ID | Requirement | Origin | Related tests |
 | --- | --- | --- | --- |
-| PHN-30 | The iPhone app (`PhoneApp`, iOS 17 or later) pairs with one Mac by scanning the QR code with the camera or opening its `justsessions://pair` link, then waits up to 2 minutes for **Allow** on the Mac. Pairing with a new Mac unpairs the old one. The token and keys stay in the Keychain, readable after first unlock on this device only. | [design](../../development/phone-access.md) | `PairingStorageTests`, `ControlChannelLoopbackTests` |
+| PHN-30 | The app for iPhone and iPad (`PhoneApp`, iOS 17 or later) pairs with one Mac by scanning the QR code with the camera or opening its `justsessions://pair` link, then waits up to 2 minutes for **Allow** on the Mac. Pairing with a new Mac unpairs the old one. The token and keys stay in the Keychain, readable after first unlock on this device only. | [design](../../development/phone-access.md) | `PairingStorageTests`, `ControlChannelLoopbackTests` |
 | PHN-31 | To connect, the app tries the Mac's Bonjour service and every address it knows, starting one more every 250 ms, and keeps the first whose handshake succeeds. After a failure it waits 0.5, 1, 2, 4, 8, 15, 30, then 60 seconds, and 90 seconds from the twelfth round on; a network change or returning to the app retries at once. | [design](../../development/phone-access.md) | `ConnectionRaceTests`, `ConnectionRouteTests`, `ReconnectScheduleTests` |
-| PHN-32 | A session opens as **Chat** (messages, the screen card, quick keys, and a compose bar) or **Terminal**, which draws the Mac's window size scaled to the phone's width and zooms with a pinch. With **Can type** off, the app says the Mac allows viewing only and hides input. | [design](../../development/phone-access.md) | `MacSessionStateTests`, `AssistantMessageSegmentTests` |
+| PHN-32 | A session opens as **Chat** (messages, the screen card, quick keys, and a compose bar) or **Terminal**, which draws the Mac's window size scaled to the screen's width and zooms with a pinch. With **Can type** off, the app says the Mac allows viewing only and hides input. | [design](../../development/phone-access.md) | `MacSessionStateTests`, `AssistantMessageSegmentTests` |
 | PHN-33 | The notification extension decrypts each push with the pairing's push key and shows the Mac's title and body; tapping it opens that session. Without the key, the notification keeps the relay's fixed text. | [design](../../development/phone-access.md) | `PushNotificationDecryptorTests` |
-| PHN-34 | **Require Face ID**, on by default, locks the app whenever the iPhone locks; Face ID or the passcode opens it. | [design](../../development/phone-access.md) | Manual |
+| PHN-34 | **Require Face ID**, on by default, locks the app whenever the device locks; Face ID or the passcode opens it. A device with Touch ID instead says **Require Touch ID**, and one with neither says **Require passcode**. | [design](../../development/phone-access.md) | Manual |
+| PHN-35 | On a regular-width screen, such as an iPad, the session list stays in a sidebar beside the open session, and choosing another row switches the session the Mac sends. On an iPhone a session opens full screen, and going back tells the Mac to stop sending it. Text that names the device says iPhone or iPad from the device's model. | [design](../../development/phone-access.md) | Manual |
 
 ## Push relay
 

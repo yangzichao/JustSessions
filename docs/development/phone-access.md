@@ -2,7 +2,7 @@
 
 [Back to documentation](../README.md) · [Feature requirements](../requirements/README.md) · [Source layout](source-layout.md)
 
-**Status:** version 1 is built, with open questions 1 to 3 answered as recommended: the Mac's phone server in `Sources/JustSessions/Services/PhoneAccess/`, the iPhone app in `PhoneApp/`, the shared protocol in `PhoneProtocol/`, and the relay in `Cloudflare/PushRelay/`. Its behavior is listed as [PHN](../requirements/phone/phone-access.md). Before release, the relay needs an APNs key and a deploy, and the iPhone app needs a real-device test and a TestFlight build. One change from this proposal: connections are encrypted in the app instead of with TLS, as [The Mac serves the phone from inside the app](#the-mac-serves-the-phone-from-inside-the-app) explains.
+**Status:** version 1 is built, with open questions 1 to 3 answered as recommended: the Mac's phone server in `Sources/JustSessions/Services/PhoneAccess/`, the iPhone and iPad app in `PhoneApp/`, the shared protocol in `PhoneProtocol/`, and the relay in `Cloudflare/PushRelay/`. Its behavior is listed as [PHN](../requirements/phone/phone-access.md). Before release, the relay needs an APNs key and a deploy, and the iPhone app needs a real-device test and a TestFlight build. One change from this proposal: connections are encrypted in the app instead of with TLS, as [The Mac serves the phone from inside the app](#the-mac-serves-the-phone-from-inside-the-app) explains.
 
 We propose a native iPhone app that pairs with the Mac by scanning a QR code and then works the Mac's running sessions over the local network, Tailscale, or the user's own VPN, with no JustSessions account. The phone shows which sessions wait for you, a chat view of each conversation, and the CLI's own terminal as a fallback, and it can send messages and the keys a CLI's menus need. Version 1 leaves out starting or resuming sessions, deleting anything, and sessions on SSH hosts. The main cost is one new service: a push relay on Cloudflare that forwards notifications the Mac encrypted for a paired phone, keeps none of them, and cannot read them.
 
@@ -43,7 +43,7 @@ These could have been goals, and version 1 leaves them out on purpose:
 - **Deleting or archiving.** PRD-26 asks before any data change, and a phone tap is the easiest place to delete by mistake. Orca's phone can remove worktrees, delete files, and discard git changes; this one cannot.
 - **Sessions on SSH hosts.** See [SSH hosts](#ssh-hosts).
 - **Connecting from anywhere without a VPN.** That needs a relay that carries every byte of every session and holds a connection for each phone. Tailscale and VPNs already reach the Mac, so this design adds a JustSessions service only where the platform leaves no other way, which is push.
-- **Android, iPad layouts, and waking a sleeping Mac.**
+- **Android and waking a sleeping Mac.**
 
 ## Design
 
@@ -53,7 +53,7 @@ The design runs outside in: what you see on both devices, how data flows between
 
 You pair once, then the phone opens on the sessions that wait for you. On the Mac, **Settings → Phone access** turns access on (it is off by default) and **Pair a phone** shows a QR code. You scan it with the JustSessions app on the iPhone, the Mac asks **Allow "iPhone" to use your sessions?**, and you click **Allow**. From then on the phone connects by itself whenever it can reach the Mac.
 
-The phone's home screen lists the Mac's running sessions, waiting ones first, as the bell orders them. Each row shows the CLI, the session's title, its project, its status, and, for a waiting session, why and for how long. In the running example the top row reads "Claude Code · Refactor the tab model · JustSessions · waiting for permission · 10 min".
+The phone's home screen lists the Mac's running sessions, waiting ones first, as the bell orders them. Each row shows the CLI, the session's title, its project, its status, and, for a waiting session, why and for how long. In the running example the top row reads "Claude Code · Refactor the tab model · JustSessions · waiting for permission · 10 min". On an iPad the list stays in a sidebar, and the session you open fills the rest of the screen.
 
 Opening a session shows the chat view by default and a **Terminal** tab beside it. The chat view shows your messages, the agent's replies as Markdown, and tool calls as one-line entries. Below it sit a compose box and a row of quick keys: Esc, ↑, ↓, ⏎, Tab, ⇧Tab, and ^C. When the session waits, the chat ends with a screen card that shows the bottom of the CLI's screen. In the running example the chat ends with the pending `git push` call, and the card shows Claude Code's permission menu; you tap ↓ to move to "Yes", tap ⏎, and the card updates. Typing a follow-up and tapping send delivers it to the CLI as if you had typed it on the Mac.
 

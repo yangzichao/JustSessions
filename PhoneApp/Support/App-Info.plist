@@ -42,7 +42,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>JustSessions uses the camera to scan the pairing code your Mac shows.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>JustSessions uses Face ID to unlock your sessions after your iPhone locks.</string>
+	<string>JustSessions uses Face ID to unlock your sessions after the screen locks.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>JustSessions connects to the JustSessions app on your Mac over your local network.</string>
 	<key>UIApplicationSceneManifest</key>
@@ -59,6 +59,13 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>

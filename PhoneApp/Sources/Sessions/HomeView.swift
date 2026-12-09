@@ -4,14 +4,15 @@ import SwiftUI
 struct HomeView: View {
     let connection: MacConnectionModel
     let onUnpair: () -> Void
-    @State private var navigationPath: [String] = []
+    @State private var selectedSessionID: String?
     @State private var settingsArePresented = false
     @State private var openRequests = SessionOpenRequests.shared
 
     var body: some View {
-        NavigationStack(path: $navigationPath) {
-            HomeContentView(connection: connection, onPairAgain: onUnpair)
+        NavigationSplitView {
+            HomeContentView(connection: connection, selectedSessionID: $selectedSessionID, onPairAgain: onUnpair)
                 .navigationTitle(connection.pairedMac.macName)
+                .navigationSplitViewColumnWidth(min: 320, ideal: 380, max: 480)
                 .toolbar {
                     ConnectionStatusToolbarItem(state: connection.connectionState)
                     ToolbarItem(placement: .topBarTrailing) {
@@ -23,16 +24,23 @@ struct HomeView: View {
                         .accessibilityLabel("Settings")
                     }
                 }
-                .navigationDestination(for: String.self) { sessionID in
-                    SessionDetailView(connection: connection, sessionID: sessionID)
-                }
+        } detail: {
+            if let selectedSessionID {
+                SessionDetailView(connection: connection, sessionID: selectedSessionID)
+                    .id(selectedSessionID)
+            } else {
+                ContentUnavailableView("Choose a session", systemImage: "text.bubble")
+            }
         }
         .sheet(isPresented: $settingsArePresented) {
             SettingsView(connection: connection, onUnpair: onUnpair)
         }
+        .onChange(of: selectedSessionID, initial: true) { _, sessionID in
+            connection.follow(sessionID: sessionID)
+        }
         .onChange(of: openRequests.pendingSessionID, initial: true) { _, sessionID in
             guard let sessionID else { return }
-            navigationPath = [sessionID]
+            selectedSessionID = sessionID
             openRequests.pendingSessionID = nil
         }
         .onAppear(perform: applyLaunchOptions)
@@ -40,7 +48,7 @@ struct HomeView: View {
 
     private func applyLaunchOptions() {
         #if DEBUG
-            if let sessionID = LaunchOptions.sessionToOpen, navigationPath.isEmpty { navigationPath = [sessionID] }
+            if let sessionID = LaunchOptions.sessionToOpen, selectedSessionID == nil { selectedSessionID = sessionID }
             if LaunchOptions.showsSettings { settingsArePresented = true }
         #endif
     }
@@ -48,6 +56,7 @@ struct HomeView: View {
 
 struct HomeContentView: View {
     let connection: MacConnectionModel
+    @Binding var selectedSessionID: String?
     let onPairAgain: () -> Void
 
     var body: some View {
@@ -67,7 +76,7 @@ struct HomeContentView: View {
     }
 
     private func sessionList(_ state: MacSessionState) -> some View {
-        List {
+        List(selection: $selectedSessionID) {
             if connection.connectionState == .unreachable {
                 Section {
                     UnreachableCard(macName: connection.pairedMac.macName, onRetry: connection.reconnectNow)
