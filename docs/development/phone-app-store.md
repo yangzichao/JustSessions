@@ -95,7 +95,11 @@ To try it:
 3. Put the iPhone or iPad on the same Wi-Fi network, open the app, and scan the code. Click Allow on the Mac.
 4. Start a session in the Mac app. It appears on the iPhone or iPad, where you can read it and reply.
 
+About VPN: JustSessions has no VPN features. It does not create or configure a VPN, does not use the NetworkExtension framework, and has no VPN entitlement. It connects directly to the user's own paired Mac over the local network, or over a network the user already set up, such as Tailscale or a company VPN. It collects no data and shares none with third parties.
+
 A video of these steps: <demo video URL>
 ```
+
+Keep the VPN paragraph. App Review rejected 0.1.0 under guideline 2.1 after an automated analysis reported VPN functionality. Apple did not say what the analysis matched; the description names Tailscale and VPN. The reply to App Review gave the same answer.
 
 Record the demo video on real devices before submitting, with disposable sessions only.
