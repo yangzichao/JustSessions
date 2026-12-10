@@ -2,37 +2,45 @@ import SwiftUI
 
 struct ResizableSidebarLayout<Sidebar: View, Detail: View>: View {
     let isSidebarHidden: Bool
+    private let detailContentMinimumWidth: CGFloat
     let sidebar: Sidebar
     let detail: Detail
 
-    private let minimumDetailWidth: CGFloat = 600
+    private let narrowestDetailWidth: CGFloat = 600
     private let dividerWidth: CGFloat = 1
     private let minimumSidebarWidthAtDefaultInterfaceSize: CGFloat = 200
-    private let maximumSidebarWidthAtDefaultInterfaceSize: CGFloat = 480
+    private let narrowestWindowWithSidebar: CGFloat = 940
 
     @AppStorage("conversationSidebarWidth") private var savedSidebarWidthAtDefaultInterfaceSize = 248.0
     @State private var draggingSidebarWidth: CGFloat?
 
     init(
         isSidebarHidden: Bool,
+        detailNeedsAtLeast detailContentMinimumWidth: CGFloat = 0,
         @ViewBuilder sidebar: () -> Sidebar,
         @ViewBuilder detail: () -> Detail
     ) {
         self.isSidebarHidden = isSidebarHidden
+        self.detailContentMinimumWidth = detailContentMinimumWidth
         self.sidebar = sidebar()
         self.detail = detail()
     }
 
+    private var sidebarScaleNeverBelowDefaultSize: CGFloat {
+        max(InterfaceScale.factor, CGFloat(InterfaceSizeStore.defaultScale))
+    }
+
+    private var minimumDetailWidth: CGFloat {
+        max(narrowestDetailWidth, detailContentMinimumWidth)
+    }
+
+    private var minimumSidebarWidth: CGFloat {
+        minimumSidebarWidthAtDefaultInterfaceSize * sidebarScaleNeverBelowDefaultSize
+    }
+
     var body: some View {
         GeometryReader { geometry in
-            let sidebarScaleNeverBelowDefaultSize = max(InterfaceScale.factor, CGFloat(InterfaceSizeStore.defaultScale))
-            let minimumSidebarWidth = minimumSidebarWidthAtDefaultInterfaceSize * sidebarScaleNeverBelowDefaultSize
-            let maximumSidebarWidth = max(
-                minimumSidebarWidth,
-                min(
-                    maximumSidebarWidthAtDefaultInterfaceSize * sidebarScaleNeverBelowDefaultSize,
-                    geometry.size.width - minimumDetailWidth - dividerWidth)
-            )
+            let maximumSidebarWidth = max(minimumSidebarWidth, geometry.size.width - minimumDetailWidth - dividerWidth)
             let savedSidebarWidth = CGFloat(savedSidebarWidthAtDefaultInterfaceSize) * sidebarScaleNeverBelowDefaultSize
             let sidebarWidth = min(
                 max((draggingSidebarWidth ?? savedSidebarWidth).rounded(), minimumSidebarWidth),
@@ -76,6 +84,10 @@ struct ResizableSidebarLayout<Sidebar: View, Detail: View>: View {
                 }
             }
         }
-        .frame(minWidth: isSidebarHidden ? minimumDetailWidth : 940, minHeight: 550)
+        .frame(
+            minWidth: isSidebarHidden
+                ? minimumDetailWidth
+                : max(narrowestWindowWithSidebar, minimumSidebarWidth + dividerWidth + minimumDetailWidth),
+            minHeight: 550)
     }
 }

@@ -23,6 +23,7 @@ struct ConversationBrowserView: View {
     @State private var isFilesPanelExpanded = false
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
+    @AppStorage(FilesPanelPosition.userDefaultsKey) private var filesPanelPosition = FilesPanelPosition.right
     @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
     @SceneStorage("filesPanelTabArrangement") private var filesPanelTabArrangement = FilesPanelTabArrangement.standard
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
@@ -91,7 +92,11 @@ struct ConversationBrowserView: View {
         let messageMatches = messageMatches
         let filteredProjection = makeFilteredProjection(bookmarkMatches: bookmarkMatches, messageMatches: messageMatches)
 
-        ResizableSidebarLayout(isSidebarHidden: isSidebarHidden) {
+        ResizableSidebarLayout(
+            isSidebarHidden: isSidebarHidden,
+            detailNeedsAtLeast: isFilesPanelShown && filesPanelPosition == .right
+                ? FilesPanelWidthLimits.narrowestAreaWithPanelAtRight : 0
+        ) {
             ConversationSidebarView(
                 store: store,
                 searchText: $searchText,
