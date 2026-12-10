@@ -78,6 +78,14 @@ Add a notifications bullet ("Get a notification when a session needs you." / "�
 
 App Store Connect requires at least one iPhone screenshot for the Dynamic Island medium display and, because the app runs on iPad, one for the 13-inch iPad display ([Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). The iPhone 17 Pro Simulator takes 1206 × 2622 portrait screenshots and the iPad Pro 13-inch (M5) Simulator takes 2064 × 2752; both sizes are on Apple's list. Take them in the Simulator against disposable demo sessions, so no real project or conversation shows.
 
+## App accessibility
+
+Declare Dark Interface for iPhone and iPad, and nothing else yet. Every screen takes its colors from `ThemePalette`, which follows the system appearance; Simulator screenshots in dark mode on 2026-12-10 showed the session list, chat, question, and terminal views dark on iPhone, and the list and chat on iPad. The other features need a real test before they are declared: VoiceOver and Voice Control have not been tried, and 18 places set fixed font sizes that do not follow Dynamic Type. App Store Connect saves the declaration as a draft and publishes it only after a version is on the App Store.
+
+## TestFlight test information
+
+Outside testers are not used, but the page is filled so a group can be added without more work. The description, in both languages, is the first paragraph of the listing description, then what to try, then the requirement paragraph. What to try: pairing from Settings → Phone access, reading a session as a conversation, sending a reply, the quick keys, the terminal view, and switching between the Mac's open tabs. Feedback email and contact are the App Review contact; the marketing and privacy policy URLs are the listing's; the review notes are the App Review notes below.
+
 ## App privacy
 
 Answer "Data Not Collected". Apple counts data as collected when it leaves the device and you or a partner can access it for longer than it takes to serve the request ([Apple's definition](https://developer.apple.com/support/app-privacy-on-the-app-store/)). The app sends session content only to the paired Mac. The push relay receives a ciphertext, a push token, and the Mac's IP address, forwards them to Apple, and keeps none of them. The app includes no analytics or advertising code; its only outside package is the SwiftTerm fork. The [privacy policy](../../website/privacy.html) says the same for users.
