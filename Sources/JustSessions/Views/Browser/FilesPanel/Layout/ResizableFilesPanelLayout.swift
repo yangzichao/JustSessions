@@ -10,7 +10,6 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
     private let minimumContentHeight: CGFloat = 200
     private let dividerThickness: CGFloat = 1
     private let minimumPanelWidthAtDefaultInterfaceSize: CGFloat = 260
-    private let maximumPanelWidthAtDefaultInterfaceSize: CGFloat = 760
     private let minimumPanelHeightAtDefaultInterfaceSize: CGFloat = 200
 
     @AppStorage(FilesPanelPosition.userDefaultsKey) private var position = FilesPanelPosition.right
@@ -136,12 +135,10 @@ struct ResizableFilesPanelLayout<Content: View, Panel: View>: View {
         case .right:
             FilesPanelSizeRange(
                 minimum: minimumPanelWidthAtDefaultInterfaceSize * scaleNeverBelowDefaultSize,
-                preferredMaximum: maximumPanelWidthAtDefaultInterfaceSize * scaleNeverBelowDefaultSize,
                 available: areaSize.width - minimumContentWidth - dividerThickness)
         case .bottom:
             FilesPanelSizeRange(
                 minimum: minimumPanelHeightAtDefaultInterfaceSize * scaleNeverBelowDefaultSize,
-                preferredMaximum: .infinity,
                 available: areaSize.height - minimumContentHeight - dividerThickness)
         }
     }

@@ -4,9 +4,9 @@ struct FilesPanelSizeRange {
     let minimum: CGFloat
     let maximum: CGFloat
 
-    init(minimum: CGFloat, preferredMaximum: CGFloat, available: CGFloat) {
+    init(minimum: CGFloat, available: CGFloat) {
         self.minimum = minimum
-        maximum = max(minimum, min(preferredMaximum, available))
+        maximum = max(minimum, available)
     }
 
     func size(for proposedSize: CGFloat) -> CGFloat {
