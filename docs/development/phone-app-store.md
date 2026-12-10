@@ -16,10 +16,12 @@ Version 0.1.0 goes straight to the App Store, without outside TestFlight testers
 
 App Store limits are in brackets. Guideline 2.3.7 bars packing metadata with trademarked terms or other apps' names, so the keywords leave out the CLI names and the description names them once, as compatibility.
 
+Apple product names follow [Apple's trademark guidelines](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html). Use them only in a referential phrase such as "for iPhone and iPad" or "works with", and write them in English, as Apple writes them, in Chinese text too. Never use a possessive or plural form such as "Mac's", and never join them with a slash. Keep them out of the name and the subtitle. App Review rejected 0.1.1 under guideline 5.2.5 because the subtitle used Mac, iPhone, and iPad "in an inappropriate manner". The subtitles then were "Answer your Mac's AI sessions" and "在 iPhone/iPad 上回复 Mac 的 AI 会话".
+
 | Field | English (U.S.) | Simplified Chinese |
 |---|---|---|
 | Name [30] | JustSessions | JustSessions |
-| Subtitle [30] | Answer your Mac's AI sessions | 在 iPhone/iPad 上回复 Mac 的 AI 会话 |
+| Subtitle [30] | Answer your AI coding sessions | 随时查看和回复 AI 编程会话 |
 | Promotional text [170] | Your coding agents keep working on your Mac. Pair once with a QR code, then read and answer each session from your iPhone or iPad. No account needed. | 编程 agent 在 Mac 上继续工作。扫码配对一次，就能在 iPhone 或 iPad 上查看和回复每个会话。无需账号。 |
 | Keywords [100] | coding agent,AI,terminal,tmux,CLI,remote,companion,developer,session,prompt | 编程,AI,终端,命令行,远程,开发者,会话,助手,tmux,CLI |
 
@@ -32,7 +34,7 @@ JustSessions for iPhone and iPad is the companion to JustSessions for Mac, a wor
 • See every session running in JustSessions on your Mac and which agent runs it.
 • Read a session as a conversation and send it a message.
 • Answer permission menus and interrupt a turn with quick keys: Esc, arrows, Return, Tab, Shift-Tab, and Control-C.
-• Open the terminal view to see the tab as the Mac shows it. The Mac's tab keeps its size.
+• Open the terminal view to see the tab as it looks on your Mac. The tab on your Mac keeps its size.
 • Lock the app with Face ID or Touch ID.
 
 It works with Claude Code, Codex CLI, Antigravity CLI, Kiro CLI, OpenCode, and Pi running in JustSessions.
@@ -45,7 +47,7 @@ Requires JustSessions for Mac with Phone access turned on in its Settings. The M
 Description, Simplified Chinese:
 
 ```text
-JustSessions iPhone 和 iPad 版是 JustSessions Mac 版的配套应用。Mac 版是命令行编程 agent 的工作区。会话继续在 Mac 上运行，离开电脑时，你可以在 iPhone 或 iPad 上查看和回复它们。
+适用于 iPhone 和 iPad 的 JustSessions 是 JustSessions Mac 应用的配套应用。JustSessions 是命令行编程 agent 的工作区。会话继续在 Mac 上运行，离开电脑时，你可以在 iPhone 或 iPad 上查看和回复它们。
 
 • 扫描 Mac 上显示的二维码即可配对，无需账号。
 • 查看 Mac 上 JustSessions 中正在运行的每个会话，以及运行它的 agent。
@@ -58,7 +60,7 @@ JustSessions iPhone 和 iPad 版是 JustSessions Mac 版的配套应用。Mac �
 
 iPhone 或 iPad 通过局域网、Tailscale 或你自己的 VPN 直接连接 Mac。两台设备之间传输的内容用只有它们持有的密钥加密。
 
-需要在 Mac 版 JustSessions 的设置中打开“手机访问”。Mac 必须保持唤醒，并且 iPhone 或 iPad 能连到它。
+需要在 Mac 上的 JustSessions 设置中打开“手机访问”。Mac 必须保持唤醒，并且 iPhone 或 iPad 能连到它。
 ```
 
 Add a notifications bullet ("Get a notification when a session needs you." / "会话需要你时收到通知。") only after a locked iPhone has shown a real push from the relay.
