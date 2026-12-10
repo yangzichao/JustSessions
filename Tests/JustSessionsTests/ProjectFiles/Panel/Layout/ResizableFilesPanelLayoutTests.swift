@@ -57,6 +57,15 @@ struct ResizableFilesPanelLayoutTests {
         try expectPanel(in: try await fixture.capture(), startingAt: 400 + 1)
     }
 
+    @Test func aPanelInAWideWindowOpensAtASavedWidthPast760Points() async throws {
+        let wideWindowSize = CGSize(width: 2400, height: 600)
+        let fixture = try PanelLayoutRenderingFixture(
+            size: wideWindowSize, savedSettings: [savedWidthKey: 1500], content: layout(isPanelShown: true))
+        defer { fixture.close() }
+
+        try expectPanel(in: try await fixture.capture(), startingAt: wideWindowSize.width - 1500)
+    }
+
     @Test func theWidthHandleTakesTheMouseOnlyAtThePanelsLeadingEdge() async throws {
         let fixture = try PanelLayoutRenderingFixture(
             size: windowSize,
