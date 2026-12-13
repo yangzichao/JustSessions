@@ -128,8 +128,14 @@ struct SidebarOpenTabsView: View {
             }
         }
         .accessibilityIdentifier("sidebar.openTabs")
+        .modifier(
+            SidebarListFollowingShownTab(
+                store: store,
+                listRow: { groupCollapse.expand($0.projectDirectoryKey) },
+                listedRowID: { tab in visibleTabIDs.first { $0 == tab.id } }
+            )
+        )
         .onChange(of: store.selectedTerminalID) { _, _ in
-            expandSelectedTabsGroup()
             selection.clear()
         }
         .onChange(of: store.tabProjectKeysInOrder) { _, openProjectKeys in
@@ -147,10 +153,5 @@ struct SidebarOpenTabsView: View {
             collapseAll: { groupCollapse.collapse(groupKeys) },
             expandAll: { groupCollapse.expandAll() }
         )
-    }
-
-    private func expandSelectedTabsGroup() {
-        guard let selectedTerminal = store.selectedTerminal else { return }
-        groupCollapse.expand(selectedTerminal.projectDirectoryKey)
     }
 }
