@@ -28,16 +28,36 @@ final class SidebarRowFrames {
     }
 }
 
+private struct SidebarRowFrameReporting: ViewModifier {
+    let rowID: SidebarRowID
+    let projectPath: String?
+    let rowFrames: SidebarRowFrames
+
+    @State private var lastFrame = LastFrame()
+
+    private final class LastFrame {
+        var frame: CGRect?
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGRect.self) { proxy in
+                proxy.frame(in: .named(SidebarRowFrames.coordinateSpace))
+            } action: { frame in
+                lastFrame.frame = frame
+                rowFrames.report(frame, ofRow: rowID, inProject: projectPath)
+            }
+            // A lazy stack row that comes back where it was appears again with no geometry change.
+            .onAppear { rowFrames.report(lastFrame.frame, ofRow: rowID, inProject: projectPath) }
+            .onDisappear { rowFrames.report(nil, ofRow: rowID, inProject: projectPath) }
+    }
+}
+
 extension View {
     func reportsSidebarRowFrame(_ rowID: SidebarRowID, inProject projectPath: String? = nil, to rowFrames: SidebarRowFrames)
         -> some View
     {
-        onGeometryChange(for: CGRect.self) { proxy in
-            proxy.frame(in: .named(SidebarRowFrames.coordinateSpace))
-        } action: { frame in
-            rowFrames.report(frame, ofRow: rowID, inProject: projectPath)
-        }
-        .onDisappear { rowFrames.report(nil, ofRow: rowID, inProject: projectPath) }
+        modifier(SidebarRowFrameReporting(rowID: rowID, projectPath: projectPath, rowFrames: rowFrames))
     }
 
     func sidebarRowFramesCoordinateSpace() -> some View {

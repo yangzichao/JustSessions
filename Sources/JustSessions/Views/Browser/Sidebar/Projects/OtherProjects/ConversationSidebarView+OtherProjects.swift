@@ -58,11 +58,11 @@ struct OtherProjectsShownSessionReveal: ViewModifier {
         let listsOtherProjects: Bool
     }
 
-    let trigger: Trigger
+    let trigger: () -> Trigger
     let reveal: (String?) -> Void
 
     func body(content: Content) -> some View {
-        content.onChange(of: trigger, initial: true) { _, trigger in
+        content.onChange(of: trigger(), initial: true) { _, trigger in
             reveal(trigger.shownConversationID)
         }
     }

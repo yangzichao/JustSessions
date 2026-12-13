@@ -227,8 +227,9 @@ struct ConversationSidebarView: View {
         .modifier(HiddenShownSessionReveal(hiddenShownSession: { hiddenShownSession }, reveal: reveal))
         .modifier(
             OtherProjectsShownSessionReveal(
-                trigger: .init(
-                    shownConversationID: shownConversationID, listsOtherProjects: projectUseForOtherProjects != nil),
+                trigger: {
+                    .init(shownConversationID: shownConversationID, listsOtherProjects: projectUseForOtherProjects != nil)
+                },
                 reveal: revealOtherProjects(holdingTheShownConversation:)
             )
         )

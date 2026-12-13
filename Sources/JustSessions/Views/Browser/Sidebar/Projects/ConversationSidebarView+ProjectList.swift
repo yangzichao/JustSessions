@@ -76,6 +76,9 @@ extension ConversationSidebarView {
                 withAnimation { scrollProxy.scrollTo(SidebarRowID.project(path: projectToReveal), anchor: .center) }
                 self.projectToReveal = nil
             }
+            .modifier(
+                SidebarListFollowingShownTab(store: store, listRow: listRow(ofShownTab:), listedRowID: listedRowID(of:))
+            )
         }
     }
 

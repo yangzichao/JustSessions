@@ -2,6 +2,7 @@ struct SessionMultiSelection: Equatable {
     private(set) var selectedConversationIDs: Set<String> = []
     private(set) var anchorConversationID: String?
 
+    var isEmpty: Bool { selectedConversationIDs.isEmpty }
     var hasMultipleSelected: Bool { selectedConversationIDs.count > 1 }
 
     var onlySelectedConversationID: String? {

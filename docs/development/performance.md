@@ -718,6 +718,19 @@ With an accessibility client (`/tmp/perf-switch.sh`, which presses the tabs thro
 
 **Limits:** these runs had 3 tabs, against 5 in item 21; the sidebar's share grows with the projects it lists. What is left of a switch is mostly SwiftUI updating the tab bar, the open tabs list, and the terminal area. A symlink changed while a tab is open no longer changes its project until the tab reopens, as for sessions, which keep the key found when they were listed. A view that read a tab's state through something other than the store's tabs, and was redrawn before only because some other property of the store changed at the same time, would now miss the change; the tests and the checks above found none. Showing a session's conversation and going Back from it was not checked by hand: every listed session had a running tab.
 
+**The sidebar follows the shown tab, 13 December 2026:** both sidebar lists now scroll to the shown tab's row (SBL-53). `SidebarListFollowingShownTab`, a modifier on each list, alone reads the selection for it. Since this item, `OtherProjectsShownSessionReveal` had brought back one run of the sidebar's body per switch by taking the shown session as a value; it now takes a closure, and the count is 0 again (PERF-95).
+
+Measured with a temporary test that wasn't committed: the sidebar alone in a window, 2,000 sessions in 50 projects, 6 tabs, 30 switches, two rounds alternating between the builds. Apple M4 Max, macOS 27, **debug** builds, so compare the rows with each other, not with the release numbers above. Median of the longest main-thread gap per switch, rounds 1 and 2:
+
+| Build | Rows far apart, so each switch scrolls | Row already in sight | Sidebar body runs per switch |
+| --- | --- | --- | ---: |
+| `main` at fd5e6e30, which never scrolls | 34.5, 36.1 ms | 34.3, 34.3 ms | 1 |
+| Following, the shown session still a value | 55.9, 57.9 ms | 35.9, 35.8 ms | 1 |
+| Following (this change) | 47.8, 46.7 ms | 28.0, 29.6 ms | 0 |
+| Only the sidebar view on screen follows (experiment) | 48.3, 50.6 ms | 26.6, 28.3 ms | 0 |
+
+A switch whose row is in sight got about 6 ms cheaper; one that scrolls costs about 12 ms more, for laying out the rows it arrives at. Leaving the hidden view behind saved nothing, so both follow. Not measured: this version in a release build, or in the whole app. The row frames that now report again as a row comes back (SBF-41) were added after these runs.
+
 ### 26. Refreshing hosts on their own
 
 **Evidence:** a host refreshed only when a window opened, from its heading, or after events such as a tab's CLI exiting, so a session started outside the app showed only after a manual refresh. This Mac's refresh reads only the files a CLI wrote to (PERF-20), about 50 ms with 1,400 sessions (PERF-01). An SSH host's refresh had not been timed (item 17). On 13 October 2026 it was timed against the Multipass test VM (`justsessions-test`, Ubuntu 24.04 on the same Mac, about 1 MB of Claude Code history) with `RemoteSessionDiscovery.discoverToolByTool` and `RemoteHostStatusProbe`, four runs into a new mirror: copying all six tools took 1.45 s the first time, then 0.79 to 1.19 s; the status probe took 0.12 to 0.65 s.
