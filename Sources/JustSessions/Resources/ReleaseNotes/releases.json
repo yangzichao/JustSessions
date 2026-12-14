@@ -1,5 +1,33 @@
 [
   {
+    "version": "1.6.2",
+    "publishedOn": "2026-12-13",
+    "title": {
+      "en": "Sidebar follows the shown tab",
+      "zh-Hans": "侧栏跟随当前标签页"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "Picking a tab in the tab bar now expands its project in the sidebar and scrolls to its row.",
+            "zh-Hans": "在标签栏选择标签页后，侧栏现在会展开它所在的项目，并滚动到对应的行。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed pinned rows that could ignore drops after being scrolled out of sight and back.",
+            "zh-Hans": "修复了置顶的项目或会话滚出视野再滚回后，可能无法把其他行拖放到其旁边的问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.1",
     "publishedOn": "2026-12-09",
     "title": {
