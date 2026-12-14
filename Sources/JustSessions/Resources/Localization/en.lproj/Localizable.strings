@@ -1480,10 +1480,6 @@
 	<string>Release history could not be loaded. Read the latest notes on the website.</string>
 	<key>Release notes</key>
 	<string>Release notes</string>
-	<key>Reload diff</key>
-	<string>Reload diff</string>
-	<key>Reload file</key>
-	<string>Reload file</string>
 	<key>Remove</key>
 	<string>Remove</string>
 	<key>Remove all</key>

@@ -3,22 +3,13 @@ import SwiftUI
 struct FilesPanelExpandButton: View {
     @Binding var isExpanded: Bool
 
-    private var label: LocalizedStringKey {
-        isExpanded ? "Restore the panel" : "Expand the panel"
-    }
-
     var body: some View {
-        Button {
+        FilesPanelHeaderIconButton(
+            systemImage: isExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
+            label: isExpanded ? "Restore the panel" : "Expand the panel"
+        ) {
             isExpanded.toggle()
-        } label: {
-            Image(systemName: isExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                .frame(width: InterfaceScale.points(24), height: InterfaceScale.points(22))
-                .contentShape(Rectangle())
         }
-        .buttonStyle(ThemePlainButtonStyle())
-        .foregroundStyle(ThemePalette.secondaryText)
-        .helpTag(label)
-        .accessibilityLabel(label)
         .accessibilityIdentifier("filesPanel.expand")
     }
 }

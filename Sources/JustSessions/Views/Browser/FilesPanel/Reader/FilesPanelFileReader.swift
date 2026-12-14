@@ -4,6 +4,7 @@ struct FilesPanelFileReader: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
     let preview: ProjectFilePreviewModel
+    let scrollPlaces: FilesPanelScrollPlaces
     let canShowFileList: Bool
     @Binding var searchText: String
     let onOpenFile: (ProjectFileReference) -> Void
@@ -21,7 +22,7 @@ struct FilesPanelFileReader: View {
                 saved: draggingFileListWidth ?? CGFloat(savedFileListWidth), inReaderWidth: readerWidth)
 
             HStack(spacing: 0) {
-                ProjectFilePreviewPane(store: store, preview: preview) {
+                ProjectFilePreviewPane(store: store, preview: preview, scrollPlaces: scrollPlaces) {
                     if canShowFileList {
                         FilesPanelFileListToggle(showsFileList: $showsFileList, fits: fits)
                     }
@@ -31,7 +32,7 @@ struct FilesPanelFileReader: View {
                         .fill(ThemePalette.hairline)
                         .frame(width: FilesPanelFileListColumn.dividerWidth)
                     FilesPanelFileList(
-                        store: store, browser: browser, shownFile: preview.file,
+                        store: store, browser: browser, shownFile: preview.file, scrollPlaces: scrollPlaces,
                         searchText: $searchText, onOpenFile: onOpenFile, onKeepFileOpen: onKeepFileOpen
                     )
                     .frame(width: fileListWidth)

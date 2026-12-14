@@ -6,6 +6,8 @@ import SyntaxTint
 struct ProjectFileTextPreview: NSViewRepresentable {
     let text: String
     var tokens: [SyntaxToken] = []
+    var place: FilesPanelScrollPlace?
+    var recordPlace: (FilesPanelScrollPlace) -> Void = { _ in }
 
     @AppStorage(TranscriptReadingTextSize.userDefaultsKey) private var readingFontSize = TranscriptReadingTextSize.defaultSize
     @Environment(\.appTheme) private var appTheme
@@ -21,6 +23,7 @@ struct ProjectFileTextPreview: NSViewRepresentable {
 
     final class Coordinator {
         var shownText: ShownText?
+        var scrollPlaceKeeper: TextScrollPlaceKeeper?
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -36,17 +39,23 @@ struct ProjectFileTextPreview: NSViewRepresentable {
         textView.drawsBackground = false
         textView.usesFindBar = true
         textView.isIncrementalSearchingEnabled = true
+        textView.layoutManager?.allowsNonContiguousLayout = true
         textView.textContainerInset = NSSize(width: TranscriptColumnLayout.gutterWidth - 5, height: 16)
         textView.setAccessibilityIdentifier("filePreview.text")
         scrollView.verticalRulerView = LineNumberRulerView(textView: textView, scrollView: scrollView)
         scrollView.hasVerticalRuler = true
         scrollView.rulersVisible = true
+        context.coordinator.scrollPlaceKeeper = TextScrollPlaceKeeper(scrollView: scrollView, place: place, recordPlace: recordPlace)
         apply(to: scrollView, coordinator: context.coordinator)
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
         apply(to: scrollView, coordinator: context.coordinator)
+    }
+
+    static func dismantleNSView(_ scrollView: NSScrollView, coordinator: Coordinator) {
+        coordinator.scrollPlaceKeeper?.stop()
     }
 
     private func apply(to scrollView: NSScrollView, coordinator: Coordinator) {
@@ -60,12 +69,12 @@ struct ProjectFileTextPreview: NSViewRepresentable {
             lineNumberColor: NSColor(hexValue: appTheme.colors(isDark: isDark).lineNumberText)
         )
         guard shownText != coordinator.shownText else { return }
-        let textChanged = shownText.text != coordinator.shownText?.text
         coordinator.shownText = shownText
-        textView.textStorage?.setAttributedString(
-            ProjectFileCodeAttributedText.make(text, tokens: tokens, font: shownText.font, colors: shownText.colors))
+        coordinator.scrollPlaceKeeper?.keepingPlace {
+            textView.textStorage?.setAttributedString(
+                ProjectFileCodeAttributedText.make(text, tokens: tokens, font: shownText.font, colors: shownText.colors))
+        }
         (scrollView.verticalRulerView as? LineNumberRulerView)?.show(
             CodeLineNumbers(text: text), font: shownText.font, textColor: shownText.lineNumberColor)
-        if textChanged { textView.scrollToBeginningOfDocument(nil) }
     }
 }

@@ -7,7 +7,21 @@ struct ProjectChangesList: View {
     let onSelect: (ProjectChange) -> Void
     let onError: @MainActor (String) -> Void
 
+    @State private var scrollPlaceKeeper: ListScrollPlaceKeeper
     @FocusState private var isListFocused: Bool
+
+    init(
+        changes: ProjectChanges, host: SessionHost, selectedChangePath: String?, scrollPlaces: FilesPanelScrollPlaces,
+        onSelect: @escaping (ProjectChange) -> Void, onError: @escaping @MainActor (String) -> Void
+    ) {
+        self.changes = changes
+        self.host = host
+        self.selectedChangePath = selectedChangePath
+        self.onSelect = onSelect
+        self.onError = onError
+        _scrollPlaceKeeper = State(
+            initialValue: ListScrollPlaceKeeper(list: .changesList, places: scrollPlaces, shownFilePath: selectedChangePath))
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -44,8 +58,9 @@ struct ProjectChangesList: View {
             .padding(.horizontal, 8)
             .padding(.top, 2)
             .padding(.bottom, 12)
+            .background { EnclosingScrollViewProbe(follower: scrollPlaceKeeper) }
         }
-        .revealsShownFile(selectedChangePath)
+        .revealsShownFile(selectedChangePath, unlessReturningToThePlaceIn: scrollPlaceKeeper)
         .accessibilityIdentifier("changes.list")
     }
 

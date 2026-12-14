@@ -11,7 +11,7 @@ final class LineNumberGutterFixture {
 
     init(_ view: some View, width: CGFloat = 400, height: CGFloat = 200) {
         _ = NSApplication.shared
-        hostingView = NSHostingView(rootView: AnyView(view.frame(width: width, height: height)))
+        hostingView = NSHostingView(rootView: AnyView(view.frame(maxWidth: .infinity, maxHeight: .infinity)))
         window = NSWindow(
             contentRect: CGRect(x: -8_000, y: -8_000, width: width, height: height), styleMask: [.borderless], backing: .buffered,
             defer: false)
@@ -20,12 +20,31 @@ final class LineNumberGutterFixture {
         window.orderFrontRegardless()
     }
 
+    func resize(toWidth width: CGFloat) {
+        window.setContentSize(CGSize(width: width, height: window.frame.height))
+        hostingView.layoutSubtreeIfNeeded()
+    }
+
+    func scroll(toY y: CGFloat) throws {
+        let scrollView = try #require(scrollView)
+        scrollView.contentView.scroll(to: NSPoint(x: scrollView.contentView.bounds.minX, y: y))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+    }
+
     func settle() async throws {
+        try await runLayoutForAMoment()
+        try await ProjectFilesWaiting.until { self.laidOutCharacterCount == self.textView?.textLength }
+        try await runLayoutForAMoment()
+    }
+
+    private func runLayoutForAMoment() async throws {
         for _ in 0..<4 {
             hostingView.layoutSubtreeIfNeeded()
             try await Task.sleep(for: .milliseconds(25))
         }
     }
+
+    var laidOutCharacterCount: Int? { textView?.layoutManager?.firstUnlaidCharacterIndex() }
 
     var scrollView: NSScrollView? { Self.first(NSScrollView.self, in: hostingView) }
     var textView: NSTextView? { scrollView?.documentView as? NSTextView }

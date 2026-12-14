@@ -16,7 +16,7 @@ final class ProjectFilesFollowingInputs {
 final class ProjectFilesFollowingFixture {
     let store: ConversationStore
     let folders: FakeProjectFolders
-    let panel: ProjectFilesPanelModel
+    let panels: ProjectFilesPanels
     let inputs = ProjectFilesFollowingInputs()
     private let settings: IsolatedUserDefaults
     private let hostingView = NSHostingView(rootView: AnyView(EmptyView()))
@@ -27,9 +27,10 @@ final class ProjectFilesFollowingFixture {
         settings = try IsolatedUserDefaults()
         store = ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
         self.folders = folders
-        panel = ProjectFilesPanelModel(
-            browser: ProjectFileBrowser(lister: folders.lister, folderWatching: .off),
-            makePreview: { ProjectFilePreviewModel(folderWatching: .off) })
+        panels = ProjectFilesPanels(
+            firstPanel: ProjectFilesPanelModel(
+                browser: ProjectFileBrowser(lister: folders.lister, folderWatching: .off),
+                makePreview: { ProjectFilePreviewModel(folderWatching: .off) }))
         window = NSWindow(
             contentRect: CGRect(x: 0, y: 0, width: 360, height: 400), styleMask: [.borderless], backing: .buffered, defer: false
         )
@@ -37,9 +38,11 @@ final class ProjectFilesFollowingFixture {
         window.contentView = hostingView
     }
 
+    var panel: ProjectFilesPanelModel { panels.shown }
+
     func showPanelFollowing() async throws {
         hostingView.rootView = AnyView(
-            ProjectFilesFollowingHarness(store: store, panel: panel, inputs: inputs)
+            ProjectFilesFollowingHarness(store: store, panels: panels, inputs: inputs)
                 .defaultAppStorage(settings.userDefaults)
         )
         try await settle()
@@ -47,14 +50,18 @@ final class ProjectFilesFollowingFixture {
 
     @discardableResult
     func openTab(in projectPath: String, on host: SessionHost = .thisMac) -> TerminalSession {
-        let tab = TerminalSession(
+        let tab = makeTab(in: projectPath, on: host)
+        store.openTerminal(tab)
+        return tab
+    }
+
+    func makeTab(in projectPath: String, on host: SessionHost = .thisMac) -> TerminalSession {
+        TerminalSession(
             engine: .swiftTerm,
             conversation: nil, provider: nil, projectPath: projectPath, action: nil, displayTitle: "Tab",
             command: NativeCLICommand(executablePath: "/usr/bin/true", arguments: [], workingDirectory: projectPath, environment: []),
             host: host
         )
-        store.openTerminal(tab)
-        return tab
     }
 
     func settle() async throws {
@@ -83,15 +90,15 @@ final class ProjectFilesFollowingFixture {
 
 private struct ProjectFilesFollowingHarness: View {
     let store: ConversationStore
-    let panel: ProjectFilesPanelModel
+    let panels: ProjectFilesPanels
     @Bindable var inputs: ProjectFilesFollowingInputs
 
     var body: some View {
         Color.clear
             .modifier(
                 ProjectFilesFollowing(
-                    store: store, panel: panel, isPanelShown: inputs.isPanelShown, previewedConversation: inputs.previewedConversation)
+                    store: store, panels: panels, isPanelShown: inputs.isPanelShown, previewedConversation: inputs.previewedConversation)
             )
-            .modifier(FilesPanelPreviewRequests(store: store, panel: panel, isPanelShown: $inputs.isPanelShown))
+            .modifier(FilesPanelPreviewRequests(store: store, panels: panels, isPanelShown: $inputs.isPanelShown))
     }
 }

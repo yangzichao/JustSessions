@@ -3,6 +3,7 @@ import SwiftUI
 struct ProjectFileDiffPane: View {
     let store: ConversationStore
     let changesModel: ProjectChangesModel
+    let scrollPlaces: FilesPanelScrollPlaces
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,7 +28,8 @@ struct ProjectFileDiffPane: View {
             } else if diff.lines.isEmpty {
                 FilesPanelNote(systemImage: "doc", Text("No lines changed."))
             } else {
-                ProjectFileDiffTextView(diff: diff)
+                let place = FilesPanelScrollPlaces.Content.diff(changePath: change.path)
+                ProjectFileDiffTextView(diff: diff, place: scrollPlaces[place]) { [scrollPlaces] in scrollPlaces[place] = $0 }
                     .id(change.path)
             }
         } else if let failure = changesModel.diffFailure {

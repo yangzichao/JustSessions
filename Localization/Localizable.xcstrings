@@ -8121,26 +8121,6 @@
         }
       }
     },
-    "Reload diff": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新载入差异"
-          }
-        }
-      }
-    },
-    "Reload file": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新载入文件"
-          }
-        }
-      }
-    },
     "Remove": {
       "localizations": {
         "zh-Hans": {

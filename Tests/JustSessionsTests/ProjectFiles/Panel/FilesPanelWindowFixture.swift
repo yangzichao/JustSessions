@@ -45,7 +45,7 @@ final class FilesPanelWindowFixture {
                     Color.red
                 } panel: {
                     FilesPanel(
-                        store: store, model: model, tabArrangement: .constant(.standard), searchText: .constant(""),
+                        store: store, model: model, searchText: .constant(""),
                         isExpanded: .constant(false))
                 }
                 .defaultAppStorage(settings.userDefaults)))

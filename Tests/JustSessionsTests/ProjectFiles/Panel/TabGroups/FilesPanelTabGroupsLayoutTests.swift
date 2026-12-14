@@ -28,7 +28,7 @@ struct FilesPanelTabGroupsLayoutTests {
 
         var view: some View {
             FilesPanel(
-                store: store, model: model, tabArrangement: .constant(.standard), searchText: .constant(""),
+                store: store, model: model, searchText: .constant(""),
                 isExpanded: .constant(false), drag: drag)
         }
 

@@ -3,6 +3,7 @@ import SwiftUI
 struct ProjectFilePreviewPane<HeaderAccessory: View>: View {
     let store: ConversationStore
     let preview: ProjectFilePreviewModel
+    let scrollPlaces: FilesPanelScrollPlaces
     @ViewBuilder let headerAccessory: () -> HeaderAccessory
 
     @AppStorage("filesPanelShowsMarkdownSource") private var showsMarkdownSource = false
@@ -14,14 +15,15 @@ struct ProjectFilePreviewPane<HeaderAccessory: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             if let file = preview.file {
-                ProjectFilePreviewHeader(store: store, file: file, preview: preview) {
+                ProjectFilePreviewHeader(store: store, file: file) {
                     if isMarkdown { ProjectFileMarkdownSourceToggle(showsSource: $showsMarkdownSource) }
                 } trailingAccessory: {
                     headerAccessory()
                 }
                 ThemeDivider()
                 if preview.content?.isTruncated == true { truncationNote }
-                content
+                content(of: file)
+                    .id(file)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -32,18 +34,20 @@ struct ProjectFilePreviewPane<HeaderAccessory: View>: View {
     }
 
     @ViewBuilder
-    private var content: some View {
+    private func content(of file: ProjectFileReference) -> some View {
+        let place = scrollPlaces[.file(file)]
+        let recordPlace = { [scrollPlaces] in scrollPlaces[.file(file)] = $0 }
         switch preview.content {
         case .markdown(let markdown, let source, _):
             if showsMarkdownSource {
-                ProjectFileTextPreview(text: source)
+                ProjectFileTextPreview(text: source, place: place, recordPlace: recordPlace)
             } else {
-                ProjectFileMarkdownPreview(markdown: markdown)
+                ProjectFileMarkdownPreview(markdown: markdown, place: place, recordPlace: recordPlace)
             }
         case .text(let text, _):
-            ProjectFileTextPreview(text: text)
+            ProjectFileTextPreview(text: text, place: place, recordPlace: recordPlace)
         case .code(let code, _):
-            ProjectFileTextPreview(text: code.text, tokens: code.tokens)
+            ProjectFileTextPreview(text: code.text, tokens: code.tokens, place: place, recordPlace: recordPlace)
         case .image(let fileURL):
             ProjectFileImagePreview(fileURL: fileURL, readCount: preview.readCount)
                 .id(fileURL)

@@ -38,6 +38,18 @@ final class ProjectChangesModel {
         refresh()
     }
 
+    func makeHiddenCopy() -> ProjectChangesModel {
+        let copy = ProjectChangesModel(reader: reader, folderWatching: folderWatching)
+        copy.project = project
+        copy.changes = changes
+        copy.failure = failure
+        copy.isHostDisconnected = isHostDisconnected
+        copy.selectedChange = selectedChange
+        copy.diff = diff
+        copy.diffFailure = diffFailure
+        return copy
+    }
+
     func setShown(_ isShown: Bool) {
         guard isShown != self.isShown else { return }
         self.isShown = isShown

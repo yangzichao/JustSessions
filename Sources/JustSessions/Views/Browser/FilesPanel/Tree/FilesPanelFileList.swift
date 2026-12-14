@@ -4,6 +4,7 @@ struct FilesPanelFileList: View {
     let store: ConversationStore
     let browser: ProjectFileBrowser
     let shownFile: ProjectFileReference?
+    let scrollPlaces: FilesPanelScrollPlaces
     @Binding var searchText: String
     let onOpenFile: (ProjectFileReference) -> Void
     let onKeepFileOpen: (ProjectFileReference) -> Void
@@ -16,8 +17,8 @@ struct FilesPanelFileList: View {
                     sshDestination: project.host.sshDestination)
             }
             ProjectFileTreeView(
-                store: store, browser: browser, shownFile: shownFile, searchText: searchText, onShowFile: onOpenFile,
-                onKeepFileOpen: onKeepFileOpen)
+                store: store, browser: browser, shownFile: shownFile, searchText: searchText, scrollPlaces: scrollPlaces,
+                onShowFile: onOpenFile, onKeepFileOpen: onKeepFileOpen)
         }
     }
 }

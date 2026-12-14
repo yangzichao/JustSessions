@@ -19,13 +19,12 @@ struct ConversationBrowserView: View {
     @State private var appWideSheet: AppWideSheet?
     @State private var closingTerminalID: UUID?
     @State private var closingSeveralTabs: SeveralTabsClosingRequest?
-    @State private var projectFilesPanel = ProjectFilesPanelModel()
+    @State private var projectFilesPanels = ProjectFilesPanels()
     @State private var isFilesPanelExpanded = false
     @SceneStorage("isSidebarHidden") private var isSidebarHidden = false
     @SceneStorage("isFilesPanelShown") private var isFilesPanelShown = false
     @AppStorage(FilesPanelPosition.userDefaultsKey) private var filesPanelPosition = FilesPanelPosition.right
     @SceneStorage("filesPanelSearch") private var filesPanelSearchText = ""
-    @SceneStorage("filesPanelTabArrangement") private var filesPanelTabArrangement = FilesPanelTabArrangement.standard
     @AppStorage(SidebarSearchScope.userDefaultsKey) private var searchScope: SidebarSearchScope = .everything
     @StateObject private var updateManager = SparkleUpdateManager()
     @StateObject private var onboardingTour = OnboardingTour()
@@ -149,9 +148,8 @@ struct ConversationBrowserView: View {
                         onDelete: { onRequestDeletion(.conversation($0)) }
                     )
                 } panel: {
-                    FilesPanel(
-                        store: store, model: projectFilesPanel, tabArrangement: $filesPanelTabArrangement,
-                        searchText: $filesPanelSearchText, isExpanded: $isFilesPanelExpanded)
+                    FilesPanelOfShownTab(
+                        store: store, panels: projectFilesPanels, searchText: $filesPanelSearchText, isExpanded: $isFilesPanelExpanded)
                 }
             }
         }
@@ -168,7 +166,7 @@ struct ConversationBrowserView: View {
         .onChange(of: isFilesPanelShown) { _, isShown in
             if !isShown { isFilesPanelExpanded = false }
         }
-        .onAppear { projectFilesPanel.tabGroups.restoreOnce(filesPanelTabArrangement) }
+        .modifier(FilesPanelTabArrangementRestoring(panels: projectFilesPanels))
         .onChange(of: sessionSelection.onlySelectedConversationID) { _, conversationID in
             if conversationID != transcriptMatchReveal?.conversationID { transcriptMatchReveal = nil }
         }
@@ -248,12 +246,12 @@ struct ConversationBrowserView: View {
         .modifier(SeveralTabsCloseConfirmation(store: store, request: $closingSeveralTabs))
         .modifier(
             ProjectFilesFollowing(
-                store: store, panel: projectFilesPanel, isPanelShown: isFilesPanelShown, previewedConversation: focusedConversation)
+                store: store, panels: projectFilesPanels, isPanelShown: isFilesPanelShown, previewedConversation: focusedConversation)
         )
         .modifier(
-            FilesPanelPreviewRequests(store: store, panel: projectFilesPanel, isPanelShown: $isFilesPanelShown)
+            FilesPanelPreviewRequests(store: store, panels: projectFilesPanels, isPanelShown: $isFilesPanelShown)
         )
-        .modifier(SSHProjectRereading(store: store, panel: projectFilesPanel))
+        .modifier(SSHProjectRereading(store: store, panels: projectFilesPanels))
         .modifier(AllBookmarksPresenter(store: store))
         .modifier(
             OnboardingTipsPresenter(
@@ -263,7 +261,8 @@ struct ConversationBrowserView: View {
                 listsProjectWithSessions: filteredProjection.projects.contains { !$0.conversations.isEmpty },
                 focusedConversation: focusedConversation,
                 isSidebarShown: !isSidebarHidden,
-                showsFilesPanelProject: isFilesPanelShown && projectFilesPanel.browser.project != nil,
+                filesPanels: projectFilesPanels,
+                isFilesPanelShown: isFilesPanelShown,
                 isReadyForTips: workspaceTabCommandsEnabled,
                 onStartTour: { isSidebarHidden = false }
             ))
