@@ -6,7 +6,8 @@ final class ProjectFilesPanelModel {
 
     let browser: ProjectFileBrowser
     let changes: ProjectChangesModel
-    let tabGroups = FilesPanelTabGroups()
+    let tabGroups: FilesPanelTabGroups
+    let scrollPlaces: FilesPanelScrollPlaces
 
     private let makePreview: @MainActor () -> ProjectFilePreviewModel
     private var previewsByGroup: [FilesPanelTabGroup.ID: ProjectFilePreviewModel] = [:]
@@ -15,12 +16,18 @@ final class ProjectFilesPanelModel {
     init(
         browser: ProjectFileBrowser = ProjectFileBrowser(),
         makePreview: @escaping @MainActor () -> ProjectFilePreviewModel = { ProjectFilePreviewModel() },
-        changes: ProjectChangesModel = ProjectChangesModel()
+        changes: ProjectChangesModel = ProjectChangesModel(),
+        tabGroups: FilesPanelTabGroups = FilesPanelTabGroups(),
+        scrollPlaces: FilesPanelScrollPlaces = FilesPanelScrollPlaces()
     ) {
         self.browser = browser
         self.makePreview = makePreview
         self.changes = changes
+        self.tabGroups = tabGroups
+        self.scrollPlaces = scrollPlaces
     }
+
+    var project: ProjectLocation? { browser.project }
 
     func preview(in groupID: FilesPanelTabGroup.ID) -> ProjectFilePreviewModel {
         if let preview = previewsByGroup[groupID] { return preview }
@@ -34,6 +41,7 @@ final class ProjectFilesPanelModel {
     func follow(_ project: ProjectLocation, hostIsDisconnected: Bool) {
         guard project != browser.project else { return }
         tabGroups.closeAllFiles()
+        scrollPlaces.forgetAll()
         showSelectedFiles()
         browser.show(project, hostIsDisconnected: hostIsDisconnected)
         changes.show(project, hostIsDisconnected: hostIsDisconnected)
@@ -100,12 +108,47 @@ final class ProjectFilesPanelModel {
         showSelectedFiles()
     }
 
-    func show(_ request: FilesPanelPreviewRequest, hostIsDisconnected: Bool) {
-        follow(request.project, hostIsDisconnected: hostIsDisconnected)
-        openFile(request.file)
+    func reloadShownFiles() {
+        for group in tabGroups.groups where group.selectedFile != nil { preview(in: group.id).reload() }
+    }
+
+    func looksLike(_ other: ProjectFilesPanelModel) -> Bool {
+        project == other.project
+            && tabGroups.looksLike(other.tabGroups)
+            && browser.tree?.expandedFolders == other.browser.tree?.expandedFolders
+            && changes.selectedChange?.path == other.changes.selectedChange?.path
+            && scrollPlaces.placesByContent == other.scrollPlaces.placesByContent
+    }
+
+    func makePausedCopy() -> ProjectFilesPanelModel {
+        let copy = ProjectFilesPanelModel(
+            browser: browser.makeHiddenCopy(), makePreview: makePreview, changes: changes.makeHiddenCopy(),
+            tabGroups: tabGroups.makeCopy(), scrollPlaces: FilesPanelScrollPlaces(scrollPlaces.placesByContent))
+        for (group, copiedGroup) in zip(tabGroups.groups, copy.tabGroups.groups) {
+            copy.previewsByGroup[copiedGroup.id] = previewsByGroup[group.id]?.makePausedCopy()
+        }
+        return copy
+    }
+
+    func pause() {
+        setShown(false)
+        for preview in previewsByGroup.values { preview.pause() }
+    }
+
+    func resume(isShown: Bool, hostIsDisconnected: Bool) {
+        setHostDisconnected(hostIsDisconnected)
+        setShown(isShown)
+        for preview in previewsByGroup.values { preview.resume(hostIsDisconnected: hostIsDisconnected) }
+    }
+
+    func close() {
+        pause()
+        for preview in previewsByGroup.values { preview.clear() }
+        previewsByGroup = [:]
     }
 
     private func showSelectedFiles() {
+        scrollPlaces.forgetFiles(otherThan: Set(tabGroups.groups.flatMap(\.files)))
         let groupIDs = Set(tabGroups.groups.map(\.id))
         for (groupID, preview) in previewsByGroup where !groupIDs.contains(groupID) {
             preview.clear()

@@ -51,8 +51,6 @@ final class TranscriptTextView: NSTextView {
 
     required init?(coder: NSCoder) { nil }
 
-    var textLength: Int { textStorage?.length ?? 0 }
-
     func setContent(_ newContent: TranscriptTextContent) {
         guard newContent != content else { return }
         let changesLayout = newContent.source != content?.source || newContent.style != content?.style

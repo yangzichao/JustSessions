@@ -1,8 +1,13 @@
 import SwiftUI
 
 struct ProjectFilesFollowing: ViewModifier {
+    private struct Followed: Equatable {
+        let owner: ProjectFilesPanelOwner
+        let project: ProjectLocation
+    }
+
     let store: ConversationStore
-    let panel: ProjectFilesPanelModel
+    let panels: ProjectFilesPanels
     let isPanelShown: Bool
     let previewedConversation: Conversation?
 
@@ -12,32 +17,45 @@ struct ProjectFilesFollowing: ViewModifier {
         content
             .onAppear(perform: showInitialProject)
             .onChange(of: isPanelShown, initial: true) { _, isShown in
-                panel.setShown(isShown)
+                panels.setShown(isShown)
             }
-            .onChange(of: store.selectedTerminal?.projectDirectoryKey) { _, projectKey in
-                if let projectKey { follow(projectKey) }
+            .onChange(of: followed) { _, followed in
+                if let followed { follow(followed) }
             }
-            .onChange(of: previewedConversation?.projectDirectoryKey) { _, projectKey in
-                if let projectKey, store.selectedTerminalID == nil { follow(projectKey) }
+            .onChange(of: Set(store.terminalSessions.map(\.filesPanelID))) { _, openTabPanelIDs in
+                panels.closePanels(ofTabsOtherThan: openTabPanelIDs)
             }
-            .onChange(of: panel.browser.project?.key) { _, projectKey in
+            .onChange(of: panels.shown.project?.key) { _, projectKey in
                 if let projectKey { savedProjectKey = projectKey }
             }
-            .onChange(of: panel.browser.project.map { store.isDisconnected($0.host) } ?? false) { _, isDisconnected in
-                panel.setHostDisconnected(isDisconnected)
+            .onChange(of: panels.shown.project.map { store.isDisconnected($0.host) } ?? false) { _, isDisconnected in
+                panels.shown.setHostDisconnected(isDisconnected)
             }
+    }
+
+    private var followed: Followed? {
+        if let tab = store.selectedTerminal {
+            return Followed(owner: .tab(tab.filesPanelID), project: ProjectLocation(key: tab.projectDirectoryKey))
+        }
+        guard store.selectedTerminalID == nil, let previewedConversation else { return nil }
+        return followingPreview(ofProject: previewedConversation.projectDirectoryKey)
     }
 
     private func showInitialProject() {
-        guard panel.browser.project == nil else { return }
-        let currentProjectKey = store.selectedTerminal?.projectDirectoryKey ?? previewedConversation?.projectDirectoryKey
-        if let projectKey = currentProjectKey ?? (savedProjectKey.isEmpty ? nil : savedProjectKey) {
-            follow(projectKey)
+        guard panels.shown.project == nil else { return }
+        if let followed {
+            follow(followed)
+        } else if !savedProjectKey.isEmpty {
+            follow(followingPreview(ofProject: savedProjectKey))
         }
     }
 
-    private func follow(_ projectKey: String) {
-        let location = ProjectLocation(key: projectKey)
-        panel.follow(location, hostIsDisconnected: store.isDisconnected(location.host))
+    private func followingPreview(ofProject projectKey: String) -> Followed {
+        let project = ProjectLocation(key: projectKey)
+        return Followed(owner: .previewedSession(project: project), project: project)
+    }
+
+    private func follow(_ followed: Followed) {
+        panels.follow(followed.project, for: followed.owner, hostIsDisconnected: store.isDisconnected(followed.project.host))
     }
 }

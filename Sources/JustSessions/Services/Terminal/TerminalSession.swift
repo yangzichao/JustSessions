@@ -4,6 +4,7 @@ import Combine
 @MainActor
 final class TerminalSession: ObservableObject, Identifiable {
     let id = UUID()
+    private(set) var filesPanelID = UUID()
     @Published private(set) var conversation: Conversation?
     let provider: ConversationProvider?
     let projectPath: String
@@ -135,6 +136,10 @@ final class TerminalSession: ObservableObject, Identifiable {
         }
         terminalView.connectProcessObserver(processObserver)
         processObserver.session = self
+    }
+
+    func takeOverFilesPanel(of replacedTab: TerminalSession) {
+        filesPanelID = replacedTab.filesPanelID
     }
 
     func startIfNeeded() {

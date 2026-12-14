@@ -1314,6 +1314,45 @@ Both runs blocked about 460 ms on their ninth toggle, the same moment after laun
 
 **Conclusion:** hiding the panel no longer waits on fseventsd, and neither does showing it, apart from reading the event ID; both now block about as long as the sidebar's toggle. Showing the panel still builds its views, which the sidebar keeps while hidden; that wasn't changed.
 
+### 43. Dragging the Files panel's edge beside an open file
+
+**Evidence:** dragging the Files panel's edge was less smooth than the sidebar's (user report, 14 December 2026). Both edges use the same handle and layout. The difference was in what the panel showed. Each move wrapped every block of an open Markdown file again, in sight or not, and each block's text view was measured again. Code, text, and diffs are one `NSTextView`, whose layout runs from the first character to the last one in sight, so a move cost more the further down the file was scrolled. Opening a Markdown file, or returning to its tab, built every block too: 4.8 s for 400 sections.
+
+**Change:** as PERF-96 states.
+
+- Markdown: `MarkdownNearbyBlocks` follows the enclosing `NSScrollView` and gives each block an estimated height until it comes within a viewport of the view; only then is it built. While the edge moves, only the blocks in sight take the new width, and the others near them follow 120 ms after the last move. Blocks sit in groups, so one that isn't near costs no view. After each pass the block at the top goes back to where it was, so a block above it that takes its real height doesn't move the text. Selecting all and copying read the parsed blocks, not the views, so they still take the whole file.
+- Text, code, and diffs: `TextScrollPlaceKeeper` lets the layout manager skip the text above the view (`allowsNonContiguousLayout`) and sets the text's width itself, so it can go back to the line being read right after. 120 ms after the last change it lays out the rest from the start, 16,000 characters at a time, 4 to 8 ms each, so at rest every height is real. Leaving the rest unlaid didn't work: `NSTextView` laid out the insertion point's line later, and the text in sight moved by a line or two.
+
+The place being read changes only when the reader scrolls, and both go back to it at each new width. `NSTextView` alone kept the point offset, so dragging moved wrapped text away from the line being read.
+
+**Measured:** Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, release builds, load average 5 to 12. Main-thread time for one pointer move on the Files panel's edge, 120 moves, in one run of `main` at b8d6557f between two of this change:
+
+| Open in the panel | Before, median / p90 | After, median / p90 | Returning to the file's tab, before → after |
+| --- | ---: | ---: | ---: |
+| File list, 300 files | 4.0 / 5.3 ms | 3.5 / 5.2, 4.2 / 5.3 ms | – |
+| Markdown, 20 sections, 9 KB | 16.2 / 22.2 ms | 4.9 / 6.8, 4.7 / 8.0 ms | 125 → 46, 47 ms |
+| Markdown, 100 sections, 46 KB | 79.1 / 92.1 ms | 4.5 / 6.4, 4.6 / 7.8 ms | 594 → 44, 40 ms |
+| Markdown, 400 sections, 183 KB | 346 / 392 ms | 5.4 / 9.5, 5.2 / 9.1 ms | 4,810 → 47, 48 ms |
+| Swift, 4,000 lines, 382 KB, at the top | 2.6 / 4.0 ms | 3.5 / 4.2, 3.2 / 5.4 ms | 26 → 32, 35 ms |
+| The same, scrolled through 75% | 131 / 150 ms | 11.2 / 14.5, 7.8 / 11.7 ms | 34 → 41, 42 ms |
+
+Returning to the Swift file went to its top before, and goes to the line being read now.
+
+The same drag in the app, with real pointer events in a copy with its own bundle ID, 240 moves 8 ms apart, two runs each. Frames are ScreenCaptureKit frames of the window whose pixels changed; its frame count alone doesn't say, as it kept counting about 111 a second while 1.6.2 was frozen:
+
+| Open in the panel | Build | Files panel's edge | Sidebar's edge |
+| --- | --- | ---: | ---: |
+| Markdown, 60 sections | 1.6.2 | 7.3, 7.3 a second | 24.3, 24.0 a second |
+| | This change | 47.0, 48.5 a second | 48.5, 47.9 a second |
+| Swift, 4,000 lines, near line 3,000 | 1.6.2 | 10.3, 10.3 a second | 58.3, 58.5 a second |
+| | This change | 57.5, 56.4 a second | 58.3, 58.7 a second |
+
+With the 400-section file open, 1.6.2 was still busy 40 seconds after a drag.
+
+Each tab now has its own Files panel (FIL-09), so the browser must not read which one shows. Body runs per click between three tabs whose panels differ, in a debug build: `ConversationBrowserView`, `ConversationSidebarView`, `SidebarProjectSection`, and `SidebarProjectRow` 0; `FilesPanel`, `FilesPanelOfShownTab`, and `WorkspaceDetailView` 1; `TerminalTab` 5 to 7.
+
+**Limits:** Markdown's scroller length is an estimate until the blocks near the view have been built, so its thumb can move a little on a first pass through a long file; text's and code's is one until the rest is laid out, some 60 steps for 1 MB. A single table or code block longer than the view is laid out whole. The conversation reader still lays out its transcript whole (DNR-32).
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1344,6 +1383,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `TranscriptImageDecodingMeasurements`: opening one, two, or four readers of a session full of screenshots, then opening it again.
   - `ConversationOutlineMeasurements`: reading a tab's conversation-map outline cold, after a one-record append, and after its file is replaced by a copy, its change check, ⌘D's newest message, and its size, for 27 and 100 MiB Codex logs, a 95 MiB Pi file, and a 10,000-message OpenCode session; and drawing a 10,000-block map (PERF-89, PERF-90).
   - `TerminalScalingMeasurements`: recovery ordering for 25–250 tabs and appended Pi name reads for 20–100 sessions.
+  - `FilesPanelResizeMeasurements`: one pointer move on the sidebar's and on the Files panel's edge, beside the file list, Markdown, and code, and returning to an open file's tab (PERF-96).
   - `TabBarDragMeasurements`: one pointer move while a tab, or a group by its label, is dragged along a bar of 18 tabs in 3 groups.
 
 ## Measurement suites
@@ -1355,6 +1395,7 @@ Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes s
   - Canvas draws: `ConversationMapCanvas` in a 110 × 800 column at 2× with 10,000 blocks, squeezed to one bar a pixel row, and 26 bookmarks with their letters, rendered `renderCount` times. Run it on `main` too, to compare.
   - Scrolling: that map at its minimum pitch with 26 labelled bookmarks, as the map does each scroll step: the layout at the new offset, the chips and their kept labels, then the render. 40 steps of 120 points from the top.
   - Size: the blocks' own storage, their snippets' beyond the 15 bytes a `String` keeps inline, and their line widths' arrays with a 32-byte header each.
+- `FilesPanelResizeMeasurements`: the window's columns at 1,600 × 900 with synthetic drags of 120 moves; each time is the event, the layout, and the drawing it forces. Markdown of 20, 100, and 400 sections, each a heading, a paragraph, a list, and a code block; 4,000 lines of Swift that wrap, at the top and scrolled through 75%; and a list of 300 files. Returning takes the file's view away and shows it again.
 - `IncrementalMessageSearchMeasurements`: each run of the resumed path is checked against a clean full read: entry IDs, segments, and the first match of several queries. The steps mirror `SessionMessageIndex.searchableText`: look the session up in the cache, read it, save it, and fold it for searching. Memory is how far the physical footprint rose above where it started during the operation, from the kernel's footprint high-water mark, reset before it. `JUSTSESSIONS_PERF_FIXTURES` picks fixtures, such as `10,realistic`; all four run by default.
 - `MessageSearchReadingMeasurements`: image size 0 is the text-only control. 160 KiB and 745 KiB are the median and 90th percentile base64 length of 6,619 images in one contributor's Codex sessions, October 2026.
 - `OpenCodeTranscriptPagingMeasurements`: paging through a long OpenCode session in its database, as the reader and message search do: the latest page, five pages back from it, a page in the middle, and the whole session read for search. Each reader keeps one page source, as the reader does. Medians of five. Messages carry what OpenCode stores: an assistant reply's model, token counts, cost, and paths, and on every fifth prompt a summary with file diffs, which hold whole files.

@@ -790,6 +790,7 @@ final class ConversationStore {
         defer { persistOpenTabs() }
         let replacedID = terminalSessions[index].id
         let splitChooserWasSelected = selectedTerminalID == replacedID && selectsShownSplitChooser
+        session.takeOverFilesPanel(of: terminalSessions[index])
         terminalSessions[index].close()
         followLightDarkChanges(of: session)
         if let chooserIndex = terminalSplitChoosers.firstIndex(where: { $0.tabID == replacedID }) {

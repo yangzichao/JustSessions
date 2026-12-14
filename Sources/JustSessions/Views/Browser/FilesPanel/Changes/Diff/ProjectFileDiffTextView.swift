@@ -3,6 +3,8 @@ import SwiftUI
 
 struct ProjectFileDiffTextView: NSViewRepresentable {
     let diff: ProjectFileDiff
+    var place: FilesPanelScrollPlace?
+    var recordPlace: (FilesPanelScrollPlace) -> Void = { _ in }
 
     @AppStorage(TranscriptReadingTextSize.userDefaultsKey) private var readingFontSize = TranscriptReadingTextSize.defaultSize
     @Environment(\.appTheme) private var appTheme
@@ -19,6 +21,7 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         // periphery:ignore - held to keep the text system alive.
         var textStorage: NSTextStorage?
         var shownDiff: ShownDiff?
+        var scrollPlaceKeeper: TextScrollPlaceKeeper?
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -26,6 +29,7 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
     func makeNSView(context: Context) -> NSScrollView {
         let textStorage = NSTextStorage()
         let layoutManager = ProjectFileDiffLayoutManager()
+        layoutManager.allowsNonContiguousLayout = true
         textStorage.addLayoutManager(layoutManager)
         let textContainer = NSTextContainer(size: NSSize(width: 0, height: CGFloat.greatestFiniteMagnitude))
         textContainer.widthTracksTextView = true
@@ -55,12 +59,17 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         scrollView.verticalRulerView = LineNumberRulerView(textView: textView, scrollView: scrollView)
         scrollView.hasVerticalRuler = true
         scrollView.rulersVisible = true
+        context.coordinator.scrollPlaceKeeper = TextScrollPlaceKeeper(scrollView: scrollView, place: place, recordPlace: recordPlace)
         apply(to: scrollView, coordinator: context.coordinator)
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
         apply(to: scrollView, coordinator: context.coordinator)
+    }
+
+    static func dismantleNSView(_ scrollView: NSScrollView, coordinator: Coordinator) {
+        coordinator.scrollPlaceKeeper?.stop()
     }
 
     private func apply(to scrollView: NSScrollView, coordinator: Coordinator) {
@@ -73,7 +82,7 @@ struct ProjectFileDiffTextView: NSViewRepresentable {
         guard shownDiff != coordinator.shownDiff else { return }
         coordinator.shownDiff = shownDiff
         let shownText = ProjectFileDiffAttributedText.make(diff, font: shownDiff.font, colors: shownDiff.colors)
-        textView.textStorage?.setAttributedString(shownText)
+        coordinator.scrollPlaceKeeper?.keepingPlace { textView.textStorage?.setAttributedString(shownText) }
         (scrollView.verticalRulerView as? LineNumberRulerView)?.show(
             ProjectFileDiffLineNumberGutter(diff: diff, shownText: shownText, colors: shownDiff.colors),
             font: shownDiff.font, textColor: shownDiff.colors.lineNumberText)

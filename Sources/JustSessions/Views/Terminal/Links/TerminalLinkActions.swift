@@ -64,7 +64,8 @@ struct TerminalLinkActions {
     func previewInFilesPanel(_ path: String) {
         store.filesPanelPreviewRequest = FilesPanelPreviewRequest(
             file: ProjectFileReference(host: tab.host, path: pathFromTabsProjectFolder(path), projectPath: tab.projectPath),
-            project: ProjectLocation(host: tab.host, path: tab.projectPath))
+            project: ProjectLocation(key: tab.projectDirectoryKey),
+            filesPanelID: tab.filesPanelID)
     }
 
     private func pathFromTabsProjectFolder(_ path: String) -> String {

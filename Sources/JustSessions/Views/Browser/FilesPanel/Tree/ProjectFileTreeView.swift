@@ -5,11 +5,11 @@ struct ProjectFileTreeView: View {
     let browser: ProjectFileBrowser
     let shownFile: ProjectFileReference?
     let searchText: String
+    let scrollPlaces: FilesPanelScrollPlaces
     let onShowFile: (ProjectFileReference) -> Void
     let onKeepFileOpen: (ProjectFileReference) -> Void
 
     var searcher = ProjectFileNameSearcher()
-    @FocusState private var isListFocused: Bool
 
     private var isSearching: Bool {
         !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -49,43 +49,9 @@ struct ProjectFileTreeView: View {
         } else if browser.tree?.isRootEmpty == true {
             FilesPanelNote(systemImage: "folder", Text("This folder is empty."))
         } else if let tree = browser.tree {
-            rows(of: tree, in: project)
-        }
-    }
-
-    private func rows(of tree: ProjectFileTree, in project: ProjectLocation) -> some View {
-        let rows = tree.rows
-        return SidebarSelectionScrollView(isFocused: $isListFocused, onDismissSelection: {}) {
-            LazyVStack(spacing: SidebarIndentGuide.rowSpacing) {
-                ForEach(rows) { row in
-                    let file = ProjectFileReference(host: project.host, path: row.entry.path, projectPath: project.path)
-                    ProjectFileRow(
-                        entry: row.entry,
-                        depth: row.depth,
-                        isExpanded: row.isExpanded,
-                        isSelected: !row.entry.isFolder && shownFile == file,
-                        isLoading: row.entry.isFolder && browser.loadingFolders.contains(row.entry.path),
-                        failure: browser.failures[row.entry.path],
-                        onClick: { click(row.entry, file: file) },
-                        onDoubleClick: { if !row.entry.isFolder { onKeepFileOpen(file) } }
-                    ) {
-                        ProjectFileMenuItems(item: file, isFolder: row.entry.isFolder, onError: store.showError)
-                    }
-                }
-            }
-            .padding(.horizontal, 8)
-            .padding(.top, 4)
-            .padding(.bottom, 12)
-        }
-        .revealsShownFile(shownFile?.path, isListed: rows.contains { $0.id == shownFile?.path })
-    }
-
-    private func click(_ entry: ProjectFileEntry, file: ProjectFileReference) {
-        isListFocused = true
-        if entry.isFolder {
-            browser.toggleFolder(entry.path)
-        } else {
-            onShowFile(file)
+            ProjectFileTreeRows(
+                store: store, browser: browser, tree: tree, project: project, shownFile: shownFile, scrollPlaces: scrollPlaces,
+                onShowFile: onShowFile, onKeepFileOpen: onKeepFileOpen)
         }
     }
 

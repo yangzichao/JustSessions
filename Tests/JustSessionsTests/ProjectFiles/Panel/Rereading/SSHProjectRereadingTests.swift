@@ -12,7 +12,8 @@ struct SSHProjectRereadingTests {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
         let store = ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
-        let window = Self.window(showing: Color.clear.modifier(SSHProjectRereading(store: store, panel: setup.panel)))
+        let window = Self.window(
+            showing: Color.clear.modifier(SSHProjectRereading(store: store, panels: ProjectFilesPanels(firstPanel: setup.panel))))
         defer { window.close() }
         try await Self.settle(window)
         let shownProjectKey = try #require(setup.panel.browser.project?.key)
@@ -35,7 +36,8 @@ struct SSHProjectRereadingTests {
         let settings = try IsolatedUserDefaults()
         defer { settings.removeSuite() }
         let store = ConversationStore(adapters: [], userDefaults: settings.userDefaults, startsBackgroundPolling: false)
-        let window = Self.window(showing: Color.clear.modifier(SSHProjectRereading(store: store, panel: setup.panel)))
+        let window = Self.window(
+            showing: Color.clear.modifier(SSHProjectRereading(store: store, panels: ProjectFilesPanels(firstPanel: setup.panel))))
         defer { window.close() }
         try await Self.settle(window)
 

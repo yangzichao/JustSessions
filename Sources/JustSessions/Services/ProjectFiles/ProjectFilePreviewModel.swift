@@ -34,8 +34,7 @@ final class ProjectFilePreviewModel {
     func clear() {
         loadTask?.cancel()
         loadTask = nil
-        parentFolderWatch?.stop()
-        parentFolderWatch = nil
+        stopWatching()
         replaceContent(with: nil)
         file = nil
         failure = nil
@@ -50,6 +49,32 @@ final class ProjectFilePreviewModel {
     func readAgainIfText() {
         guard file != nil, content?.isText != false else { return }
         load()
+    }
+
+    func makePausedCopy() -> ProjectFilePreviewModel {
+        let copy = ProjectFilePreviewModel(loader: loader, folderWatching: folderWatching)
+        copy.file = file
+        copy.failure = failure
+        if !holdsACopyFromAHost { copy.content = content }
+        return copy
+    }
+
+    func pause() {
+        loadTask?.cancel()
+        loadTask = nil
+        isLoading = false
+        stopWatching()
+    }
+
+    func resume(hostIsDisconnected: Bool) {
+        guard let file else { return }
+        watch(file)
+        guard !hostIsDisconnected, !holdsACopyFromAHost else { return }
+        load()
+    }
+
+    private var holdsACopyFromAHost: Bool {
+        file?.host != .thisMac && content?.wholeFileURL != nil
     }
 
     private func load() {
@@ -90,9 +115,13 @@ final class ProjectFilePreviewModel {
         content = newContent
     }
 
-    private func watch(_ file: ProjectFileReference) {
+    private func stopWatching() {
         parentFolderWatch?.stop()
         parentFolderWatch = nil
+    }
+
+    private func watch(_ file: ProjectFileReference) {
+        stopWatching()
         guard file.host == .thisMac else { return }
         let parentFolder = ProjectFilePath.parent(of: file.path)
         parentFolderWatch = folderWatching.start(parentFolder) { [weak self] changes in

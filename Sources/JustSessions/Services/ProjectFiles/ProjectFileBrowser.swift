@@ -41,6 +41,15 @@ final class ProjectFileBrowser {
         if canList { load(location.path) }
     }
 
+    func makeHiddenCopy() -> ProjectFileBrowser {
+        let copy = ProjectFileBrowser(lister: lister, folderWatching: folderWatching)
+        copy.project = project
+        copy.tree = tree
+        copy.failures = failures
+        copy.isHostDisconnected = isHostDisconnected
+        return copy
+    }
+
     func setShown(_ isShown: Bool) {
         guard isShown != self.isShown else { return }
         self.isShown = isShown

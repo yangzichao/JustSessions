@@ -13,6 +13,7 @@ final class TranscriptTextSelectionCoordinator {
     private var registeredViews: [TranscriptTextSelectionKey: RegisteredView] = [:]
     private var orderedKeys: [TranscriptTextSelectionKey]?
     private(set) var selection: TranscriptTextSelection?
+    var textIncludingUnbuiltBlocks: (() -> [TranscriptSelectableText])?
     var isTracking = false
     let trackingEnded = PassthroughSubject<Void, Never>()
     var pasteboard = NSPasteboard.general
@@ -77,22 +78,28 @@ final class TranscriptTextSelectionCoordinator {
     }
 
     func selectAll() {
-        let views = orderedViews
-        guard let first = views.first, let last = views.last else { return }
+        let texts = selectableTexts
+        guard let first = texts.first, let last = texts.last else { return }
         select(
             TranscriptTextSelection(
                 anchor: TranscriptTextSelectionPosition(key: first.key, offset: 0),
-                focus: TranscriptTextSelectionPosition(key: last.key, offset: last.view.textLength)
-            ), in: first.view.window)
+                focus: TranscriptTextSelectionPosition(key: last.key, offset: (last.text as NSString).length)
+            ), in: orderedViews.first?.view.window)
+    }
+
+    private var selectableTexts: [TranscriptSelectableText] {
+        textIncludingUnbuiltBlocks?()
+            ?? orderedViews.map { TranscriptSelectableText(key: $0.key, role: $0.view.copyRole, text: $0.view.string) }
     }
 
     func copiedText() -> String? {
         guard let selection, selection.spansSeveralBlocks else { return nil }
-        let pieces = orderedViews.compactMap { key, view -> TranscriptTextSelectionCopy.Piece? in
-            let range = selection.range(in: key, length: view.textLength)
+        let pieces = selectableTexts.compactMap { selectable -> TranscriptTextSelectionCopy.Piece? in
+            let text = selectable.text as NSString
+            let range = selection.range(in: selectable.key, length: text.length)
             guard range.length > 0 else { return nil }
             return TranscriptTextSelectionCopy.Piece(
-                key: key, role: view.copyRole, text: (view.string as NSString).substring(with: range),
+                key: selectable.key, role: selectable.role, text: text.substring(with: range),
                 startsAtBlockStart: range.location == 0
             )
         }

@@ -75,12 +75,12 @@ struct ProjectFilesFollowingTests {
         defer { fixture.close() }
         fixture.inputs.isPanelShown = false
         fixture.panel.selectTab(.changes)
-        fixture.openTab(in: appPath)
+        let tab = fixture.openTab(in: toolsPath)
         try await fixture.showPanelFollowing()
         let file = ProjectFileReference(host: .thisMac, path: "/tmp/elsewhere/clip.mp4", projectPath: toolsPath)
 
         fixture.store.filesPanelPreviewRequest = FilesPanelPreviewRequest(
-            file: file, project: ProjectLocation(host: .thisMac, path: toolsPath))
+            file: file, project: ProjectLocation(host: .thisMac, path: toolsPath), filesPanelID: tab.filesPanelID)
         try await fixture.waitUntil { fixture.panel.fileGroupPreview.file == file }
 
         #expect(fixture.inputs.isPanelShown)
@@ -105,5 +105,42 @@ struct ProjectFilesFollowingTests {
         fixture.store.forgetDisconnection(from: "devbox")
         try await fixture.waitUntil { fixture.panel.browser.tree?.rows.map(\.entry.name) == ["main.go"] }
         #expect(!fixture.panel.browser.isHostDisconnected)
+    }
+
+    @Test func aTabShowsItsOwnOpenFileAgainAlsoAfterAnotherCLIReplacesTheOneInIt() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        let file = ProjectFileReference(host: .thisMac, path: appPath + "/App.swift", projectPath: appPath)
+        let appTab = fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+        fixture.panel.openFile(file, keepsOpen: true)
+        fixture.openTab(in: toolsPath)
+        try await fixture.waitUntil { fixture.panel.project?.path == toolsPath }
+        #expect(!fixture.panel.tabGroups.hasOpenFiles)
+
+        let replacement = fixture.makeTab(in: appPath)
+        let index = try #require(fixture.store.terminalSessions.firstIndex { $0.id == appTab.id })
+        fixture.store.replaceTerminal(at: index, with: replacement)
+        try await fixture.settle()
+        fixture.store.selectTerminal(replacement.id)
+        try await fixture.waitUntil { fixture.panel.project?.path == appPath }
+
+        #expect(fixture.panel.tabGroups.groups.flatMap(\.files) == [file])
+    }
+
+    @Test func closingTheSelectedTabShowsTheNextTabsOwnFiles() async throws {
+        let fixture = try ProjectFilesFollowingFixture(folders: makeFolders())
+        defer { fixture.close() }
+        let file = ProjectFileReference(host: .thisMac, path: appPath + "/App.swift", projectPath: appPath)
+        fixture.openTab(in: appPath)
+        try await fixture.showPanelFollowing()
+        let closingTab = fixture.openTab(in: appPath)
+        try await fixture.settle()
+        fixture.panel.openFile(file, keepsOpen: true)
+
+        fixture.store.closeTerminal(closingTab.id)
+        try await fixture.waitUntil { !fixture.panel.tabGroups.hasOpenFiles }
+
+        #expect(fixture.panel.project?.path == appPath)
     }
 }

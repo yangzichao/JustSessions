@@ -17,7 +17,6 @@ private struct TitleBarControls: ViewModifier {
     private static let standardTitleBarHeight: CGFloat = 28
     private static let leadingInsetBesideWindowButtons: CGFloat = 78
     private static let leadingInsetInFullScreen: CGFloat = 12
-    private static let trailingInset: CGFloat = 8
 
     private var isFullScreen: Bool { titleBarHeight == 0 }
 
@@ -29,7 +28,7 @@ private struct TitleBarControls: ViewModifier {
         TitleBarRow(
             height: isFullScreen ? Self.standardTitleBarHeight : titleBarHeight,
             controlsTrailingEdge: controlsLeadingInset + SidebarToggleButton.width + WorkspaceNavigationButtons.width,
-            trailingControlsWidth: FilesPanelToggleButton.width + Self.trailingInset
+            trailingControlsWidth: FilesPanelToggleButton.width + FilesPanelToggleButton.trailingInset
         )
     }
 
@@ -50,7 +49,7 @@ private struct TitleBarControls: ViewModifier {
             .overlay(alignment: .topTrailing) {
                 FilesPanelToggleButton(isFilesPanelShown: $isFilesPanelShown)
                     .frame(height: row.height)
-                    .padding(.trailing, Self.trailingInset)
+                    .padding(.trailing, FilesPanelToggleButton.trailingInset)
                     .ignoresSafeArea(edges: .top)
             }
             .background {

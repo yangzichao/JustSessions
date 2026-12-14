@@ -28,12 +28,10 @@ struct CodeLineNumberGutterTests {
         let fixture = LineNumberGutterFixture(ProjectFileTextPreview(text: code))
         defer { fixture.close() }
         try await fixture.settle()
-        let scrollView = try #require(fixture.scrollView)
         let textView = try #require(fixture.textView)
         #expect(!fixture.rulerWaitsToRedraw)
 
-        scrollView.contentView.scroll(to: NSPoint(x: scrollView.contentView.bounds.minX, y: 1_000))
-        scrollView.reflectScrolledClipView(scrollView.contentView)
+        try fixture.scroll(toY: 1_000)
         #expect(fixture.rulerWaitsToRedraw)
         try await fixture.settle()
         let firstShownLine = try #require(fixture.shownRows.first?.lineIndex)
@@ -114,5 +112,25 @@ struct CodeLineNumberGutterTests {
 
         #expect(ruler.ruleThickness == thickness)
         #expect(fixture.rulerWaitsToRedraw)
+    }
+
+    @Test func theGutterDrawsNoNumberAboveTheText() async throws {
+        let fixture = LineNumberGutterFixture(
+            VStack(spacing: 0) {
+                Color.white.frame(height: 80)
+                ProjectFileTextPreview(text: (1...500).map { "line \($0)" }.joined(separator: "\n"))
+            }, width: 400, height: 400)
+        defer { fixture.close() }
+        try await fixture.settle()
+        try fixture.scroll(toY: 4_000)
+        try #require(fixture.ruler).setNeedsDisplay(CGRect(x: 0, y: -80, width: 100, height: 400))
+        let rulerWidth = try #require(fixture.ruler).bounds.width
+        let rulerColor = try fixture.rulerColors()
+
+        for y in stride(from: CGFloat(-70), to: -4, by: 1) {
+            for x in stride(from: CGFloat(1), to: rulerWidth, by: 1) {
+                #expect(rulerColor(CGPoint(x: x, y: y))?.brightnessComponent ?? 0 > 0.99, "x \(x) y \(y)")
+            }
+        }
     }
 }

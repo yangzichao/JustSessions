@@ -23,6 +23,18 @@ struct TerminalTabLinkOpeningTests {
         #expect(scenario.editorOpenings.isEmpty)
     }
 
+    @Test func aTabInASymlinkedProjectFolderAsksForItsFilesPanelsOwnProject() throws {
+        let scenario = try Scenario(files: ["plan.md"], opensProjectThroughASymlink: true)
+        defer { scenario.tearDown() }
+
+        scenario.click("plan.md")
+
+        let request = try #require(scenario.fixture.store.filesPanelPreviewRequest)
+        #expect(request.project == ProjectLocation(key: scenario.tab.projectDirectoryKey))
+        #expect(request.project.path != scenario.tab.projectPath)
+        #expect(request.filesPanelID == scenario.tab.filesPanelID)
+    }
+
     @Test func clickingTheSameFileAgainAsksAgain() throws {
         let scenario = try Scenario(files: ["plan.md"])
         defer { scenario.tearDown() }
@@ -218,7 +230,9 @@ private final class Scenario {
     private let isolatedUserDefaults: IsolatedUserDefaults
     private let settingsStore: FileLinkClickSettingsStore
 
-    init(files: [String], host: SessionHost = .thisMac, choice: FileLinkClickChoice? = nil) throws {
+    init(
+        files: [String], host: SessionHost = .thisMac, choice: FileLinkClickChoice? = nil, opensProjectThroughASymlink: Bool = false
+    ) throws {
         folder = try makeTemporaryDirectory()
         for file in files {
             let url = folder.appendingPathComponent(file)
@@ -226,7 +240,13 @@ private final class Scenario {
             try Data().write(to: url)
         }
         fixture = try TerminalContextMenuFixture()
-        tab = fixture.openTab(engine: .swiftTerm, projectPath: folder.path, host: host)
+        var projectPath = folder.path
+        if opensProjectThroughASymlink {
+            let link = folder.appendingPathComponent("link-to-project")
+            try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder)
+            projectPath = link.path
+        }
+        tab = fixture.openTab(engine: .swiftTerm, projectPath: projectPath, host: host)
         isolatedUserDefaults = try IsolatedUserDefaults()
         settingsStore = FileLinkClickSettingsStore(userDefaults: isolatedUserDefaults.userDefaults)
         if let choice { settingsStore.setChoice(choice) }

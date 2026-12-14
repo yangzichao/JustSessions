@@ -4,15 +4,36 @@ import Observation
 @Observable
 final class FilesPanelTabGroups {
     nonisolated static let maximumGroupCount = 2
+    private static var nextGroupIDAmongAllTabs: FilesPanelTabGroup.ID = 0
 
     private(set) var groups: [FilesPanelTabGroup] = []
     private var lastFileGroupID: FilesPanelTabGroup.ID?
-    @ObservationIgnored private var nextGroupID: FilesPanelTabGroup.ID = 0
     @ObservationIgnored private var hasRestoredArrangement = false
 
     init(arrangement: FilesPanelTabArrangement = .standard) {
         groups = makeGroups(from: arrangement)
     }
+
+    private init(copying original: FilesPanelTabGroups) {
+        groups = original.groups.map { group in
+            FilesPanelTabGroup(
+                id: takeGroupID(), items: group.items, selectedItem: group.selectedItem, previewFile: group.previewFile)
+        }
+        hasRestoredArrangement = true
+        if let lastFileGroupIndex = original.groups.firstIndex(where: { $0.id == original.lastFileGroupID }) {
+            lastFileGroupID = groups[lastFileGroupIndex].id
+        }
+    }
+
+    func makeCopy() -> FilesPanelTabGroups { FilesPanelTabGroups(copying: self) }
+
+    func looksLike(_ other: FilesPanelTabGroups) -> Bool {
+        groups.count == other.groups.count
+            && zip(groups, other.groups).allSatisfy { group, otherGroup in group.looksLike(otherGroup) }
+            && groups.firstIndex { $0.id == fileGroup.id } == other.groups.firstIndex { $0.id == other.fileGroup.id }
+    }
+
+    var hasOpenFiles: Bool { groups.contains { !$0.files.isEmpty } }
 
     var canAddGroup: Bool { groups.count < Self.maximumGroupCount }
 
@@ -146,8 +167,8 @@ final class FilesPanelTabGroups {
     }
 
     private func takeGroupID() -> FilesPanelTabGroup.ID {
-        defer { nextGroupID += 1 }
-        return nextGroupID
+        defer { Self.nextGroupIDAmongAllTabs += 1 }
+        return Self.nextGroupIDAmongAllTabs
     }
 
     private func makeGroups(from arrangement: FilesPanelTabArrangement) -> [FilesPanelTabGroup] {

@@ -3,6 +3,7 @@ import SwiftUI
 struct ProjectChangesView: View {
     let store: ConversationStore
     let changesModel: ProjectChangesModel
+    let scrollPlaces: FilesPanelScrollPlaces
 
     var body: some View {
         content
@@ -24,9 +25,9 @@ struct ProjectChangesView: View {
                 FilesPanelSplit(showsSecond: changesModel.selectedChange != nil) {
                     ProjectChangesList(
                         changes: changes, host: project.host, selectedChangePath: changesModel.selectedChange?.path,
-                        onSelect: changesModel.select, onError: store.showError)
+                        scrollPlaces: scrollPlaces, onSelect: changesModel.select, onError: store.showError)
                 } second: {
-                    ProjectFileDiffPane(store: store, changesModel: changesModel)
+                    ProjectFileDiffPane(store: store, changesModel: changesModel, scrollPlaces: scrollPlaces)
                 }
             } else if let failure = changesModel.failure {
                 FilesPanelNoteWithAction(

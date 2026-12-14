@@ -34,14 +34,15 @@ struct FilesPanelTabGroupView: View {
         switch group.selectedItem {
         case .files:
             FilesPanelFileList(
-                store: store, browser: model.browser, shownFile: model.fileGroupPreview.file, searchText: $searchText,
-                onOpenFile: { model.openFile($0) }, onKeepFileOpen: { model.openFile($0, keepsOpen: true) })
+                store: store, browser: model.browser, shownFile: model.fileGroupPreview.file,
+                scrollPlaces: model.scrollPlaces, searchText: $searchText, onOpenFile: { model.openFile($0) },
+                onKeepFileOpen: { model.openFile($0, keepsOpen: true) })
         case .changes:
-            ProjectChangesView(store: store, changesModel: model.changes)
+            ProjectChangesView(store: store, changesModel: model.changes, scrollPlaces: model.scrollPlaces)
         case .file:
             FilesPanelFileReader(
                 store: store, browser: model.browser, preview: model.preview(in: group.id),
-                canShowFileList: !isFileListShownElsewhere, searchText: $searchText,
+                scrollPlaces: model.scrollPlaces, canShowFileList: !isFileListShownElsewhere, searchText: $searchText,
                 onOpenFile: { model.openFile($0) }, onKeepFileOpen: { model.openFile($0, keepsOpen: true) })
         }
     }

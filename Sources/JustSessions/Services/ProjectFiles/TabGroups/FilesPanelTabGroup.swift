@@ -9,6 +9,10 @@ struct FilesPanelTabGroup: Identifiable, Equatable {
     var files: [ProjectFileReference] { items.compactMap(\.file) }
     var selectedFile: ProjectFileReference? { selectedItem.file }
 
+    func looksLike(_ other: FilesPanelTabGroup) -> Bool {
+        items == other.items && selectedItem == other.selectedItem && previewFile == other.previewFile
+    }
+
     func isPreview(_ file: ProjectFileReference) -> Bool { previewFile == file }
 
     func filesAfter(_ file: ProjectFileReference) -> [ProjectFileReference] {

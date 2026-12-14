@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FilesPanelToggleButton: View {
     static let width: CGFloat = 28
+    static let trailingInset: CGFloat = 8
 
     @Binding var isFilesPanelShown: Bool
     @AppStorage(FilesPanelPosition.userDefaultsKey) private var position = FilesPanelPosition.right

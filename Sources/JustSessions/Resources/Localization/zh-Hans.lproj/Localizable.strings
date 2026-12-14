@@ -1530,10 +1530,6 @@
 	<string>无法加载更新历史。请在网站查看最新说明。</string>
 	<key>Release notes</key>
 	<string>更新说明</string>
-	<key>Reload diff</key>
-	<string>重新载入差异</string>
-	<key>Reload file</key>
-	<string>重新载入文件</string>
 	<key>Remove</key>
 	<string>移除</string>
 	<key>Remove all</key>

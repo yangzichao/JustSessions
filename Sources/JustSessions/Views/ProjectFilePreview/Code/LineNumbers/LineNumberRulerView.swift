@@ -13,6 +13,7 @@ final class LineNumberRulerView: NSRulerView {
     init(textView: NSTextView, scrollView: NSScrollView) {
         self.textView = textView
         super.init(scrollView: scrollView, orientation: .verticalRuler)
+        clipsToBounds = true
     }
 
     required init(coder: NSCoder) { fatalError("LineNumberRulerView is created in code") }

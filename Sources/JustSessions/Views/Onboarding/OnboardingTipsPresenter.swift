@@ -7,7 +7,8 @@ struct OnboardingTipsPresenter: ViewModifier {
     let listsProjectWithSessions: Bool
     let focusedConversation: Conversation?
     let isSidebarShown: Bool
-    let showsFilesPanelProject: Bool
+    let filesPanels: ProjectFilesPanels
+    let isFilesPanelShown: Bool
     let isReadyForTips: Bool
     let onStartTour: () -> Void
 
@@ -61,7 +62,7 @@ struct OnboardingTipsPresenter: ViewModifier {
             isSelectedTabInSplit: isSelectedTabInSplit,
             openTabCount: store.terminalSessions.count,
             isSidebarShown: isSidebarShown,
-            showsFilesPanelProject: showsFilesPanelProject
+            showsFilesPanelProject: isFilesPanelShown && filesPanels.shown.project != nil
         )
     }
 

@@ -26,7 +26,7 @@ struct ProjectFileDiffHeader: View {
             actions
         }
         .padding(.leading, 12)
-        .padding(.trailing, 6)
+        .padding(.trailing, FilesPanelHeaderIconMetrics.trailingInsetBelowTitleBarButton)
         .padding(.vertical, 6)
     }
 
@@ -37,38 +37,10 @@ struct ProjectFileDiffHeader: View {
 
     private var actions: some View {
         HStack(spacing: 0) {
-            iconButton("arrow.clockwise", label: "Reload diff", action: changesModel.reloadDiff)
             if change.kind != .deleted {
-                Menu {
-                    ProjectFileMenuItems(item: file, isFolder: false, onError: store.showError)
-                } label: {
-                    iconLabel("ellipsis")
-                }
-                .menuStyle(.button)
-                .menuIndicator(.hidden)
-                .buttonStyle(ThemePlainButtonStyle())
-                .fixedSize()
-                .helpTag("More actions")
-                .accessibilityLabel("More actions")
+                FilesPanelHeaderFileMenu(file: file, onError: store.showError)
             }
-            iconButton("xmark", label: "Close diff", action: changesModel.clearSelection)
+            FilesPanelHeaderIconButton(systemImage: "xmark", label: "Close diff", action: changesModel.clearSelection)
         }
-        .foregroundStyle(ThemePalette.secondaryText)
-    }
-
-    private func iconButton(_ systemImage: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            iconLabel(systemImage)
-        }
-        .buttonStyle(ThemePlainButtonStyle())
-        .helpTag(label)
-        .accessibilityLabel(label)
-    }
-
-    private func iconLabel(_ systemImage: String) -> some View {
-        Image(systemName: systemImage)
-            .font(ThemeFont.glyph(.control))
-            .frame(width: InterfaceScale.points(24), height: InterfaceScale.points(24))
-            .contentShape(Rectangle())
     }
 }
