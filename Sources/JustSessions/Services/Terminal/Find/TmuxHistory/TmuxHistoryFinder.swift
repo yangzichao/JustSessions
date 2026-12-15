@@ -34,7 +34,10 @@ final class TmuxHistoryFinder {
             findText(query)
             return
         }
-        run(TmuxHistorySearchCommands.movingSearch(direction, for: query, inSession: history.sessionName), step: .move(direction))
+        run(
+            TmuxHistorySearchCommands.movingSearch(direction, for: query, inSession: history.sessionName),
+            step: .move(direction, searchingAgainFor: query)
+        )
     }
 
     func endTextFind() {
@@ -46,7 +49,7 @@ final class TmuxHistoryFinder {
 
     private enum Step {
         case start
-        case move(TerminalFindDirection)
+        case move(TerminalFindDirection, searchingAgainFor: String)
         case end
     }
 
@@ -69,6 +72,10 @@ final class TmuxHistoryFinder {
             guard !isEnding else { return }
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.generation == generation else { return }
+                if output == nil, case .move(_, searchingAgainFor: let query) = step {
+                    self.findText(query)
+                    return
+                }
                 self.onStepFinished?(self.outcome(inOutput: output, after: step))
             }
         }
@@ -89,7 +96,7 @@ final class TmuxHistoryFinder {
         }
         if total == 0 || printed.isPartial {
             selectedNumber = nil
-        } else if case .move(let direction) = step {
+        } else if case .move(let direction, _) = step {
             selectedNumber = selectedNumber.flatMap { total == lastTotal ? Self.number(after: $0, moving: direction, of: total) : nil }
         } else {
             selectedNumber = 1

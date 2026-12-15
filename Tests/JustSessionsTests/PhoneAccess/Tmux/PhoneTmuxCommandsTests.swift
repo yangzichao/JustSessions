@@ -32,6 +32,22 @@ struct PhoneTmuxCommandsTests {
         #expect(commands.bottomLines(of: "justsessions-claude-missing", count: 15) == nil)
     }
 
+    @Test func textAndKeysReachASessionWhoseTabIsScrolledUp() async throws {
+        guard let sandbox = try ThisMacTmuxSandbox.make() else { return }
+        defer { sandbox.tearDown() }
+        let name = startEchoSession(in: sandbox)
+        let commands = PhoneTmuxCommands(server: sandbox.server)
+        func scrollUp() { _ = sandbox.tmuxOutput(["copy-mode", "-t", "=\(name):"]) }
+
+        scrollUp()
+        #expect(await Task.detached { commands.send("from the phone", to: name) }.value)
+        #expect(await sandbox.waitUntil { commands.bottomLines(of: name, count: 5)?.contains("got:from the phone") == true })
+
+        scrollUp()
+        #expect(commands.press(.enter, in: name))
+        #expect(await sandbox.waitUntil { commands.bottomLines(of: name, count: 1) == ["got:"] })
+    }
+
     @Test func aPhoneClientKeepsTheMacTabSizeWhenItIgnoresSize() async throws {
         guard let sandbox = try ThisMacTmuxSandbox.make() else { return }
         defer { sandbox.tearDown() }
