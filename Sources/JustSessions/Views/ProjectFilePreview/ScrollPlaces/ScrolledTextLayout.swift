@@ -56,9 +56,10 @@ struct ScrolledTextLayout {
         layOutLineOfInsertionPoint()
         layOutText(from: top(of: place))
         let top = top(of: place)
-        let heightThroughPlace = top + clipView.bounds.height + 2 * textView.textContainerInset.height
-        if textView.frame.height < heightThroughPlace {
-            textView.setFrameSize(NSSize(width: textView.frame.width, height: heightThroughPlace))
+        let heightToShowPlaceAtTop = textView.textContainerOrigin.y + top + clipView.bounds.height
+        let neededHeight = min(heightToShowPlaceAtTop, heightOfTextEndingInSight(from: top) ?? .infinity)
+        if textView.frame.height < neededHeight {
+            textView.setFrameSize(NSSize(width: textView.frame.width, height: neededHeight))
         }
         var proposedBounds = clipView.bounds
         proposedBounds.origin.y = top + textView.textContainerOrigin.y
@@ -87,9 +88,19 @@ struct ScrolledTextLayout {
         return layoutManager.lineFragmentRect(forGlyphAt: glyphIndex, effectiveRange: nil).minY + place.offset
     }
 
+    private func viewport(from top: CGFloat) -> NSRect {
+        NSRect(x: 0, y: top, width: textContainer.size.width, height: clipView.bounds.height)
+    }
+
     private func layOutText(from top: CGFloat) {
-        let viewport = NSRect(x: 0, y: top, width: textContainer.size.width, height: clipView.bounds.height)
-        layoutManager.ensureLayout(forBoundingRect: viewport, in: textContainer)
+        layoutManager.ensureLayout(forBoundingRect: viewport(from: top), in: textContainer)
+    }
+
+    private func heightOfTextEndingInSight(from top: CGFloat) -> CGFloat? {
+        let glyphsInSight = layoutManager.glyphRange(forBoundingRect: viewport(from: top), in: textContainer)
+        let charactersInSight = layoutManager.characterRange(forGlyphRange: glyphsInSight, actualGlyphRange: nil)
+        guard NSMaxRange(charactersInSight) >= textView.textLength else { return nil }
+        return layoutManager.usedRect(for: textContainer).maxY + 2 * textView.textContainerInset.height
     }
 
     private func layOutLineOfInsertionPoint() {
