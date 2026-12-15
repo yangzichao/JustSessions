@@ -1338,6 +1338,8 @@ The place being read changes only when the reader scrolls, and both go back to i
 
 Returning to the Swift file went to its top before, and goes to the line being read now.
 
+On 15 December 2026 the text view stopped growing past its last line (FIL-09). Three runs each of `main` at 49934d3d and of that change, alternating, load average 5 to 12, showed no difference: the Swift file scrolled through 75% took 9.5 to 11.4 ms a move before and 10.0 to 10.6 ms after, medians of 120 moves.
+
 The same drag in the app, with real pointer events in a copy with its own bundle ID, 240 moves 8 ms apart, two runs each. Frames are ScreenCaptureKit frames of the window whose pixels changed; its frame count alone doesn't say, as it kept counting about 111 a second while 1.6.2 was frozen:
 
 | Open in the panel | Build | Files panel's edge | Sidebar's edge |
