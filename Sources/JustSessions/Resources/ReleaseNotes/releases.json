@@ -1,5 +1,41 @@
 [
   {
+    "version": "1.6.3",
+    "publishedOn": "2026-12-15",
+    "title": {
+      "en": "A Files panel for each tab",
+      "zh-Hans": "每个标签页有自己的文件面板"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "Each tab now keeps its own Files panel, so switching back shows the same files at the same place.",
+            "zh-Hans": "每个标签页现在有自己的文件面板，切回来时还是原来打开的文件和位置。"
+          },
+          {
+            "en": "Files panel buttons now sit in two rows, panel then file, and one refresh button reloads both.",
+            "zh-Hans": "文件面板的按钮现在分两行，上行管面板、下行管文件；一个刷新按钮同时刷新两者。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed stutter when dragging the Files panel's edge with a long Markdown or code file open.",
+            "zh-Hans": "修复了打开较长的 Markdown 或代码文件时，拖动文件面板边缘会卡顿的问题。"
+          },
+          {
+            "en": "Small bug fixes.",
+            "zh-Hans": "修复了一些小问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.2",
     "publishedOn": "2026-12-13",
     "title": {
