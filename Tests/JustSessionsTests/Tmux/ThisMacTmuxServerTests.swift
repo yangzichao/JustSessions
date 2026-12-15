@@ -25,6 +25,9 @@ struct ThisMacTmuxServerTests {
         for hook in ThisMacTmuxServer.globalHooks {
             #expect(command.arguments.containsSubsequence(["set-hook", "-g", hook.name, hook.command, ";"]))
         }
+        for binding in ThisMacTmuxHistoryKeys.bindings {
+            #expect(command.arguments.containsSubsequence(["bind-key", "-T", "copy-mode", binding.key, binding.command, ";"]))
+        }
         let sessionStart = try #require(command.arguments.firstIndex(of: "new-session"))
         #expect(
             Array(command.arguments[sessionStart...]) == [

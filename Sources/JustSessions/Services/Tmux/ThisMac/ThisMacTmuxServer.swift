@@ -9,6 +9,8 @@ struct ThisMacTmuxServer: Sendable {
     static let globalOptions: [(name: String, value: String)] = [
         ("status", "off"),
         ("mouse", "on"),
+        // tmux takes vi's keys, in another key table, when `EDITOR` names vi.
+        ("mode-keys", "emacs"),
         // No prefix key, so Ctrl-B and every other key reaches the CLI.
         ("prefix", "None"),
         // Claude Code tracks focus, and asks for this setting when it finds itself in tmux.
@@ -29,11 +31,12 @@ struct ThisMacTmuxServer: Sendable {
     ]
 
     /// tmux 3.3, the oldest the app runs, has them all.
-    static let globalHooks: [(name: String, command: String)] = [
-        // A failed CLI's dead pane stays only while a tab shows it: its session ends once its last tab detaches,
-        // and at once when none is attached, as the session of a CLI that exits cleanly does.
-        ("pane-died", ##"if-shell -F "#{session_attached}" "set-option destroy-unattached on" "kill-session""##)
-    ]
+    static let globalHooks: [(name: String, command: String)] =
+        [
+            // A failed CLI's dead pane stays only while a tab shows it: its session ends once its last tab detaches,
+            // and at once when none is attached, as the session of a CLI that exits cleanly does.
+            ("pane-died", ##"if-shell -F "#{session_attached}" "set-option destroy-unattached on" "kill-session""##)
+        ] + ThisMacTmuxHistoryKeys.focusReportHooks
 
     static let variablesTmuxSetsInSessions: Set<String> = ["TERM", "TERM_PROGRAM", "TERM_PROGRAM_VERSION", "TMUX", "TMUX_PANE"]
 
@@ -48,6 +51,8 @@ struct ThisMacTmuxServer: Sendable {
         let optionArguments =
             Self.globalOptions.flatMap { ["set-option", "-gq", $0.name, $0.value, ";"] }
             + Self.globalHooks.flatMap { ["set-hook", "-g", $0.name, $0.command, ";"] }
+            + ["unbind-key", "-a", "-q", "-T", ThisMacTmuxHistoryKeys.keyTable, ";"]
+            + ThisMacTmuxHistoryKeys.bindings.flatMap { ["bind-key", "-T", ThisMacTmuxHistoryKeys.keyTable, $0.key, $0.command, ";"] }
         let clientEnvironment = runtimeEnvironment(from: command.environmentVariables)
         let sessionEnvironment =
             clientEnvironment

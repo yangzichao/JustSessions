@@ -13,14 +13,20 @@ struct PhoneTmuxCommands: Sendable {
         let text = String(text.prefix(Self.maximumTextLength))
         guard
             server.run(["set-buffer", "-b", Self.pasteBufferName, "--", ThisMacTmuxServer.escapingCommandSeparator(text)]) != nil,
-            server.run(["paste-buffer", "-p", "-d", "-b", Self.pasteBufferName, "-t", target]) != nil
+            server.run(Self.leavingHistory(of: target) + ["paste-buffer", "-p", "-d", "-b", Self.pasteBufferName, "-t", target]) != nil
         else { return false }
         Thread.sleep(forTimeInterval: Self.delayBeforeSubmitting)
         return server.run(["send-keys", "-t", target, "Enter"]) != nil
     }
 
     func press(_ key: PhoneQuickKey, in sessionName: String) -> Bool {
-        server.run(["send-keys", "-t", Self.paneTarget(sessionName), key.tmuxKeyName]) != nil
+        let target = Self.paneTarget(sessionName)
+        return server.run(Self.leavingHistory(of: target) + ["send-keys", "-t", target, key.tmuxKeyName]) != nil
+    }
+
+    /// tmux gives keys sent to a pane scrolled up into its history to copy mode, not to the CLI.
+    private static func leavingHistory(of target: String) -> [String] {
+        ["copy-mode", "-q", "-t", target, ";"]
     }
 
     func bottomLines(of sessionName: String, count: Int) -> [String]? {

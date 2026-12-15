@@ -43,6 +43,24 @@ struct TmuxHistoryFindSandboxTests {
         #expect(await session.sandbox.waitUntil { session.paneValue("#{pane_in_mode}") == "0" })
     }
 
+    /// Typing in the terminal leaves copy mode, and with it the search (TRM-76).
+    @Test func movingOnAfterTheTerminalLeftTheHistorySearchesAgain() async throws {
+        guard let session = try await FindSandboxSession.start(modeKeys: "emacs") else { return }
+        defer { session.sandbox.tearDown() }
+        let finder = TmuxHistoryFinder(history: .onThisMac(sessionName: session.name, server: session.sandbox.server))
+        var outcomes: [TmuxHistorySearchOutcome] = []
+        finder.onStepFinished = { outcomes.append($0) }
+        finder.findText("needle")
+        try await expectEventually { outcomes.count == 1 }
+        _ = session.sandbox.tmuxOutput(["copy-mode", "-q", "-t", "=\(session.name):"])
+
+        finder.findTextAgain("needle", direction: .towardOlder)
+
+        try await expectEventually { outcomes.count == 2 }
+        #expect(outcomes.last == .searched(TerminalFindMatchCount(total: 3, selectedNumber: 1, exceedsCountLimit: false)))
+        #expect(session.paneValue("#{copy_cursor_line}").hasPrefix("Needle 3"))
+    }
+
     @Test func aNewSearchCountsAgainAndLettersBeyondAToZMatchAsTyped() async throws {
         guard let session = try await FindSandboxSession.start(modeKeys: "emacs") else { return }
         defer { session.sandbox.tearDown() }
