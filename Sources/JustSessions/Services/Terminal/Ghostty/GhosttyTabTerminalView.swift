@@ -10,6 +10,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     /// would send Shift-Return as `CSI 27 ; 2 ; 13 ~`, so the tab sends CSI u itself, and Control keys as
     /// `GhosttyTabTerminalView+ControlKeys` does.
     var cliRunsInTmux = false
+    var pasteAnnouncement: TerminalPasteAnnouncement?
     var onBackgroundColorChange: (() -> Void)?
     var onUnheardLightDarkChange: (() -> Void)?
     var onFocus: (() -> Void)?
@@ -205,8 +206,9 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     }
 
     private func sendGhosttysWritesToProcess(_ data: Data) {
-        let bytes = Array(GhosttyThemeReportFilter.removingThemeReports(from: data))
-        guard !bytes.isEmpty else { return }
+        let ghosttysBytes = Array(GhosttyThemeReportFilter.removingThemeReports(from: data))
+        guard !ghosttysBytes.isEmpty else { return }
+        let bytes = pasteAnnouncement?.announcingPaste(in: ghosttysBytes) ?? ghosttysBytes
         guard let waitingThemeReport = themeReportWaitingForGhosttysBackgroundAnswer,
             let backgroundAnswerEnd = GhosttyBackgroundColorAnswer.endIndex(in: bytes)
         else {

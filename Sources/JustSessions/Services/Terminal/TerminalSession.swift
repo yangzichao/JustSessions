@@ -127,6 +127,7 @@ final class TerminalSession: ObservableObject, Identifiable {
         // A plain terminal's shell gets the keys as it would outside tmux: tmux passes a program that doesn't ask for
         // extended keys their plain bytes, and the tab sends those.
         terminalView.cliRunsInTmux = tmuxSessionName != nil && provider != nil
+        if host != .thisMac, tmuxSessionName != nil { terminalView.pasteAnnouncement = TerminalPasteAnnouncement() }
         terminalView.promptSelection.layout = provider.flatMap(CLIPromptLayout.init(provider:))
         terminalView.acceptsDroppedFiles = true
         if let sshFileDrop {

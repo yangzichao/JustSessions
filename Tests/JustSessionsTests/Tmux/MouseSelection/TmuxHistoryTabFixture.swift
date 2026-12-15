@@ -4,62 +4,52 @@ import Testing
 
 @testable import JustSessions
 
-/// A tab whose CLI in this Mac's tmux printed 200 lines and records the keys it gets, driven with mouse events on the
-/// tab's terminal. `EDITOR` names vi, for which tmux would take its vi keys.
+/// A tab whose CLI in tmux printed 200 lines and records the keys it gets, driven with mouse events on the tab's
+/// terminal.
 @MainActor
 final class TmuxHistoryTabFixture {
     static let longerThanTmuxsDoubleClick = Duration.milliseconds(400)
+    static let sessionName = "justsessions-codex-history"
 
-    let sandbox: ThisMacTmuxSandbox
+    let host: any TmuxHistoryTabHost
     let tab: TerminalSession
     private let window: NSWindow
-    private let sessionName = "justsessions-claude-history"
-    private let keyLog: URL
 
-    static func open(engine: TerminalEngine) async throws -> TmuxHistoryTabFixture? {
-        guard let sandbox = try ThisMacTmuxSandbox.make() else { return nil }
-        let fixture = try TmuxHistoryTabFixture(sandbox: sandbox, engine: engine)
+    static func open(_ historyTab: TmuxHistoryTab) async throws -> TmuxHistoryTabFixture? {
+        let host: (any TmuxHistoryTabHost)? =
+            switch historyTab.host {
+            case .thisMac: try LocalTmuxHistoryTabHost.thisMac(sessionName: sessionName)
+            case .sshHostStandIn: try LocalTmuxHistoryTabHost.sshHostStandIn(sessionName: sessionName)
+            case .liveSSHHost: try LiveSSHTmuxHistoryTabHost(host: #require(LiveSSHTmuxHost.host), sessionName: sessionName)
+            }
+        guard let host else { return nil }
+        let fixture = TmuxHistoryTabFixture(host: host, engine: historyTab.engine)
         fixture.tab.startIfNeeded()
-        let isReady = await sandbox.waitUntil {
+        let isReady = await fixture.waitUntil {
             screenText(of: fixture.tab.terminalView).contains("KEY_READER_READY") && fixture.paneValue("#{history_size}") != "0"
                 && (fixture.tab.terminalView as? GhosttyTabTerminalView)?.terminalSurface?.isMouseCaptured != false
         }
+        let terminalText = screenText(of: fixture.tab.terminalView)
         if !isReady { fixture.close() }
-        try #require(isReady, "The tab never showed the CLI's output")
+        try #require(isReady, "The tab never showed the CLI's output: \(terminalText)")
         // The tab would put what tmux copies on this Mac's clipboard.
-        _ = sandbox.tmuxOutput(["set-option", "-s", "set-clipboard", "off"])
+        _ = host.tmuxOutput(["set-option", "-s", "set-clipboard", "off"])
+        _ = host.tmuxOutput(["set-buffer", "nothing copied yet"])
         return fixture
     }
 
-    private init(sandbox: ThisMacTmuxSandbox, engine: TerminalEngine) throws {
-        self.sandbox = sandbox
-        keyLog = sandbox.root.appendingPathComponent("keys")
-        let keyReader = try sandbox.writeExecutable(named: "key-reader", script: TmuxKeyboardReaderFixture.script)
-        let cli = try sandbox.writeExecutable(
-            named: "claude",
-            script: """
-                #!/bin/sh
-                i=1; while [ $i -le 200 ]; do printf 'line %03d alpha beta gamma\\n' $i; i=$((i+1)); done
-                printf '\\033[?2004h'
-                exec "\(keyReader.path)"
-                """)
+    private init(host: any TmuxHistoryTabHost, engine: TerminalEngine) {
+        self.host = host
         tab = TerminalSession(
             engine: engine,
             conversation: nil,
-            provider: .claude,
-            projectPath: sandbox.project.path,
+            provider: TmuxHistoryCLI.provider,
+            projectPath: host.projectPath,
             action: .new,
-            displayTitle: "New claude session",
-            command: sandbox.server.command(
-                attachingTo: sessionName,
-                running: sandbox.cliCommand(
-                    cli,
-                    extraEnvironment: [
-                        "KEY_LOG": keyLog.path, "READY_MARKER": sandbox.root.appendingPathComponent("ready").path,
-                        "KEY_BYTE_COUNT": "1000", "EDITOR": "vi",
-                    ])
-            ),
-            tmuxSessionName: sessionName
+            displayTitle: "New session",
+            command: host.tabCommand,
+            host: host.sessionHost,
+            tmuxSessionName: Self.sessionName
         )
         _ = NSApplication.shared
         window = NSWindow(
@@ -72,22 +62,29 @@ final class TmuxHistoryTabFixture {
     func close() {
         tab.close()
         window.close()
-        sandbox.tearDown()
+        host.tearDown()
+    }
+
+    func waitUntil(_ condition: () -> Bool) async -> Bool {
+        let deadline = ContinuousClock.now + .seconds(120)
+        while ContinuousClock.now < deadline {
+            if condition() { return true }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        return condition()
     }
 
     func paneValue(_ format: String) -> String {
-        sandbox.tmuxOutput(["display-message", "-p", "-t", "=\(sessionName):", format]).trimmingCharacters(in: .whitespacesAndNewlines)
+        host.tmuxOutput(["display-message", "-p", "-t", "=\(Self.sessionName):", format]).trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var copiedText: String { sandbox.tmuxOutput(["show-buffer"]) }
-
-    var keysTheCLIGot: String { (try? String(contentsOf: keyLog, encoding: .utf8)) ?? "" }
+    var copiedText: String { host.tmuxOutput(["show-buffer"]) }
 
     var scrollPosition: Int? { Int(paneValue("#{scroll_position}")) }
 
     func scrollUpIntoTheHistory() async throws -> Int {
         try scroll(lines: 5)
-        try #require(await sandbox.waitUntil { (scrollPosition ?? 0) > 0 })
+        try #require(await waitUntil { (scrollPosition ?? 0) > 0 })
         var lastPosition = scrollPosition
         while true {
             try await Task.sleep(for: .milliseconds(200))
@@ -98,7 +95,7 @@ final class TmuxHistoryTabFixture {
     }
 
     func waitUntilTheCLIGot(_ keys: String) async -> Bool {
-        await sandbox.waitUntil { keysTheCLIGot.utf8.count >= keys.utf8.count }
+        await waitUntil { host.keysTheCLIGot.utf8.count >= keys.utf8.count }
     }
 
     func type(_ character: String, keyCode: Int) {
@@ -125,6 +122,14 @@ final class TmuxHistoryTabFixture {
             view.mouseDragged(with: try mouseEvent(.leftMouseDragged, x: x, y: middle))
         }
         view.mouseUp(with: try mouseEvent(.leftMouseUp, x: endX, y: middle))
+    }
+
+    /// tmux 3.4 and 3.5 take a key that comes within a millisecond of the last mouse event for a paste, so what is typed
+    /// next waits for the copy, as a person's typing does.
+    func copyByDragging() async throws {
+        _ = host.tmuxOutput(["set-buffer", "nothing copied yet"])
+        try drag(fromX: 40, toX: 200)
+        try #require(await waitUntil { copiedText.contains("alpha") })
     }
 
     func click(count: Int, x: CGFloat) throws {
