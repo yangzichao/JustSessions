@@ -174,9 +174,20 @@ The native history is bundled and works offline; its website link opens newer no
 after publishing, the release workflow redeploys it. Local website builds show every entry.
 Historical GitHub release bodies are not changed by a source commit and need a separate publication when backfilling notes.
 
+### Checks on pull requests
+
+The `Checks` workflow runs on every pull request and every push to `main`, in four jobs:
+
+- **Website, Workers, and scripts** (Linux): the tracked-files and release-note checks, `make website-check`, and the update feed and push relay Worker tests.
+- **Lint, build, and launch**: `make build`, which lints first, then the launch check on the ad-hoc signed app and `make localization-check`.
+- **Dead code**: `make dead-code-check` with Periphery from Homebrew.
+- **Swift tests**: `make test` with the display kept awake.
+
+GitHub's standard runners, macOS included, cost nothing for a public repository. The tests job runs on the same 3-vCPU runner as the release, where waits stretch and now and then time out (see [Signed publication](#signed-publication)), so a red tests job with only wait timeouts, in tests the pull request didn't touch, is worth one rerun before it is read as a failure. No job is a required check; local `make verify` on the final commit stays the requirement.
+
 ### Signed publication
 
-App release Actions run for pushed version tags (`vX.Y.Z`). Website changes on `main` also run an independent website workflow, which can be triggered manually from `main`. Pull requests and other branch pushes run no workflows. Run `make verify` locally on the final commit before opening or updating a pull request, merging, pushing to `main`, or tagging a release; website Actions do not replace it. It runs the website tests and build, the traffic and [feedback](website.md#feedback) Worker tests, the [update feed Worker](update-checks.md) tests, Swift tests against bundled tmux, and localization checks, then builds the app and opens it with `Scripts/Release/check-app-launches.sh`. The check hides the resource bundles in `.build/release`, because SwiftPM's `Bundle.module` falls back to that absolute path on the build machine but not on users' Macs. Its launch disables tab restoration and overrides `remoteHosts` with an empty argument-domain list, so it does not start saved CLIs, refresh SSH hosts, or migrate their cached copies; the override does not change saved preferences.
+App release Actions run for pushed version tags (`vX.Y.Z`). Website changes on `main` also run an independent website workflow, which can be triggered manually from `main`. Pull requests and pushes to `main` run the [Checks workflow](#checks-on-pull-requests); other branch pushes run none. Run `make verify` locally on the final commit before opening or updating a pull request, merging, pushing to `main`, or tagging a release; neither the Checks workflow nor the website Actions replace it. It runs the website tests and build, the traffic and [feedback](website.md#feedback) Worker tests, the [update feed Worker](update-checks.md) tests, Swift tests against bundled tmux, and localization checks, then builds the app and opens it with `Scripts/Release/check-app-launches.sh`. The check hides the resource bundles in `.build/release`, because SwiftPM's `Bundle.module` falls back to that absolute path on the build machine but not on users' Macs. Its launch disables tab restoration and overrides `remoteHosts` with an empty argument-domain list, so it does not start saved CLIs, refresh SSH hosts, or migrate their cached copies; the override does not change saved preferences.
 
 Use the PR template to record the tested commit SHA, verification date, macOS and Swift versions, commands, results, and a concise log summary. Refresh the evidence after each PR update, including rebases and conflict resolution. Workflow changes also require local `actionlint`. Required checks must pass before merging or pushing; report the same evidence in the delivery summary for direct pushes to `main`. Repository merge rules must not require the retired `Test` or website CI checks.
 

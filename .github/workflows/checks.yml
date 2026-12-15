@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: Website, Workers, and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check tracked files and release notes
+        run: make tracked-files-check release-notes-check
+      - name: Test and build website
+        run: make website-check
+      - name: Test update feed and push relay Workers
+        run: make update-feed-test push-relay-test
+
+  app:
+    name: Lint, build, and launch
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Lint and build the app
+        run: make build
+      - name: Check the app opens
+        run: ./Scripts/Release/check-app-launches.sh
+      - name: Check localization
+        run: make localization-check
+
+  dead-code:
+    name: Dead code
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Periphery
+        run: brew install periphery
+      - name: Check for unused code
+        run: make dead-code-check
+
+  tests:
+    name: Swift tests
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      # Terminal tests stop taking input and redrawing while the display sleeps; see docs/development/build-and-release.md#display-awake-during-tests.
+      - name: Test with bundled tmux
+        run: caffeinate -d -i -u make test
