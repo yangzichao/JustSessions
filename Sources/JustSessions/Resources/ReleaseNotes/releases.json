@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.6.4",
+    "publishedOn": "2026-12-15",
+    "title": {
+      "en": "SSH tabs keep their scroll position",
+      "zh-Hans": "SSH 标签页保持滚动位置"
+    },
+    "sections": [
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed SSH tabs jumping to the bottom after selecting text while scrolled up (host needs tmux 3.4 or later).",
+            "zh-Hans": "修复了 SSH 标签页向上滚动后，选中文字会跳回最底部的问题（主机需 tmux 3.4 或更高版本）。"
+          },
+          {
+            "en": "Fixed SSH tabs losing what you type or paste while scrolled up (host needs tmux 3.4 or later).",
+            "zh-Hans": "修复了 SSH 标签页向上滚动后，输入或粘贴的内容会丢失的问题（主机需 tmux 3.4 或更高版本）。"
+          },
+          {
+            "en": "Fixed the Files panel scrolling slightly when the whole file or diff already fits.",
+            "zh-Hans": "修复了文件面板中，文件或 diff 已完整显示时仍能滚动一小段的问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.3",
     "publishedOn": "2026-12-15",
     "title": {
