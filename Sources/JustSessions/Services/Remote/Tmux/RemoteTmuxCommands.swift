@@ -21,7 +21,7 @@ enum RemoteTmuxCommands {
     /// terminal's colors as it attaches. The session and its CLI run on. Exits with 0 once the clients have detached.
     static func reattachClientsCommand(_ name: String, on host: String) -> String {
         let target = ShellQuoting.quoted("=" + name)
-        let attach = "exec tmux attach-session -t \(target)"
+        let attach = "exec tmux attach-session -t \(target) \\; \(RemoteTmuxHistoryKeys.commandAfterAttaching)"
         return RemoteCLICommandBuilder.loginShellCommand(
             "tmux detach-client -s \(target) -E \(ShellQuoting.quoted(attach))",
             on: host

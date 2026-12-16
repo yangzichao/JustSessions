@@ -10,6 +10,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     /// Shift-Return as CSI u itself, and tmux hands it to the CLI unchanged. The tab also tells tmux which Control keys
     /// were pressed; see `TerminalControlKey`.
     var cliRunsInTmux = false
+    var pasteAnnouncement: TerminalPasteAnnouncement?
     var onBackgroundColorChange: (() -> Void)?
     /// Called when the terminal's colors turn from light to dark or back while no program in it subscribes to theme
     /// changes, as tmux before 3.6 does not; see `ConversationStore+RemoteTmuxColors`.
@@ -49,6 +50,10 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     }
 
     override func dataReceived(slice: ArraySlice<UInt8>) { outputCoalescer.receive(slice) }
+
+    override func send(source: TerminalView, data: ArraySlice<UInt8>) {
+        super.send(source: source, data: pasteAnnouncement?.announcingPaste(in: Array(data))[...] ?? data)
+    }
 
     private func consumeOutput(_ bytes: ArraySlice<UInt8>) {
         let themeReportsToSendAfterFeeding = themeReporting.reportsToSendAfterTheTerminalReads(

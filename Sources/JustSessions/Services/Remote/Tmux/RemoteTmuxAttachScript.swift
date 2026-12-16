@@ -10,10 +10,16 @@ import Foundation
 ///
 /// `sh` runs it, as the login shell may be fish. tmux before 3.2 has no `remain-on-exit failed` and would show
 /// "Bad value" in the tab, so there the session gets neither, and a failed CLI's output is lost as before.
+///
+/// `RemoteTmuxHistoryKeys` goes through a file on the host: tmux takes a command of at most 16 KB, of which OpenCode's
+/// takes 13 KB. `send-keys` with no key, which passes on what is typed, came in tmux 3.3; the keys are checked from 3.4
+/// on. A tmux without them, or a home folder that can't be written to, keeps tmux's own.
 enum RemoteTmuxAttachScript {
+    static let historyKeysFile = ".cache/justsessions/tmux-history-keys.conf"
+
     static func command(sessionName: String, paneCommand: String, sessionOptions: [String]) -> String {
         "exec sh -c \(ShellQuoting.quoted(script(sessionOptions: sessionOptions))) sh "
-            + "\(ShellQuoting.quoted(sessionName)) \(ShellQuoting.quoted(paneCommand))"
+            + [sessionName, paneCommand, RemoteTmuxHistoryKeys.configuration].map(ShellQuoting.quoted).joined(separator: " ")
     }
 
     static func script(sessionOptions: [String]) -> String {
@@ -23,13 +29,23 @@ enum RemoteTmuxAttachScript {
         // that detached can exit with 1 too, as tmux 3.4's does, but its session is still there, so it ends the tab
         // as before.
         """
-        name=$1 pane=$2
+        name=$1 pane=$2 history_keys=$3
+        history_keys_file=$HOME/\(historyKeysFile)
+        write_history_keys() {
+          mkdir -p "${history_keys_file%/*}" && printf '%s\\n' "$history_keys" > "$history_keys_file.$$" &&
+            mv -f "$history_keys_file.$$" "$history_keys_file" || { rm -f "$history_keys_file.$$"; false; }
+        }
         dead() { [ "$(tmux display-message -p -t "=$name:" '#{pane_dead}' 2>/dev/null)" = 1 ]; }
         if dead; then tmux kill-session -t "=$name"; fi
         set -- \(sessionOptions.joined(separator: " \\; "))
-        case $(tmux -V 2>/dev/null) in
+        version=$(tmux -V 2>/dev/null)
+        case $version in
         "tmux "[12].* | "tmux 3."[01] | "tmux 3."[01][a-z]) ;;
         *) set -- "$@" \\; set-option -w remain-on-exit failed \\; set-hook pane-died "if-shell -F '#{session_attached}' 'detach-client -E true -s =$name' 'kill-session -t =$name'" ;;
+        esac
+        case $version in
+        "tmux "[12].* | "tmux 3."[0-3] | "tmux 3."[0-3][a-z]) ;;
+        *) if write_history_keys 2>/dev/null; then set -- "$@" \\; source-file "$history_keys_file"; fi ;;
         esac
         tmux new-session -A -s "$name" "$pane" \\; "$@"
         attach_status=$?

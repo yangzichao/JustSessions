@@ -18,6 +18,7 @@ protocol TabTerminalView: NSView, TerminalTextFinding {
     var marginColor: NSColor { get }
     var trailingMarginWidth: CGFloat { get }
     var cliRunsInTmux: Bool { get set }
+    var pasteAnnouncement: TerminalPasteAnnouncement? { get set }
     var isOnAlternateScreen: Bool { get }
     var acceptsDroppedFiles: Bool { get set }
     var copyDroppedFilesToHost: ((_ fileURLs: [URL]) -> Bool)? { get set }
