@@ -187,7 +187,7 @@ struct RemoteSessionMirror: Sendable {
         case .claude:
             ["/projects/", "/projects/*/", "/projects/*/*.jsonl", "/projects/*/sessions-index.json"]
         case .codex:
-            ["/session_index.jsonl", "/sessions/", "/sessions/**/", "/sessions/**/rollout-*.jsonl"]
+            ["/session_index.jsonl", "/sessions/", "/sessions/**/", "/sessions/**/rollout-*.jsonl", "/sessions/**/rollout-*.jsonl.zst"]
         case .kiro:
             ["/*.json", "/*.jsonl"]
         case .antigravity:

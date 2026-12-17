@@ -1,7 +1,7 @@
 import Foundation
 
 struct SessionMessageTextCache: Sendable {
-    static let formatVersion = 3
+    static let formatVersion = 4
     static let unlistedRetention: TimeInterval = 30 * 24 * 60 * 60
 
     let directory: URL

@@ -49,13 +49,13 @@ final class PhoneSessionFollower {
 
     private func refreshTranscript(of conversation: Conversation?, now: Date) {
         guard let conversation, !isReadingTranscript else { return }
-        let key = conversation.id + "|" + conversation.sourceFile.path
+        let key = conversation.transcriptKey
         if key != transcriptSourceKey {
             transcriptSourceKey = key
             transcriptSource = PhoneTranscriptReader.makeSource(for: conversation)
             lastFileFingerprint = nil
         }
-        let fingerprint = PhoneTranscriptFileFingerprint(of: conversation.sourceFile)
+        let fingerprint = PhoneTranscriptFileFingerprint(of: conversation.currentSourceFile)
         guard fingerprint != lastFileFingerprint || now.timeIntervalSince(lastTranscriptReadAt) >= Self.transcriptRereadInterval,
             let source = transcriptSource
         else { return }

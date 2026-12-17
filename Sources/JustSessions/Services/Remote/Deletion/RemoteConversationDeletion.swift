@@ -99,6 +99,11 @@ struct RemoteConversationDeletion: Sendable {
         case Self.missingTranscriptExitStatus where [.claude, .kiro, .antigravity, .opencode, .pi].contains(conversation.provider):
             removeMirrorCopies(of: conversation)
         default:
+            if conversation.provider == .codex,
+                CodexRolloutDirectory(containing: conversation.sourceFile)?.hasFork(ofThreadID: conversation.sessionID) == true
+            {
+                throw ConversationDeletionError.codexBranchesRemain
+            }
             let details = TerminalEscapeSequences.removed(from: result.output).trimmingCharacters(in: .whitespacesAndNewlines)
             throw RemoteConversationDeletionError.failed(
                 host: host,
@@ -117,6 +122,11 @@ struct RemoteConversationDeletion: Sendable {
             return
         }
         try? FileManager.default.removeItem(at: conversation.sourceFile)
+        if conversation.provider == .codex, let rollouts = CodexRolloutDirectory(containing: conversation.sourceFile) {
+            for file in rollouts.files(ofThreadID: conversation.sessionID).flatMap(CodexRolloutFile.bothForms) {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
         if conversation.provider == .kiro {
             try? FileManager.default.removeItem(at: conversation.sourceFile.deletingPathExtension().appendingPathExtension("json"))
         }

@@ -2,7 +2,7 @@ import Foundation
 
 enum TranscriptPiPageIndex {
     static func records(
-        in index: TranscriptFileIndex, handle: FileHandle, limits: TranscriptPageLimits,
+        in index: TranscriptFileIndex, log: TranscriptLog, limits: TranscriptPageLimits,
         chunkSize: Int = 1 << 20
     ) throws -> [Int] {
         precondition(chunkSize > 0)
@@ -19,8 +19,7 @@ enum TranscriptPiPageIndex {
             { end += 1 }
             try autoreleasepool {
                 let byteCount = Int(index.byteRange(at: end - 1).upperBound - start)
-                try handle.seek(toOffset: start)
-                let chunk = try handle.read(upToCount: byteCount) ?? Data()
+                let chunk = try log.read(at: start, upToCount: byteCount)
                 guard chunk.count == byteCount else { throw TranscriptPagingError.sourceChanged }
                 for line in record..<end {
                     let range = index.byteRange(at: line)

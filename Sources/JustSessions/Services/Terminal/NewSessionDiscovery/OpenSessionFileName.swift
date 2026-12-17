@@ -15,8 +15,8 @@ enum OpenSessionFileName {
         case .claude, .kiro, .opencode, .pi:
             return nil
         case .codex:
-            guard file.lastPathComponent.hasPrefix("rollout-"), file.pathExtension == "jsonl" else { return nil }
-            sessionID = String(file.deletingPathExtension().lastPathComponent.suffix(36))
+            guard !CodexRolloutFile.isCompressed(file), let rollout = CodexRolloutFileName(file.lastPathComponent) else { return nil }
+            sessionID = rollout.threadID
         case .antigravity:
             guard file.deletingLastPathComponent().lastPathComponent == "conversations" else { return nil }
             let databaseFileName = ["-wal", "-shm", "-journal"].reduce(file.lastPathComponent) { fileName, suffix in

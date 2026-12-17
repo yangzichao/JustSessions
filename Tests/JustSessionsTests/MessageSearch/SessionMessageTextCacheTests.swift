@@ -75,7 +75,8 @@ struct SessionMessageTextCacheTests {
 
     private func resumeState(committedEntryCount: Int = 1, digestByteCount: Int = 4) -> SessionMessageTextResumeState {
         SessionMessageTextResumeState(
-            device: 1, inode: 2, byteCount: 9, digest: Data(count: digestByteCount), finalPageRecord: 1, finalPageByteOffset: 9,
+            device: 1, inode: 2, byteCount: 9, digest: Data(count: digestByteCount), earlierRecordCount: 0, finalPageRecord: 1,
+            finalPageByteOffset: 9,
             committedEntryCount: committedEntryCount,
             pageLimits: SessionMessageTextResumeState.pageLimits(of: SessionMessageTextReader.codexWholeSessionLimits)
         )

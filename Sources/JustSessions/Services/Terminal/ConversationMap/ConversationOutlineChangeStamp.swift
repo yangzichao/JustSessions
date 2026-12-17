@@ -14,7 +14,7 @@ struct ConversationOutlineChangeStamp: Equatable, Sendable {
     let writeAheadLog: FileStamp?
 
     init(of conversation: Conversation) {
-        file = Self.stamp(atPath: conversation.sourceFile.path)
+        file = Self.stamp(atPath: conversation.currentSourceFile.path)
         writeAheadLog =
             conversation.provider.storesSessionsInSQLite ? Self.stamp(atPath: conversation.sourceFile.path + "-wal") : nil
     }

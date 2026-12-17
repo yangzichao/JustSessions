@@ -9,7 +9,7 @@ JustSessions reads the session files your CLIs already create. It does not uploa
 | CLI | Where sessions are read from | Preview | Branch | Delete |
 | --- | --- | --- | --- | --- |
 | Claude Code | `~/.claude/projects` (honors `CLAUDE_CONFIG_DIR`) | Yes | Yes | Yes |
-| OpenAI Codex CLI | `~/.codex/sessions` (honors `CODEX_HOME`) | Yes | Yes | Yes |
+| OpenAI Codex CLI | `~/.codex/sessions`, including sessions Codex has compressed (`.jsonl.zst`) (honors `CODEX_HOME`) | Yes | Yes | Yes |
 | Google Antigravity CLI | `~/.gemini/antigravity-cli/conversations` | Yes | Use `/fork` after resuming | Yes |
 | Kiro CLI | `~/.kiro/sessions/cli`, and V3's `~/.kiro/sessions/<workspace hash>/sess_<id>` (honors `KIRO_HOME`) | Yes | Use `/rewind` after resuming | Yes |
 | OpenCode | `~/.local/share/opencode/opencode.db`, read-only (honors `OPENCODE_DB` and `XDG_DATA_HOME`) | Yes | Yes | Yes |

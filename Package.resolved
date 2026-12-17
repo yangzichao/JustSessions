@@ -1,5 +1,5 @@
 {
-  "originHash" : "7e2ae02c283431713d221836d9f800bad7616e0a199fa0d5aaa4e0ea9cce6452",
+  "originHash" : "6a02a7f0ad07cfed18d79127ba9e474cdc4fadeb74336d7a85d47fc9bc0f5a0b",
   "pins" : [
     {
       "identity" : "cucumberswift",
@@ -71,6 +71,15 @@
       "state" : {
         "revision" : "a6f564933a2f1cc7c8087517ddeb40a2ec39b9c7",
         "version" : "1.20.0-justsessions.3"
+      }
+    },
+    {
+      "identity" : "zstd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/facebook/zstd.git",
+      "state" : {
+        "revision" : "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version" : "1.5.7"
       }
     }
   ],

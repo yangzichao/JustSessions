@@ -7,12 +7,17 @@ struct CodexRolloutHead: Sendable, Codable {
         let agentPath: String?
     }
 
+    private static let maximumByteCount = 262_144
+
     let sessionID: String
     let projectPath: String
     let spawn: Spawn?
+    let historyBase: CodexHistoryBase?
+    let attachedToThreadID: String?
 
     init?(file: URL) {
-        guard let root = ConversationMetadata.firstLine(of: file, requiresRegularFile: true),
+        guard let start = CodexRolloutStream.start(of: file, maximumByteCount: Self.maximumByteCount),
+            let root = ConversationMetadata.firstLine(in: start),
             root["type"] as? String == "session_meta",
             let payload = root["payload"] as? [String: Any],
             let sessionID = payload["id"] as? String,
@@ -21,6 +26,9 @@ struct CodexRolloutHead: Sendable, Codable {
         else { return nil }
         self.sessionID = sessionID
         self.projectPath = projectPath
+        historyBase = CodexHistoryBase(
+            sessionMeta: payload, ownRolloutID: CodexRolloutFileName(file.lastPathComponent)?.rolloutID)
+        attachedToThreadID = payload["attached_thread"] as? Bool == true ? payload["forked_from_id"] as? String : nil
         let threadSpawn = ((payload["source"] as? [String: Any])?["subagent"] as? [String: Any])?["thread_spawn"] as? [String: Any]
         spawn = (threadSpawn?["parent_thread_id"] as? String).flatMap { parentThreadID in
             guard ConversationMetadata.isValidSessionID(parentThreadID) else { return nil }

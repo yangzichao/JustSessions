@@ -257,13 +257,12 @@ struct CodexSessionTextResumerTests {
         let session = try Session([Self.assistant("Original")])
         defer { session.remove() }
         func indexedFingerprint() throws -> TranscriptFileFingerprint {
-            let handle = try FileHandle(forReadingFrom: session.file)
-            defer { try? handle.close() }
-            return try TranscriptFileFingerprint(handle: handle)
+            try TranscriptLog(file: session.file).fingerprint()
         }
         func state(indexedAs fingerprint: TranscriptFileFingerprint) throws -> SessionMessageTextResumeState? {
             try CodexSessionTextResumer.state(
-                of: session.file, indexedAs: fingerprint, finalPageRecord: 0, finalPageByteOffset: 0, committedEntryCount: 0,
+                of: TranscriptLog(file: session.file), indexedAs: fingerprint, finalPageRecord: 0, finalPageByteOffset: 0,
+                committedEntryCount: 0,
                 limits: Self.smallPages
             )
         }

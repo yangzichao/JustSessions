@@ -20,7 +20,7 @@ struct ConversationMapView: View {
     }
 
     private var followKey: FollowKey {
-        FollowKey(source: conversation.map { $0.id + "|" + $0.sourceFile.path }, isOnScreen: isWindowVisible)
+        FollowKey(source: conversation?.transcriptKey, isOnScreen: isWindowVisible)
     }
 
     private var language: AppInterfaceLanguage { AppInterfaceLanguage(identifier: locale.identifier) }

@@ -4,33 +4,28 @@ import Foundation
 struct CodexConversationDeletion {
     let codexDirectory: URL
     let executableURL: URL?
-    let fileManager: FileManager
     let timeout: TimeInterval
 
-    init(codexDirectory: URL, executableURL: URL? = nil, fileManager: FileManager = .default, timeout: TimeInterval = 60) {
+    init(codexDirectory: URL, executableURL: URL? = nil, timeout: TimeInterval = 60) {
         self.codexDirectory = codexDirectory
         self.executableURL = executableURL
-        self.fileManager = fileManager
         self.timeout = timeout
     }
 
     func delete(_ conversation: Conversation) throws {
-        let sourceFile = conversation.sourceFile.standardizedFileURL
+        let sourceFile = conversation.currentSourceFile.standardizedFileURL
         let sessionsDirectory = codexDirectory.appendingPathComponent("sessions").standardizedFileURL
         guard conversation.provider == .codex,
             ConversationMetadata.isValidSessionID(conversation.sessionID),
-            sourceFile.pathExtension == "jsonl",
-            sourceFile.lastPathComponent.hasPrefix("rollout-"),
+            CodexRolloutFileName.isRollout(sourceFile.lastPathComponent),
             sourceFile.resolvingSymlinksInPath().path.hasPrefix(sessionsDirectory.resolvingSymlinksInPath().path + "/")
         else { throw ConversationDeletionError.invalidSource }
-        guard fileManager.fileExists(atPath: sourceFile.path) else {
+        guard CodexRolloutFile.existsInEitherForm(sourceFile) else {
             throw ConversationDeletionError.missingSource
         }
-        guard
-            let metadata = ConversationMetadata.firstLine(of: sourceFile),
-            let payload = metadata["payload"] as? [String: Any],
-            payload["id"] as? String == conversation.sessionID
-        else { throw ConversationDeletionError.invalidSource }
+        guard CodexRolloutHead(file: sourceFile)?.sessionID == conversation.sessionID else {
+            throw ConversationDeletionError.invalidSource
+        }
 
         let resolver = NativeCLICommandResolver()
         guard let executablePath = executableURL?.path ?? resolver.executablePath(named: "codex") else {
@@ -51,9 +46,12 @@ struct CodexConversationDeletion {
         else { throw ConversationDeletionError.codexDidNotFinish }
         let details = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
         guard result.exitStatus == 0 else {
+            if CodexRolloutDirectory(codexDirectory: codexDirectory, checkCancellation: {}).hasFork(ofThreadID: conversation.sessionID) {
+                throw ConversationDeletionError.codexBranchesRemain
+            }
             throw ConversationDeletionError.codexFailed(details.isEmpty ? "Exit code \(result.exitStatus)" : String(details.prefix(500)))
         }
-        guard !fileManager.fileExists(atPath: sourceFile.path) else {
+        guard !CodexRolloutFile.existsInEitherForm(sourceFile) else {
             throw ConversationDeletionError.sourceStillPresent
         }
     }

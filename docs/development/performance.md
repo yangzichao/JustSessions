@@ -1355,6 +1355,47 @@ Each tab now has its own Files panel (FIL-09), so the browser must not read whic
 
 **Limits:** Markdown's scroller length is an estimate until the blocks near the view have been built, so its thumb can move a little on a first pass through a long file; text's and code's is one until the rest is laid out, some 60 steps for 1 MB. A single table or code block longer than the view is laid out whole. The conversation reader still lays out its transcript whole (DNR-32).
 
+### 44. Compressed Codex sessions
+
+**Evidence:** Codex 0.178 compresses a session it hasn't used for a week, and its bytes can't be read from the middle. The reader, the map, and search all go back and forth in a session's file, and the list looks for its model from the end.
+
+**Change:** as PERF-97 states.
+
+- **List:** `CodexRolloutStream` decompresses from the start and stops once it has the title. The model is the last one named, so it takes the whole file; the files are read side by side, and `SessionFileSummaryCache` keeps what was found until a file changes.
+- **Reader, map, and search:** `DecompressedRolloutCopy` writes the decompressed bytes to a temporary file with no name, 1 MiB at a time, and `CodexRolloutLogOpener` keeps it for the next page. It goes when its reader does, or with the app, even after a crash.
+- **Forks and reverted sessions:** the earlier files never change, so they are opened once for each reader, and decompressed only as far as the fork.
+
+**Measured:** Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, release builds, load average 5 to 12. `CompressedCodexSessionMeasurements`, 20 sessions of 53 MiB, 19 MiB compressed; medians of five, the two listings once:
+
+| | Plain | Compressed |
+| --- | ---: | ---: |
+| First listing of 20 | 91.3 ms | 143.3 ms |
+| Listing them again | 2.7 ms | 3.6 ms |
+| Opening the preview | 27.9 ms | 77.0 ms |
+| Another page | 10.2 ms | 9.2 ms |
+| Reading the map | 405.2 ms | 428.7 ms |
+| Reading the search text | 363.9 ms | 426.0 ms |
+
+One contributor's Codex home, 1,206 sessions, most of them compressed: the first listing took 5.0 s, once, and later ones 0.10 s. Its largest sessions, by compressed size:
+
+| Compressed | Opening the preview | Reading the search text |
+| ---: | ---: | ---: |
+| 805 MiB | 2.5 s | 5.2 s |
+| 113 MiB | 0.39 s | 0.89 s |
+| 8 MiB | 28 ms | 61 ms |
+
+Plain sessions, three runs each of `main` at 84bb7e37 and of this change, alternating, with `ConversationOutlineMeasurements` (27 and 100 MiB) and `IncrementalMessageSearchMeasurements` (27 and 500 MiB). The runs overlapped in every step but these:
+
+| | Before | After |
+| --- | ---: | ---: |
+| The map's change check, which now looks which form the file is in | 1.9–2.9 µs | 5.6–7.2 µs |
+| One-record append, 100 MiB map | 7.8–8.0 ms | 8.4–10.2 ms |
+| Replaced copy, 100 MiB map | 17.1–17.5 ms | 17.7–17.9 ms |
+| 10 appends, 500 MiB search text | 505–517 ms | 525–554 ms |
+| First read, 500 MiB search text | 960–979 ms | 948–956 ms |
+
+**Limits:** the decompressed copy takes its full size on the startup disk while a reader is open. The first listing of a home full of compressed sessions shows none of them until it is done.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1382,6 +1423,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `TerminalEngineMeasurements`: Ghostty and SwiftTerm tabs under the same output, and their memory; see [Terminal engines](#terminal-engines-ghostty-and-swiftterm) and [Build and release](build-and-release.md#performance-measurements) for the commands.
   - `TranscriptInteractionMeasurements`: scrolling, hit testing, and opening Find in a 240- and 640-entry transcript, with SwiftUI's accessibility off and on. Run it with `JUSTSESSIONS_PERF=1 swift test -c release --filter TranscriptInteractionMeasurements`.
   - `OpenCodeTranscriptPagingMeasurements`: paging through OpenCode sessions of 1,000 and 10,000 messages, and reading them for message search.
+  - `CompressedCodexSessionMeasurements`: listing, opening, mapping, and searching Codex sessions, plain and compressed (PERF-97).
   - `TranscriptImageDecodingMeasurements`: opening one, two, or four readers of a session full of screenshots, then opening it again.
   - `ConversationOutlineMeasurements`: reading a tab's conversation-map outline cold, after a one-record append, and after its file is replaced by a copy, its change check, ⌘D's newest message, and its size, for 27 and 100 MiB Codex logs, a 95 MiB Pi file, and a 10,000-message OpenCode session; and drawing a 10,000-block map (PERF-89, PERF-90).
   - `TerminalScalingMeasurements`: recovery ordering for 25–250 tabs and appended Pi name reads for 20–100 sessions.
@@ -1393,6 +1435,7 @@ Or open the trace in Instruments. Keep these points in mind:
 Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes say what each one measures and how, where the list in [How to profile](#how-to-profile) doesn't.
 
 - `CLIActivitySyncMeasurements`: one activity sync with thousands of sessions listed, most on an SSH host, and dozens running in tmux with no tab, on this Mac and on the host. The sync runs once a second on the main actor; before item 32 it went through every listed session for every tmux session. No host is asked: the SSH host needs Connect…, and this Mac's tmux sessions have no known pane process. The first sync pays for one-time setup, hundreds of milliseconds, that no later one does. The main thread's CPU time is what the sync takes from the window; the wall clock adds the wait for the reader's task.
+- `CompressedCodexSessionMeasurements`: 20 generated sessions, each the realistic log of `IncrementalMessageSearchMeasurements` and 100 images of random bytes, so that they compress to about half, as saved sessions do, rather than to a thousandth.
 - `ConversationOutlineMeasurements`: medians of `runCount`. `JUSTSESSIONS_PERF_FIXTURES` picks fixtures, such as `codex27,pi95`; all four run by default.
   - Canvas draws: `ConversationMapCanvas` in a 110 × 800 column at 2× with 10,000 blocks, squeezed to one bar a pixel row, and 26 bookmarks with their letters, rendered `renderCount` times. Run it on `main` too, to compare.
   - Scrolling: that map at its minimum pitch with 26 labelled bookmarks, as the map does each scroll step: the layout at the new offset, the chips and their kept labels, then the render. 40 steps of 120 points from the top.
