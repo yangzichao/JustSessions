@@ -14,11 +14,10 @@ struct TranscriptPiPageIndexTests {
             let file = directory.appendingPathComponent("session-\(trial).jsonl")
             try Self.randomSession(using: &generator).write(to: file)
             let index = try TranscriptFileIndex.read(file)
-            let handle = try FileHandle(forReadingFrom: file)
-            defer { try? handle.close() }
-            let expected = try Self.lineAtATime(in: index, handle: handle)
+            let log = try TranscriptLog(file: file)
+            let expected = try Self.lineAtATime(in: index, log: log)
             #expect(
-                try TranscriptPiPageIndex.records(in: index, handle: handle, limits: TranscriptPageLimits(), chunkSize: chunkSize)
+                try TranscriptPiPageIndex.records(in: index, log: log, limits: TranscriptPageLimits(), chunkSize: chunkSize)
                     == expected)
             shownCount += expected.count
         }
@@ -36,10 +35,9 @@ struct TranscriptPiPageIndexTests {
         var limits = TranscriptPageLimits()
         limits.maximumRecordByteCount = 512
         let index = try TranscriptFileIndex.read(fixture.file)
-        let handle = try FileHandle(forReadingFrom: fixture.file)
-        defer { try? handle.close() }
+        let log = try TranscriptLog(file: fixture.file)
         #expect(throws: CocoaError(.fileReadTooLarge)) {
-            try TranscriptPiPageIndex.records(in: index, handle: handle, limits: limits, chunkSize: chunkSize)
+            try TranscriptPiPageIndex.records(in: index, log: log, limits: limits, chunkSize: chunkSize)
         }
     }
 
@@ -53,10 +51,9 @@ struct TranscriptPiPageIndexTests {
         limits.maximumRecordByteCount = 512
         let index = try TranscriptFileIndex.read(fixture.file)
         try Data(short.utf8.prefix(20)).write(to: fixture.file)
-        let handle = try FileHandle(forReadingFrom: fixture.file)
-        defer { try? handle.close() }
+        let log = try TranscriptLog(file: fixture.file)
         #expect(throws: TranscriptPagingError.sourceChanged) {
-            try TranscriptPiPageIndex.records(in: index, handle: handle, limits: limits)
+            try TranscriptPiPageIndex.records(in: index, log: log, limits: limits)
         }
     }
 
@@ -67,10 +64,9 @@ struct TranscriptPiPageIndexTests {
         try SampleTranscriptLines.fileContents(lines).write(to: fixture.file)
         let index = try TranscriptFileIndex.read(fixture.file)
         try SampleTranscriptLines.fileContents(Array(lines.prefix(20))).write(to: fixture.file)
-        let handle = try FileHandle(forReadingFrom: fixture.file)
-        defer { try? handle.close() }
+        let log = try TranscriptLog(file: fixture.file)
         #expect(throws: TranscriptPagingError.sourceChanged) {
-            try TranscriptPiPageIndex.records(in: index, handle: handle, limits: TranscriptPageLimits())
+            try TranscriptPiPageIndex.records(in: index, log: log, limits: TranscriptPageLimits())
         }
     }
 
@@ -108,10 +104,10 @@ struct TranscriptPiPageIndexTests {
         #"{"type":"message","id":"\#(id)","parentId":\#(parent.map { "\"\($0)\"" } ?? "null"),"timestamp":"2026-09-30T10:00:00.000Z","message":{"role":"assistant","content":[{"type":"text","text":"\#(text)"}]}}"#
     }
 
-    private static func lineAtATime(in index: TranscriptFileIndex, handle: FileHandle) throws -> [Int] {
+    private static func lineAtATime(in index: TranscriptFileIndex, log: TranscriptLog) throws -> [Int] {
         let links = try index.lineStarts.indices.compactMap { record -> PiEntryLink? in
             var data = try #require(
-                try index.readRecord(at: record, from: handle, maximumByteCount: TranscriptPageLimits().maximumRecordByteCount))
+                try index.readRecord(at: record, from: log, maximumByteCount: TranscriptPageLimits().maximumRecordByteCount))
             while data.last == 10 || data.last == 13 { data.removeLast() }
             return PiEntryLink(line: data, lineIndex: record)
         }

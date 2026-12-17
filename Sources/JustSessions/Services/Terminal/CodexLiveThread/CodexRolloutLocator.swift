@@ -1,6 +1,6 @@
 import Foundation
 
-/// Codex files each rollout under the day the thread started, `sessions/YYYY/MM/DD/rollout-<time>-<id>.jsonl`.
+/// Codex files each rollout under the day the thread started, `sessions/YYYY/MM/DD/rollout-<time>-<id>.jsonl`, or its compressed form.
 struct CodexRolloutLocator: Sendable {
     let sessionsDirectory: URL
     var calendar = Calendar.current
@@ -17,7 +17,7 @@ struct CodexRolloutLocator: Sendable {
         for dayDirectory in dayDirectoriesNewestFirst(notBefore: dayBeforeEarliestStart ?? .beforeEveryRollout) {
             guard let fileNames = try? FileManager.default.contentsOfDirectory(atPath: dayDirectory.path) else { continue }
             for fileName in fileNames
-            where fileName.hasPrefix("rollout-") && fileName.hasSuffix(".jsonl") && fileName.contains("-\(threadIDPrefix)") {
+            where CodexRolloutFileName.isRollout(fileName) && fileName.contains("-\(threadIDPrefix)") {
                 if let head = CodexRolloutHead(file: dayDirectory.appendingPathComponent(fileName)),
                     head.sessionID.hasPrefix(threadIDPrefix)
                 {

@@ -589,7 +589,8 @@ final class ConversationStore {
         deletionProgress.add(sessionCount: deletableConversations.count)
     }
 
-    private func deleteRoundInBackground(_ deletableConversations: [Conversation]) {
+    private func deleteRoundInBackground(_ requestedConversations: [Conversation]) {
+        let deletableConversations = CodexForkDeletionOrder.forksFirst(requestedConversations)
         let adapters = self.adapters
         let remoteDeletion = self.remoteDeletion
         let listUpdateInterval = deletionListUpdateInterval
@@ -636,7 +637,7 @@ final class ConversationStore {
                             } catch {
                                 let unresponsiveHost = (error as? RemoteConversationDeletionError)?.unresponsiveHost
                                 if let unresponsiveHost { unresponsiveHosts[unresponsiveHost.host] = unresponsiveHost }
-                                let isFileGone = !FileManager.default.fileExists(atPath: conversation.sourceFile.path)
+                                let isFileGone = !FileManager.default.fileExists(atPath: conversation.currentSourceFile.path)
                                 failures.append(
                                     ConversationDeletionFailure(
                                         conversation: conversation,

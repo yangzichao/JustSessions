@@ -19,5 +19,15 @@ struct TranscriptFileFingerprint: Sendable, Equatable {
         modifiedNanoseconds = info.st_mtimespec.tv_nsec
     }
 
+    private init(_ other: Self, byteCount: UInt64) {
+        device = other.device
+        inode = other.inode
+        self.byteCount = byteCount
+        modifiedSeconds = other.modifiedSeconds
+        modifiedNanoseconds = other.modifiedNanoseconds
+    }
+
     func identifiesSameFile(as other: Self) -> Bool { device == other.device && inode == other.inode }
+    func withByteCount(_ byteCount: UInt64) -> Self { Self(self, byteCount: byteCount) }
+    func lengthened(by byteCount: UInt64) -> Self { withByteCount(self.byteCount + byteCount) }
 }

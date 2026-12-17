@@ -10,6 +10,8 @@ actor TranscriptPageSource {
     private(set) var fileIndex: TranscriptFileIndex?
     private var piRecordIndices: [Int]?
     private var pageLineage: UUID?
+    private var codexLogOpener = CodexRolloutLogOpener()
+    private(set) var earlierRecordCount = 0
 
     init(
         file: URL,
@@ -37,6 +39,8 @@ actor TranscriptPageSource {
         return preparesMarkdown ? try page.preparingMarkdown() : page
     }
 
+    func openCodexLog() throws -> TranscriptLog { try codexLogOpener.open(file) }
+
     private func readPage(_ request: TranscriptPageRequest, refreshIndex: Bool, limits: TranscriptPageLimits) throws -> TranscriptPage {
         if provider == .antigravity {
             return try AntigravityTranscriptPageSource.read(file, request: request, limits: limits)
@@ -45,15 +49,15 @@ actor TranscriptPageSource {
             guard let sessionID else { throw OpenCodeDatabaseError.unreadable }
             return try OpenCodeTranscriptPageSource.read(file, sessionID: sessionID, request: request, limits: limits)
         }
-        let handle = try FileHandle(forReadingFrom: file)
-        defer { try? handle.close() }
-        let fingerprint = try TranscriptFileFingerprint(handle: handle)
+        let log = provider == .codex ? try openCodexLog() : try TranscriptLog(file: file)
+        let fingerprint = try log.fingerprint()
         let previousPiRecords = piRecordIndices
         if fileIndex == nil || refreshIndex || fileIndex?.fingerprint != fingerprint {
             let previousLineage = fileIndex?.contentLineage
-            let updatedIndex = try TranscriptFileIndex.read(handle, updating: fileIndex)
+            let updatedIndex = try TranscriptFileIndex.read(log, updating: fileIndex)
             if updatedIndex.fingerprint != fileIndex?.fingerprint { piRecordIndices = nil }
             fileIndex = updatedIndex
+            earlierRecordCount = log.earlierByteCount == 0 ? 0 : updatedIndex.recordCount(before: log.earlierByteCount)
             if previousLineage != updatedIndex.contentLineage { pageLineage = updatedIndex.contentLineage }
             if !refreshIndex, let previousLineage, previousLineage != updatedIndex.contentLineage {
                 throw TranscriptPagingError.sourceChanged
@@ -61,7 +65,7 @@ actor TranscriptPageSource {
         }
         let index = fileIndex!
         if provider == .pi, piRecordIndices == nil {
-            let records = try TranscriptPiPageIndex.records(in: index, handle: handle, limits: self.limits)
+            let records = try TranscriptPiPageIndex.records(in: index, log: log, limits: self.limits)
             piRecordIndices = records
             // A Pi branch change appends bytes but replaces the logical conversation before its end.
             if let previousPiRecords, !previousPiRecords.elementsEqual(records.prefix(previousPiRecords.count)) {
@@ -70,6 +74,7 @@ actor TranscriptPageSource {
             }
         }
         let recordIndices = piRecordIndices
+        let earlierRecordCount = earlierRecordCount
         let recordCount = recordIndices?.count ?? index.lineStarts.count
         let decoder = TranscriptRecordDecoder(
             provider: provider,
@@ -79,14 +84,13 @@ actor TranscriptPageSource {
         )
         var page = try TranscriptPageReader.read(
             request, recordCount: recordCount, limits: limits,
-            sourceID: { recordIndices?[$0] ?? $0 },
+            sourceID: { recordIndices?[$0] ?? $0 - earlierRecordCount },
             decode: { position in
                 let record = recordIndices?[position] ?? position
                 return try autoreleasepool {
-                    let data = try index.readRecord(at: record, from: handle, maximumByteCount: limits.maximumRecordByteCount)
+                    let data = try index.readRecord(at: record, from: log, maximumByteCount: limits.maximumRecordByteCount)
                     return try decoder.pageEntries(from: data) { byteCount in
-                        try handle.seek(toOffset: index.byteRange(at: record).lowerBound)
-                        return try handle.read(upToCount: byteCount) ?? Data()
+                        try log.read(at: index.byteRange(at: record).lowerBound, upToCount: byteCount)
                     }
                 }
             }

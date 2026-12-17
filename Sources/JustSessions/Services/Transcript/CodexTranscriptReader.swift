@@ -3,11 +3,20 @@ import Foundation
 struct CodexTranscriptReader {
     var maximumEntryCount = 2_000
     var maximumTextLength = 12_000
+    private static let chunkByteCount = 1 << 20
     private static let transcriptPayloadTypes: Set<String> = ["message", "function_call", "custom_tool_call"]
 
     func read(_ file: URL) throws -> TranscriptContent {
         var builder = TranscriptBuilder(maximumEntryCount: maximumEntryCount, maximumTextLength: maximumTextLength)
-        try JSONLinesReader.forEachLine(in: file) { line in
+        var opener = CodexRolloutLogOpener()
+        let log = try opener.open(file)
+        var offset: UInt64 = 0
+        let nextChunk = {
+            let chunk = try log.read(at: offset, upToCount: Self.chunkByteCount)
+            offset += UInt64(chunk.count)
+            return chunk
+        }
+        try JSONLinesReader.forEachLine(inChunks: nextChunk) { line in
             guard Self.mightContainTranscriptItem(line),
                 let record = ConversationMetadata.object(from: line)
             else { return }

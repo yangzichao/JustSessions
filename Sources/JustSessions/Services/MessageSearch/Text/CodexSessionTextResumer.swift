@@ -6,6 +6,7 @@ struct SessionMessageTextResumeState: Sendable, Codable, Equatable {
     let inode: UInt64
     let byteCount: UInt64
     let digest: Data
+    let earlierRecordCount: Int
     let finalPageRecord: Int
     let finalPageByteOffset: UInt64
     let committedEntryCount: Int
@@ -19,26 +20,28 @@ struct SessionMessageTextResumeState: Sendable, Codable, Equatable {
     }
 
     func isConsistent(with text: SessionMessageText) -> Bool {
-        guard digest.count == CRC32Checksum.byteCount, finalPageRecord >= 0, finalPageByteOffset <= byteCount,
+        guard digest.count == CRC32Checksum.byteCount, earlierRecordCount >= 0, finalPageRecord >= 0, finalPageByteOffset <= byteCount,
             (0...text.entries.count).contains(committedEntryCount)
         else { return false }
         let committedLast = text.entries[..<committedEntryCount].last.map { TranscriptPageIdentity.record(for: $0.id) }
         let finalPageFirst = text.entries[committedEntryCount...].first.map { TranscriptPageIdentity.record(for: $0.id) }
-        return (committedLast ?? -1) < finalPageRecord && (finalPageFirst ?? finalPageRecord) >= finalPageRecord
+        let finalPageSourceRecord = finalPageRecord - earlierRecordCount
+        return committedLast.map { $0 < finalPageSourceRecord } ?? true
+            && finalPageFirst.map { $0 >= finalPageSourceRecord } ?? true
     }
 }
 
 enum CodexSessionTextResumer {
     static let maximumResumedByteCount: UInt64 = 64 << 20
-    private static let hashChunkByteCount = 1 << 20
+    private static let chunkByteCount = 1 << 20
 
     static func read(
         _ file: URL, resuming saved: SessionMessageTextCache.ResumableText, limits: TranscriptPageLimits
     ) throws -> SessionMessageTextRead? {
         let state = saved.state
-        let handle = try FileHandle(forReadingFrom: file)
-        defer { try? handle.close() }
-        let fingerprint = try TranscriptFileFingerprint(handle: handle)
+        var opener = CodexRolloutLogOpener()
+        let log = try opener.open(file)
+        let fingerprint = try log.fingerprint()
         let byteCount = fingerprint.byteCount
         let resumeOffset = state.finalPageByteOffset
         guard state.pageLimits == SessionMessageTextResumeState.pageLimits(of: limits),
@@ -46,10 +49,9 @@ enum CodexSessionTextResumer {
             resumeOffset <= state.byteCount, byteCount - resumeOffset <= maximumResumedByteCount
         else { return nil }
 
-        let descriptor = handle.fileDescriptor
-        let tail = try bytes(of: descriptor, from: resumeOffset, count: Int(byteCount - resumeOffset))
+        let tail = try bytes(of: log, from: resumeOffset, count: Int(byteCount - resumeOffset))
         var hasher = CRC32Checksum()
-        try hash(descriptor, upTo: resumeOffset, into: &hasher)
+        try hash(log, upTo: resumeOffset, into: &hasher)
         var savedBytesHasher = hasher
         tail.withUnsafeBytes {
             savedBytesHasher.update(bufferPointer: UnsafeRawBufferPointer(rebasing: $0[..<Int(state.byteCount - resumeOffset)]))
@@ -67,7 +69,8 @@ enum CodexSessionTextResumer {
         var request = TranscriptPageRequest.after(firstRecord)
         while true {
             let page = try TranscriptPageReader.read(
-                request, recordCount: firstRecord + recordStarts.count, limits: limits, sourceID: { $0 },
+                request, recordCount: firstRecord + recordStarts.count, limits: limits,
+                sourceID: { $0 - state.earlierRecordCount },
                 decode: { position in
                     guard position >= firstRecord else { return ([], 0) }
                     let tailRecord = position - firstRecord
@@ -85,10 +88,10 @@ enum CodexSessionTextResumer {
             guard page.hasLater else { break }
             request = .after(page.records.upperBound)
         }
-        guard try TranscriptFileFingerprint(handle: handle).byteCount >= byteCount else { throw TranscriptPagingError.sourceChanged }
+        guard try log.fingerprint().byteCount >= byteCount else { throw TranscriptPagingError.sourceChanged }
         let resumeState = SessionMessageTextResumeState(
             device: fingerprint.device, inode: fingerprint.inode, byteCount: byteCount, digest: hasher.finalize(),
-            finalPageRecord: finalPageRecord,
+            earlierRecordCount: state.earlierRecordCount, finalPageRecord: finalPageRecord,
             finalPageByteOffset: resumeOffset + UInt64(recordStarts[finalPageRecord - firstRecord]),
             committedEntryCount: committedEntryCount, pageLimits: state.pageLimits
         )
@@ -99,12 +102,10 @@ enum CodexSessionTextResumer {
     }
 
     static func state(
-        of file: URL, indexedAs indexFingerprint: TranscriptFileFingerprint, indexedDigest: Data? = nil,
-        finalPageRecord: Int, finalPageByteOffset: UInt64,
+        of log: TranscriptLog, indexedAs indexFingerprint: TranscriptFileFingerprint, indexedDigest: Data? = nil,
+        earlierRecordCount: Int = 0, finalPageRecord: Int, finalPageByteOffset: UInt64,
         committedEntryCount: Int, limits: TranscriptPageLimits
     ) throws -> SessionMessageTextResumeState? {
-        guard let handle = try? FileHandle(forReadingFrom: file) else { return nil }
-        defer { try? handle.close() }
         let digest: Data
         if let indexedDigest {
             guard indexedDigest.count == CRC32Checksum.byteCount else { return nil }
@@ -112,17 +113,18 @@ enum CodexSessionTextResumer {
         } else {
             var hasher = CRC32Checksum()
             do {
-                try hash(handle.fileDescriptor, upTo: indexFingerprint.byteCount, into: &hasher)
+                try hash(log, upTo: indexFingerprint.byteCount, into: &hasher)
             } catch TranscriptPagingError.sourceChanged {
                 return nil
             }
             digest = hasher.finalize()
         }
-        guard (try? TranscriptFileFingerprint(handle: handle)) == indexFingerprint else { return nil }
+        guard (try? log.fingerprint()) == indexFingerprint else { return nil }
         return SessionMessageTextResumeState(
             device: indexFingerprint.device, inode: indexFingerprint.inode, byteCount: indexFingerprint.byteCount,
-            digest: digest, finalPageRecord: finalPageRecord, finalPageByteOffset: finalPageByteOffset,
-            committedEntryCount: committedEntryCount, pageLimits: SessionMessageTextResumeState.pageLimits(of: limits)
+            digest: digest, earlierRecordCount: earlierRecordCount, finalPageRecord: finalPageRecord,
+            finalPageByteOffset: finalPageByteOffset, committedEntryCount: committedEntryCount,
+            pageLimits: SessionMessageTextResumeState.pageLimits(of: limits)
         )
     }
 
@@ -140,33 +142,28 @@ enum CodexSessionTextResumer {
         return starts
     }
 
-    private static func bytes(of descriptor: Int32, from offset: UInt64, count: Int) throws -> [UInt8] {
-        try [UInt8](unsafeUninitializedCapacity: count) { buffer, initializedCount in
-            try read(descriptor, from: offset, into: UnsafeMutableRawBufferPointer(buffer))
-            initializedCount = count
-        }
+    private static func bytes(of log: TranscriptLog, from offset: UInt64, count: Int) throws -> [UInt8] {
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(count)
+        try forEachChunk(of: log, from: offset, to: offset + UInt64(count)) { bytes.append(contentsOf: $0) }
+        return bytes
     }
 
-    private static func hash(_ descriptor: Int32, upTo byteCount: UInt64, into hasher: inout CRC32Checksum) throws {
-        let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: hashChunkByteCount, alignment: 1)
-        defer { buffer.deallocate() }
-        var offset: UInt64 = 0
-        while offset < byteCount {
+    private static func hash(_ log: TranscriptLog, upTo byteCount: UInt64, into hasher: inout CRC32Checksum) throws {
+        try forEachChunk(of: log, from: 0, to: byteCount) { hasher.update(data: $0) }
+    }
+
+    private static func forEachChunk(of log: TranscriptLog, from start: UInt64, to end: UInt64, _ body: (Data) -> Void) throws {
+        var offset = start
+        while offset < end {
             try Task.checkCancellation()
-            let chunk = UnsafeMutableRawBufferPointer(rebasing: buffer[..<Int(min(UInt64(buffer.count), byteCount - offset))])
-            try read(descriptor, from: offset, into: chunk)
-            hasher.update(bufferPointer: UnsafeRawBufferPointer(chunk))
-            offset += UInt64(chunk.count)
-        }
-    }
-
-    private static func read(_ descriptor: Int32, from offset: UInt64, into buffer: UnsafeMutableRawBufferPointer) throws {
-        var filled = 0
-        while filled < buffer.count {
-            let count = pread(descriptor, buffer.baseAddress! + filled, buffer.count - filled, off_t(offset) + off_t(filled))
-            if count < 0, errno == EINTR { continue }
-            guard count > 0 else { throw TranscriptPagingError.sourceChanged }
-            filled += count
+            let byteCount = Int(min(UInt64(chunkByteCount), end - offset))
+            try autoreleasepool {
+                let chunk = try log.read(at: offset, upToCount: byteCount)
+                guard chunk.count == byteCount else { throw TranscriptPagingError.sourceChanged }
+                body(chunk)
+            }
+            offset += UInt64(byteCount)
         }
     }
 }

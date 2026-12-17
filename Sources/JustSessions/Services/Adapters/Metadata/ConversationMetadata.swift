@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 
 enum ConversationMetadata {
@@ -14,27 +13,15 @@ enum ConversationMetadata {
         try? JSONSerialization.jsonObject(with: line) as? [String: Any]
     }
 
-    static func firstLine(of file: URL, maxBytes: Int = 65_536, requiresRegularFile: Bool = false) -> [String: Any]? {
-        let handle: FileHandle
-        if requiresRegularFile {
-            // Checking the URL then opening it can still block if a file is replaced by a FIFO between those calls.
-            let descriptor = open(file.path, O_RDONLY | O_NONBLOCK | O_NOFOLLOW)
-            guard descriptor >= 0 else { return nil }
-            var info = stat()
-            guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG else {
-                close(descriptor)
-                return nil
-            }
-            handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-        } else {
-            guard let opened = try? FileHandle(forReadingFrom: file) else { return nil }
-            handle = opened
-        }
+    static func firstLine(of file: URL, maxBytes: Int = 65_536) -> [String: Any]? {
+        guard let handle = try? FileHandle(forReadingFrom: file) else { return nil }
         defer { try? handle.close() }
-        guard let data = try? handle.read(upToCount: maxBytes),
-            let newline = data.firstIndex(of: UInt8(ascii: "\n"))
-        else { return nil }
-        return object(from: Data(data[..<newline]))
+        return (try? handle.read(upToCount: maxBytes)).flatMap(firstLine(in:))
+    }
+
+    static func firstLine(in start: Data) -> [String: Any]? {
+        guard let newline = start.firstIndex(of: UInt8(ascii: "\n")) else { return nil }
+        return object(from: Data(start[..<newline]))
     }
 
     static func fileModificationDate(_ file: URL) -> Date {

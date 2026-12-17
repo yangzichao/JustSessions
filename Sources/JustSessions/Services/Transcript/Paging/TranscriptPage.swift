@@ -1,9 +1,12 @@
 import Foundation
 
+/// A session's own records count from 0. Those of the logs it continues come before and count down from -1, so a
+/// message keeps its id, and its bookmark, whether or not they can be found.
 enum TranscriptPageIdentity {
-    static let partsPerRecord = 1 << 20
+    private static let partBitCount = 20
+    static let partsPerRecord = 1 << partBitCount
     static func entryID(record: Int, part: Int) -> Int { record * partsPerRecord + part }
-    static func record(for entryID: Int) -> Int { entryID / partsPerRecord }
+    static func record(for entryID: Int) -> Int { entryID >> partBitCount }
 }
 
 enum TranscriptPageRequest: Sendable, Equatable {

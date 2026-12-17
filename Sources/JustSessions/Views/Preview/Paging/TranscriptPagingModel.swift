@@ -21,7 +21,7 @@ final class TranscriptPagingModel {
     var hasLater: Bool { pages.last?.hasLater == true }
 
     func refresh(_ conversation: Conversation, position: TranscriptReadingPosition?) {
-        let key = conversation.id + "|" + conversation.sourceFile.path
+        let key = conversation.transcriptKey
         if key != sourceKey {
             cancel()
             sourceKey = key

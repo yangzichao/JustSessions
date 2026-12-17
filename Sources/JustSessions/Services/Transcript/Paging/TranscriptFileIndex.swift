@@ -11,14 +11,12 @@ struct TranscriptFileIndex: Sendable {
     private let lastByte: UInt8?
 
     static func read(_ file: URL, chunkSize: Int = 1 << 20, updating previous: Self? = nil) throws -> Self {
-        let handle = try FileHandle(forReadingFrom: file)
-        defer { try? handle.close() }
-        return try read(handle, chunkSize: chunkSize, updating: previous)
+        try read(TranscriptLog(file: file), chunkSize: chunkSize, updating: previous)
     }
 
-    static func read(_ handle: FileHandle, chunkSize: Int = 1 << 20, updating previous: Self? = nil) throws -> Self {
+    static func read(_ log: TranscriptLog, chunkSize: Int = 1 << 20, updating previous: Self? = nil) throws -> Self {
         precondition(chunkSize > 0)
-        let fingerprint = try TranscriptFileFingerprint(handle: handle)
+        let fingerprint = try log.fingerprint()
         let byteCount = fingerprint.byteCount
         if let previous, fingerprint == previous.fingerprint {
             return Self(
@@ -30,11 +28,11 @@ struct TranscriptFileIndex: Sendable {
         var validatedByteCount: UInt64 = 0
         var appending = false
         if let previous, byteCount >= previous.byteCount {
-            try handle.seek(toOffset: 0)
             while validatedByteCount < previous.byteCount {
                 try Task.checkCancellation()
                 let count = try autoreleasepool {
-                    let chunk = try handle.read(upToCount: Int(min(UInt64(chunkSize), previous.byteCount - validatedByteCount))) ?? Data()
+                    let chunk = try log.read(
+                        at: validatedByteCount, upToCount: Int(min(UInt64(chunkSize), previous.byteCount - validatedByteCount)))
                     guard !chunk.isEmpty else { throw TranscriptPagingError.sourceChanged }
                     hasher.update(data: chunk)
                     return chunk.count
@@ -52,12 +50,11 @@ struct TranscriptFileIndex: Sendable {
         if appending, offset < byteCount, previous!.byteCount == 0 || previous!.lastByte == UInt8(ascii: "\n") {
             lineStarts.append(offset)
         }
-        try handle.seek(toOffset: offset)
         while offset < byteCount {
             try Task.checkCancellation()
             // FileHandle creates autoreleased Foundation buffers. Drain them per chunk, not after the entire log.
             let readByteCount = try autoreleasepool {
-                let chunk = try handle.read(upToCount: Int(min(UInt64(chunkSize), byteCount - offset))) ?? Data()
+                let chunk = try log.read(at: offset, upToCount: Int(min(UInt64(chunkSize), byteCount - offset)))
                 guard !chunk.isEmpty else { throw TranscriptPagingError.sourceChanged }
                 hasher.update(data: chunk)
                 lastByte = chunk.last
@@ -71,7 +68,7 @@ struct TranscriptFileIndex: Sendable {
             }
             offset += UInt64(readByteCount)
         }
-        guard try TranscriptFileFingerprint(handle: handle).byteCount >= byteCount else { throw TranscriptPagingError.sourceChanged }
+        guard try log.fingerprint().byteCount >= byteCount else { throw TranscriptPagingError.sourceChanged }
         return Self(
             lineStarts: lineStarts, byteCount: byteCount, fingerprint: fingerprint,
             scannedByteCount: byteCount - scanStart, validatedByteCount: validatedByteCount,
@@ -82,11 +79,20 @@ struct TranscriptFileIndex: Sendable {
         lineStarts[record]..<(record + 1 < lineStarts.count ? lineStarts[record + 1] : byteCount)
     }
 
-    func readRecord(at record: Int, from handle: FileHandle, maximumByteCount: Int) throws -> Data? {
+    func recordCount(before offset: UInt64) -> Int {
+        var lower = 0
+        var upper = lineStarts.count
+        while lower < upper {
+            let middle = lower + (upper - lower) / 2
+            if lineStarts[middle] < offset { lower = middle + 1 } else { upper = middle }
+        }
+        return lower
+    }
+
+    func readRecord(at record: Int, from log: TranscriptLog, maximumByteCount: Int) throws -> Data? {
         let range = byteRange(at: record)
         guard range.count <= maximumByteCount else { return nil }
-        try handle.seek(toOffset: range.lowerBound)
-        let data = try handle.read(upToCount: range.count) ?? Data()
+        let data = try log.read(at: range.lowerBound, upToCount: range.count)
         guard data.count == range.count else { throw TranscriptPagingError.sourceChanged }
         return data
     }

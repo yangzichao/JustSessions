@@ -44,7 +44,7 @@ final class ConversationOutlineModel {
     }
 
     func latestMessage(of conversation: Conversation) async throws -> BookmarkableMessage? {
-        if isNewestWatchRunning, Self.key(of: conversation) != sourceKey {
+        if isNewestWatchRunning, conversation.transcriptKey != sourceKey {
             return try await ConversationOutlineReader(conversation).latestMessage()
         }
         return try await prepare(for: conversation).latestMessage()
@@ -95,7 +95,7 @@ final class ConversationOutlineModel {
 
     @discardableResult
     private func prepare(for conversation: Conversation) -> ConversationOutlineReader {
-        let key = Self.key(of: conversation)
+        let key = conversation.transcriptKey
         if key == sourceKey, let reader { return reader }
         sourceKey = key
         let reader = ConversationOutlineReader(conversation)
@@ -105,6 +105,4 @@ final class ConversationOutlineModel {
         nextReadAt = .now
         return reader
     }
-
-    private static func key(of conversation: Conversation) -> String { conversation.id + "|" + conversation.sourceFile.path }
 }

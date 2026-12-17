@@ -10,7 +10,7 @@ enum SessionLocationActions {
     }
 
     static func revealSessionFile(_ conversation: Conversation) {
-        NSWorkspace.shared.activateFileViewerSelecting([conversation.sourceFile])
+        NSWorkspace.shared.activateFileViewerSelecting([conversation.currentSourceFile])
     }
 
     static func openProjectFolder(_ projectPath: String) {

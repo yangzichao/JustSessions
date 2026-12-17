@@ -4,9 +4,13 @@ enum JSONLinesReader {
     static func forEachLine(in file: URL, chunkSize: Int = 1 << 20, _ body: (Data) throws -> Void) throws {
         let handle = try FileHandle(forReadingFrom: file)
         defer { try? handle.close() }
+        try forEachLine(inChunks: { try handle.read(upToCount: chunkSize) }, body)
+    }
+
+    static func forEachLine(inChunks nextChunk: () throws -> Data?, _ body: (Data) throws -> Void) throws {
         var buffer = Data()
         var bytesKnownWithoutNewline = 0
-        while let chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty {
+        while let chunk = try nextChunk(), !chunk.isEmpty {
             try Task.checkCancellation()
             buffer.append(chunk)
             var lineStart = buffer.startIndex
@@ -75,7 +79,7 @@ enum JSONLinesReader {
         }
     }
 
-    private static func nonEmptyLines(in data: Data) -> [Data] {
+    static func nonEmptyLines(in data: Data) -> [Data] {
         data.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: true).map { Data($0) }
     }
 }

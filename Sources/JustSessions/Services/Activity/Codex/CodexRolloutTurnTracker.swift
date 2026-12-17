@@ -16,12 +16,15 @@ final class CodexRolloutTurnTracker: Sendable {
     private let followedFilesByPath = OSAllocatedUnfairLock<[String: FollowedFile]>(initialState: [:])
 
     func turnState(ofRolloutFile file: URL) -> CodexTurnState? {
-        followedFilesByPath.withLock { followedFilesByPath in
+        let currentFile = CodexRolloutFile.current(for: file)
+        // Codex makes a compressed rollout plain again before it writes a turn to it.
+        if CodexRolloutFile.isCompressed(currentFile) { return .betweenTurns }
+        return followedFilesByPath.withLock { followedFilesByPath in
             let path = file.path
-            guard let attributes = try? FileManager.default.attributesOfItem(atPath: path),
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: currentFile.path),
                 let size = (attributes[.size] as? NSNumber)?.uint64Value,
                 let fileNumber = (attributes[.systemFileNumber] as? NSNumber)?.uint64Value,
-                let handle = try? FileHandle(forReadingFrom: file)
+                let handle = try? FileHandle(forReadingFrom: currentFile)
             else {
                 followedFilesByPath[path] = nil
                 return nil
