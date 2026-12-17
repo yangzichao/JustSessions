@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.6.5",
+    "publishedOn": "2026-12-17",
+    "title": {
+      "en": "Compressed Codex sessions are listed again",
+      "zh-Hans": "重新列出已压缩的 Codex 会话"
+    },
+    "sections": [
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed Codex sessions disappearing from the list after a week unused, when Codex compresses them.",
+            "zh-Hans": "修复了 Codex 会话一周未使用、被 Codex 压缩后从列表中消失的问题。"
+          },
+          {
+            "en": "Fixed branched or reverted Codex sessions missing earlier messages (over SSH, except branches of sessions archived in Codex).",
+            "zh-Hans": "修复了分支或回退过的 Codex 会话缺少之前消息的问题（SSH 上，从 Codex 已归档会话分出的分支除外）。"
+          },
+          {
+            "en": "Fixed errors when deleting a Codex session together with its branches.",
+            "zh-Hans": "修复了将 Codex 会话与其分支一起删除时出错的问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.4",
     "publishedOn": "2026-12-15",
     "title": {
