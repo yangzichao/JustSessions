@@ -96,6 +96,21 @@ struct AntigravityConversationDeletionTests {
         #expect(FileManager.default.fileExists(atPath: fixture.databaseFile.path))
     }
 
+    @Test func aClosedDatabaseIsInUseWhileAnotherOfItsFilesIsOpen() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try AntigravitySessionFixture(configurationDirectory: root)
+        let annotations = root.appendingPathComponent("annotations/\(fixture.sessionID).pbtxt")
+        try FileManager.default.createDirectory(at: annotations.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data("annotation".utf8).write(to: annotations)
+        let handle = try FileHandle(forReadingFrom: annotations)
+        defer { try? handle.close() }
+        #expect(throws: AntigravityConversationDeletionError.sessionInUse) {
+            try AntigravityConversationDeletion(configurationDirectory: root).delete(fixture.conversation)
+        }
+        #expect(FileManager.default.fileExists(atPath: fixture.databaseFile.path))
+    }
+
     private func rowCount(in file: URL) throws -> Int32 {
         let database = try AntigravityDatabase.open(file)
         defer { sqlite3_close(database) }

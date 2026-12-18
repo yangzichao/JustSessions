@@ -25,8 +25,9 @@ struct RemoteAntigravityFixture {
         try writeExecutableScript("#!/bin/sh\nshift\nexec /bin/sh -c \"$1\"\n", to: binaryDirectory.appendingPathComponent("login-shell"))
     }
 
-    func runner(lsofExitStatus: Int = 1) throws -> RemoteHostCommandRunner {
-        try writeExecutableScript("#!/bin/sh\nexit \(lsofExitStatus)\n", to: binaryDirectory.appendingPathComponent("lsof"))
+    func runner(lsofExitStatus: Int = 1, lsofOutput: String = "") throws -> RemoteHostCommandRunner {
+        try writeExecutableScript(
+            "#!/bin/sh\nprintf '\(lsofOutput)'\nexit \(lsofExitStatus)\n", to: binaryDirectory.appendingPathComponent("lsof"))
         return RemoteHostCommandRunner { _, command, _ in
             BoundedProcessRunner.result(
                 ofExecutable: "/bin/sh", arguments: ["-c", command],

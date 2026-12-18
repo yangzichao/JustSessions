@@ -68,12 +68,7 @@ enum AntigravitySQLiteReader {
 
     private static func openReadOnly(_ file: URL) -> OpaquePointer? {
         guard FileManager.default.fileExists(atPath: file.path) else { return nil }
-        var database: OpaquePointer?
-        guard sqlite3_open_v2(file.path, &database, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
-            if let database { sqlite3_close(database) }
-            return nil
-        }
-        return database
+        return try? AntigravityDatabase.open(file)
     }
 
     private static func firstText(in database: OpaquePointer, query: String) -> String? {

@@ -40,6 +40,29 @@ struct AntigravityRemoteDeletionTests {
         #expect(FileManager.default.fileExists(atPath: fixture.conversation.sourceFile.path))
     }
 
+    @Test func deletesAConversationAntigravityHasClosed() throws {
+        let fixture = try RemoteAntigravityFixture()
+        defer { fixture.remove() }
+        try AntigravitySessionFixture.closeInWALMode(fixture.session.databaseFile)
+        try AntigravitySessionFixture.closeInWALMode(
+            fixture.session.configurationDirectory.appendingPathComponent("conversation_summaries.db"))
+
+        try RemoteConversationDeletion(runner: fixture.runner()).delete(fixture.conversation)
+
+        #expect(!FileManager.default.fileExists(atPath: fixture.session.databaseFile.path))
+        #expect(try AntigravityAdapter(configurationDirectory: fixture.session.configurationDirectory).discover().isEmpty)
+    }
+
+    @Test func aSessionLsofFindsOpenIsInUseWhateverLsofExitsWith() throws {
+        let fixture = try RemoteAntigravityFixture()
+        defer { fixture.remove() }
+        let error = #expect(throws: RemoteConversationDeletionError.self) {
+            try RemoteConversationDeletion(runner: fixture.runner(lsofExitStatus: 1, lsofOutput: "4242\\n")).delete(fixture.conversation)
+        }
+        #expect(error?.localizedDescription.contains("open in another process") == true, "\(String(describing: error))")
+        #expect(FileManager.default.fileExists(atPath: fixture.session.databaseFile.path))
+    }
+
     @Test func aMissingRemoteDatabaseCountsAsDeletedAndDropsTheCache() throws {
         let fixture = try RemoteAntigravityFixture()
         defer { fixture.remove() }

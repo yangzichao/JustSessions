@@ -24,6 +24,7 @@ enum AntigravityRemoteSnapshotCommand {
 
     private static let script = """
         import os, pathlib, re, shutil, sqlite3, tempfile, time
+        \(RemoteAntigravityReadOnlyDatabase.pythonFunction)
         source = pathlib.Path.home() / '.gemini/antigravity-cli'
         snapshot = pathlib.Path(tempfile.mkdtemp(prefix='justsessions-agy-', dir='/tmp'))
         try:
@@ -38,7 +39,7 @@ enum AntigravityRemoteSnapshotCommand {
                 deadline = time.monotonic() + 10
                 def check_progress(status, remaining, total):
                     if time.monotonic() > deadline: raise TimeoutError('Session snapshot timed out')
-                with sqlite3.connect(file.as_uri() + '?mode=ro', uri=True, timeout=2) as original:
+                with open_read_only(file, 2) as original:
                     with sqlite3.connect(target) as copied:
                         original.backup(copied, pages=128, progress=check_progress)
                         copied.execute('PRAGMA journal_mode=DELETE')

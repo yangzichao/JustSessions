@@ -49,6 +49,21 @@ struct AntigravityRemoteMirrorTests {
         #expect(AntigravityRemoteSnapshotCommand.snapshotPath(in: "JUSTSESSIONS_AGY_SNAPSHOT=/tmp/justsessions-agy-foo;rm -rf x") == nil)
     }
 
+    @Test func snapshotsConversationsAntigravityHasClosed() throws {
+        let fixture = try RemoteAntigravityFixture()
+        defer { fixture.remove() }
+        try AntigravitySessionFixture.closeInWALMode(fixture.session.databaseFile)
+        try AntigravitySessionFixture.closeInWALMode(
+            fixture.session.configurationDirectory.appendingPathComponent("conversation_summaries.db"))
+        let result = try #require(fixture.runner().run("devbox", AntigravityRemoteSnapshotCommand.create(on: "devbox"), 30))
+        #expect(result.exitStatus == 0, "\(result.output)")
+        let path = try #require(AntigravityRemoteSnapshotCommand.snapshotPath(in: result.output))
+        defer { try? FileManager.default.removeItem(atPath: path) }
+        let conversations = try AntigravityAdapter(configurationDirectory: URL(fileURLWithPath: path)).discover()
+        #expect(conversations.map(\.sessionID) == [fixture.session.sessionID])
+        #expect(conversations.first?.suggestedTitle == "Build fix")
+    }
+
     @Test func deletedRemoteSessionsDisappearFromTheNextSnapshot() throws {
         let fixture = try RemoteAntigravityFixture()
         defer { fixture.remove() }
