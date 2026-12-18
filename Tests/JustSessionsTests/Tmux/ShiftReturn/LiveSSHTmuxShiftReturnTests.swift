@@ -17,8 +17,7 @@ struct LiveSSHTmuxShiftReturnTests {
         }
     }
 
-    /// Ctrl-[ is left out, as in `ThisMacTmuxControlKeyTests`: tmux would join its lone Esc with the next key. The keys
-    /// the tab sends as their legacy bytes, such as Ctrl-_, Ctrl-], and Ctrl-A, reach the CLI as CSI u from tmux 3.5 on,
+    /// The keys the tab sends as their legacy bytes, such as Ctrl-_, Ctrl-], and Ctrl-A, reach the CLI as CSI u from tmux 3.5 on,
     /// which encodes them again for a CLI that asks for modifyOtherKeys 2; tmux 3.4 passes them on as sent.
     @Test(
         .enabled(if: LiveSSHTmuxHost.host != nil, "Set JUSTSESSIONS_LIVE_SSH_HOST to an SSH host with tmux"),
@@ -27,7 +26,7 @@ struct LiveSSHTmuxShiftReturnTests {
         let host = try #require(LiveSSHTmuxHost.host)
         let tmuxVersion = try LiveSSHTmuxHost.ssh(host, "tmux -V").trimmingCharacters(in: .whitespacesAndNewlines)
         let tmuxEncodesLegacyBytesAgain = Self.tmuxVersionIsAtLeastThreePointFive(tmuxVersion)
-        let presses = ControlKeyPress.all.filter { $0.bytesForLegacyCLI != "\u{1b}" }
+        let presses = ControlKeyPress.all
         let expectedBytes = presses.map { press in
             tmuxEncodesLegacyBytesAgain ? press.bytesForCLIAskingForModifyOtherKeys : Self.bytesTheTabSends(for: press)
         }.joined()
@@ -36,8 +35,19 @@ struct LiveSSHTmuxShiftReturnTests {
         }
     }
 
+    @Test(
+        .enabled(if: LiveSSHTmuxHost.host != nil, "Set JUSTSESSIONS_LIVE_SSH_HOST to an SSH host with tmux"),
+        arguments: TerminalEngine.allCases)
+    func escReachesACLIInTheHostsTmuxWhateverComesRightBehindIt(_ engine: TerminalEngine) async throws {
+        try await expectKeysToReachTheReader(
+            engine: engine, name: "escape-key", expectedBytes: EscapeKeyWithInputRightBehind.bytesTheCLIReceives
+        ) { tab, windowNumber in
+            try await EscapeKeyWithInputRightBehind.press(in: tab, windowNumber: windowNumber)
+        }
+    }
+
     private func expectKeysToReachTheReader(
-        engine: TerminalEngine, name: String, expectedBytes: String, press: (TerminalSession, Int) -> Void
+        engine: TerminalEngine, name: String, expectedBytes: String, press: (TerminalSession, Int) async throws -> Void
     ) async throws {
         let host = try #require(LiveSSHTmuxHost.host)
         let folder = "/tmp/justsessions-live-keys-\(UUID().uuidString)"
@@ -82,7 +92,7 @@ struct LiveSSHTmuxShiftReturnTests {
         try #require(
             await LiveSSHTmuxHost.waitUntil { screenText(of: tab.terminalView).contains("KEY_READER_READY") },
             "\(screenText(of: tab.terminalView))")
-        press(tab, window.windowNumber)
+        try await press(tab, window.windowNumber)
 
         var receivedBytes = ""
         _ = await LiveSSHTmuxHost.waitUntil {
