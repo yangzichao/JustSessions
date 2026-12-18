@@ -1,9 +1,9 @@
 /// `RemoteTmuxAttachScript` prints this right before it starts a tmux that reads `EscapeKeyBytes.readByTmuxWhateverFollows`,
 /// and the tab listens for it. Terminals ignore an OSC number they don't know.
 struct HostTmuxEscapeKeyAnnouncement {
-    static let printfFormat = #"\033]7727;justsessions-tmux-reads-encoded-esc\007"#
+    static let printfFormat = #"\033]7733;justsessions-tmux-reads-encoded-esc\007"#
 
-    private static let announcedBytes = Array("\u{1B}]7727;justsessions-tmux-reads-encoded-esc\u{07}".utf8)
+    private static let announcedBytes = Array("\u{1B}]7733;justsessions-tmux-reads-encoded-esc\u{07}".utf8)
     /// Room for what a host's startup files print first.
     private static let outputByteCountListenedTo = 65_536
 

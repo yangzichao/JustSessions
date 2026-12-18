@@ -4,7 +4,7 @@ import Testing
 
 @MainActor
 struct HostTmuxEscapeKeyAnnouncementTests {
-    private static let announcement = "\u{1B}]7727;justsessions-tmux-reads-encoded-esc\u{07}"
+    private static let announcement = "\u{1B}]7733;justsessions-tmux-reads-encoded-esc\u{07}"
 
     @Test(arguments: [1, 7, 4096])
     func escIsEncodedOnceTheHostAnnouncesItsTmuxHoweverItsOutputIsSplit(byteCountPerRead: Int) {

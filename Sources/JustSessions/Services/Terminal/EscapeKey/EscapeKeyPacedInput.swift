@@ -6,26 +6,31 @@ import Carbon.HIToolbox
 /// key right behind an Esc takes it away from the CLI.
 @MainActor
 final class EscapeKeyPacedInput {
-    /// OpenCode 1.18.35 needs 30 ms, Pi 1.1.0 and Codex 0.178 less.
-    static let pauseAfterEscape = DispatchTimeInterval.milliseconds(50)
+    /// OpenCode 1.18.35 needs 30 ms, and Pi 1.1.0 and Codex 0.178 less. A busy host or connection shortens the gap they see.
+    static let pauseAfterEscape = DispatchTimeInterval.milliseconds(100)
+    /// The pointer moves on while Esc is pressed, so its reports are the likeliest to catch up with a late Esc, and each
+    /// new one replaces the last.
+    static let timeWithoutMouseMovementAfterEscape = DispatchTimeInterval.milliseconds(300)
 
     var escapeBytes = EscapeKeyBytes.typed
     var hostTmuxAnnouncement: HostTmuxEscapeKeyAnnouncement?
 
     private let write: @MainActor ([UInt8]) -> Void
-    private let runAfterPause: @MainActor (@escaping @MainActor () -> Void) -> Void
+    private let runAfter: @MainActor (DispatchTimeInterval, @escaping @MainActor () -> Void) -> Void
     private var isPausedAfterEscape = false
+    private var recentEscapeCount = 0
     private var waitingInput: [[UInt8]] = []
 
     init(
-        runAfterPause: @escaping @MainActor (@escaping @MainActor () -> Void) -> Void = runOnMainQueueAfterPause,
+        runAfter: @escaping @MainActor (DispatchTimeInterval, @escaping @MainActor () -> Void) -> Void = runOnMainQueue,
         write: @escaping @MainActor ([UInt8]) -> Void
     ) {
-        self.runAfterPause = runAfterPause
+        self.runAfter = runAfter
         self.write = write
     }
 
     func send(_ input: [UInt8]) {
+        if recentEscapeCount > 0, MouseMovementReport.isAll(of: input) { return }
         guard isPausedAfterEscape else {
             writeNow(input)
             return
@@ -52,7 +57,9 @@ final class EscapeKeyPacedInput {
         }
         write(escapeBytes)
         isPausedAfterEscape = true
-        runAfterPause { [weak self] in self?.writeWaitingInput() }
+        runAfter(Self.pauseAfterEscape) { [weak self] in self?.writeWaitingInput() }
+        recentEscapeCount += 1
+        runAfter(Self.timeWithoutMouseMovementAfterEscape) { [weak self] in self?.recentEscapeCount -= 1 }
     }
 
     private func writeWaitingInput() {
@@ -62,8 +69,8 @@ final class EscapeKeyPacedInput {
         }
     }
 
-    private static func runOnMainQueueAfterPause(_ action: @escaping @MainActor () -> Void) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + pauseAfterEscape) {
+    private static func runOnMainQueue(after delay: DispatchTimeInterval, _ action: @escaping @MainActor () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             MainActor.assumeIsolated(action)
         }
     }

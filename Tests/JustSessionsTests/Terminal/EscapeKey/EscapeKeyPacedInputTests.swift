@@ -9,17 +9,19 @@ struct EscapeKeyPacedInputTests {
     private static let escape = EscapeKeyBytes.typed
     private static let mouseMovement = Array("\u{1B}[<35;61;29M".utf8)
     private static let focusLoss = Array("\u{1B}[O".utf8)
+    private static let click = Array("\u{1B}[<0;61;29M".utf8)
+    private static let letter = Array("a".utf8)
 
     @Test func whatFollowsAnEscWaitsForThePauseAndKeepsItsOrder() {
         let recorder = Recorder()
 
         recorder.input.send(Self.escape)
-        recorder.input.send(Self.mouseMovement)
+        recorder.input.send(Self.click)
         recorder.input.send(Self.focusLoss)
         #expect(recorder.written == [Self.escape])
 
         recorder.endPause()
-        #expect(recorder.written == [Self.escape, Self.mouseMovement, Self.focusLoss])
+        #expect(recorder.written == [Self.escape, Self.click, Self.focusLoss])
         #expect(!recorder.isPaused)
     }
 
@@ -28,13 +30,31 @@ struct EscapeKeyPacedInputTests {
 
         recorder.input.send(Self.escape)
         recorder.input.send(Self.escape)
-        recorder.input.send(Self.mouseMovement)
+        recorder.input.send(Self.letter)
         #expect(recorder.written == [Self.escape])
 
         recorder.endPause()
         #expect(recorder.written == [Self.escape, Self.escape])
 
         recorder.endPause()
+        #expect(recorder.written == [Self.escape, Self.escape, Self.letter])
+    }
+
+    @Test func theMouseMovingIsNotReportedUntilAWhileAfterTheLastEsc() {
+        let recorder = Recorder()
+
+        recorder.input.send(Self.escape)
+        recorder.input.send(Self.mouseMovement)
+        recorder.endPause()
+        recorder.input.send(Self.mouseMovement + Self.mouseMovement)
+        recorder.input.send(Self.escape)
+        recorder.endPause()
+        recorder.endTimeWithoutMouseMovement()
+        recorder.input.send(Self.mouseMovement)
+        #expect(recorder.written == [Self.escape, Self.escape])
+
+        recorder.endTimeWithoutMouseMovement()
+        recorder.input.send(Self.mouseMovement)
         #expect(recorder.written == [Self.escape, Self.escape, Self.mouseMovement])
     }
 
@@ -131,12 +151,20 @@ struct EscapeKeyPacedInputTests {
     private final class Recorder {
         private(set) var written: [[UInt8]] = []
         private var pauseEnd: (@MainActor () -> Void)?
+        private var endsOfTimeWithoutMouseMovement: [@MainActor () -> Void] = []
         private(set) lazy var input = EscapeKeyPacedInput(
-            runAfterPause: { [weak self] action in self?.pauseEnd = action },
+            runAfter: { [weak self] delay, action in
+                switch delay {
+                case EscapeKeyPacedInput.pauseAfterEscape: self?.pauseEnd = action
+                default: self?.endsOfTimeWithoutMouseMovement.append(action)
+                }
+            },
             write: { [weak self] bytes in self?.written.append(bytes) }
         )
 
         var isPaused: Bool { pauseEnd != nil }
+
+        func endTimeWithoutMouseMovement() { endsOfTimeWithoutMouseMovement.removeFirst()() }
 
         func endPause() {
             let action = pauseEnd
