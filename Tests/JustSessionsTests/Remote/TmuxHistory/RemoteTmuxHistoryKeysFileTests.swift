@@ -34,7 +34,7 @@ struct RemoteTmuxHistoryKeysFileTests {
 
         let output = sandbox.run(attachCommand + " 2>&1")
 
-        #expect(output.isEmpty)
+        #expect(output == "\u{1B}]7727;justsessions-tmux-reads-encoded-esc\u{07}")
         #expect(try newSessionArguments(in: sandbox).hasPrefix("new-session\n"))
         #expect(try !newSessionArguments(in: sandbox).contains("source-file"))
     }
