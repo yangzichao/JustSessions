@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.6.6",
+    "publishedOn": "2026-12-18",
+    "title": {
+      "en": "Esc works while the pointer moves",
+      "zh-Hans": "移动鼠标时 Esc 也能生效"
+    },
+    "sections": [
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed Esc sometimes being ignored by CLIs while the pointer moved (on SSH hosts, best with tmux 3.2 or later).",
+            "zh-Hans": "修复了移动鼠标时 CLI 有时收不到 Esc 的问题（SSH 主机上以 tmux 3.2 或更高版本为佳）。"
+          },
+          {
+            "en": "Fixed Antigravity sessions missing from the list after their CLI closed them.",
+            "zh-Hans": "修复了 Antigravity 会话在其 CLI 关闭后从列表中消失的问题。"
+          },
+          {
+            "en": "Fixed Ctrl-Shift, Option-Shift, and other key combinations reaching CLIs as another key, or not at all.",
+            "zh-Hans": "修复了 Ctrl-Shift、Option-Shift 等组合键传到 CLI 时变成其他键或丢失的问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.5",
     "publishedOn": "2026-12-17",
     "title": {
