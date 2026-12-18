@@ -43,6 +43,7 @@ struct KeyCombination: Hashable {
         case (_, .control) where key.kind == .letter && key.name == "i": return "Tab"
         case (_, .control) where key.kind == .letter && key.name == "m": return "Enter"
         case (_, .control) where key.kind == .digitOrPunctuation && key.name == "[": return "Escape"
+        case (_, [.option, .shift]) where key.kind == .letter: return "M-S-\(key.name.uppercased())"
         case (.left, .option): return "M-b"
         case (.right, .option): return "M-f"
         case (.backspace, .shift): return "BSpace"
@@ -59,7 +60,8 @@ struct KeyCombination: Hashable {
         var name = key.name
         var modifiers = modifiers
         switch key.kind {
-        case .letter where modifiers.contains(.shift) && !modifiers.contains(.control), .digitOrPunctuation where modifiers.contains(.shift):
+        case .letter where modifiers.contains(.shift) && !modifiers.contains(.control),
+            .digitOrPunctuation where modifiers.contains(.shift):
             name = USKeyboardLayout.characters(typedBy: key.keyCode, modifiers: .shift)
             modifiers.remove(.shift)
         case .named where key == .tab && modifiers.contains(.shift):
@@ -117,6 +119,7 @@ struct KeyCombination: Hashable {
 extension KeyCombination: CustomStringConvertible {
     var description: String {
         (modifiers.contains(.control) ? "Ctrl-" : "") + (modifiers.contains(.option) ? "Option-" : "")
-            + (modifiers.contains(.shift) ? "Shift-" : "") + (key.kind == .keypadCharacter || key == .keypadEnter ? "Keypad" : "") + key.name
+            + (modifiers.contains(.shift) ? "Shift-" : "") + (key.kind == .keypadCharacter || key == .keypadEnter ? "Keypad" : "")
+            + key.name
     }
 }

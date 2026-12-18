@@ -9,6 +9,8 @@ enum TerminalFunctionKey {
     case insert(NSEvent.ModifierFlags)
     /// tmux asks for the keypad's own codes, which SwiftTerm sends, and gives a CLI a line feed for this one.
     case keypadEnter
+    /// Ghostty sends it to tmux 3.8 as `CSI 27 ; 2 ; 127 ~`, which a CLI gets with its Shift. Agents take it as Backspace.
+    case backspaceWithShift
 
     init?(_ event: NSEvent) {
         guard event.type == .keyDown else { return nil }
@@ -18,6 +20,7 @@ enum TerminalFunctionKey {
         case kVK_F3 where !modifiers.isEmpty: self = .f3(modifiers)
         case kVK_Help: self = .insert(modifiers)
         case kVK_ANSI_KeypadEnter where modifiers.isEmpty: self = .keypadEnter
+        case kVK_Delete where modifiers == .shift: self = .backspaceWithShift
         default: return nil
         }
     }
@@ -28,6 +31,7 @@ enum TerminalFunctionKey {
         case .insert(let modifiers):
             modifiers.isEmpty ? "\u{1B}[2~" : "\u{1B}[2;\(XtermKeyModifiers.parameter(for: modifiers))~"
         case .keypadEnter: "\r"
+        case .backspaceWithShift: "\u{7F}"
         }
     }
 }

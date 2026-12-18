@@ -10,6 +10,7 @@ final class EscapeKeyPacedInput {
     static let pauseAfterEscape = DispatchTimeInterval.milliseconds(50)
 
     var escapeBytes = EscapeKeyBytes.typed
+    var hostTmuxAnnouncement: HostTmuxEscapeKeyAnnouncement?
 
     private let write: @MainActor ([UInt8]) -> Void
     private let runAfterPause: @MainActor (@escaping @MainActor () -> Void) -> Void
@@ -30,6 +31,13 @@ final class EscapeKeyPacedInput {
             return
         }
         waitingInput.append(input)
+    }
+
+    func outputArrived(_ output: ArraySlice<UInt8>) {
+        guard hostTmuxAnnouncement != nil else { return }
+        hostTmuxAnnouncement?.listen(to: output)
+        if hostTmuxAnnouncement?.isHeard == true { escapeBytes = EscapeKeyBytes.readByTmuxWhateverFollows }
+        if hostTmuxAnnouncement?.isStillListening == false { hostTmuxAnnouncement = nil }
     }
 
     /// A held Esc key can repeat faster than one pause, and the repeats would go on after its release.

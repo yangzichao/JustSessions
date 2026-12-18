@@ -42,17 +42,31 @@ struct TerminalOptionKey {
             return CSIuKeySequence.sequence(codepoint: Int(codepoint), modifiers: modifiers)
         case .character(let character):
             if modifiers.contains(.control) { return bytesWithControl(character, cliRunsInTmux: cliRunsInTmux) }
-            if cliRunsInTmux, Self.charactersStartingALongerSequenceAfterEsc.contains(character) {
+            guard cliRunsInTmux else { return "\u{1B}\(character)" }
+            if modifiers.contains(.shift), let letter = Self.lowercaseLetter(character) {
+                return Self.sequenceWithShift(letter: letter)
+            }
+            if Self.charactersStartingALongerSequenceAfterEsc.contains(character) {
                 return CSIuKeySequence.sequence(character: character, modifiers: .option)
             }
             return "\u{1B}\(character)"
         }
     }
 
+    /// Claude Code and Pi read Esc and a capital letter as Option alone. OpenCode, which gets that from tmux 3.5 and later,
+    /// needs the capital here.
+    private static func sequenceWithShift(letter: Character) -> String {
+        CSIuKeySequence.sequence(character: Character(letter.uppercased()), modifiers: [.option, .shift])
+    }
+
+    private static func lowercaseLetter(_ character: Character) -> Character? {
+        character.lowercased().first.flatMap { TerminalControlKey.lowercaseLetters.contains($0) ? $0 : nil }
+    }
+
     /// Esc and the letter's control byte reads as Control-Option with that letter everywhere, except for I and M, whose
     /// control bytes are Tab and Return. CSI u writes a letter as its lowercase one, and Shift apart.
     private func bytesWithControl(_ character: Character, cliRunsInTmux: Bool) -> String {
-        let letter = character.lowercased().first.flatMap { TerminalControlKey.lowercaseLetters.contains($0) ? $0 : nil }
+        let letter = Self.lowercaseLetter(character)
         if cliRunsInTmux {
             guard let letter else {
                 return CSIuKeySequence.sequence(character: character, modifiers: modifiers.subtracting(.shift))

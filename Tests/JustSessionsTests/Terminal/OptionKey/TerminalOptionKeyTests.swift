@@ -13,6 +13,11 @@ struct TerminalOptionKeyTests {
         #expect(Self.bytes(kVK_ANSI_RightBracket, "】", [.control, .option]) == "\u{1B}[93;7u")
     }
 
+    @Test func inTmuxALetterWithShiftKeepsItsShift() {
+        #expect(Self.bytes(kVK_ANSI_Z, "Z", [.option, .shift]) == "\u{1B}[90;4u")
+        #expect(Self.bytes(kVK_ANSI_Z, "Z", [.option, .shift], cliRunsInTmux: false) == "\u{1B}Z")
+    }
+
     @Test func anotherLayoutsLetterIsTheLetterItTypes() {
         #expect(Self.bytes(kVK_ANSI_Semicolon, "ö", .option) == "\u{1B}ö")
     }

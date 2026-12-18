@@ -84,8 +84,8 @@ struct EscapeKeyPacedInputTests {
     }
 
     @Test(arguments: TerminalEngine.allCases)
-    func onlyThisMacsTmuxGetsTheBytesOlderTmuxDoesNotRead(_ engine: TerminalEngine) {
-        func escapeBytes(host: SessionHost, provider: ConversationProvider?, tmuxSessionName: String?) -> [UInt8] {
+    func onlyThisMacsTmuxGetsTheEncodedEscBeforeAHostAnnouncesItsTmux(_ engine: TerminalEngine) {
+        func input(host: SessionHost, provider: ConversationProvider?, tmuxSessionName: String?) -> EscapeKeyPacedInput {
             TerminalSession(
                 engine: engine,
                 conversation: nil,
@@ -96,15 +96,20 @@ struct EscapeKeyPacedInputTests {
                 command: NativeCLICommand(executablePath: "/bin/sh", arguments: [], workingDirectory: "/tmp", environment: []),
                 host: host,
                 tmuxSessionName: tmuxSessionName
-            ).terminalView.processInput.escapeBytes
+            ).terminalView.processInput
         }
 
         let forTmux = EscapeKeyBytes.readByTmuxWhateverFollows
-        #expect(escapeBytes(host: .thisMac, provider: .claude, tmuxSessionName: "justsessions-claude-abc") == forTmux)
-        #expect(escapeBytes(host: .thisMac, provider: nil, tmuxSessionName: "justsessions-terminal-abc") == forTmux)
-        #expect(escapeBytes(host: .thisMac, provider: .claude, tmuxSessionName: nil) == Self.escape)
-        #expect(escapeBytes(host: .ssh("devbox"), provider: .claude, tmuxSessionName: "justsessions-claude-abc") == Self.escape)
-        #expect(escapeBytes(host: .ssh("devbox"), provider: .claude, tmuxSessionName: nil) == Self.escape)
+        #expect(input(host: .thisMac, provider: .claude, tmuxSessionName: "justsessions-claude-abc").escapeBytes == forTmux)
+        #expect(input(host: .thisMac, provider: nil, tmuxSessionName: "justsessions-terminal-abc").escapeBytes == forTmux)
+        #expect(input(host: .thisMac, provider: .claude, tmuxSessionName: nil).escapeBytes == Self.escape)
+
+        let tabInHostsTmux = input(host: .ssh("devbox"), provider: .claude, tmuxSessionName: "justsessions-claude-abc")
+        #expect(tabInHostsTmux.escapeBytes == Self.escape)
+        #expect(tabInHostsTmux.hostTmuxAnnouncement != nil)
+        let tabWithoutTmux = input(host: .ssh("devbox"), provider: .claude, tmuxSessionName: nil)
+        #expect(tabWithoutTmux.escapeBytes == Self.escape)
+        #expect(tabWithoutTmux.hostTmuxAnnouncement == nil)
     }
 
     private static func keyEvent(_ keyCode: Int, _ characters: String, isARepeat: Bool) -> NSEvent {

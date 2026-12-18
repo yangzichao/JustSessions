@@ -34,7 +34,8 @@ struct KeyboardKey: Hashable {
         ("+", kVK_ANSI_KeypadPlus), ("-", kVK_ANSI_KeypadMinus), ("*", kVK_ANSI_KeypadMultiply), ("/", kVK_ANSI_KeypadDivide),
     ].map {
         KeyboardKey(
-            name: $0.0, keyCode: $0.1, kind: .keypadCharacter, eventCharacter: Int($0.0.unicodeScalars.first!.value), eventFlags: .numericPad)
+            name: $0.0, keyCode: $0.1, kind: .keypadCharacter, eventCharacter: Int($0.0.unicodeScalars.first!.value),
+            eventFlags: .numericPad)
     }
 
     static let returnKey = KeyboardKey(name: "Enter", keyCode: kVK_Return, kind: .named, eventCharacter: 13)

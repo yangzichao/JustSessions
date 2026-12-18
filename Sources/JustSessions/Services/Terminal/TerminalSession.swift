@@ -131,6 +131,7 @@ final class TerminalSession: ObservableObject, Identifiable {
             if host == .thisMac {
                 terminalView.processInput.escapeBytes = EscapeKeyBytes.readByTmuxWhateverFollows
             } else {
+                terminalView.processInput.hostTmuxAnnouncement = HostTmuxEscapeKeyAnnouncement()
                 terminalView.pasteAnnouncement = TerminalPasteAnnouncement()
             }
         }

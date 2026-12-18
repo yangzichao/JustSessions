@@ -169,7 +169,8 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         if processInput.isHeldEscapeRepeatingDuringThePause(event) { return }
         if !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
             let bytes = TerminalKeyBytes.bytes(
-                for: event, cliRunsInTmux: cliRunsInTmux, optionIsMeta: optionKeyStore?.optionIsMeta ?? TerminalOptionKeyStore.defaultOptionIsMeta)
+                for: event, cliRunsInTmux: cliRunsInTmux,
+                optionIsMeta: optionKeyStore?.optionIsMeta ?? TerminalOptionKeyStore.defaultOptionIsMeta)
         {
             sendAsTyped(bytes)
             return
@@ -236,6 +237,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
             themeReportWaitingForGhosttysBackgroundAnswer = themeReportsToSendAfterFeeding.popLast()
         }
         outputModeScanner.scan(bytes)
+        processInput.outputArrived(bytes)
         inMemorySession.receive(Data(bytes))
         outputBackpressure.outputPassedToGhostty(byteCount: bytes.count)
         themeReportsToSendAfterFeeding.forEach(sendTerminalReport)

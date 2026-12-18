@@ -77,6 +77,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     private func consumeOutput(_ bytes: ArraySlice<UInt8>) {
         let themeReportsToSendAfterFeeding = themeReporting.reportsToSendAfterTheTerminalReads(
             bytes, isDark: appliedPalette?.isDark ?? false)
+        processInput.outputArrived(bytes)
         feed(byteArray: bytes)
         themeReportsToSendAfterFeeding.forEach(sendTerminalReport)
         promptSelection.terminalOutputArrived()

@@ -19,14 +19,26 @@ enum KeyCombinationPresses {
     /// `tmux send-keys` with the key each press should arrive as, which tmux encodes for the CLI itself.
     static func tmuxSendKeysCommands(for engine: TerminalEngine, pane: String) -> [[String]] {
         let keys = KeyCombination.all.map { [$0.tmuxNameOfKeyTheCLIReceives(engine)] + ["{", "\\;", "}"] }
-        let parts = [[[TmuxKeyCombinationReader.startOfKeys]]] + stride(from: 0, to: keys.count, by: keysInOneCommand).map { start in
-            Array(keys[start..<min(start + keysInOneCommand, keys.count)])
-        }
+        let parts =
+            [[[TmuxKeyCombinationReader.startOfKeys]]]
+            + stride(from: 0, to: keys.count, by: keysInOneCommand).map { start in
+                Array(keys[start..<min(start + keysInOneCommand, keys.count)])
+            }
         return parts.map { ["send-keys", "-t", pane] + $0.joined() }
     }
 
     /// tmux takes up to 1,000 arguments.
     private static let keysInOneCommand = 200
+
+    /// tmux 3.4 has no name for Control with most punctuation and types the one it is given. It passes those keys' CSI u
+    /// on as it is.
+    static func keysTmuxSent(_ keys: [String], for engine: TerminalEngine) -> [String] {
+        zip(KeyCombination.all, keys).map { combination, key in
+            let name = combination.tmuxNameOfKeyTheCLIReceives(engine)
+            guard key.hasPrefix("C-"), key == name, let character = name.unicodeScalars.last else { return key }
+            return "\u{1B}[\(character.value);\(name.hasPrefix("C-M-") ? 7 : 5)u"
+        }
+    }
 
     static func wrongKeys(received: [String], expected: [String]) -> [String] {
         KeyCombination.all.enumerated().compactMap { index, combination in
