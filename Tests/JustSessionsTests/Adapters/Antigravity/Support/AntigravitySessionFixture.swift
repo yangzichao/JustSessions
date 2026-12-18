@@ -85,6 +85,12 @@ struct AntigravitySessionFixture {
             ], at: file)
     }
 
+    /// Leaves `file` as Antigravity leaves a conversation it has closed: in WAL mode, without its `-wal` and `-shm` files.
+    static func closeInWALMode(_ file: URL) throws {
+        try execute(["PRAGMA journal_mode=WAL"], at: file)
+        for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: file.path + suffix) }
+    }
+
     static func execute(_ statements: [String], at file: URL) throws {
         var database: OpaquePointer?
         guard sqlite3_open(file.path, &database) == SQLITE_OK, let database else { throw AntigravityDatabaseError.unreadable }

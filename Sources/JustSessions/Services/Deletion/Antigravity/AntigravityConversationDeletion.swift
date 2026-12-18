@@ -43,7 +43,9 @@ struct AntigravityConversationDeletion {
                 includesStandardError: true, timeout: 5
             )
         else { throw AntigravityConversationDeletionError.couldNotCheckProcesses }
-        if result.exitStatus == 0 { return true }
+        // lsof exits with 1 when any file it was given is open in no process, even after listing those that are.
+        let processIDs = result.output.split(whereSeparator: \.isNewline)
+        if result.exitStatus == 0 || (!processIDs.isEmpty && processIDs.allSatisfy { Int32($0) != nil }) { return true }
         guard result.exitStatus == 1, result.output.isEmpty else {
             throw AntigravityConversationDeletionError.couldNotCheckProcesses
         }

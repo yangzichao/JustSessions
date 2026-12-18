@@ -35,6 +35,7 @@ enum RemoteAntigravityActivityRelay {
 
     static let script = #"""
         import os, re, sqlite3, subprocess, time
+        \#(RemoteAntigravityReadOnlyDatabase.pythonFunction)
 
         OPTION = "\#(RemoteCLIActivityTitle.optionName)"
         WAITING_FOR_APPROVAL = \#(AntigravityTurnStateReader.waitingForApprovalStatus)
@@ -97,7 +98,7 @@ enum RemoteAntigravityActivityRelay {
             return (integer(timestamp, 1) or 0) + (integer(timestamp, 2) or 0) / 1e9
 
         def state(path):
-            database = sqlite3.connect("file:" + path + "?mode=ro", uri=True, timeout=1)
+            database = open_read_only(path, 1)
             try:
                 row = database.execute("SELECT data FROM executor_metadata ORDER BY idx DESC LIMIT 1").fetchone()
                 last = -1 if row is None else (integer(row[0] or b"", LAST_STEP_INDEX_FIELD) or 0)

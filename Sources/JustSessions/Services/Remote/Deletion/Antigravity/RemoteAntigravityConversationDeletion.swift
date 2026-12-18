@@ -11,6 +11,7 @@ enum RemoteAntigravityConversationDeletion {
 
     private static let script = """
         import pathlib, posixpath, re, shutil, sqlite3, subprocess, sys, tempfile, urllib.parse
+        \(RemoteAntigravityReadOnlyDatabase.pythonFunction)
         session_id, project_path = sys.argv[1:]
         if not re.fullmatch(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', session_id): raise ValueError('Invalid session ID')
         root = (pathlib.Path.home() / '.gemini/antigravity-cli').resolve()
@@ -21,7 +22,7 @@ enum RemoteAntigravityConversationDeletion {
         candidates = database_files(source) + [root / 'brain' / session_id, root / 'annotations' / (session_id + '.pbtxt')]
         for path in candidates + database_files(index_path):
             if path.resolve() != path: raise ValueError('Unsafe session file path')
-        with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=2) as database:
+        with open_read_only(source, 2) as database:
             actual_id = database.execute('SELECT cascade_id FROM trajectory_meta LIMIT 1').fetchone()[0]
             metadata = database.execute('SELECT data FROM trajectory_metadata_blob LIMIT 1').fetchone()[0]
             uri = urllib.parse.urlparse(field(field(metadata, 1), 1).decode('utf8'))
@@ -32,7 +33,7 @@ enum RemoteAntigravityConversationDeletion {
         lsof = shutil.which('lsof')
         if lsof is None: raise ValueError('Install lsof on this host before deleting Antigravity sessions.')
         usage = subprocess.run([lsof, '-nP', '-t', '--'] + [str(path) for path in files], capture_output=True, timeout=5)
-        if usage.returncode == 0: raise ValueError('This session is open in another process. Close its CLI before deleting it.')
+        if usage.returncode == 0 or (usage.stdout.split() and all(word.isdigit() for word in usage.stdout.split())): raise ValueError('This session is open in another process. Close its CLI before deleting it.')
         if usage.returncode != 1 or usage.stdout or usage.stderr: raise ValueError('Could not verify that the session is closed.')
         index = None
         moved = []
