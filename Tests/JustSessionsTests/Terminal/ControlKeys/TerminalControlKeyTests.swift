@@ -11,7 +11,7 @@ struct TerminalControlKeyTests {
         #expect(
             ControlKeyPress.all.map { TerminalControlKey($0.event(windowNumber: 0)) } == [
                 .punctuationOrDigit("/"), .punctuationOrDigit("-"), .underscore, .punctuationOrDigit("7"), .punctuationOrDigit("2"),
-                .punctuationOrDigit("="), .returnKey(withShift: false), .returnKey(withShift: true), .backspace,
+                .punctuationOrDigit("="), .returnKey(withShift: false), .returnKey(withShift: true), .backspace(withShift: false),
                 .bracketOrBackslash("["), .bracketOrBackslash("]"), .bracketOrBackslash("["), .bracketOrBackslash("\\"),
                 .punctuationOrDigit("."), .underscore, nil,
             ])
@@ -23,11 +23,36 @@ struct TerminalControlKeyTests {
         #expect(TerminalControlKey(Self.key(kVK_ANSI_Slash, "/", modifiers: [.control, .option])) == nil)
         #expect(TerminalControlKey(Self.key(kVK_ANSI_Slash, "/", modifiers: [.control, .command])) == nil)
         #expect(TerminalControlKey(Self.key(kVK_ANSI_Slash, "/", modifiers: [])) == nil)
-        #expect(TerminalControlKey(Self.key(kVK_ANSI_Slash, "?", modifiers: [.control, .shift])) == nil)
-        #expect(TerminalControlKey(Self.key(kVK_ANSI_2, "@", modifiers: [.control, .shift])) == nil)
-        #expect(TerminalControlKey(Self.key(kVK_Delete, "\u{7f}", modifiers: [.control, .shift])) == nil)
         #expect(TerminalControlKey(Self.key(kVK_ANSI_Semicolon, "ö", modifiers: .control)) == nil)
         #expect(TerminalControlKey(Self.key(kVK_ANSI_Grave, "§", modifiers: .control)) == nil)
+    }
+
+    @Test func keysAnEngineDropsOrSendsWithoutShiftAreTheirOwn() {
+        let shift: NSEvent.ModifierFlags = [.control, .shift]
+        #expect(TerminalControlKey(Self.key(kVK_ANSI_B, "B", modifiers: shift)) == .letterWithShift("b"))
+        #expect(TerminalControlKey(Self.key(kVK_ANSI_I, "i", modifiers: .control)) == .letterTypingTabOrReturn("i"))
+        #expect(TerminalControlKey(Self.key(kVK_ANSI_M, "m", modifiers: .control)) == .letterTypingTabOrReturn("m"))
+        #expect(TerminalControlKey(Self.key(kVK_ANSI_Slash, "?", modifiers: shift)) == .punctuationOrDigit("?"))
+        #expect(TerminalControlKey(Self.key(kVK_ANSI_2, "@", modifiers: shift)) == .punctuationOrDigit("@"))
+        #expect(TerminalControlKey(Self.key(kVK_Delete, "\u{7f}", modifiers: shift)) == .backspace(withShift: true))
+        #expect(TerminalControlKey(Self.key(kVK_Space, " ", modifiers: shift)) == .spaceWithShift)
+    }
+
+    @Test(arguments: TerminalEngine.allCases)
+    func aTerminalWithoutTmuxSendsControlShiftLettersAsControlLetters(_ engine: TerminalEngine) async throws {
+        let fixture = try KeyRecordingTerminalFixture(engine: engine)
+        defer { fixture.tearDown() }
+        try await fixture.start()
+
+        for (keyCode, typed, modifiers) in [
+            (kVK_ANSI_I, "i", .control), (kVK_ANSI_M, "m", .control), (kVK_ANSI_C, "C", [.control, .shift]),
+        ] as [(Int, String, NSEvent.ModifierFlags)] {
+            let press = Self.key(keyCode, typed, modifiers: modifiers)
+            if !fixture.terminalView.performKeyEquivalent(with: press) { fixture.terminalView.keyDown(with: press) }
+        }
+
+        try await expectEventually { fixture.receivedInput.utf8.count >= 3 }
+        #expect(fixture.receivedInput == "\t\r\u{03}", "Received:\(ControlKeyPress.readable(fixture.receivedInput))")
     }
 
     @Test func aKeyIsCSIuForThisMacsTmuxAndItsLegacyByteWithout() {
@@ -38,7 +63,7 @@ struct TerminalControlKeyTests {
         #expect(TerminalControlKey.bracketOrBackslash("]").bytesForTmux == "\u{1d}")
         #expect(TerminalControlKey.returnKey(withShift: true).bytesForTmux == "\u{1b}[13;6u")
         #expect(TerminalControlKey.returnKey(withShift: true).legacyBytes == nil)
-        #expect(TerminalControlKey.backspace.bytesForTmux == "\u{1b}[127;5u")
+        #expect(TerminalControlKey.backspace(withShift: false).bytesForTmux == "\u{1b}[127;5u")
     }
 
     @Test func aSwiftTermTerminalWithoutTmuxSendsTheLegacyBytes() async throws {
@@ -96,9 +121,9 @@ struct TerminalControlKeyTests {
         try await fixture.start()
         let slash = ControlKeyPress.slash.event(windowNumber: fixture.window.windowNumber)
 
-        #expect(!terminalView.sendControlKeyToTmux(slash))
+        #expect(!terminalView.sendControlKey(slash))
         terminalView.cliRunsInTmux = true
-        #expect(terminalView.sendControlKeyToTmux(slash))
+        #expect(terminalView.sendControlKey(slash))
 
         try await expectEventually { !fixture.receivedInput.isEmpty }
         #expect(fixture.receivedInput == "\u{1b}[47;5u")

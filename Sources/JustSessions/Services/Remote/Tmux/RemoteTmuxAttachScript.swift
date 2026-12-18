@@ -41,7 +41,8 @@ enum RemoteTmuxAttachScript {
         version=$(tmux -V 2>/dev/null)
         case $version in
         "tmux "[12].* | "tmux 3."[01] | "tmux 3."[01][a-z]) ;;
-        *) set -- "$@" \\; set-option -w remain-on-exit failed \\; set-hook pane-died "if-shell -F '#{session_attached}' 'detach-client -E true -s =$name' 'kill-session -t =$name'" ;;
+        *) printf '\(HostTmuxEscapeKeyAnnouncement.printfFormat)'
+          set -- "$@" \\; set-option -w remain-on-exit failed \\; set-hook pane-died "if-shell -F '#{session_attached}' 'detach-client -E true -s =$name' 'kill-session -t =$name'" ;;
         esac
         case $version in
         "tmux "[12].* | "tmux 3."[0-3] | "tmux 3."[0-3][a-z]) ;;

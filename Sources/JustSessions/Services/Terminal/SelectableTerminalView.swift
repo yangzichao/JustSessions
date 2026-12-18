@@ -11,6 +11,8 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     /// were pressed; see `TerminalControlKey`.
     var cliRunsInTmux = false
     var pasteAnnouncement: TerminalPasteAnnouncement?
+    private(set) lazy var processInput = EscapeKeyPacedInput { [weak self] bytes in self?.process.send(data: bytes[...]) }
+    private var bytesOfThePressedKey: [UInt8]?
     var onBackgroundColorChange: (() -> Void)?
     /// Called when the terminal's colors turn from light to dark or back while no program in it subscribes to theme
     /// changes, as tmux before 3.6 does not; see `ConversationStore+RemoteTmuxColors`.
@@ -52,12 +54,30 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     override func dataReceived(slice: ArraySlice<UInt8>) { outputCoalescer.receive(slice) }
 
     override func send(source: TerminalView, data: ArraySlice<UInt8>) {
-        super.send(source: source, data: pasteAnnouncement?.announcingPaste(in: Array(data))[...] ?? data)
+        guard bytesOfThePressedKey == nil else {
+            bytesOfThePressedKey?.append(contentsOf: data)
+            return
+        }
+        sendToProcess(Array(data))
+    }
+
+    private func sendToProcess(_ bytes: [UInt8]) {
+        processInput.send(pasteAnnouncement?.announcingPaste(in: bytes) ?? bytes)
+    }
+
+    /// SwiftTerm sends Option with a key as Esc and then the key, which is an Esc of its own unless the two go together.
+    private func sendInOneWrite(_ pressKey: () -> Void) {
+        bytesOfThePressedKey = []
+        pressKey()
+        let bytes = bytesOfThePressedKey ?? []
+        bytesOfThePressedKey = nil
+        if !bytes.isEmpty { sendToProcess(bytes) }
     }
 
     private func consumeOutput(_ bytes: ArraySlice<UInt8>) {
         let themeReportsToSendAfterFeeding = themeReporting.reportsToSendAfterTheTerminalReads(
             bytes, isDark: appliedPalette?.isDark ?? false)
+        processInput.outputArrived(bytes)
         feed(byteArray: bytes)
         themeReportsToSendAfterFeeding.forEach(sendTerminalReport)
         promptSelection.terminalOutputArrived()
@@ -159,14 +179,17 @@ final class SelectableTerminalView: LocalProcessTerminalView {
         return super.validateUserInterfaceItem(item)
     }
 
-    /// While an input method composes text, Return belongs to it.
+    /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
-        if cliRunsInTmux, terminal.keyboardEnhancementFlags.isEmpty, !hasMarkedText(), ShiftReturnKey.matches(event) {
+        if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
+        if terminal.keyboardEnhancementFlags.isEmpty, !hasMarkedText(),
+            let bytes = TerminalKeyBytes.bytes(for: event, cliRunsInTmux: cliRunsInTmux, optionIsMeta: optionAsMetaKey)
+        {
             selection.active = false
-            send(txt: ShiftReturnKey.csiUSequence)
+            send(txt: bytes)
             return
         }
-        super.keyDown(with: event)
+        sendInOneWrite { super.keyDown(with: event) }
     }
 
     private func observeAppearance(in store: TerminalAppearanceStore, themeStore: AppThemeStore) {

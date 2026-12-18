@@ -6,7 +6,7 @@ extension GhosttyTabTerminalView: PromptSelectableTerminal {
         if window?.firstResponder === self, PromptSelectionKeyAction.isSelectAll(event), promptSelection.selectPrompt() {
             return true
         }
-        if sendControlKeyToTmux(event) { return true }
+        if sendControlKey(event) { return true }
         return super.performKeyEquivalent(with: event)
     }
 

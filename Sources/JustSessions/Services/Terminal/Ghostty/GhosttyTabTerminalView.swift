@@ -11,6 +11,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     /// `GhosttyTabTerminalView+ControlKeys` does.
     var cliRunsInTmux = false
     var pasteAnnouncement: TerminalPasteAnnouncement?
+    private(set) lazy var processInput = EscapeKeyPacedInput { [weak self] bytes in self?.process.send(data: bytes[...]) }
     var onBackgroundColorChange: (() -> Void)?
     var onUnheardLightDarkChange: (() -> Void)?
     var onFocus: (() -> Void)?
@@ -49,6 +50,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     private(set) var appearancePreferences = TerminalAppearancePreferences()
     private var theme = ResolvedAppTheme(.justSessions)
     private var appearanceSubscription: AnyCancellable?
+    private weak var optionKeyStore: TerminalOptionKeyStore?
     private(set) var appliedPalette: TerminalPalette?
     private var themeReporting = TerminalThemeReporting()
     private var themeReportWaitingForGhosttysBackgroundAnswer: String?
@@ -82,6 +84,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
             lowWaterByteCount: outputLowWaterByteCount
         )
         processDelegate = GhosttyProcessDelegate(outputBackpressure: outputBackpressure)
+        self.optionKeyStore = optionKeyStore
         super.init(frame: frame)
         viewForSessionCallbacks.view = self
         processDelegate.view = self
@@ -161,11 +164,15 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     override func mouseMoved(with event: NSEvent) { super.mouseMoved(with: eventFindingLinks(event)) }
     override func mouseDragged(with event: NSEvent) { super.mouseDragged(with: eventFindingLinks(event)) }
 
-    /// While an input method composes text, Return belongs to it. tmux never turns on the kitty keyboard protocol for
-    /// the tab, which is when the SwiftTerm tab leaves Shift-Return alone, so this one doesn't ask.
+    /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
-        if cliRunsInTmux, ShiftReturnKey.matches(event), !hasMarkedText() {
-            sendAsTyped(ShiftReturnKey.csiUSequence)
+        if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
+        if !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
+            let bytes = TerminalKeyBytes.bytes(
+                for: event, cliRunsInTmux: cliRunsInTmux,
+                optionIsMeta: optionKeyStore?.optionIsMeta ?? TerminalOptionKeyStore.defaultOptionIsMeta)
+        {
+            sendAsTyped(bytes)
             return
         }
         if let pageKey = PageKey(event), !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags {
@@ -212,13 +219,13 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         guard let waitingThemeReport = themeReportWaitingForGhosttysBackgroundAnswer,
             let backgroundAnswerEnd = GhosttyBackgroundColorAnswer.endIndex(in: bytes)
         else {
-            process.send(data: bytes[...])
+            processInput.send(bytes)
             return
         }
         themeReportWaitingForGhosttysBackgroundAnswer = nil
-        process.send(data: bytes[..<backgroundAnswerEnd])
+        processInput.send(Array(bytes[..<backgroundAnswerEnd]))
         sendTerminalReport(waitingThemeReport)
-        if backgroundAnswerEnd < bytes.endIndex { process.send(data: bytes[backgroundAnswerEnd...]) }
+        if backgroundAnswerEnd < bytes.endIndex { processInput.send(Array(bytes[backgroundAnswerEnd...])) }
     }
 
     private func consumeOutput(_ bytes: ArraySlice<UInt8>) {
@@ -230,6 +237,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
             themeReportWaitingForGhosttysBackgroundAnswer = themeReportsToSendAfterFeeding.popLast()
         }
         outputModeScanner.scan(bytes)
+        processInput.outputArrived(bytes)
         inMemorySession.receive(Data(bytes))
         outputBackpressure.outputPassedToGhostty(byteCount: bytes.count)
         themeReportsToSendAfterFeeding.forEach(sendTerminalReport)
@@ -251,7 +259,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     }
 
     private func sendTerminalReport(_ report: String) {
-        process.send(data: Array(report.utf8)[...])
+        processInput.send(Array(report.utf8))
     }
 
     fileprivate func receiveProcessOutput(_ bytes: [UInt8]) {

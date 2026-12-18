@@ -15,12 +15,24 @@ enum LiveSSHTmuxHost {
     }
 
     /// Runs `command` on the host in `sh -l`, whose `~/.profile` gives it the PATH a tab's login shell has, so `tmux`
-    /// is the one a tab there runs.
+    /// is the one a tab there runs. With several tests connecting at once, sshd turns some connections away, which `ssh`
+    /// reports as 255, so those are tried again.
     @discardableResult
     static func ssh(_ host: String, _ command: String, input: String = "") throws -> String {
+        var result = try connect(to: host, running: command, input: input)
+        for _ in 0..<4 where result.exitStatus == 255 {
+            Thread.sleep(forTimeInterval: 0.5)
+            result = try connect(to: host, running: command, input: input)
+        }
+        return result.output
+    }
+
+    private static func connect(to host: String, running command: String, input: String) throws -> (exitStatus: Int32, output: String) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/ssh")
-        process.arguments = ["-o", "BatchMode=yes", "-o", "RemoteCommand=none", "-T", host, "sh -lc \(ShellQuoting.quoted(command))"]
+        process.arguments =
+            ["-o", "BatchMode=yes", "-o", "RemoteCommand=none", "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=3"]
+            + ["-T", host, "sh -lc \(ShellQuoting.quoted(command))"]
         let inputPipe = Pipe()
         let outputPipe = Pipe()
         process.standardInput = inputPipe
@@ -31,7 +43,7 @@ enum LiveSSHTmuxHost {
         try inputPipe.fileHandleForWriting.close()
         let output = outputPipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        return String(decoding: output, as: UTF8.self)
+        return (process.terminationStatus, String(decoding: output, as: UTF8.self))
     }
 
     static func readable(_ bytes: String) -> String {

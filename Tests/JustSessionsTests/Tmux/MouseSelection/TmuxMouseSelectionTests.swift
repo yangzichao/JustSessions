@@ -74,6 +74,20 @@ struct TmuxMouseSelectionTests {
         #expect(fixture.host.keysTheCLIGot == keys)
     }
 
+    @Test(arguments: TmuxHistoryTab.all)
+    func escWhileScrolledUpOnlyReturnsToTheBottom(_ historyTab: TmuxHistoryTab) async throws {
+        guard let fixture = try await TmuxHistoryTabFixture.open(historyTab) else { return }
+        defer { fixture.close() }
+        _ = try await fixture.scrollUpIntoTheHistory()
+
+        fixture.type("\u{1B}", keyCode: kVK_Escape)
+
+        #expect(await fixture.waitUntil { fixture.paneValue("#{pane_in_mode}") == "0" })
+        fixture.type("q", keyCode: kVK_ANSI_Q)
+        #expect(await fixture.waitUntilTheCLIGot("q"))
+        #expect(fixture.host.keysTheCLIGot == "q")
+    }
+
     @Test(arguments: TmuxHistoryTab.all.filter { $0.engine == .swiftTerm })
     func theKeyboardLeavingAndReturningKeepsThePosition(_ historyTab: TmuxHistoryTab) async throws {
         guard let fixture = try await TmuxHistoryTabFixture.open(historyTab) else { return }

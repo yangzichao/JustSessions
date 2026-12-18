@@ -3,15 +3,17 @@ import Testing
 
 @testable import JustSessions
 
+@MainActor
 @Suite(.oneTmuxSandboxAtATime)
 struct RemoteTmuxAttachScriptTests {
-    /// `remain-on-exit failed` came in tmux 3.2; an older one would show "Bad value" in the tab.
+    /// `remain-on-exit failed` came in tmux 3.2, as reading Esc in CSI form did; an older one would show "Bad value" in
+    /// the tab and hand the CLI that form.
     @Test(arguments: [
         ("tmux 2.6", false), ("tmux 3.0a", false), ("tmux 3.1", false), ("tmux 3.1c", false),
         ("tmux 3.2", true), ("tmux 3.2a", true), ("tmux 3.4", true), ("tmux 3.10", true),
         ("tmux next-3.6", true), ("tmux openbsd-7.6", true),
     ])
-    func keepsAFailedCLIsPaneFromTmux32(version: String, keepsPane: Bool) throws {
+    func keepsAFailedCLIsPaneAndAnnouncesTheEscKeyFromTmux32(version: String, isTmux32OrLater: Bool) throws {
         let sandbox = try TmuxSandbox(tmuxDirectory: nil)
         defer { sandbox.tearDown() }
         try sandbox.addProgram(
@@ -29,12 +31,15 @@ struct RemoteTmuxAttachScriptTests {
             sessionOptions: ["set-option status off", "set-option mouse on"]
         )
 
-        _ = sandbox.run(command)
+        let input = EscapeKeyPacedInput { _ in }
+        input.hostTmuxAnnouncement = HostTmuxEscapeKeyAnnouncement()
+        input.outputArrived(Array(sandbox.run(command).utf8)[...])
 
         let arguments = try String(contentsOf: sandbox.root.appendingPathComponent("new-session.arguments"), encoding: .utf8)
         #expect(arguments.hasPrefix("new-session\n-A\n-s\njustsessions-claude-new-1a2b3c4d\nexec claude\n;\nset-option\nstatus\noff\n;\n"))
-        #expect(arguments.contains("remain-on-exit") == keepsPane)
-        #expect(arguments.contains("pane-died") == keepsPane)
+        #expect(arguments.contains("remain-on-exit") == isTmux32OrLater)
+        #expect(arguments.contains("pane-died") == isTmux32OrLater)
+        #expect((input.escapeBytes == EscapeKeyBytes.readByTmuxWhateverFollows) == isTmux32OrLater)
     }
 
     @Test func aTmuxThatCantReachItsServerEndsTheTabWithItsStatus() throws {

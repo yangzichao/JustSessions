@@ -1,15 +1,20 @@
 import AppKit
 
-/// See `TerminalControlKey`. Only for a tab whose CLI runs in tmux, on this Mac or an SSH host: elsewhere Ghostty's
-/// own bytes stay. This runs before `AppTerminalView.performKeyEquivalent`, which hands Ctrl-/ to Ghostty as Ctrl-_.
-/// Ghostty sends Ctrl-2 as Ctrl-Space's 0x00 and Ctrl-Backspace as Ctrl-H's 0x08, which tmux names as those keys. While
-/// an input method composes text, the key belongs to it.
+/// See `TerminalControlKey`. Without tmux, Ghostty's own bytes stay, except for the letters it sends nothing for. This
+/// runs before `AppTerminalView.performKeyEquivalent`, which hands Ctrl-/ to Ghostty as Ctrl-_. Ghostty sends Ctrl-2 as
+/// Ctrl-Space's 0x00 and Ctrl-Backspace as Ctrl-H's 0x08, which tmux names as those keys. While an input method composes
+/// text, the key belongs to it.
 extension GhosttyTabTerminalView {
-    func sendControlKeyToTmux(_ event: NSEvent) -> Bool {
-        guard cliRunsInTmux, window?.firstResponder === self, !hasMarkedText(),
-            !outputModeScanner.hasKittyKeyboardFlags, let controlKey = TerminalControlKey(event)
+    func sendControlKey(_ event: NSEvent) -> Bool {
+        guard window?.firstResponder === self, !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
+            let controlKey = TerminalControlKey(event), let bytes = bytesToSend(for: controlKey)
         else { return false }
-        sendAsTyped(controlKey.bytesForTmux)
+        sendAsTyped(bytes)
         return true
+    }
+
+    private func bytesToSend(for controlKey: TerminalControlKey) -> String? {
+        if cliRunsInTmux { return controlKey.bytesForTmux }
+        return controlKey.isLetter ? controlKey.legacyBytes : nil
     }
 }
