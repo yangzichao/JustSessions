@@ -166,7 +166,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
 
     /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
-        if processInput.isHeldEscapeRepeatingDuringThePause(event) { return }
+        if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
         if !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
             let bytes = TerminalKeyBytes.bytes(
                 for: event, cliRunsInTmux: cliRunsInTmux,

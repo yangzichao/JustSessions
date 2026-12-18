@@ -13,8 +13,6 @@ extension SelectableTerminalView {
             send(txt: editingKey.controlCharacter)
             return true
         }
-        guard let controlKeyBytes = bytesToSend(forControlKey: event) else { return super.performKeyEquivalent(with: event) }
-        send(txt: controlKeyBytes)
-        return true
+        return sendControlKey(event) || super.performKeyEquivalent(with: event)
     }
 }

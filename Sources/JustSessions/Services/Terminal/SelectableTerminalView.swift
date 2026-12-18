@@ -181,7 +181,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
 
     /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
-        if processInput.isHeldEscapeRepeatingDuringThePause(event) { return }
+        if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
         if terminal.keyboardEnhancementFlags.isEmpty, !hasMarkedText(),
             let bytes = TerminalKeyBytes.bytes(for: event, cliRunsInTmux: cliRunsInTmux, optionIsMeta: optionAsMetaKey)
         {

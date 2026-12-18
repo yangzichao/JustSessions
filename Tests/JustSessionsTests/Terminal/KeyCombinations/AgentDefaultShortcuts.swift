@@ -62,5 +62,13 @@ struct AgentDefaultShortcuts: CustomTestStringConvertible {
             ctrl+backspace alt+b alt+d alt+f alt+y alt+up alt+down alt+left alt+right alt+enter alt+backspace alt+delete
             shift+enter shift+tab
             """),
+        // Antigravity CLI 1.6.0, the shortcuts its `?` lists.
+        AgentDefaultShortcuts(
+            .antigravity,
+            """
+            escape enter tab up down left right f2 f4 f5
+            ctrl+c ctrl+d ctrl+g ctrl+j ctrl+k ctrl+l ctrl+o ctrl+r ctrl+v ctrl+y ctrl+z ctrl+_ ctrl+shift+- ctrl+shift+z
+            ctrl+home ctrl+end alt+j alt+m alt+v alt+enter shift+enter shift+tab shift+up shift+down
+            """),
     ]
 }

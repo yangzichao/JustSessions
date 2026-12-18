@@ -83,6 +83,11 @@ struct KeyCombination: Hashable {
         view.keyDown(with: event)
     }
 
+    @MainActor
+    func pressInTheBackground(in view: NSView, windowNumber: Int) {
+        view.keyDown(with: event(windowNumber: windowNumber))
+    }
+
     private func event(windowNumber: Int) -> NSEvent {
         let (characters, charactersIgnoringModifiers) = eventCharacters
         return NSEvent.keyEvent(
