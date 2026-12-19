@@ -87,6 +87,8 @@ extension RandomTip {
             "In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it."
         case .optionAsMeta:
             "Can't type brackets or other Option characters in a terminal? Turn off **Use Option as Meta** in Settings → Terminal."
+        case .copyOnSelect:
+            "Don't want selected terminal text copied right away? Turn off **Copy on select** in Settings → Terminal, then use ⌘C."
         case .interfaceSize:
             "Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance."
         }

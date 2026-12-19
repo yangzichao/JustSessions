@@ -29,6 +29,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     var copyDroppedFilesToHost: ((_ fileURLs: [URL]) -> Bool)?
     let imagePaste = TerminalImagePaste()
     lazy var promptSelection = TerminalPromptSelection(terminal: self)
+    let selectionClipboard = TerminalSelectionClipboard()
 
     private var appearancePreferences = TerminalAppearancePreferences()
     private var theme = ResolvedAppTheme(.justSessions)
@@ -120,6 +121,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
         optionKeyStore: TerminalOptionKeyStore = .shared
     ) {
         super.init(frame: frame)
+        keepSelectedTextFromPasteboardWhileCopyOnSelectIsOff()
         getTerminal().changeScrollback(Self.scrollbackLineCount)
         observeAppearance(in: appearanceStore, themeStore: themeStore)
         observeOptionKey(in: optionKeyStore)
@@ -127,6 +129,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        keepSelectedTextFromPasteboardWhileCopyOnSelectIsOff()
         getTerminal().changeScrollback(Self.scrollbackLineCount)
         observeAppearance(in: .shared, themeStore: .shared)
         observeOptionKey(in: .shared)
@@ -142,7 +145,13 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     override func mouseDown(with event: NSEvent) {
         onFocus?()
         window?.makeFirstResponder(self)
+        selectionClipboard.mouseWentDown(clickCount: event.clickCount)
         super.mouseDown(with: event)
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        selectionClipboard.mouseDragged()
+        super.mouseDragged(with: event)
     }
 
     /// The terminal takes the keyboard first, as a click gives it, so what the menu pastes and what is typed next both
@@ -163,6 +172,7 @@ final class SelectableTerminalView: LocalProcessTerminalView {
 
     override func copy(_ sender: Any) {
         guard !promptSelection.copySelectedPrompt() else { return }
+        guard selectionActive || !selectionClipboard.copyWaitingText() else { return }
         super.copy(sender)
     }
 
@@ -170,17 +180,19 @@ final class SelectableTerminalView: LocalProcessTerminalView {
     /// paste sends an empty one, as a CLI on this Mac needs it; see `TerminalImagePaste`.
     override func paste(_ sender: Any) {
         promptSelection.deleteSelectedPromptForPaste()
+        selectionClipboard.typedOrPasted()
         if imagePaste.handleClipboardImage() == .sendNothing { return }
         super.paste(sender)
     }
 
     override func validateUserInterfaceItem(_ item: NSValidatedUserInterfaceItem) -> Bool {
-        if item.action == #selector(copy(_:)), promptSelection.isActive { return true }
+        if item.action == #selector(copy(_:)), promptSelection.isActive || selectionClipboard.textWaitingForCopy != nil { return true }
         return super.validateUserInterfaceItem(item)
     }
 
     /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
+        selectionClipboard.typedOrPasted()
         if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
         if terminal.keyboardEnhancementFlags.isEmpty, !hasMarkedText(),
             let bytes = TerminalKeyBytes.bytes(for: event, cliRunsInTmux: cliRunsInTmux, optionIsMeta: optionAsMetaKey)

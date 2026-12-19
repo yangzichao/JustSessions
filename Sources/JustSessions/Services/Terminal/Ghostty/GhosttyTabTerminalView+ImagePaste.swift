@@ -4,6 +4,7 @@ import AppKit
 /// drops an empty paste, so for a CLI on this Mac the tab sends the empty paste itself, as a SwiftTerm tab's paste does.
 extension GhosttyTabTerminalView {
     override func paste(_ sender: Any?) {
+        selectionClipboard.typedOrPasted()
         guard !pastesClipboardImage() else { return }
         super.paste(sender)
     }

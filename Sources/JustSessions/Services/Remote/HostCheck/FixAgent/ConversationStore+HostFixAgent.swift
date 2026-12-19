@@ -87,6 +87,7 @@ extension ConversationStore {
             host: host,
             shellStartup: RemoteHostShellStartups.shared.startup(on: host),
             usesHostTmuxPrefix: usesTmuxPrefix(on: .ssh(host)),
+            keepsTmuxSelection: keepsTmuxSelection,
             runningTmuxSessionNames: tmuxSessionNamesByHost[.ssh(host)],
             tmuxServerProblem: tmuxServerProblemsByHost[host],
             session: state.session

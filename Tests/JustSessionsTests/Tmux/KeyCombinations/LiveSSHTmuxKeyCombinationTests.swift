@@ -39,6 +39,7 @@ struct LiveSSHTmuxKeyCombinationTests {
                 arguments: [],
                 tmuxSessionName: pressedSessionName,
                 usesHostTmuxPrefix: false,
+                keepsTmuxSelection: false,
                 startCommand: startReader(logging: "pressed")
             ),
             host: .ssh(host),

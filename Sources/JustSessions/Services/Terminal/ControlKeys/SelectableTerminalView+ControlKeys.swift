@@ -6,6 +6,7 @@ import AppKit
 extension SelectableTerminalView {
     func sendControlKey(_ event: NSEvent) -> Bool {
         guard window?.firstResponder === self, !hasMarkedText(), let bytes = bytesToSend(forControlKey: event) else { return false }
+        selectionClipboard.typedOrPasted()
         send(txt: bytes)
         return true
     }

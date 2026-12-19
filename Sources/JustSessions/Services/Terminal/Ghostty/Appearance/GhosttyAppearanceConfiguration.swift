@@ -49,7 +49,7 @@ struct GhosttyAppearanceConfiguration {
             builder.withCustom("macos-option-as-alt", optionIsMeta ? "true" : "false")
             builder.withCustom("clipboard-paste-protection", "false")
             builder.withCustom("clipboard-read", "allow")
-            builder.withCustom("clipboard-write", "allow")
+            builder.withCustom("clipboard-write", "ask")
             // Ghostty's own shortcuts, such as Command-W to close and Command-T for a new tab, would take the app's.
             // Copy, Paste, and Select All still work: the Edit menu calls the view's actions, which run Ghostty's
             // actions directly rather than through a shortcut.

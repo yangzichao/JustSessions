@@ -21,20 +21,22 @@ enum RemoteTmuxSessionOptions {
     // tab to say when it gains and loses the keyboard, and tells a CLI that asks, as this Mac's tmux does. Claude Code
     // tracks focus, and without it shows a hint to set the option. A program in the host's other sessions hears of it
     // only when it asks.
-    static func setOptionCommands(for provider: ConversationProvider, usingHostPrefix: Bool) -> [String] {
+    static func setOptionCommands(
+        for provider: ConversationProvider, usingHostPrefix: Bool, keepsSelection: Bool = false
+    ) -> [String] {
         let titleFormat =
             provider == .claude
             ? RemoteClaudeSessionTitle.titleFormat
             : RemoteCLIActivityTitle.providers.contains(provider) ? RemoteCLIActivityTitle.titleFormat : "#T"
-        return setOptionCommands(titleFormat: titleFormat, usingHostPrefix: usingHostPrefix)
+        return setOptionCommands(titleFormat: titleFormat, usingHostPrefix: usingHostPrefix, keepsSelection: keepsSelection)
     }
 
-    static func setOptionCommandsForPlainTerminal(usingHostPrefix: Bool) -> [String] {
-        setOptionCommands(titleFormat: "#T", usingHostPrefix: usingHostPrefix)
+    static func setOptionCommandsForPlainTerminal(usingHostPrefix: Bool, keepsSelection: Bool = false) -> [String] {
+        setOptionCommands(titleFormat: "#T", usingHostPrefix: usingHostPrefix, keepsSelection: keepsSelection)
             + [PlainTerminalTmuxHistoryLimit.remoteSessionOptionCommand]
     }
 
-    private static func setOptionCommands(titleFormat: String, usingHostPrefix: Bool) -> [String] {
+    private static func setOptionCommands(titleFormat: String, usingHostPrefix: Bool, keepsSelection: Bool) -> [String] {
         [
             "set-option status off", "set-option set-titles on", "set-option set-titles-string '\(titleFormat)'",
             "set-option mouse on", "set-option -wq allow-passthrough on", "set-option -s escape-time 10",
@@ -42,5 +44,6 @@ enum RemoteTmuxSessionOptions {
             "set-option -sq focus-events on",
         ]
             + RemoteTmuxPrefixOptions.setOptionCommands(usingHostPrefix: usingHostPrefix)
+            + ["set-option \(TmuxKeptSelection.option) \(TmuxKeptSelection.optionValue(keepsSelection: keepsSelection))"]
     }
 }

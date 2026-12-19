@@ -10,20 +10,22 @@ struct LocalTmuxHistoryTabHost: TmuxHistoryTabHost {
     var projectPath: String { sandbox.project.path }
     private let sandbox: ThisMacTmuxSandbox
 
-    static func thisMac(sessionName: String) throws -> LocalTmuxHistoryTabHost? {
+    static func thisMac(sessionName: String, keepsSelection: Bool) throws -> LocalTmuxHistoryTabHost? {
         try make(sessionHost: .thisMac) { sandbox, cli in
             sandbox.server.command(
                 attachingTo: sessionName,
-                running: sandbox.cliCommand(cli, extraEnvironment: TmuxHistoryCLI.environment(folder: sandbox.root.path)))
+                running: sandbox.cliCommand(cli, extraEnvironment: TmuxHistoryCLI.environment(folder: sandbox.root.path)),
+                keepsSelection: keepsSelection)
         }
     }
 
-    static func sshHostStandIn(sessionName: String) throws -> LocalTmuxHistoryTabHost? {
+    static func sshHostStandIn(sessionName: String, keepsSelection: Bool) throws -> LocalTmuxHistoryTabHost? {
         try make(sessionHost: .ssh("devbox")) { sandbox, cli in
             let attachCommand = RemoteTmuxAttachScript.command(
                 sessionName: sessionName,
                 paneCommand: "exec \(ShellQuoting.quoted(cli.path))",
-                sessionOptions: RemoteTmuxSessionOptions.setOptionCommands(for: TmuxHistoryCLI.provider, usingHostPrefix: false))
+                sessionOptions: RemoteTmuxSessionOptions.setOptionCommands(
+                    for: TmuxHistoryCLI.provider, usingHostPrefix: false, keepsSelection: keepsSelection))
             return sandbox.cliCommand(
                 URL(fileURLWithPath: "/bin/sh"), arguments: ["-c", attachCommand],
                 extraEnvironment: TmuxHistoryCLI.environment(folder: sandbox.root.path))
@@ -48,6 +50,14 @@ struct LocalTmuxHistoryTabHost: TmuxHistoryTabHost {
         _ = BoundedProcessRunner.output(
             ofExecutable: "/bin/sh", arguments: ["-c", shellCommand],
             environment: sandbox.environment.merging(["SHELL": "/bin/sh"]) { $1 }, timeout: 10)
+    }
+
+    func setKeepsSelection(_ keepsSelection: Bool) {
+        if sessionHost == .thisMac {
+            sandbox.server.setKeepsSelection(keepsSelection)
+        } else {
+            run(RemoteTmuxCommands.setKeepsSelectionCommand(keepsSelection, on: "devbox"))
+        }
     }
 
     func tmuxOutput(_ arguments: [String]) -> String {

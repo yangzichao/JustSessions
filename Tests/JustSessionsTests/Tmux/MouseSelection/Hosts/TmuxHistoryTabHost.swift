@@ -9,6 +9,7 @@ protocol TmuxHistoryTabHost {
     var tabCommand: NativeCLICommand { get }
     var keysTheCLIGot: String { get }
     func run(_ shellCommand: String)
+    func setKeepsSelection(_ keepsSelection: Bool)
     func tmuxOutput(_ arguments: [String]) -> String
     func tearDown()
 }

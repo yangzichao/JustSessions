@@ -32,6 +32,7 @@ struct ThemeSurfaceRenderingTests {
                     terminalAppearanceStore: terminalStore,
                     terminalEngineStore: TerminalEngineStore(userDefaults: settings.userDefaults),
                     terminalOptionKeyStore: TerminalOptionKeyStore(userDefaults: settings.userDefaults),
+                    terminalCopyOnSelectStore: TerminalCopyOnSelectStore(userDefaults: settings.userDefaults),
                     notificationSettingsStore: notificationStore,
                     onCheckForUpdates: {}
                 ))

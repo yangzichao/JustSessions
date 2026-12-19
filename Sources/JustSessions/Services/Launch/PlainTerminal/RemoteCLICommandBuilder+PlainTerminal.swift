@@ -5,7 +5,8 @@ extension RemoteCLICommandBuilder {
         host: String,
         projectPath: String,
         tmuxSessionName: String? = nil,
-        usesHostTmuxPrefix: Bool = false
+        usesHostTmuxPrefix: Bool = false,
+        keepsTmuxSelection: Bool = false
     ) -> NativeCLICommand {
         sshCommand(
             host: host,
@@ -13,6 +14,7 @@ extension RemoteCLICommandBuilder {
                 projectPath: projectPath,
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: usesHostTmuxPrefix,
+                keepsTmuxSelection: keepsTmuxSelection,
                 shellStartup: RemoteHostShellStartups.shared.startup(on: host)
             )
         )
@@ -26,6 +28,7 @@ extension RemoteCLICommandBuilder {
         projectPath: String,
         tmuxSessionName: String? = nil,
         usesHostTmuxPrefix: Bool = false,
+        keepsTmuxSelection: Bool = false,
         shellStartup: RemoteShellStartup = .interactive
     ) -> String {
         let directCommand = "cd \(ShellQuoting.quoted(projectPath)) && exec \"$SHELL\" -l"
@@ -35,7 +38,8 @@ extension RemoteCLICommandBuilder {
         let tmuxCommand = RemoteTmuxAttachScript.command(
             sessionName: tmuxSessionName,
             paneCommand: paneCommand,
-            sessionOptions: RemoteTmuxSessionOptions.setOptionCommandsForPlainTerminal(usingHostPrefix: usesHostTmuxPrefix)
+            sessionOptions: RemoteTmuxSessionOptions.setOptionCommandsForPlainTerminal(
+                usingHostPrefix: usesHostTmuxPrefix, keepsSelection: keepsTmuxSelection)
         )
         return shellStartup.command(
             running: "command -v tmux >/dev/null 2>&1 && \(tmuxCommand); \(paneCommand)",

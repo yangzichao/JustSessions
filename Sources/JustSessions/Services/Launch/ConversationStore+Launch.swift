@@ -180,6 +180,7 @@ extension ConversationStore {
                 launchEnvironment: adapter.environment(for: conversation, action: action),
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: usesTmuxPrefix(on: conversation.host),
+                keepsTmuxSelection: keepsTmuxSelection,
                 startCommand: startCommand
             )
             return (command, tmuxSessionName)

@@ -30,6 +30,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     var copyDroppedFilesToHost: ((_ fileURLs: [URL]) -> Bool)?
     let imagePaste = TerminalImagePaste()
     lazy var promptSelection = TerminalPromptSelection(terminal: self)
+    let selectionClipboard = TerminalSelectionClipboard()
     private(set) var marginColor = NSColor.textBackgroundColor
     var trailingMarginWidth: CGFloat { NSScroller.scrollerWidth(for: .regular, scrollerStyle: .overlay) }
     let inMemorySession: InMemoryTerminalSession
@@ -150,6 +151,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     override func mouseDown(with event: NSEvent) {
         onFocus?()
         window?.makeFirstResponder(self)
+        selectionClipboard.mouseWentDown(clickCount: event.clickCount)
         super.mouseDown(with: eventFindingLinks(event))
     }
 
@@ -162,10 +164,14 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         }
     }
     override func mouseMoved(with event: NSEvent) { super.mouseMoved(with: eventFindingLinks(event)) }
-    override func mouseDragged(with event: NSEvent) { super.mouseDragged(with: eventFindingLinks(event)) }
+    override func mouseDragged(with event: NSEvent) {
+        selectionClipboard.mouseDragged()
+        super.mouseDragged(with: eventFindingLinks(event))
+    }
 
     /// While an input method composes text, the key belongs to it.
     override func keyDown(with event: NSEvent) {
+        selectionClipboard.typedOrPasted()
         if processInput.isHeldEscapeRepeatingDuringThePause(event) || sendControlKey(event) { return }
         if !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
             let bytes = TerminalKeyBytes.bytes(

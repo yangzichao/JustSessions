@@ -15,12 +15,14 @@ final class TmuxHistoryTabFixture {
     let tab: TerminalSession
     private let window: NSWindow
 
-    static func open(_ historyTab: TmuxHistoryTab) async throws -> TmuxHistoryTabFixture? {
+    static func open(_ historyTab: TmuxHistoryTab, keepsSelection: Bool = false) async throws -> TmuxHistoryTabFixture? {
         let host: (any TmuxHistoryTabHost)? =
             switch historyTab.host {
-            case .thisMac: try LocalTmuxHistoryTabHost.thisMac(sessionName: sessionName)
-            case .sshHostStandIn: try LocalTmuxHistoryTabHost.sshHostStandIn(sessionName: sessionName)
-            case .liveSSHHost: try LiveSSHTmuxHistoryTabHost(host: #require(LiveSSHTmuxHost.host), sessionName: sessionName)
+            case .thisMac: try LocalTmuxHistoryTabHost.thisMac(sessionName: sessionName, keepsSelection: keepsSelection)
+            case .sshHostStandIn: try LocalTmuxHistoryTabHost.sshHostStandIn(sessionName: sessionName, keepsSelection: keepsSelection)
+            case .liveSSHHost:
+                try LiveSSHTmuxHistoryTabHost(
+                    host: #require(LiveSSHTmuxHost.host), sessionName: sessionName, keepsSelection: keepsSelection)
             }
         guard let host else { return nil }
         let fixture = TmuxHistoryTabFixture(host: host, engine: historyTab.engine)
@@ -113,6 +115,11 @@ final class TmuxHistoryTabFixture {
     }
 
     func drag(fromX startX: CGFloat, toX endX: CGFloat) throws {
+        try dragWithoutLettingGo(fromX: startX, toX: endX)
+        try letGo(atX: endX)
+    }
+
+    func dragWithoutLettingGo(fromX startX: CGFloat, toX endX: CGFloat) throws {
         let view = tab.terminalView
         let middle = view.bounds.midY
         view.mouseMoved(with: try mouseEvent(.mouseMoved, x: startX, y: middle))
@@ -121,7 +128,11 @@ final class TmuxHistoryTabFixture {
             let x = startX + (endX - startX) * CGFloat(step) / 6
             view.mouseDragged(with: try mouseEvent(.leftMouseDragged, x: x, y: middle))
         }
-        view.mouseUp(with: try mouseEvent(.leftMouseUp, x: endX, y: middle))
+    }
+
+    func letGo(atX x: CGFloat) throws {
+        let view = tab.terminalView
+        view.mouseUp(with: try mouseEvent(.leftMouseUp, x: x, y: view.bounds.midY))
     }
 
     /// tmux 3.4 and 3.5 take a key that comes within a millisecond of the last mouse event for a paste, so what is typed

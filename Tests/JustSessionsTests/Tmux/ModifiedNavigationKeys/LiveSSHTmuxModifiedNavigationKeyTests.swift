@@ -35,6 +35,7 @@ struct LiveSSHTmuxModifiedNavigationKeyTests {
                 arguments: [],
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: false,
+                keepsTmuxSelection: false,
                 startCommand: startCommand
             ),
             host: .ssh(host),

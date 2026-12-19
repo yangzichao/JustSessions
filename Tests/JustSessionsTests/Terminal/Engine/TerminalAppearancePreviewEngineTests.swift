@@ -17,6 +17,7 @@ struct TerminalAppearancePreviewEngineTests {
                     appearanceStore: TerminalAppearanceStore(userDefaults: settings.userDefaults),
                     engineStore: engineStore,
                     optionKeyStore: TerminalOptionKeyStore(userDefaults: settings.userDefaults),
+                    copyOnSelectStore: TerminalCopyOnSelectStore(userDefaults: settings.userDefaults),
                     themeStore: AppThemeStore(userDefaults: settings.userDefaults)
                 )
             })

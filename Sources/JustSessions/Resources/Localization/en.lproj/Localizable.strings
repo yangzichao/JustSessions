@@ -592,6 +592,8 @@
 	<string>Copy code</string>
 	<key>Copy conversation</key>
 	<string>Copy conversation</string>
+	<key>Copy on select</key>
+	<string>Copy on select</string>
 	<key>Copy path</key>
 	<string>Copy path</string>
 	<key>Copy project path</key>
@@ -708,6 +710,8 @@
 	<string>Don't show tips</string>
 	<key>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</key>
 	<string>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</string>
+	<key>Don't want selected terminal text copied right away? Turn off **Copy on select** in Settings → Terminal, then use ⌘C.</key>
+	<string>Don't want selected terminal text copied right away? Turn off **Copy on select** in Settings → Terminal, then use ⌘C.</string>
 	<key>Done</key>
 	<string>Done</string>
 	<key>Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.</key>
@@ -1106,6 +1110,8 @@
 	<string>More in the user guide ↗</string>
 	<key>More room for the terminal</key>
 	<string>More room for the terminal</string>
+	<key>Mouse</key>
+	<string>Mouse</string>
 	<key>Move Files to Bottom</key>
 	<string>Move Files to Bottom</string>
 	<key>Move Files to Right</key>
@@ -1902,6 +1908,8 @@
 	<string>Text can't stay readable on that color. Choose a lighter one.</string>
 	<key>Text size, in the terminals or the conversation shown</key>
 	<string>Text size, in the terminals or the conversation shown</string>
+	<key>Text you select with the mouse in a terminal is copied as you let go. Turn it off to copy only with ⌘C. Open tabs follow the change. A CLI on this Mac that handles the mouse itself, such as Claude Code in fullscreen, OpenCode, or Pi, copies on its own; for Claude Code, turn that off in its /config.</key>
+	<string>Text you select with the mouse in a terminal is copied as you let go. Turn it off to copy only with ⌘C. Open tabs follow the change. A CLI on this Mac that handles the mouse itself, such as Claude Code in fullscreen, OpenCode, or Pi, copies on its own; for Claude Code, turn that off in its /config.</string>
 	<key>That answer wasn't accepted. Try again.</key>
 	<string>That answer wasn't accepted. Try again.</string>
 	<key>The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.</key>

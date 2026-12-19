@@ -28,6 +28,7 @@ extension ConversationStore {
                 + (initialPrompt.map(provider.initialPromptArguments) ?? []),
             tmuxSessionName: tmuxSessionName,
             usesHostTmuxPrefix: usesTmuxPrefix(on: .ssh(host)),
+            keepsTmuxSelection: keepsTmuxSelection,
             startCommand: startCommand
         )
         let session = TerminalSession(

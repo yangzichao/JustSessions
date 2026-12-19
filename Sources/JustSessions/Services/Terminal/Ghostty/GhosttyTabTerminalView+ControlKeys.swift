@@ -9,6 +9,7 @@ extension GhosttyTabTerminalView {
         guard window?.firstResponder === self, !hasMarkedText(), !outputModeScanner.hasKittyKeyboardFlags,
             let controlKey = TerminalControlKey(event), let bytes = bytesToSend(for: controlKey)
         else { return false }
+        selectionClipboard.typedOrPasted()
         sendAsTyped(bytes)
         return true
     }

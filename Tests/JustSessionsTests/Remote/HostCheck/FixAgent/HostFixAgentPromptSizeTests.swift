@@ -38,6 +38,7 @@ struct HostFixAgentPromptSizeTests {
                 host: "devbox",
                 shellStartup: shellStartup,
                 usesHostTmuxPrefix: false,
+                keepsTmuxSelection: false,
                 runningTmuxSessionNames: ["justsessions-claude-new-1a2b3c4d", "justsessions-codex-0f9e8d7c"],
                 tmuxServerProblem: nil,
                 session: checkedTabProvider.map { HostCheckSession(provider: $0, projectPath: "/home/me/project") }

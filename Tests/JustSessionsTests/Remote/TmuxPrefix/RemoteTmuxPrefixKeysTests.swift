@@ -16,7 +16,8 @@ struct RemoteTmuxPrefixKeysTests {
                 projectPath: sandbox.project.path,
                 arguments: ["--resume", "abc"],
                 tmuxSessionName: tmuxName,
-                usesHostTmuxPrefix: usingHostPrefix
+                usesHostTmuxPrefix: usingHostPrefix,
+                keepsTmuxSelection: false
             )
         }
         func prefixKeys(of sessionName: String) -> [String] {

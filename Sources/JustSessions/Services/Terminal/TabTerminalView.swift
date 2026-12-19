@@ -13,6 +13,7 @@ protocol TabTerminalView: NSView, TerminalTextFinding {
     func link(under event: NSEvent) -> String?
     var selectionActive: Bool { get }
     var promptSelection: TerminalPromptSelection { get }
+    var selectionClipboard: TerminalSelectionClipboard { get }
     func copy(_ sender: Any)
     func paste(_ sender: Any)
     var marginColor: NSColor { get }

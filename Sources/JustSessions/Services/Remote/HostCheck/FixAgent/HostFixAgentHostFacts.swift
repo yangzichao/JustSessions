@@ -4,6 +4,7 @@ struct HostFixAgentHostFacts: Equatable, Sendable {
     let host: String
     let shellStartup: RemoteShellStartup
     let usesHostTmuxPrefix: Bool
+    let keepsTmuxSelection: Bool
     let runningTmuxSessionNames: Set<String>?
     let tmuxServerProblem: String?
     let session: HostCheckSession?
@@ -18,7 +19,8 @@ struct HostFixAgentHostFacts: Equatable, Sendable {
             shellStartup: shellStartup
         )
         let tmuxSessionName = TmuxSessionName.forSession(provider: exampleProvider, sessionID: "<session id>")
-        let sessionOptions = RemoteTmuxSessionOptions.setOptionCommands(for: exampleProvider, usingHostPrefix: usesHostTmuxPrefix)
+        let sessionOptions = RemoteTmuxSessionOptions.setOptionCommands(
+            for: exampleProvider, usingHostPrefix: usesHostTmuxPrefix, keepsSelection: keepsTmuxSelection)
         var lines = [
             "- Every command JustSessions runs on \(host), a tab's too, starts in the user's login shell with "
                 + "\(RemoteShellStartup.environmentVariable)=1 set, as `\(shellStartup.command(running: "<command>"))`."

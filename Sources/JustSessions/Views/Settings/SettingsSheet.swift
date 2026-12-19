@@ -24,6 +24,7 @@ struct SettingsSheet: View {
                 terminalAppearanceStore: .shared,
                 terminalEngineStore: .shared,
                 terminalOptionKeyStore: .shared,
+                terminalCopyOnSelectStore: .shared,
                 notificationSettingsStore: .shared,
                 onCheckForUpdates: onCheckForUpdates
             )

@@ -70,7 +70,8 @@ extension ConversationStore {
                 host: destination,
                 projectPath: location.path,
                 tmuxSessionName: tmuxSessionName,
-                usesHostTmuxPrefix: usesTmuxPrefix(on: location.host)
+                usesHostTmuxPrefix: usesTmuxPrefix(on: location.host),
+                keepsTmuxSelection: keepsTmuxSelection
             )
             return (command, location.path, tmuxSessionName)
         }

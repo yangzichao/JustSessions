@@ -4,6 +4,7 @@ struct TerminalSettingsView: View {
     @ObservedObject var appearanceStore: TerminalAppearanceStore
     @ObservedObject var engineStore: TerminalEngineStore
     let optionKeyStore: TerminalOptionKeyStore
+    let copyOnSelectStore: TerminalCopyOnSelectStore
     let themeStore: AppThemeStore
 
     var body: some View {
@@ -54,6 +55,10 @@ struct TerminalSettingsView: View {
                         Text("\(Int(appearanceStore.preferences.fontSize)) pt")
                     }
                 }
+            }
+
+            SettingsGroup("Mouse") {
+                TerminalCopyOnSelectRow(copyOnSelectStore: copyOnSelectStore)
             }
 
             SettingsGroup("Keyboard and engine") {
