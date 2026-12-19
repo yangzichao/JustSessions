@@ -23,7 +23,7 @@ extension ConversationStore {
             showProjectInSidebar(tab.projectDirectoryKey)
             let host = tab.host
             tab.onProcessFinished = { [weak self] in self?.refresh(host) }
-            followLightDarkChanges(of: tab)
+            followTerminalView(of: tab)
         }
         var strip = tabStrip
         strip.bringIn(incoming.unit, at: placement)

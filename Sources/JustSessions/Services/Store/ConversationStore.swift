@@ -145,6 +145,8 @@ final class ConversationStore {
     let remoteHostCheck: RemoteHostCheck
     let userDefaults: UserDefaults
     let terminalEngineStore: TerminalEngineStore
+    let terminalCopyOnSelectStore: TerminalCopyOnSelectStore
+    @ObservationIgnored private var copyOnSelectSubscription: AnyCancellable?
     let tabCloseChoiceSettingsStore: TabCloseChoiceSettingsStore
 
     init(
@@ -160,6 +162,7 @@ final class ConversationStore {
         remoteShellStartupCheck: RemoteShellStartupCheck = RemoteShellStartupCheck(),
         remoteHostCheck: RemoteHostCheck = RemoteHostCheck(),
         terminalEngineStore: TerminalEngineStore = .shared,
+        terminalCopyOnSelectStore: TerminalCopyOnSelectStore = .shared,
         tabCloseChoiceSettingsStore: TabCloseChoiceSettingsStore = .shared,
         startsBackgroundPolling: Bool = true,
         readService: WorkspaceReadService? = nil
@@ -174,6 +177,7 @@ final class ConversationStore {
         self.remoteHostCheck = remoteHostCheck
         self.userDefaults = userDefaults
         self.terminalEngineStore = terminalEngineStore
+        self.terminalCopyOnSelectStore = terminalCopyOnSelectStore
         self.tabCloseChoiceSettingsStore = tabCloseChoiceSettingsStore
         self.sessionNotifier = sessionNotifier
         self.windowRegistry = windowRegistry
@@ -192,6 +196,7 @@ final class ConversationStore {
         self.cliStartCommands = CLIStartCommands.load(from: userDefaults)
         self.remoteShellStartupChecks = RemoteShellStartupChecks.load(from: userDefaults)
         self.keptHostChecks = KeptHostChecks.load(from: userDefaults)
+        copyOnSelectSubscription = followCopyOnSelect()
         applyRemoteShellStartups()
         sshHostsLoggedIn = SSHLoginConnections.shared.loggedInHosts
         LoginShellEnvironment.warmUpInBackground()
@@ -793,7 +798,7 @@ final class ConversationStore {
         let splitChooserWasSelected = selectedTerminalID == replacedID && selectsShownSplitChooser
         session.takeOverFilesPanel(of: terminalSessions[index])
         terminalSessions[index].close()
-        followLightDarkChanges(of: session)
+        followTerminalView(of: session)
         if let chooserIndex = terminalSplitChoosers.firstIndex(where: { $0.tabID == replacedID }) {
             terminalSplitChoosers[chooserIndex].tabID = session.id
         }
@@ -808,7 +813,7 @@ final class ConversationStore {
     func openTerminal(_ session: TerminalSession) {
         defer { persistOpenTabs() }
         showProjectInSidebar(session.projectDirectoryKey)
-        followLightDarkChanges(of: session)
+        followTerminalView(of: session)
         terminalSessions.insert(session, at: tabStrip.insertionIndex(forNewTabOfProject: session.projectDirectoryKey))
         selectedTerminalID = session.id
         if let chooserID = splitChooserAwaitingNewTab {
@@ -821,7 +826,7 @@ final class ConversationStore {
         defer { persistOpenTabs() }
         showProjectInSidebar(session.projectDirectoryKey)
         let index = tabStrip.insertionIndex(forReopenedTabOfProject: session.projectDirectoryKey, at: index)
-        followLightDarkChanges(of: session)
+        followTerminalView(of: session)
         terminalSessions.insert(session, at: index)
         if selecting { selectedTerminalID = session.id }
     }

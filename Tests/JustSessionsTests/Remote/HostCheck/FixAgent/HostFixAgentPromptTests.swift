@@ -29,6 +29,7 @@ struct HostFixAgentPromptTests {
             host: "devbox",
             shellStartup: .interactive,
             usesHostTmuxPrefix: false,
+            keepsTmuxSelection: false,
             runningTmuxSessionNames: runningTmuxSessionNames,
             tmuxServerProblem: tmuxServerProblem,
             session: HostCheckSession(provider: .codex, projectPath: "/srv/project")

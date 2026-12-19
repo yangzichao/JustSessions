@@ -55,14 +55,31 @@ enum RemoteTmuxCommands {
     }
 
     /// Gives every JustSessions session on the host the prefix keys `RemoteTmuxPrefixOptions` describes, so a new
-    /// choice reaches tabs already attached and sessions no tab shows, which you may attach to yourself. `sh` runs the
-    /// loop, as the login shell may be fish.
+    /// choice reaches tabs already attached and sessions no tab shows, which you may attach to yourself.
     static func setPrefixOptionsCommand(usingHostPrefix: Bool, on host: String) -> String {
-        // `set-option` takes a pane: `=name:` is exactly that session, where a bare `=name` finds nothing.
-        let setOptions = RemoteTmuxPrefixOptions.setOptionCommands(usingHostPrefix: usingHostPrefix, target: "\"=$name:\"")
+        let setOptions = RemoteTmuxPrefixOptions.setOptionCommands(usingHostPrefix: usingHostPrefix, target: sessionPaneInLoop)
+        return commandForEverySession(running: setOptions, on: host)
+    }
+
+    static func setKeepsSelectionCommand(_ keepsSelection: Bool, on host: String) -> String {
+        let value = TmuxKeptSelection.optionValue(keepsSelection: keepsSelection)
+        return commandForEverySession(
+            running: ["set-option -t \(sessionPaneInLoop) \(TmuxKeptSelection.option) \(value)"], on: host)
+    }
+
+    static func returnToTheBottomCommand(_ name: String, on host: String) -> String {
+        let arguments = TmuxKeptSelection.returnToTheBottomArguments(sessionName: name).map(ShellQuoting.quoted)
+        return RemoteCLICommandBuilder.loginShellCommand("tmux \(arguments.joined(separator: " ")) 2>/dev/null; true", on: host)
+    }
+
+    /// `set-option` takes a pane: `=name:` is exactly that session, where a bare `=name` finds nothing.
+    private static let sessionPaneInLoop = "\"=$name:\""
+
+    /// `sh` runs the loop, as the login shell may be fish.
+    private static func commandForEverySession(running tmuxCommands: [String], on host: String) -> String {
         let script =
             "tmux list-sessions -F '#{session_name}' 2>/dev/null | grep '^\(TmuxSessionName.prefix)'"
-            + " | while IFS= read -r name; do tmux \(setOptions.joined(separator: " \\; ")) 2>/dev/null; done; true"
+            + " | while IFS= read -r name; do tmux \(tmuxCommands.joined(separator: " \\; ")) 2>/dev/null; done; true"
         return RemoteCLICommandBuilder.loginShellCommand("sh -c \(ShellQuoting.quoted(script))", on: host)
     }
 }

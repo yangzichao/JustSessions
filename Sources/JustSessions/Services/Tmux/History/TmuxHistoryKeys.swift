@@ -11,9 +11,11 @@ enum TmuxHistoryKeys {
     }
 
     static let keyboardAndMouseBindings: [Binding] = [
-        Binding(key: "MouseDown1Pane", command: "select-pane ; send-keys -X clear-selection"),
+        Binding(
+            key: "MouseDown1Pane",
+            command: "select-pane ; if-shell -F '\(isSelectionKeptAtTheBottom)' { \(leave) } { send-keys -X clear-selection }"),
         Binding(key: "MouseDrag1Pane", command: "select-pane ; send-keys -X begin-selection"),
-        Binding(key: "MouseDragEnd1Pane", command: "if-shell -F '\(isScrolledUp)' { \(copyAndStay) } { \(copyAndLeave) }"),
+        Binding(key: "MouseDragEnd1Pane", command: "if-shell -F '\(keepsSelection)' { \(copyAndStay) } { \(copyAndLeave) }"),
         Binding(key: "DoubleClick1Pane", command: selectingByClicks("select-word")),
         Binding(key: "TripleClick1Pane", command: selectingByClicks("select-line")),
         Binding(key: "WheelUpPane", command: "select-pane ; send-keys -X -N 5 scroll-up"),
@@ -42,6 +44,8 @@ enum TmuxHistoryKeys {
     private static let unreadFocusReports = "@justsessions-unread-focus-reports"
     private static let looksFocusReportsUp = "#{m/r:3[.][4-7],#{version}}"
     private static let isScrolledUp = "#{scroll_position}"
+    private static let keepsSelection = "#{||:\(isScrolledUp),#{\(TmuxKeptSelection.option)}}"
+    private static let isSelectionKeptAtTheBottom = "#{&&:#{selection_present},#{==:\(isScrolledUp),0}}"
     private static let hasUnreadFocusReport = "#{\(unreadFocusReports)}"
     private static let readFocusReport = "set-option -pF \(unreadFocusReports) '#{e|-:#{\(unreadFocusReports)},1}'"
     private static let leave = "send-keys -X cancel"
@@ -51,9 +55,9 @@ enum TmuxHistoryKeys {
     private static let copyAndLeave = "send-keys -X copy-pipe-and-cancel"
     private static let copyAndStay = "send-keys -X copy-pipe-no-clear ; send-keys -X stop-selection"
 
-    private static func selectingByClicks(_ selection: String) -> String {
+    static func selectingByClicks(_ selection: String) -> String {
         let copyAndLeaveOnceTheSelectionWasSeen = "run-shell -d 0.3 ; \(copyAndLeave)"
         return "select-pane ; send-keys -X \(selection) ; "
-            + "if-shell -F '\(isScrolledUp)' { \(copyAndStay) } { \(copyAndLeaveOnceTheSelectionWasSeen) }"
+            + "if-shell -F '\(keepsSelection)' { \(copyAndStay) } { \(copyAndLeaveOnceTheSelectionWasSeen) }"
     }
 }

@@ -191,7 +191,7 @@ struct GhosttyAppearanceConfigurationTests {
                 "macos-option-as-alt = true",
                 "clipboard-paste-protection = false",
                 "clipboard-read = allow",
-                "clipboard-write = allow",
+                "clipboard-write = ask",
                 "keybind = clear",
                 "keybind = super+arrow_left=text:\\x01",
                 "keybind = super+arrow_right=text:\\x05",

@@ -13,7 +13,7 @@ struct RandomTipSavedValuesTests {
                 "hideSidebar", "textSize", "dropFiles", "ghosttyEngine", "computerUse", "filesPanel", "previewFileFromTerminal",
                 "filesPanelAtBottom", "reopenClosedTab", "splitRightOrDown", "bookmarks", "conversationMap",
                 "deleteWhenTabCloses", "searchNamesOnly", "hideCLISessions", "forwardPort", "pasteImage", "selectPrompt",
-                "optionAsMeta", "interfaceSize",
+                "optionAsMeta", "copyOnSelect", "interfaceSize",
             ])
     }
 }

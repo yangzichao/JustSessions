@@ -10,7 +10,7 @@ struct LiveSSHTmuxHistoryTabHost: TmuxHistoryTabHost {
     private let host: String
     private let sessionName: String
 
-    init(host: String, sessionName: String) throws {
+    init(host: String, sessionName: String, keepsSelection: Bool) throws {
         self.host = host
         self.sessionName = sessionName
         sessionHost = .ssh(host)
@@ -22,12 +22,17 @@ struct LiveSSHTmuxHistoryTabHost: TmuxHistoryTabHost {
         let environment = TmuxHistoryCLI.environment(folder: projectPath).map { "\($0.key)=\($0.value)" }.sorted()
         tabCommand = RemoteCLICommandBuilder().command(
             host: host, provider: TmuxHistoryCLI.provider, projectPath: projectPath, arguments: [], tmuxSessionName: sessionName,
-            usesHostTmuxPrefix: false, startCommand: "\(environment.joined(separator: " ")) sh \(projectPath)/cli")
+            usesHostTmuxPrefix: false, keepsTmuxSelection: keepsSelection,
+            startCommand: "\(environment.joined(separator: " ")) sh \(projectPath)/cli")
     }
 
     var keysTheCLIGot: String { (try? LiveSSHTmuxHost.ssh(host, "cat \(projectPath)/keys")) ?? "" }
 
     func run(_ shellCommand: String) { _ = try? LiveSSHTmuxHost.ssh(host, shellCommand) }
+
+    func setKeepsSelection(_ keepsSelection: Bool) {
+        run(RemoteTmuxCommands.setKeepsSelectionCommand(keepsSelection, on: host))
+    }
 
     func tmuxOutput(_ arguments: [String]) -> String {
         (try? LiveSSHTmuxHost.ssh(host, "tmux " + arguments.map(ShellQuoting.quoted).joined(separator: " "))) ?? ""

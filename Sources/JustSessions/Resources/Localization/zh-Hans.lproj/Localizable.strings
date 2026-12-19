@@ -626,6 +626,8 @@
 	<string>复制代码</string>
 	<key>Copy conversation</key>
 	<string>复制对话</string>
+	<key>Copy on select</key>
+	<string>选中即复制</string>
 	<key>Copy path</key>
 	<string>复制路径</string>
 	<key>Copy project path</key>
@@ -754,6 +756,8 @@
 	<string>不再显示提示</string>
 	<key>Don't use one of the CLIs? Turn it off under **Show sessions from** in Settings → Sidebar to hide its sessions.</key>
 	<string>有用不到的 CLI？在 设置 → 侧栏 的 **显示这些 CLI 的会话** 中关闭它，隐藏它的会话。</string>
+	<key>Don't want selected terminal text copied right away? Turn off **Copy on select** in Settings → Terminal, then use ⌘C.</key>
+	<string>不想让终端中选中的文字立即被复制？在 设置 → 终端 中关闭 **选中即复制**，再用 ⌘C 复制。</string>
 	<key>Done</key>
 	<string>完成</string>
 	<key>Drag a session or tab onto the terminal: to an edge for split view, to the middle to show it alone.</key>
@@ -1152,6 +1156,8 @@
 	<string>在用户指南中查看更多 ↗</string>
 	<key>More room for the terminal</key>
 	<string>给终端更多空间</string>
+	<key>Mouse</key>
+	<string>鼠标</string>
 	<key>Move Files to Bottom</key>
 	<string>将文件移到底部</string>
 	<key>Move Files to Right</key>
@@ -1966,6 +1972,8 @@
 	<string>文字在这个颜色上无法清晰可读，请选更浅的颜色。</string>
 	<key>Text size, in the terminals or the conversation shown</key>
 	<string>字号：终端，或当前显示的对话</string>
+	<key>Text you select with the mouse in a terminal is copied as you let go. Turn it off to copy only with ⌘C. Open tabs follow the change. A CLI on this Mac that handles the mouse itself, such as Claude Code in fullscreen, OpenCode, or Pi, copies on its own; for Claude Code, turn that off in its /config.</key>
+	<string>用鼠标在终端中选中文字，松开后即会复制。关闭后，只有按 ⌘C 才会复制。已打开的标签页也会随之更改。这台 Mac 上自行处理鼠标的 CLI 会自己复制，例如全屏模式下的 Claude Code、OpenCode 或 Pi；Claude Code 可在其 /config 中关闭。</string>
 	<key>That answer wasn't accepted. Try again.</key>
 	<string>这个回答未被接受。请重试。</string>
 	<key>The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.</key>

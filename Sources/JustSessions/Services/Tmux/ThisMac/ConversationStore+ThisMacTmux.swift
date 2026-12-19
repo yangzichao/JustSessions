@@ -7,7 +7,9 @@ extension ConversationStore {
         historyLimit: Int? = nil
     ) -> (command: NativeCLICommand, tmuxSessionName: String?) {
         guard let tmuxServer = commandResolver.thisMacTmuxServer() else { return (command, nil) }
-        return (tmuxServer.command(attachingTo: tmuxSessionName, running: command, historyLimit: historyLimit), tmuxSessionName)
+        let tabCommand = tmuxServer.command(
+            attachingTo: tmuxSessionName, running: command, historyLimit: historyLimit, keepsSelection: keepsTmuxSelection)
+        return (tabCommand, tmuxSessionName)
     }
 
     func startTmuxPaneProcessLookup(interval: Duration = .seconds(1)) {

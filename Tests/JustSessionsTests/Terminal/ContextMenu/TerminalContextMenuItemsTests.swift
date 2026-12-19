@@ -97,6 +97,22 @@ struct TerminalContextMenuItemsTests {
     }
 
     @Test(arguments: TerminalEngine.allCases)
+    func copyCopiesTheTextThatWaitsForItWhileCopyOnSelectIsOff(engine: TerminalEngine) throws {
+        let fixture = try TerminalContextMenuFixture()
+        defer { fixture.tearDown() }
+        let clipboard = try CopyOnSelectFixture(copiesOnSelect: false)
+        defer { clipboard.tearDown() }
+        let tab = fixture.openTab(engine: engine)
+        clipboard.use(in: tab.terminalView.selectionClipboard)
+        tab.terminalView.selectionClipboard.mouseDragged()
+        #expect(tab.terminalView.selectionClipboard.keepsFromPasteboard("alpha"))
+
+        try TerminalContextMenuFixture.choose(TerminalContextMenuFixture.item("Copy", in: fixture.menu(for: tab)))
+
+        #expect(clipboard.copiedText == "alpha")
+    }
+
+    @Test(arguments: TerminalEngine.allCases)
     func splitRightAndSplitDownListNewTabsThenEveryOtherTabInNoSplit(engine: TerminalEngine) throws {
         let fixture = try TerminalContextMenuFixture()
         defer { fixture.tearDown() }

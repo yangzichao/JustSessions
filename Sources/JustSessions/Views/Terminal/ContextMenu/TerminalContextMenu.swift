@@ -23,7 +23,9 @@ struct TerminalContextMenu {
 
     private var textEditingItems: [NSMenuItem] {
         let terminalView = tab.terminalView
-        let hasSelection = terminalView.selectionActive || terminalView.promptSelection.isActive
+        let hasSelection =
+            terminalView.selectionActive || terminalView.promptSelection.isActive
+            || terminalView.selectionClipboard.textWaitingForCopy != nil
         return [
             ActionMenuItem(title: localized("Copy"), systemImage: "doc.on.doc", isEnabled: hasSelection) {
                 terminalView.copy(terminalView)

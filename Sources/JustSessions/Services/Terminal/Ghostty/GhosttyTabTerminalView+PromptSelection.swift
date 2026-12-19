@@ -46,6 +46,7 @@ extension GhosttyTabTerminalView: PromptSelectableTerminal {
 
     override func copy(_ sender: Any?) {
         guard !promptSelection.copySelectedPrompt() else { return }
+        guard selectionActive || !selectionClipboard.copyWaitingText() else { return }
         super.copy(sender)
     }
 

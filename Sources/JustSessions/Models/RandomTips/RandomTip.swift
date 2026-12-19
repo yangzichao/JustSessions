@@ -41,5 +41,6 @@ enum RandomTip: String, CaseIterable {
     case pasteImage = "pasteImage"
     case selectPrompt = "selectPrompt"
     case optionAsMeta = "optionAsMeta"
+    case copyOnSelect = "copyOnSelect"
     case interfaceSize = "interfaceSize"
 }

@@ -3466,6 +3466,16 @@
         }
       }
     },
+    "Copy on select": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选中即复制"
+          }
+        }
+      }
+    },
     "Copy path": {
       "localizations": {
         "zh-Hans": {
@@ -4162,6 +4172,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "有用不到的 CLI？在 设置 → 侧栏 的 **显示这些 CLI 的会话** 中关闭它，隐藏它的会话。"
+          }
+        }
+      }
+    },
+    "Don't want selected terminal text copied right away? Turn off **Copy on select** in Settings → Terminal, then use ⌘C.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不想让终端中选中的文字立即被复制？在 设置 → 终端 中关闭 **选中即复制**，再用 ⌘C 复制。"
           }
         }
       }
@@ -6215,6 +6235,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "给终端更多空间"
+          }
+        }
+      }
+    },
+    "Mouse": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标"
           }
         }
       }
@@ -10363,6 +10393,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "字号：终端，或当前显示的对话"
+          }
+        }
+      }
+    },
+    "Text you select with the mouse in a terminal is copied as you let go. Turn it off to copy only with ⌘C. Open tabs follow the change. A CLI on this Mac that handles the mouse itself, such as Claude Code in fullscreen, OpenCode, or Pi, copies on its own; for Claude Code, turn that off in its /config.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用鼠标在终端中选中文字，松开后即会复制。关闭后，只有按 ⌘C 才会复制。已打开的标签页也会随之更改。这台 Mac 上自行处理鼠标的 CLI 会自己复制，例如全屏模式下的 Claude Code、OpenCode 或 Pi；Claude Code 可在其 /config 中关闭。"
           }
         }
       }

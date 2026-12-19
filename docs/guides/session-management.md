@@ -97,7 +97,7 @@ Use the sidebar to find a conversation, read its preview, and resume it in its o
 
 These shortcuts work while the CLI has keyboard focus. From a session preview, next/previous selects the first/last open terminal tab. ⌘W stays disabled in a preview while terminal tabs are open; with no tabs, it closes the window. The **File** and **Tabs** menus list the commands, and **Settings → Help** lists every shortcut in the app.
 
-To copy terminal text, hold Shift while dragging to select it, then press ⌘C. In a tmux tab, a plain drag also copies when you let go, and so does double-clicking a word. A tab you scrolled up stays where it is; type or paste to return to the bottom. On an SSH host, staying there needs tmux 3.4 or later on the host.
+To copy terminal text, hold Shift while dragging to select it, then press ⌘C. In a tmux tab, a plain drag also copies when you let go, and so does double-clicking a word. To copy only with ⌘C, turn off **Copy on select** in **Settings → Terminal**. A tab you scrolled up stays where it is; type or paste to return to the bottom. On an SSH host, staying there needs tmux 3.4 or later on the host.
 
 ## Text size
 

@@ -16,6 +16,7 @@ struct SettingsView: View {
     let terminalAppearanceStore: TerminalAppearanceStore
     let terminalEngineStore: TerminalEngineStore
     let terminalOptionKeyStore: TerminalOptionKeyStore
+    let terminalCopyOnSelectStore: TerminalCopyOnSelectStore
     let notificationSettingsStore: SessionNotificationSettingsStore
     let onCheckForUpdates: () -> Void
 
@@ -64,6 +65,7 @@ struct SettingsView: View {
                 appearanceStore: terminalAppearanceStore,
                 engineStore: terminalEngineStore,
                 optionKeyStore: terminalOptionKeyStore,
+                copyOnSelectStore: terminalCopyOnSelectStore,
                 themeStore: appThemeStore
             )
         case .permissions:

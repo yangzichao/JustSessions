@@ -23,6 +23,7 @@ struct RemoteCLICommandBuilder {
         launchEnvironment: [String: String] = [:],
         tmuxSessionName: String? = nil,
         usesHostTmuxPrefix: Bool,
+        keepsTmuxSelection: Bool,
         startCommand: String? = nil
     ) -> NativeCLICommand {
         sshCommand(
@@ -34,6 +35,7 @@ struct RemoteCLICommandBuilder {
                 launchEnvironment: launchEnvironment,
                 tmuxSessionName: tmuxSessionName,
                 usesHostTmuxPrefix: usesHostTmuxPrefix,
+                keepsTmuxSelection: keepsTmuxSelection,
                 startCommand: startCommand,
                 shellStartup: RemoteHostShellStartups.shared.startup(on: host),
                 cliLocation: RemoteHostCLILocations.shared.location(of: provider, on: host)
@@ -82,6 +84,7 @@ struct RemoteCLICommandBuilder {
         launchEnvironment: [String: String] = [:],
         tmuxSessionName: String? = nil,
         usesHostTmuxPrefix: Bool = false,
+        keepsTmuxSelection: Bool = false,
         startCommand: String? = nil,
         shellStartup: RemoteShellStartup = .interactive,
         cliLocation: RemoteCLILocation = .loginShell
@@ -134,7 +137,8 @@ struct RemoteCLICommandBuilder {
         let tmuxCommand = RemoteTmuxAttachScript.command(
             sessionName: tmuxSessionName,
             paneCommand: paneCommand,
-            sessionOptions: RemoteTmuxSessionOptions.setOptionCommands(for: provider, usingHostPrefix: usesHostTmuxPrefix)
+            sessionOptions: RemoteTmuxSessionOptions.setOptionCommands(
+                for: provider, usingHostPrefix: usesHostTmuxPrefix, keepsSelection: keepsTmuxSelection)
         )
         // The login shell may be fish, which has no `if …; then …; fi`; `&&` and `;` read the same in both. When tmux
         // is found, `exec` replaces the shell, so the CLI runs directly only without it.

@@ -24,7 +24,8 @@ struct RemoteShellStartupTests {
             projectPath: "/srv/app",
             arguments: ["--resume", "abc"],
             tmuxSessionName: "justsessions-claude-abc",
-            usesHostTmuxPrefix: false
+            usesHostTmuxPrefix: false,
+            keepsTmuxSelection: false
         )
         let remoteCommand = try #require(tab.arguments.last)
         #expect(remoteCommand.components(separatedBy: #""$SHELL" -lc"#).count - 1 == 2)

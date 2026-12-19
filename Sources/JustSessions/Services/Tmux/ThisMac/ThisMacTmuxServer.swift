@@ -45,7 +45,9 @@ struct ThisMacTmuxServer: Sendable {
     let environment: [String: String]
     var terminfoDirectory: String? = nil
 
-    func command(attachingTo sessionName: String, running command: NativeCLICommand, historyLimit: Int? = nil) -> NativeCLICommand {
+    func command(attachingTo sessionName: String, running command: NativeCLICommand, historyLimit: Int? = nil, keepsSelection: Bool = false)
+        -> NativeCLICommand
+    {
         // The tab's terminal draws RGB colors and OSC 8 hyperlinks; without `hyperlinks` tmux drops a CLI's links.
         let serverArguments = ["-L", Self.socketName, "-f", "/dev/null", "-u", "-T", "RGB,hyperlinks"]
         let optionArguments =
@@ -53,6 +55,8 @@ struct ThisMacTmuxServer: Sendable {
             + Self.globalHooks.flatMap { ["set-hook", "-g", $0.name, $0.command, ";"] }
             + ["unbind-key", "-a", "-q", "-T", ThisMacTmuxHistoryKeys.keyTable, ";"]
             + ThisMacTmuxHistoryKeys.bindings.flatMap { ["bind-key", "-T", ThisMacTmuxHistoryKeys.keyTable, $0.key, $0.command, ";"] }
+            + ThisMacTmuxHistoryKeys.bindingsAtTheBottom.flatMap { ["bind-key", "-T", "root", $0.key, $0.command, ";"] }
+            + Self.settingKeepsSelection(keepsSelection) + [";"]
         let clientEnvironment = runtimeEnvironment(from: command.environmentVariables)
         let sessionEnvironment =
             clientEnvironment
@@ -102,6 +106,14 @@ struct ThisMacTmuxServer: Sendable {
 
     func killSession(named name: String) {
         _ = output(of: ["kill-session", "-t", "=\(name)"])
+    }
+
+    func setKeepsSelection(_ keepsSelection: Bool) {
+        _ = output(of: Self.settingKeepsSelection(keepsSelection))
+    }
+
+    private static func settingKeepsSelection(_ keepsSelection: Bool) -> [String] {
+        ["set-option", "-g", TmuxKeptSelection.option, TmuxKeptSelection.optionValue(keepsSelection: keepsSelection)]
     }
 
     func run(_ arguments: [String]) -> String? {
