@@ -1409,7 +1409,9 @@ Plain sessions, three runs each of `main` at 84bb7e37 and of this change, altern
 | First time, reading each file | 4,824–4,932 ms | 154–161 ms |
 | Again, with nothing changed | 4,509–4,652 ms | 4–5 ms |
 
-**Limits:** the copy itself (`rsync` over SSH) is unchanged. The copy is generated; this wasn't run against a live host.
+A copy of the Ubuntu 24.04 test VM, over SSH, with 207 Claude Code, 50 Codex, 2 OpenCode, and 1 Pi session: 6.4–7.9 s before, about 5 ms after once the files had been read. Both list the same 260 sessions, with the same projects, titles, times, and models.
+
+**Limits:** the copy itself (`rsync` over SSH) is unchanged. The generated copy holds only Claude Code sessions.
 
 ### 46. What a refresh of this Mac still cost
 
