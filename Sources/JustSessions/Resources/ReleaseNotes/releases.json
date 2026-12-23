@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.6.8",
+    "publishedOn": "2026-12-23",
+    "title": {
+      "en": "Faster session refresh",
+      "zh-Hans": "会话刷新更快"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "Refreshing Claude Code and Codex sessions on this Mac is faster and uses less CPU.",
+            "zh-Hans": "刷新本机的 Claude Code 和 Codex 会话更快，占用的 CPU 更少。"
+          },
+          {
+            "en": "Sessions on SSH hosts appear sooner when their projects are under /home.",
+            "zh-Hans": "SSH 主机上的项目位于 /home 下时，其会话显示得更快。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.7",
     "publishedOn": "2026-12-19",
     "title": {
