@@ -30,6 +30,15 @@ struct CLILookupTests {
             ])
     }
 
+    @Test func onlySSHHostsAreSearchedUnderTheHomeFolderThatMacOSAutomounts() {
+        let onThisMac = CLISearchDirectories.standard(
+            inheritedEnvironment: ["PATH": "/usr/bin:/bin"], loginShellDirectories: [], homeDirectory: "/Users/me")
+
+        #expect(!onThisMac.contains { $0.hasPrefix("/home/") })
+        #expect(onThisMac.contains("/opt/homebrew/bin"))
+        #expect(RemoteCLIInstallFolders.searchScript(executableNames: ["claude"]).contains("/home/linuxbrew/.linuxbrew/bin"))
+    }
+
     @Test func findsCLIThatOnlyTheLoginShellKnowsAbout() throws {
         let root = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }

@@ -11,10 +11,14 @@ enum CLISearchDirectories {
         return deduplicated(
             inheritedDirectories
                 + loginShellDirectories
-                + wellKnownDirectories(homeDirectory: homeDirectory)
+                + wellKnownDirectories(homeDirectory: homeDirectory).filter { $0 != linuxbrewDirectory }
                 + nvmDirectories(homeDirectory: homeDirectory, fileManager: fileManager)
         )
     }
+
+    /// Only for SSH hosts: macOS automounts `/home`, so on a Mac each look inside it, by the app or by a CLI searching
+    /// its PATH, waits about 12 ms for the automounter.
+    static let linuxbrewDirectory = "/home/linuxbrew/.linuxbrew/bin"
 
     static func wellKnownDirectories(homeDirectory: String) -> [String] {
         [
@@ -24,7 +28,7 @@ enum CLISearchDirectories {
             "\(homeDirectory)/.toolbox/bin",
             "/opt/homebrew/bin",
             "/usr/local/bin",
-            "/home/linuxbrew/.linuxbrew/bin",
+            linuxbrewDirectory,
             "\(homeDirectory)/.npm-global/bin",
             "\(homeDirectory)/.bun/bin",
             "\(homeDirectory)/.volta/bin",

@@ -2,6 +2,7 @@ import Foundation
 
 struct OpenCodeAdapter: ConversationAdapter {
     let databaseFile: URL
+    let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .opencode }
 
@@ -18,8 +19,11 @@ struct OpenCodeAdapter: ConversationAdapter {
         return URL(fileURLWithPath: dataHome).appendingPathComponent("opencode/opencode.db")
     }
 
-    init(databaseFile: URL = OpenCodeAdapter.standardDatabaseFile(), deletionExecutableURL: URL? = nil) {
+    init(
+        databaseFile: URL = OpenCodeAdapter.standardDatabaseFile(), host: SessionHost = .thisMac, deletionExecutableURL: URL? = nil
+    ) {
         self.databaseFile = databaseFile
+        self.host = host
         self.deletionExecutableURL = deletionExecutableURL
     }
 
@@ -40,6 +44,7 @@ struct OpenCodeAdapter: ConversationAdapter {
                 ),
                 updatedAt: session.updatedAt,
                 sourceFile: databaseFile,
+                host: host,
                 parentSessionID: session.parentSessionID
             )
         }

@@ -54,6 +54,7 @@ Application paths below are relative to `Sources/JustSessions/`. Tests live in `
 - `Services/Hosts/ThisMacFolder/`: checks a folder typed for a new session or project on this Mac, and creates a missing one once the sheet's offer is taken; `Services/Remote/NewSession/RemoteFolderResolver` does the same on an SSH host.
 - `Services/Hosts/InstalledCLIs/`: which CLIs each host has, so new sessions offer only those.
 - `Services/Hosts/AutoRefresh/`: refreshes the hosts on their own while a workspace window shows on screen: this Mac every minute, each SSH host every 5 minutes, less often after failures, and when the app comes forward. The oldest window copies an SSH host.
+- `Services/FileLookup/`: a file's status with `lstat` and a folder's entries with `readdir`, for the refreshes that ask about thousands of files.
 - `Services/Launch/`: CLI executable resolution and process environment, and resuming a session, which takes an archived one out of the archive.
 - `Services/Launch/PlainTerminal/`: opens a plain terminal, a login shell in a project folder that is no session.
 - `Services/Launch/MoveToFolder/`, `Models/Conversations/MoveToFolder/`, `Views/SessionActions/MoveToFolder/`: a Claude Code session's **Move to**, which resumes it with Claude Code's `/cd <folder>` as its first message, so the CLI moves the session; and the projects the menu offers.

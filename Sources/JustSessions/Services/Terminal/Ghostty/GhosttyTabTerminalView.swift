@@ -35,6 +35,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     var trailingMarginWidth: CGFloat { NSScroller.scrollerWidth(for: .regular, scrollerStyle: .overlay) }
     let inMemorySession: InMemoryTerminalSession
     private(set) weak var terminalSurface: TerminalSurface?
+    private var controllerForWhenTheProcessStarts: TerminalController?
 
     private let processQueue = DispatchQueue(label: "JustSessions.GhosttyTabTerminalView.process")
     private let processDelegate: GhosttyProcessDelegate
@@ -66,6 +67,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         appearanceStore: TerminalAppearanceStore,
         themeStore: AppThemeStore,
         optionKeyStore: TerminalOptionKeyStore = .shared,
+        makesItsSurfaceOnceTheProcessStarts: Bool = false,
         outputHighWaterByteCount: Int = GhosttyOutputBackpressure.defaultHighWaterByteCount,
         outputLowWaterByteCount: Int = GhosttyOutputBackpressure.defaultLowWaterByteCount
     ) {
@@ -91,9 +93,14 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         processDelegate.view = self
         delegate = self
         configuration = TerminalSurfaceOptions(backend: .inMemory(inMemorySession))
-        controller = GhosttyTerminalControllers.shared.controller(
+        let sharedController = GhosttyTerminalControllers.shared.controller(
             appearanceStore: appearanceStore, themeStore: themeStore, optionKeyStore: optionKeyStore
         )
+        if makesItsSurfaceOnceTheProcessStarts {
+            controllerForWhenTheProcessStarts = sharedController
+        } else {
+            controller = sharedController
+        }
         observeAppearance(in: appearanceStore, themeStore: themeStore)
     }
 
@@ -113,6 +120,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     }
 
     func startProcess(executable: String, args: [String], environment: [String]?, execName: String?, currentDirectory: String?) {
+        makeSurfaceIfPutOff()
         process.startProcess(
             executable: executable,
             args: args,
@@ -120,6 +128,15 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
             execName: execName,
             currentDirectory: currentDirectory
         )
+    }
+
+    /// Ghostty makes its surface when it gets a controller in a window, and only the view's own arrival in a window or
+    /// a change of appearance passes the surface light or dark.
+    private func makeSurfaceIfPutOff() {
+        guard let controllerForWhenTheProcessStarts else { return }
+        self.controllerForWhenTheProcessStarts = nil
+        controller = controllerForWhenTheProcessStarts
+        viewDidChangeEffectiveAppearance()
     }
 
     var processID: Int32 { process.shellPid }
@@ -285,7 +302,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     }
 
     var processWindowSize: winsize {
-        viewport.map(Self.windowSize(of:)) ?? estimatedWindowSize
+        viewport.map(Self.windowSize(of:)) ?? gridMetrics.map(Self.windowSize(of:)) ?? estimatedWindowSize
     }
 
     private static func windowSize(of viewport: InMemoryTerminalViewport) -> winsize {
@@ -294,6 +311,15 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
             ws_col: viewport.columns,
             ws_xpixel: UInt16(clamping: viewport.widthPixels),
             ws_ypixel: UInt16(clamping: viewport.heightPixels)
+        )
+    }
+
+    private static func windowSize(of metrics: TerminalGridMetrics) -> winsize {
+        winsize(
+            ws_row: metrics.rows,
+            ws_col: metrics.columns,
+            ws_xpixel: UInt16(clamping: metrics.widthPixels),
+            ws_ypixel: UInt16(clamping: metrics.heightPixels)
         )
     }
 

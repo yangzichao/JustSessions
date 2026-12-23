@@ -7,10 +7,10 @@ struct Conversation: Identifiable, Sendable, Equatable {
     private(set) var suggestedTitle: String
     let updatedAt: Date
     let sourceFile: URL
-    private(set) var host: SessionHost
+    let host: SessionHost
     let parentSessionID: String?
-    private(set) var id: String
-    private(set) var projectDirectoryKey: String
+    let id: String
+    let projectDirectoryKey: String
     let model: SessionModel?
 
     init(
@@ -41,19 +41,6 @@ struct Conversation: Identifiable, Sendable, Equatable {
         var renamed = self
         renamed.suggestedTitle = title
         return renamed
-    }
-    func onHost(_ host: SessionHost) -> Conversation {
-        Conversation(
-            provider: provider,
-            sessionID: sessionID,
-            projectPath: projectPath,
-            suggestedTitle: suggestedTitle,
-            updatedAt: updatedAt,
-            sourceFile: sourceFile,
-            host: host,
-            parentSessionID: parentSessionID,
-            model: model
-        )
     }
     var isSubagent: Bool { parentSessionID != nil }
     var parentID: String? {

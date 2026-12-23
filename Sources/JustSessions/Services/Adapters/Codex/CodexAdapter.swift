@@ -2,6 +2,7 @@ import Foundation
 
 struct CodexAdapter: ConversationAdapter {
     let codexDirectory: URL
+    let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .codex }
 
@@ -16,8 +17,9 @@ struct CodexAdapter: ConversationAdapter {
         URL(fileURLWithPath: environment["CODEX_HOME"] ?? homeDirectory + "/.codex")
     }
 
-    init(codexDirectory: URL = CodexAdapter.defaultCodexDirectory, deletionExecutableURL: URL? = nil) {
+    init(codexDirectory: URL = CodexAdapter.defaultCodexDirectory, host: SessionHost = .thisMac, deletionExecutableURL: URL? = nil) {
         self.codexDirectory = codexDirectory
+        self.host = host
         self.deletionExecutableURL = deletionExecutableURL
     }
 
@@ -38,6 +40,7 @@ struct CodexAdapter: ConversationAdapter {
                     index.entry(forSessionID: summary.head.sessionID)?.updatedAt ?? .distantPast,
                     ConversationMetadata.fileModificationDate(summary.file)),
                 sourceFile: summary.file,
+                host: host,
                 parentSessionID: summary.head.spawn?.parentThreadID,
                 model: summary.model
             )

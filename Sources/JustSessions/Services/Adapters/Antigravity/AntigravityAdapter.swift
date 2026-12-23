@@ -2,14 +2,16 @@ import Foundation
 
 struct AntigravityAdapter: ConversationAdapter {
     let configurationDirectory: URL
+    let host: SessionHost
     var provider: ConversationProvider { .antigravity }
 
     static var defaultConfigurationDirectory: URL {
         URL(fileURLWithPath: NSHomeDirectory() + "/.gemini/antigravity-cli")
     }
 
-    init(configurationDirectory: URL = AntigravityAdapter.defaultConfigurationDirectory) {
+    init(configurationDirectory: URL = AntigravityAdapter.defaultConfigurationDirectory, host: SessionHost = .thisMac) {
         self.configurationDirectory = configurationDirectory
+        self.host = host
     }
 
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation] {
@@ -53,6 +55,7 @@ struct AntigravityAdapter: ConversationAdapter {
                 suggestedTitle: title,
                 updatedAt: updatedAt,
                 sourceFile: file,
+                host: host,
                 parentSessionID: summary?.parentConversationID.flatMap { $0 == localSession.sessionID ? nil : $0 }
             )
         }

@@ -42,25 +42,16 @@ struct ClaudeSubagentSession: Sendable, Codable {
 /// folder, `<project>/<session id>/subagents/`, and those a workflow starts in folders inside it.
 enum ClaudeSubagentSessions {
     static let filePrefix = "agent-"
+    private static let fileSuffix = ".jsonl"
 
     static func files(ofSessionID sessionID: String, inProjectDirectory projectDirectory: URL) -> [URL] {
-        let folder = projectDirectory.appendingPathComponent(sessionID).appendingPathComponent("subagents")
-        guard
-            let enumerator = FileManager.default.enumerator(
-                at: folder,
-                includingPropertiesForKeys: [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey],
-                options: [.skipsHiddenFiles]
-            )
-        else { return [] }
-        return enumerator.compactMap { $0 as? URL }.filter { file in
-            file.pathExtension == "jsonl" && agentID(of: file) != nil && file.isPlainFileNotLinkOrPipe
-        }
+        let folder = projectDirectory.appendingPathComponent("\(sessionID)/subagents", isDirectory: true)
+        return FolderEntries(of: folder)?.regularFilesAtAnyDepth { agentID(ofFileNamed: $0) != nil } ?? []
     }
 
-    static func agentID(of file: URL) -> String? {
-        let name = file.deletingPathExtension().lastPathComponent
-        guard name.hasPrefix(filePrefix) else { return nil }
-        let agentID = name.dropFirst(filePrefix.count)
+    static func agentID(ofFileNamed name: String) -> String? {
+        guard name.hasPrefix(filePrefix), name.hasSuffix(fileSuffix) else { return nil }
+        let agentID = name.dropFirst(filePrefix.count).dropLast(fileSuffix.count)
         guard !agentID.isEmpty, agentID.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber) }) else { return nil }
         return String(agentID)
     }

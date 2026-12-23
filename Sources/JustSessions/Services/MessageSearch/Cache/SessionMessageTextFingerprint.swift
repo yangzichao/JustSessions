@@ -14,18 +14,10 @@ struct SessionMessageTextFingerprint: Sendable, Codable, Equatable {
     init(_ conversation: Conversation) {
         sourceFilePath = conversation.sourceFile.path
         updatedAt = conversation.updatedAt
-        guard conversation.provider != .opencode,
-            let attributes = try? FileManager.default.attributesOfItem(atPath: conversation.sourceFile.path)
-        else {
-            byteCount = nil
-            modifiedAt = nil
-            device = nil
-            inode = nil
-            return
-        }
-        byteCount = (attributes[.size] as? NSNumber)?.uint64Value
-        modifiedAt = attributes[.modificationDate] as? Date
-        device = (attributes[.systemNumber] as? NSNumber)?.uint64Value
-        inode = (attributes[.systemFileNumber] as? NSNumber)?.uint64Value
+        let status = conversation.provider == .opencode ? nil : FileStatus(of: conversation.sourceFile)
+        byteCount = status?.byteCount
+        modifiedAt = status?.modificationDate
+        device = status?.device
+        inode = status?.fileNumber
     }
 }

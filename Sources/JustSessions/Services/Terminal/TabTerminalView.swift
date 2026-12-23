@@ -48,9 +48,11 @@ extension SelectableTerminalView: TabTerminalView {
 
 extension TerminalEngine {
     @MainActor
-    func makeTabTerminalView(frame: NSRect) -> any TabTerminalView {
+    func makeTabTerminalView(frame: NSRect, startsOnceShown: Bool = false) -> any TabTerminalView {
         switch self {
-        case .ghostty: GhosttyTabTerminalView(frame: frame)
+        case .ghostty:
+            GhosttyTabTerminalView(
+                frame: frame, appearanceStore: .shared, themeStore: .shared, makesItsSurfaceOnceTheProcessStarts: startsOnceShown)
         case .swiftTerm: SelectableTerminalView(frame: frame)
         }
     }

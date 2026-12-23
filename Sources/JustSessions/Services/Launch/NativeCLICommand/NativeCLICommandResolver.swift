@@ -106,7 +106,7 @@ struct NativeCLICommandResolver: Sendable {
     }
 
     func executablePath(named name: String) -> String? {
-        let pathCandidates = searchDirectories.map { URL(fileURLWithPath: $0).appendingPathComponent(name).path }
+        let pathCandidates = searchDirectories.map { ($0 as NSString).appendingPathComponent(name) }
         let bundledCandidates = searchDirectoriesOverride == nil ? CLISearchDirectories.bundledExecutablePaths(named: name) : []
         return (pathCandidates + bundledCandidates).first { fileManager.isExecutableFile(atPath: $0) }
     }

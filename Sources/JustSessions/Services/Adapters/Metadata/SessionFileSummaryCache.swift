@@ -7,15 +7,10 @@ final class SessionFileSummaryCache<Summary: Sendable & Codable>: @unchecked Sen
         let fileNumber: UInt64
 
         init?(file: URL) {
-            guard let values = try? file.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]),
-                let modificationDate = values.contentModificationDate,
-                let size = values.fileSize,
-                let attributes = try? FileManager.default.attributesOfItem(atPath: file.path),
-                let fileNumber = attributes[.systemFileNumber] as? NSNumber
-            else { return nil }
-            self.modificationDate = modificationDate
-            self.size = size
-            self.fileNumber = fileNumber.uint64Value
+            guard let status = FileStatus(of: file), status.isRegularFile else { return nil }
+            modificationDate = status.modificationDate
+            size = Int(status.byteCount)
+            fileNumber = status.fileNumber
         }
     }
 
@@ -36,12 +31,18 @@ final class SessionFileSummaryCache<Summary: Sendable & Codable>: @unchecked Sen
     private var entriesByPath: [String: Entry] = [:]
     private let persistenceFile: URL?
     private let persistsTemporaryFiles: Bool
+    private let minimumTimeBetweenSaves: DispatchTimeInterval
     private var hasLoadedSnapshot = false
     private var needsSaving = false
+    private var earliestNextSave = DispatchTime.now()
+    private var isSaveScheduled = false
 
-    init(persistenceFile: URL? = nil, persistsTemporaryFiles: Bool = false) {
+    init(
+        persistenceFile: URL? = nil, persistsTemporaryFiles: Bool = false, minimumTimeBetweenSaves: DispatchTimeInterval = .seconds(60)
+    ) {
         self.persistenceFile = persistenceFile
         self.persistsTemporaryFiles = persistsTemporaryFiles
+        self.minimumTimeBetweenSaves = minimumTimeBetweenSaves
     }
 
     private func loadSnapshotIfNeeded() {
@@ -86,12 +87,25 @@ final class SessionFileSummaryCache<Summary: Sendable & Codable>: @unchecked Sen
                 !path.hasPrefix(directoryPrefix) || foundPaths.contains(path)
             }
             needsSaving = needsSaving || entriesByPath.count != previousCount
-            saveSnapshotIfNeeded()
+            saveSnapshotNowOrOnceAllowed()
         }
     }
 
-    private func saveSnapshotIfNeeded() {
-        guard needsSaving, let persistenceFile else { return }
+    private func saveSnapshotNowOrOnceAllowed() {
+        guard needsSaving, persistenceFile != nil, !isSaveScheduled else { return }
+        guard DispatchTime.now() < earliestNextSave else { return saveSnapshot() }
+        isSaveScheduled = true
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: earliestNextSave) { [self] in
+            lock.withLock {
+                isSaveScheduled = false
+                saveSnapshot()
+            }
+        }
+    }
+
+    private func saveSnapshot() {
+        guard let persistenceFile else { return }
+        earliestNextSave = .now() + minimumTimeBetweenSaves
         let temporaryPrefix = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path + "/"
         let temporaryURLPrefix = FileManager.default.temporaryDirectory.path + "/"
         let persistentEntries = entriesByPath.filter { path, _ in

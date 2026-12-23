@@ -111,7 +111,8 @@ final class TerminalSession: ObservableObject, Identifiable {
         self.preassignedSessionID = preassignedSessionID
         self.branchedFromSessionID = branchedFromSessionID
         self.isWaitingToBeShown = startsOnceShown
-        let terminalView = engine.makeTabTerminalView(frame: NSRect(x: 0, y: 0, width: 900, height: 600))
+        let terminalView = engine.makeTabTerminalView(
+            frame: NSRect(x: 0, y: 0, width: 900, height: 600), startsOnceShown: startsOnceShown)
         self.terminalView = terminalView
         if let tmuxHistory {
             self.findState = TerminalFindState(

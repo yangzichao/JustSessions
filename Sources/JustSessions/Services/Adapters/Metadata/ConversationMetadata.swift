@@ -25,7 +25,7 @@ enum ConversationMetadata {
     }
 
     static func fileModificationDate(_ file: URL) -> Date {
-        (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+        FileStatus(of: file)?.modificationDate ?? .distantPast
     }
 
     static func isValidSessionID(_ value: String) -> Bool {

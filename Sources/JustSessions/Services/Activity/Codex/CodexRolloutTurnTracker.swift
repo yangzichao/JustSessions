@@ -21,15 +21,13 @@ final class CodexRolloutTurnTracker: Sendable {
         if CodexRolloutFile.isCompressed(currentFile) { return .betweenTurns }
         return followedFilesByPath.withLock { followedFilesByPath in
             let path = file.path
-            guard let attributes = try? FileManager.default.attributesOfItem(atPath: currentFile.path),
-                let size = (attributes[.size] as? NSNumber)?.uint64Value,
-                let fileNumber = (attributes[.systemFileNumber] as? NSNumber)?.uint64Value,
-                let handle = try? FileHandle(forReadingFrom: currentFile)
-            else {
+            guard let status = FileStatus(of: currentFile), let handle = try? FileHandle(forReadingFrom: currentFile) else {
                 followedFilesByPath[path] = nil
                 return nil
             }
             defer { try? handle.close() }
+            let size = status.byteCount
+            let fileNumber = status.fileNumber
             var followedFile: FollowedFile
             if let known = followedFilesByPath[path], known.fileNumber == fileNumber, known.readOffset <= size,
                 size - known.readOffset <= Self.largestReadByteCount

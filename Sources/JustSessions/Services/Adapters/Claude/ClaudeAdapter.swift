@@ -2,6 +2,7 @@ import Foundation
 
 struct ClaudeAdapter: ConversationAdapter {
     let configurationDirectory: URL
+    let host: SessionHost
     var provider: ConversationProvider { .claude }
 
     static var defaultConfigurationDirectory: URL {
@@ -15,8 +16,9 @@ struct ClaudeAdapter: ConversationAdapter {
         URL(fileURLWithPath: environment["CLAUDE_CONFIG_DIR"] ?? homeDirectory + "/.claude")
     }
 
-    init(configurationDirectory: URL = ClaudeAdapter.defaultConfigurationDirectory) {
+    init(configurationDirectory: URL = ClaudeAdapter.defaultConfigurationDirectory, host: SessionHost = .thisMac) {
         self.configurationDirectory = configurationDirectory
+        self.host = host
     }
 
     private static let transcriptHeads = SessionFileSummaryCache<ClaudeTranscriptHead>(
@@ -29,30 +31,22 @@ struct ClaudeAdapter: ConversationAdapter {
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation] {
         try cancellation.checkCancellation()
         let projectsDirectory = configurationDirectory.appendingPathComponent("projects")
-        guard
-            let projectDirectories = try? FileManager.default.contentsOfDirectory(
-                at: projectsDirectory,
-                includingPropertiesForKeys: [.isDirectoryKey],
-                options: [.skipsHiddenFiles]
-            )
-        else { return [] }
+        guard let projects = FolderEntries(of: projectsDirectory) else { return [] }
 
         var transcriptFiles: [URL] = []
         var subagentFiles: [URL] = []
-        let conversations = projectDirectories.flatMap { projectDirectory -> [Conversation] in
-            guard !cancellation.isCancelled else { return [] }
+        let conversations = projects.entries.filter(\.isFolder).flatMap { project -> [Conversation] in
+            let projectDirectory = projects.url(of: project)
+            guard !cancellation.isCancelled, let entries = FolderEntries(of: projectDirectory) else { return [] }
             let index = ClaudeSessionsIndex(projectDirectory: projectDirectory)
-            let files =
-                (try? FileManager.default.contentsOfDirectory(
-                    at: projectDirectory,
-                    includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey],
-                    options: [.skipsHiddenFiles]
-                )) ?? []
+            let files = entries.entries.filter { $0.name.hasSuffix(".jsonl") }.map(entries.url(of:))
+            let namesOfPossibleSessionFolders = Set(entries.entries.lazy.filter { !$0.isRegularFile }.map(\.name))
             transcriptFiles += files
             return files.compactMap {
                 cancellation.isCancelled ? nil : conversation(in: $0, index: index)
             }.flatMap { conversation -> [Conversation] in
                 guard !cancellation.isCancelled else { return [] }
+                guard namesOfPossibleSessionFolders.contains(conversation.sessionID) else { return [conversation] }
                 let sessionSubagentFiles = ClaudeSubagentSessions.files(
                     ofSessionID: conversation.sessionID, inProjectDirectory: projectDirectory)
                 subagentFiles += sessionSubagentFiles
@@ -116,12 +110,13 @@ struct ClaudeAdapter: ConversationAdapter {
             suggestedTitle: title,
             updatedAt: updatedAt,
             sourceFile: file,
+            host: host,
             model: SessionModel(id: tail.latestModel)
         )
     }
 
     private func subagentConversation(in file: URL, startedBy parent: Conversation) -> Conversation? {
-        guard let agentID = ClaudeSubagentSessions.agentID(of: file),
+        guard let agentID = ClaudeSubagentSessions.agentID(ofFileNamed: file.lastPathComponent),
             let session = Self.subagentSessions.summary(of: file, read: ClaudeSubagentSession.init(file:))
         else { return nil }
         return Conversation(
@@ -131,6 +126,7 @@ struct ClaudeAdapter: ConversationAdapter {
             suggestedTitle: session.title,
             updatedAt: ConversationMetadata.fileModificationDate(file),
             sourceFile: file,
+            host: host,
             parentSessionID: parent.sessionID,
             model: SessionModel(id: session.model)
         )
