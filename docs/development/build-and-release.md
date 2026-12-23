@@ -85,6 +85,10 @@ To change what is colored, change the package and run its `make verify`, which i
 
 Codex compresses sessions it hasn't used for a week (DSC-63), and macOS has no public API that reads the format (checked in the macOS 27.0 SDK). The app decompresses them with [zstd](https://github.com/facebook/zstd), Meta's own C library, which `Package.swift` pins exactly and builds from source as `libzstd`. Only `ZstandardStreamDecoder` calls it in the app, and only to decompress; the tests also compress with it, since macOS has no `zstd` command either. `Scripts/build-app.sh` copies its license into the app.
 
+## yyjson
+
+Claude Code's transcripts are read with [yyjson](https://github.com/ibireme/yyjson), a JSON parser in C, which `Package.swift` pins exactly and builds from source (PERF-99). `Services/JSONDocuments/` is the only code that calls it. `JSONSerialization` builds a dictionary of every field in a record; yyjson lets the reader copy out only the ones it shows. `JSONDocumentParserTests` checks that both read and turn down the same input, such as invalid UTF-8, half an emoji, and numbers too large for a `Double`. They differ on three things that no CLI writes: yyjson turns down a comma before a closing bracket and a byte order mark, and reads records nested deeper than 512 levels. `Scripts/build-app.sh` copies its license into the app.
+
 ## Gherkin features
 
 Behavior that reads best as a story is written as Gherkin in `Tests/JustSessionsTests/Gherkin/Features/`, one folder per feature, and run by [CucumberSwift](https://github.com/cucumberswift/CucumberSwift) as part of `make test`. Each feature's steps live beside it under `Tests/JustSessionsTests/Gherkin/` and register in `CucumberStepImplementation.swift`, the one step implementation SwiftPM's single test bundle allows. A step matches by its text in every feature, so steps that read the same in several features, such as what a tab or the sidebar shows, are written once in `Gherkin/Shared/` and reach each tool's world through `CurrentSessionTabWorld`. A step's text cannot hold `|`: CucumberSwift's lexer reads it as the start of a table cell and drops the rest of the line.

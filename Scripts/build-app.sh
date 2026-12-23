@@ -71,6 +71,7 @@ ditto "$ghostty_resources" "$app_directory/Contents/Resources/GhosttyKit_Ghostty
 cp -f "$project_directory/.build/checkouts/libghostty-spm/LICENSE" "$app_directory/Contents/Resources/libghostty-spm-LICENSE.txt"
 cp -f "$project_directory/.build/checkouts/DisplayLink/LICENSE" "$app_directory/Contents/Resources/DisplayLink-LICENSE.txt"
 cp -f "$project_directory/.build/checkouts/zstd/LICENSE" "$app_directory/Contents/Resources/zstd-LICENSE.txt"
+cp -f "$project_directory/.build/checkouts/yyjson/LICENSE" "$app_directory/Contents/Resources/yyjson-LICENSE.txt"
 # Everything Ghostty's prebuilt library links; see Branding/ThirdParty/Ghostty/README.md.
 ditto "$project_directory/Branding/ThirdParty/Ghostty" "$app_directory/Contents/Resources/Ghostty-Licenses"
 cp -f "$project_directory/Branding/ThirdParty/Octicons/LICENSE" "$app_directory/Contents/Resources/Octicons-LICENSE.txt"

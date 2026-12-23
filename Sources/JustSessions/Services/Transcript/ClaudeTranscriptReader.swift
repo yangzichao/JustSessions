@@ -10,42 +10,41 @@ struct ClaudeTranscriptReader {
     func read(_ file: URL) throws -> TranscriptContent {
         var builder = TranscriptBuilder(maximumEntryCount: maximumEntryCount, maximumTextLength: maximumTextLength)
         try JSONLinesReader.forEachLine(in: file) { line in
-            guard let record = ConversationMetadata.object(from: line) else { return }
-            append(record, to: &builder)
+            JSONDocumentParser.withRoot(of: line) { append($0, to: &builder) }
         }
         return builder.build()
     }
 
-    func append(_ record: [String: Any], to builder: inout TranscriptBuilder) {
-        let recordType = record["type"] as? String
+    func append(_ record: BorrowedJSONValue, to builder: inout TranscriptBuilder) {
+        let recordType = record["type"]?.string
         guard recordType == "user" || recordType == "assistant",
-            includesSidechains || record["isSidechain"] as? Bool != true,
-            record["isMeta"] as? Bool != true,
-            let message = record["message"] as? [String: Any]
+            includesSidechains || record["isSidechain"]?.isTrue != true,
+            record["isMeta"]?.isTrue != true,
+            let message = record["message"], message.isObject
         else { return }
-        let timestamp = ConversationMetadata.date(record["timestamp"])
+        let timestamp = ConversationMetadata.date(record["timestamp"]?.string)
 
-        if record["isCompactSummary"] as? Bool == true {
+        if record["isCompactSummary"]?.isTrue == true {
             builder.appendCompactionNote(timestamp: timestamp)
         } else if recordType == "user" {
             builder.append(.userMessage, text: userText(from: message["content"]), timestamp: timestamp)
-            for part in message["content"] as? [[String: Any]] ?? [] {
-                switch part["type"] as? String {
+            for part in message["content"]?.objects ?? [] {
+                switch part["type"]?.string {
                 case "image":
                     if let base64 = Self.imageBase64(from: part) {
-                        builder.appendUserImage(TranscriptImage(base64Encoded: base64), timestamp: timestamp)
+                        builder.appendUserImage(TranscriptImage(base64Encoded: base64.string ?? ""), timestamp: timestamp)
                     }
                 case "tool_result":
-                    for resultPart in part["content"] as? [[String: Any]] ?? [] {
+                    for resultPart in part["content"]?.objects ?? [] {
                         if let base64 = Self.imageBase64(from: resultPart) {
-                            builder.appendToolResultImage(TranscriptImage(base64Encoded: base64), timestamp: timestamp)
+                            builder.appendToolResultImage(TranscriptImage(base64Encoded: base64.string ?? ""), timestamp: timestamp)
                         }
                     }
                 default:
                     continue
                 }
             }
-        } else if record["isApiErrorMessage"] as? Bool == true {
+        } else if record["isApiErrorMessage"]?.isTrue == true {
             builder.append(.note, text: assistantParts(from: message["content"]).map(\.text).joined(separator: "\n"), timestamp: timestamp)
         } else {
             for part in assistantParts(from: message["content"]) {
@@ -54,20 +53,18 @@ struct ClaudeTranscriptReader {
         }
     }
 
-    private func userText(from content: Any?) -> String {
-        if let text = content as? String { return visibleUserText(text) ?? "" }
-        let parts = content as? [[String: Any]] ?? []
+    private func userText(from content: BorrowedJSONValue?) -> String {
+        if let text = content?.string { return visibleUserText(text) ?? "" }
+        let parts = content?.objects ?? []
         return
             parts
-            .compactMap { part in part["type"] as? String == "text" ? visibleUserText(part["text"] as? String ?? "") : nil }
+            .compactMap { part in part["type"]?.string == "text" ? visibleUserText(part["text"]?.string ?? "") : nil }
             .joined(separator: "\n\n")
     }
 
-    private static func imageBase64(from part: [String: Any]) -> String? {
-        guard part["type"] as? String == "image",
-            let source = part["source"] as? [String: Any]
-        else { return nil }
-        return source["data"] as? String
+    private static func imageBase64(from part: BorrowedJSONValue) -> BorrowedJSONValue? {
+        guard part["type"]?.string == "image", let base64 = part["source"]?["data"], base64.isString else { return nil }
+        return base64
     }
 
     /// Claude Code stores slash commands, shell escapes, and injected context as tagged user text.
@@ -92,19 +89,15 @@ struct ClaudeTranscriptReader {
         return value.isEmpty ? nil : value
     }
 
-    private func assistantParts(from content: Any?) -> [(kind: TranscriptBuilder.EntryKind, text: String)] {
-        if let text = content as? String { return [(.assistantMessage, text)] }
-        let parts = content as? [[String: Any]] ?? []
+    private func assistantParts(from content: BorrowedJSONValue?) -> [(kind: TranscriptBuilder.EntryKind, text: String)] {
+        if let text = content?.string { return [(.assistantMessage, text)] }
+        let parts = content?.objects ?? []
         return parts.compactMap { part in
-            switch part["type"] as? String {
+            switch part["type"]?.string {
             case "text":
-                return (.assistantMessage, part["text"] as? String ?? "")
+                return (.assistantMessage, part["text"]?.string ?? "")
             case "tool_use":
-                let summary = ToolCallSummary.summary(
-                    toolName: part["name"] as? String ?? "Tool",
-                    arguments: part["input"] as? [String: Any] ?? [:]
-                )
-                return (.toolCall, summary)
+                return (.toolCall, ToolCallSummary.summary(toolName: part["name"]?.string ?? "Tool", arguments: part["input"]))
             default:
                 return nil
             }
