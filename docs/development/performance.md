@@ -1457,6 +1457,35 @@ The app itself, reopened with 20 saved tabs of which one was selected, has 11 th
 
 **What a Ghostty tab's memory is:** about 220 MB of the footprint above is graphics memory that comes with the first surface, much of it in 8 MB regions; with SwiftTerm tabs the app used 103 MB in all. It is Metal's, not Ghostty's or ours: a program that only draws one triangle into a texture gets 24 such regions with its first frame, and 13 are left after 3 idle seconds. More tabs add little to it, so there is nothing here to save by making fewer surfaces.
 
+### 48. Reading a Claude Code session built a dictionary of every record
+
+**Evidence:** reading 77 of one contributor's Claude Code sessions for message search, 654 MB in 135,343 records, took 4.1 s of CPU. `JSONSerialization` took 2.6 s of it, 63%. It builds every field of a record, and the reader uses a few: 45% of the bytes were in `user` records, mostly tool results it doesn't show, 17% in `assistant` records, and 38% in records it skips.
+
+**Choosing a parser:** each read the same 77 files from memory on one thread, taking out the text of messages and tool calls. All five found the same 48,042 messages and 14,245,423 bytes of text. Medians of three alternating runs:
+
+| Parser | CPU |
+| --- | --- |
+| `JSONSerialization` | 2.66 s |
+| Rust, `serde_json` into its `Value` | 0.61 s |
+| Rust, `serde_json` into structs | 0.24 s |
+| Rust, `sonic-rs` into structs | 0.22 s |
+| Swift, yyjson | 0.21 s |
+
+**Change:** `ClaudeTranscriptReader` reads a record through `BorrowedJSONValue`, which points into yyjson's parsed document and copies only the fields asked for. The preview, message search, and everything else that pages through a Claude Code transcript use it. The other CLIs' readers still use `JSONSerialization` or `JSONDecoder`, as does listing sessions. See [yyjson](build-and-release.md#yyjson).
+
+**Measured:** release builds of `main` (`a5e63dc0`) and of the change, alternating, two rounds each. The real sessions are the 77 above, read by `SessionMessageTextReader.read` one after another: the median of six reads. The generated one is `ClaudeMessageSearchMeasurements`: each round's median.
+
+| Reading for message search | Before | After |
+| --- | --- | --- |
+| 77 real sessions, 654 MB, CPU | 3.86 s | 1.15 s |
+| Generated session, 64 MiB, wall time | 417 / 412 ms | 226 / 226 ms |
+
+The generated session gains less. It has more reply text for its size, and so more Markdown, and more escaped characters; how much each costs wasn't profiled.
+
+**Same output:** the old and new readers gave the same entries, images, and timestamps for each of 998,426 records in 1,419 local transcripts, 7.6 GB, subagents' included.
+
+**Limits of the result:** Apple M4 Max, macOS 27.0, Swift 6.4, files already in the page cache, with a load average of 5–9 from other work. Search reads 3 sessions at once; that wasn't timed.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1476,6 +1505,7 @@ Or open the trace in Instruments. Keep these points in mind:
 - **Measurement suites:** the suites in `Tests/JustSessionsTests/Performance/` record only with `JUSTSESSIONS_PERF=1`; [Measurement suites](#measurement-suites) says what each one reports. To run several in one command, add `--no-parallel`: otherwise Swift Testing runs them at the same time and they disturb each other's timings (item 35).
   - `MessageSearchReadingMeasurements`: reading generated sessions with images for message search, decoding the images and leaving them undecoded.
   - `IncrementalMessageSearchMeasurements`: a growing Codex session's search text, read in full on every change against resumed, for 10, 100, and 500 MiB logs and a realistic 27 MiB one.
+  - `ClaudeMessageSearchMeasurements`: reading a generated 64 MiB Claude Code session for message search (PERF-99).
   - `SharedWorkspaceReadMeasurements`: isolated and app-shared message indexing and full discovery with one, two, and four workspace consumers.
   - `SidebarInteractionMeasurements`: sidebar interactions.
   - `TerminalVisibilityMeasurements`: hidden terminals.
@@ -1498,6 +1528,7 @@ Or open the trace in Instruments. Keep these points in mind:
 Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes say what each one measures and how, where the list in [How to profile](#how-to-profile) doesn't.
 
 - `CLIActivitySyncMeasurements`: one activity sync with thousands of sessions listed, most on an SSH host, and dozens running in tmux with no tab, on this Mac and on the host. The sync runs once a second on the main actor; before item 32 it went through every listed session for every tmux session. No host is asked: the SSH host needs Connect…, and this Mac's tmux sessions have no known pane process. The first sync pays for one-time setup, hundreds of milliseconds, that no later one does. The main thread's CPU time is what the sync takes from the window; the wall clock adds the wait for the reader's task.
+- `ClaudeMessageSearchMeasurements`: medians of nine. The session's bytes are split as in the real ones of item 48: about 46% results of edits, 38% attachments, which the reader skips, and 17% replies and edits.
 - `CompressedCodexSessionMeasurements`: 20 generated sessions, each the realistic log of `IncrementalMessageSearchMeasurements` and 100 images of random bytes, so that they compress to about half, as saved sessions do, rather than to a thousandth.
 - `ConversationOutlineMeasurements`: medians of `runCount`. `JUSTSESSIONS_PERF_FIXTURES` picks fixtures, such as `codex27,pi95`; all four run by default.
   - Canvas draws: `ConversationMapCanvas` in a 110 × 800 column at 2× with 10,000 blocks, squeezed to one bar a pixel row, and 26 bookmarks with their letters, rendered `renderCount` times. Run it on `main` too, to compare.

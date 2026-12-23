@@ -1,5 +1,5 @@
 {
-  "originHash" : "6a02a7f0ad07cfed18d79127ba9e474cdc4fadeb74336d7a85d47fc9bc0f5a0b",
+  "originHash" : "2329259a1d7f1ae9377a1b4b01157edebe60ca5afdda857ae40c04c45cbe55e2",
   "pins" : [
     {
       "identity" : "cucumberswift",
@@ -71,6 +71,15 @@
       "state" : {
         "revision" : "a6f564933a2f1cc7c8087517ddeb40a2ec39b9c7",
         "version" : "1.20.0-justsessions.3"
+      }
+    },
+    {
+      "identity" : "yyjson",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ibireme/yyjson.git",
+      "state" : {
+        "revision" : "6447536015f3d600f3d65323b10976103b337ca7",
+        "version" : "0.13.0"
       }
     },
     {

@@ -18,19 +18,23 @@ struct TranscriptRecordDecoder {
         }
         var builder = TranscriptBuilder(maximumEntryCount: .max, maximumTextLength: maximumTextLength)
         builder.decodesImages = decodesImages
-        if provider == .pi {
+        switch provider {
+        case .claude:
+            JSONDocumentParser.withRoot(of: data) { record in
+                ClaudeTranscriptReader(includesSidechains: isSubagentTranscript).append(record, to: &builder)
+            }
+        case .codex:
+            guard CodexTranscriptReader.mightContainTranscriptItem(data), let record = ConversationMetadata.object(from: data)
+            else { return [] }
+            CodexTranscriptReader().append(record, to: &builder)
+        case .kiro:
+            guard let record = ConversationMetadata.object(from: data) else { return [] }
+            KiroTranscriptReader().append(record, to: &builder)
+        case .pi:
             if let entry = try? jsonDecoder.decode(PiSessionEntry.self, from: data) {
                 PiTranscriptReader().append(entry, to: &builder)
             }
-        } else {
-            if provider == .codex, !CodexTranscriptReader.mightContainTranscriptItem(data) { return [] }
-            guard let record = ConversationMetadata.object(from: data) else { return [] }
-            switch provider {
-            case .claude: ClaudeTranscriptReader(includesSidechains: isSubagentTranscript).append(record, to: &builder)
-            case .codex: CodexTranscriptReader().append(record, to: &builder)
-            case .kiro: KiroTranscriptReader().append(record, to: &builder)
-            default: break
-            }
+        default: break
         }
         return builder.build().entries
     }

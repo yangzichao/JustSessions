@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 
 @testable import JustSessions
@@ -44,6 +45,29 @@ struct ToolCallSummaryTests {
         #expect(summary.count == ToolCallSummary.maximumLength + 1)
         #expect(summary.hasPrefix("Bash · aaaa"))
         #expect(summary.hasSuffix("a…"))
+    }
+
+    @Test(
+        arguments: [
+            #"{"description":"Show status","command":"git status"}"#, #"{"zeta":"last","alpha":"first","count":3}"#,
+            #"{"command":["bash","-lc","swift test"]}"#, #"{"command":["bash",7],"path":"/tmp"}"#, #"{"command":[],"path":"/tmp"}"#,
+            #"{"path":"  ","pattern":"TODO"}"#, #"{"file_path":"\n\n  /tmp/notes.txt  \nsecond line"}"#,
+            #"{"todos":[{"content":"Write tests"}]}"#,
+            #"{"timeout":30}"#, "{}",
+        ])
+    func argumentsReadFromJSONGiveTheSameSummary(_ json: String) throws {
+        let data = Data(json.utf8)
+        let dictionary = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let summary = JSONDocumentParser.withRoot(of: data) { ToolCallSummary.summary(toolName: "Tool", arguments: $0) }
+        #expect(summary == ToolCallSummary.summary(toolName: "Tool", arguments: dictionary))
+    }
+
+    @Test(arguments: ["{}", #"{"input":"text"}"#, #"{"input":null}"#])
+    func inputThatIsNotAnObjectNamesOnlyTheTool(_ json: String) {
+        let summary = JSONDocumentParser.withRoot(of: Data(json.utf8)) {
+            ToolCallSummary.summary(toolName: "Tool", arguments: $0["input"])
+        }
+        #expect(summary == "Tool")
     }
 
     @Test func freeformInputShowsItsFirstLine() {
