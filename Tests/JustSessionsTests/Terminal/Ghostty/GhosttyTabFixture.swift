@@ -17,6 +17,7 @@ final class GhosttyTabFixture {
     init(
         mode: TerminalAppearanceMode = .light,
         size: NSSize = NSSize(width: 640, height: 400),
+        makesItsSurfaceOnceTheProcessStarts: Bool = false,
         outputHighWaterByteCount: Int = GhosttyOutputBackpressure.defaultHighWaterByteCount,
         outputLowWaterByteCount: Int = GhosttyOutputBackpressure.defaultLowWaterByteCount
     ) throws {
@@ -31,6 +32,7 @@ final class GhosttyTabFixture {
             frame: frame,
             appearanceStore: appearanceStore,
             themeStore: themeStore,
+            makesItsSurfaceOnceTheProcessStarts: makesItsSurfaceOnceTheProcessStarts,
             outputHighWaterByteCount: outputHighWaterByteCount,
             outputLowWaterByteCount: outputLowWaterByteCount
         )
@@ -40,8 +42,9 @@ final class GhosttyTabFixture {
         window.makeFirstResponder(view)
     }
 
-    func start(printing script: String) async throws {
+    func start(printing script: String, first firstCommand: String = ":") async throws {
         let commands = """
+            \(firstCommand)
             stty raw -echo
             wait_for() { while [ ! -e "$1" ]; do sleep 0.02; done; }
             ( wait_for laid-out; \(script)

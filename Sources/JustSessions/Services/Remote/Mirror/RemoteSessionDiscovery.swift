@@ -49,18 +49,20 @@ struct RemoteSessionDiscovery: Sendable {
 
     func readMirror(host: String, provider: ConversationProvider) throws -> [Conversation] {
         try adapter(for: provider, host: host).discover(cancellation: ConversationDiscoveryCancellation { Task.isCancelled })
-            .map { $0.onHost(.ssh(host)) }
     }
 
     private func adapter(for provider: ConversationProvider, host: String) -> any ConversationAdapter {
         let directory = mirror.mirrorDirectory(host: host, provider: provider)
+        let sessionHost = SessionHost.ssh(host)
         return switch provider {
-        case .claude: ClaudeAdapter(configurationDirectory: directory)
-        case .codex: CodexAdapter(codexDirectory: directory)
-        case .antigravity: AntigravityAdapter(configurationDirectory: directory)
-        case .kiro: KiroAdapter(sessionsDirectory: directory, v3SessionsDirectory: mirror.kiroV3MirrorDirectory(host: host))
-        case .opencode: OpenCodeAdapter(databaseFile: directory.appendingPathComponent("opencode.db"))
-        case .pi: PiAdapter(sessionsDirectory: directory)
+        case .claude: ClaudeAdapter(configurationDirectory: directory, host: sessionHost)
+        case .codex: CodexAdapter(codexDirectory: directory, host: sessionHost)
+        case .antigravity: AntigravityAdapter(configurationDirectory: directory, host: sessionHost)
+        case .kiro:
+            KiroAdapter(
+                sessionsDirectory: directory, v3SessionsDirectory: mirror.kiroV3MirrorDirectory(host: host), host: sessionHost)
+        case .opencode: OpenCodeAdapter(databaseFile: directory.appendingPathComponent("opencode.db"), host: sessionHost)
+        case .pi: PiAdapter(sessionsDirectory: directory, host: sessionHost)
         }
     }
 }

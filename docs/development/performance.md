@@ -1396,6 +1396,65 @@ Plain sessions, three runs each of `main` at 84bb7e37 and of this change, altern
 
 **Limits:** the decompressed copy takes its full size on the startup disk while a reader is open. The first listing of a home full of compressed sessions shows none of them until it is done.
 
+### 45. Listing an SSH host's sessions looked each project up on this Mac's disk
+
+**Evidence:** found while timing a refresh of this Mac (item 46), not from a report. `RemoteSessionDiscovery` listed a host's copy with the adapters of this Mac, which made each `Conversation` as one of this Mac's, then moved it to the host. A conversation of this Mac works out its project key by resolving symlinks in the project's path (PERF-02), so every session of an SSH host asked this Mac's disk about its path on the host. Under `/home`, which macOS mounts on demand (item 33), one key took 21 ms, against 0.003–0.005 ms for `/srv/app` or a folder of this Mac, and nothing keeps the answer. The key was thrown away: a host's key is made from the text of the path. It ran on each refresh, for each tool, off the main thread.
+
+**Change:** each adapter is told its host and makes its conversations on that host. The function that moved a conversation from this Mac to a host is gone from the app, so no code can bring the lookup back by using it.
+
+**Measured:** `SSHHostDiscoveryMeasurements`, which lists the copy of a host with 200 Claude Code sessions in 20 projects under `/home/ubuntu`. Release builds of `c94b27e3` and of this change, alternated, two runs each on an Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4.
+
+| Listing the host's copy | Before | After |
+| --- | --- | --- |
+| First time, reading each file | 4,824–4,932 ms | 154–161 ms |
+| Again, with nothing changed | 4,509–4,652 ms | 4–5 ms |
+
+**Limits:** the copy itself (`rsync` over SSH) is unchanged. The copy is generated; this wasn't run against a live host.
+
+### 46. What a refresh of this Mac still cost
+
+**Evidence:** `sample` on v1.6.7 in ordinary use, then each step of a refresh timed on one contributor's real folders: about 1,400 Claude Code sessions and subagents, 1,214 Codex sessions, and 5 installed CLIs. Three things took most of it:
+
+- **`/home/linuxbrew/.linuxbrew/bin`** is one of the common install folders CLIs are looked for in (DSC-20). It exists only on Linux, and on a Mac each look inside it waits about 12 ms for the automounter. Finding one CLI took 19 ms. A refresh looks for each provider's CLI and for tmux, and starting a session does it on the main thread: in the one start the sample caught, 33 of its 35 one-millisecond samples were there. The folder was also in the `PATH` of every CLI the app starts.
+- **Telling whether a file changed** read its attributes with `FileManager.attributesOfItem`, which also reads every extended attribute: 46 ms for 1,349 files, against 1.2 ms with `lstat`.
+- **Listing folders** made a URL of every entry and read its attributes before turning most down by name, and looked for a subagents folder for each of 1,303 Claude Code sessions, of which 86 had one.
+
+A change in any session also wrote the provider's whole saved summaries again on that refresh: files of 0.9 to 3.4 MB of JSON, each 6 to 19 ms to encode.
+
+**Change:** `CLISearchDirectories.standard` leaves the Linux folder out; SSH hosts are still searched in it. `FileStatus` reads a file's size, date, and number with `lstat`; its values equal the saved ones to the last bit, so no session is read again after the update. `FolderEntries` lists a folder with `readdir`, which names each entry's type, and a session's subagents are looked for only when its folder exists. Saved summaries are written at most once a minute, and a save put off is made once the minute is over; quitting before then costs reading the files changed since. The providers are scanned side by side.
+
+**Measured:** release builds as in item 45, alternated three times on those folders, each timing the steps five times and the whole refresh six times in one process. Median of the runs after the first, as wall-clock time / CPU time on every core. The load average was 26, mostly other work. An earlier pair of runs at 7, without the whole refresh, gave wall-clock times within 20% of these, and about 470 ms of CPU for Codex before.
+
+| Step | Before | After |
+| --- | --- | --- |
+| Claude Code's sessions | 131 / 131 ms | 30 / 30 ms |
+| Codex's sessions | 94 / 684 ms | 30 / 55 ms |
+| Finding the installed CLIs | 103 / 2.4 ms | 14 / 0.7 ms |
+| Finding one CLI | 18 / 0.4 ms | 0.1 / 0.1 ms |
+| Asking tmux for its server | 22 / 1.2 ms | 4.3 / 0.8 ms |
+| **A whole refresh** | **403 / 857 ms** | **66 / 94 ms** |
+
+**Limits:** these are one contributor's folders, read by a probe that isn't in the repository. They hold no Antigravity, Kiro, OpenCode, or Pi sessions, so those are covered only by tests.
+
+### 47. Reopened tabs that wait to be shown
+
+**Evidence:** a reopened tab starts its CLI once selected (TMX-42), but its Ghostty surface was made at launch with its renderer and I/O threads, three threads a tab. The app profiled in item 46 had 23 tabs, of which about 6 ran a CLI.
+
+**Change:** a tab that waits gets its Ghostty surface when its CLI starts. A tab picked later has been laid out in the window by then, so its CLI starts at the tab's exact size, which `GhosttyWaitingTabSurfaceTests` checks. The tab selected at launch starts before its window is laid out, at the size of a 900 × 600 view, and gets its real size within about a second, as it did before. A tab that starts at once is unchanged, and so are SwiftTerm tabs.
+
+**Measured:** `WaitingTabMeasurements`: 20 waiting Ghostty tabs in a 1,400 × 900 window. Release builds as in item 45, two runs each.
+
+| 20 waiting tabs | Before | After |
+| --- | --- | --- |
+| Adding them to the window, main thread | 19.0–20.5 ms | 4.7–5.2 ms |
+| Threads added | 60 | 0 |
+| Memory footprint added | 12.6 MB | 0.7 MB |
+| Showing one for the first time, main thread | 4.0–4.2 ms | 4.2–4.3 ms |
+
+The app itself, reopened with 20 saved tabs of which one was selected, has 11 threads instead of 68. Its footprint hardly moves: 340 MB instead of 350 MB.
+
+**What a Ghostty tab's memory is:** about 220 MB of the footprint above is graphics memory that comes with the first surface, much of it in 8 MB regions; with SwiftTerm tabs the app used 103 MB in all. It is Metal's, not Ghostty's or ours: a program that only draws one triangle into a texture gets 24 such regions with its first frame, and 13 are left after 3 idle seconds. More tabs add little to it, so there is nothing here to save by making fewer surfaces.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1429,6 +1488,8 @@ Or open the trace in Instruments. Keep these points in mind:
   - `TerminalScalingMeasurements`: recovery ordering for 25–250 tabs and appended Pi name reads for 20–100 sessions.
   - `FilesPanelResizeMeasurements`: one pointer move on the sidebar's and on the Files panel's edge, beside the file list, Markdown, and code, and returning to an open file's tab (PERF-96).
   - `TabBarDragMeasurements`: one pointer move while a tab, or a group by its label, is dragged along a bar of 18 tabs in 3 groups.
+  - `SSHHostDiscoveryMeasurements`: listing the copy of an SSH host with 200 sessions in projects under `/home`, for the first time and again (PERF-27).
+  - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
 
 ## Measurement suites
 

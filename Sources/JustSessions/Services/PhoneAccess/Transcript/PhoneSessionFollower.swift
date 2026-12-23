@@ -96,10 +96,8 @@ struct PhoneTranscriptFileFingerprint: Equatable {
     let modifiedAt: Date
 
     init?(of file: URL) {
-        guard let attributes = try? FileManager.default.attributesOfItem(atPath: file.path),
-            let size = attributes[.size] as? UInt64, let modifiedAt = attributes[.modificationDate] as? Date
-        else { return nil }
-        self.size = size
-        self.modifiedAt = modifiedAt
+        guard let status = FileStatus(of: file) else { return nil }
+        size = status.byteCount
+        modifiedAt = status.modificationDate
     }
 }

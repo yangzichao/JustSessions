@@ -28,6 +28,28 @@ struct PersistentSessionSummaryCacheTests {
         #expect(third.summary(of: URL(fileURLWithPath: file.path)) { _ in "reread" } == "reread")
     }
 
+    @Test func aSaveSoonAfterAnotherWaitsAndThenHoldsEverythingReadSince() async throws {
+        let directory = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let files = ["first", "second", "third"].map { directory.appendingPathComponent("\($0).jsonl") }
+        for file in files { try Data("session".utf8).write(to: file) }
+        let snapshot = directory.appendingPathComponent("cache/snapshot.json")
+        let cache = SessionFileSummaryCache<String>(
+            persistenceFile: snapshot, persistsTemporaryFiles: true, minimumTimeBetweenSaves: .milliseconds(500))
+        func savedNames() -> [String] {
+            let text = (try? String(contentsOf: snapshot, encoding: .utf8)) ?? ""
+            return ["first", "second", "third"].filter { text.contains("\($0).jsonl") }
+        }
+
+        for count in 1...3 {
+            _ = cache.summary(of: files[count - 1]) { _ in "read" }
+            cache.forgetFiles(in: directory, except: files)
+            #expect(savedNames() == ["first"])
+        }
+
+        try await expectEventually { savedNames() == ["first", "second", "third"] }
+    }
+
     @Test(arguments: ["invalid", "{\"version\":999,\"entries\":{}}"])
     func corruptAndIncompatibleCachesFallBackToSource(contents: String) throws {
         let directory = try makeTemporaryDirectory()

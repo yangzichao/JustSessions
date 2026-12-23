@@ -3,6 +3,7 @@ import Foundation
 struct KiroAdapter: ConversationAdapter {
     let sessionsDirectory: URL
     let v3SessionsDirectory: URL?
+    let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .kiro }
 
@@ -14,12 +15,15 @@ struct KiroAdapter: ConversationAdapter {
         return URL(fileURLWithPath: kiroHome).appendingPathComponent("sessions/cli")
     }
 
-    init(sessionsDirectory: URL? = nil, v3SessionsDirectory: URL? = nil, deletionExecutableURL: URL? = nil) {
+    init(
+        sessionsDirectory: URL? = nil, v3SessionsDirectory: URL? = nil, host: SessionHost = .thisMac, deletionExecutableURL: URL? = nil
+    ) {
         let standard = KiroAdapter.standardSessionsDirectory()
         self.sessionsDirectory = sessionsDirectory ?? standard
         self.v3SessionsDirectory =
             v3SessionsDirectory
             ?? (sessionsDirectory == nil ? KiroV3Session.sessionsRoot(besideClassicDirectory: standard) : nil)
+        self.host = host
         self.deletionExecutableURL = deletionExecutableURL
     }
 
@@ -99,7 +103,8 @@ struct KiroAdapter: ConversationAdapter {
                 fallback: ConversationMetadata.untitledConversationTitle
             ),
             updatedAt: max(metadata.updatedAt ?? .distantPast, ConversationMetadata.fileModificationDate(messagesFile)),
-            sourceFile: messagesFile
+            sourceFile: messagesFile,
+            host: host
         )
     }
 
@@ -126,7 +131,8 @@ struct KiroAdapter: ConversationAdapter {
             projectPath: metadata.projectPath,
             suggestedTitle: title,
             updatedAt: max(metadata.updatedAt ?? .distantPast, ConversationMetadata.fileModificationDate(messagesFile)),
-            sourceFile: messagesFile
+            sourceFile: messagesFile,
+            host: host
         )
     }
 }

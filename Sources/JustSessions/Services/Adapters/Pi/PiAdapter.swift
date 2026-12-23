@@ -2,11 +2,16 @@ import Foundation
 
 struct PiAdapter: ConversationAdapter {
     let sessionsDirectory: URL
+    let host: SessionHost
     let moveToTrash: (@Sendable (URL) throws -> Void)?
     var provider: ConversationProvider { .pi }
 
-    init(sessionsDirectory: URL = PiSessionsDirectory.standard(), moveToTrash: (@Sendable (URL) throws -> Void)? = nil) {
+    init(
+        sessionsDirectory: URL = PiSessionsDirectory.standard(), host: SessionHost = .thisMac,
+        moveToTrash: (@Sendable (URL) throws -> Void)? = nil
+    ) {
         self.sessionsDirectory = sessionsDirectory
+        self.host = host
         self.moveToTrash = moveToTrash
     }
 
@@ -65,7 +70,8 @@ struct PiAdapter: ConversationAdapter {
             projectPath: projectPath,
             suggestedTitle: title,
             updatedAt: ConversationMetadata.fileModificationDate(file),
-            sourceFile: file
+            sourceFile: file,
+            host: host
         )
     }
 
@@ -77,6 +83,7 @@ struct PiAdapter: ConversationAdapter {
             suggestedTitle: found.session.title,
             updatedAt: ConversationMetadata.fileModificationDate(found.file),
             sourceFile: found.file,
+            host: host,
             parentSessionID: found.parentSessionID
         )
     }

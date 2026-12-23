@@ -75,18 +75,12 @@ final class CodexRolloutDirectory: Sendable {
     }
 
     private static func rolloutFiles(in directory: URL, checkCancellation: () throws -> Void) rethrows -> [URL] {
-        guard
-            let enumerator = FileManager.default.enumerator(
-                at: directory,
-                includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey, .isRegularFileKey],
-                options: [.skipsHiddenFiles]
-            )
-        else { return [] }
-        var files: [URL] = []
-        for case let file as URL in enumerator where CodexRolloutFileName.isRollout(file.lastPathComponent) {
-            try checkCancellation()
-            if file.isPlainFileNotLinkOrPipe { files.append(file) }
-        }
+        let files =
+            try FolderEntries(of: directory)?.regularFilesAtAnyDepth { name in
+                guard CodexRolloutFileName.isRollout(name) else { return false }
+                try checkCancellation()
+                return true
+            } ?? []
         let plainPaths = Set(files.lazy.filter { !CodexRolloutFile.isCompressed($0) }.map(\.path))
         return files.filter { !CodexRolloutFile.isCompressed($0) || !plainPaths.contains(CodexRolloutFile.plainForm(of: $0).path) }
     }

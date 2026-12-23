@@ -163,10 +163,10 @@ private actor ThisMacDiscoveryCoordinator {
         let cancellation = ConversationDiscoveryCancellation { Task.isCancelled }
         var found: [Conversation] = []
         var failures: [String] = []
-        for adapter in adapters {
+        for (adapter, result) in zip(adapters, await discoverSideBySide(adapters)) {
             do {
                 try cancellation.checkCancellation()
-                found += try adapter.discover(cancellation: cancellation)
+                found += try result.get()
             } catch is CancellationError {
                 return cancelledResult()
             } catch {
@@ -194,6 +194,22 @@ private actor ThisMacDiscoveryCoordinator {
             )
         } catch {
             return cancelledResult()
+        }
+    }
+
+    private nonisolated static func discoverSideBySide(
+        _ adapters: [any ConversationAdapter]
+    ) async -> [Result<[Conversation], any Error>] {
+        await withTaskGroup(of: (Int, Result<[Conversation], any Error>).self) { group in
+            for (position, adapter) in adapters.enumerated() {
+                group.addTask {
+                    let cancellation = ConversationDiscoveryCancellation { Task.isCancelled }
+                    return (position, Result { try adapter.discover(cancellation: cancellation) })
+                }
+            }
+            return await group.reduce(into: Array(repeating: .success([]), count: adapters.count)) { results, found in
+                results[found.0] = found.1
+            }
         }
     }
 
