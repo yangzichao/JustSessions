@@ -16,6 +16,13 @@ struct TranscriptRecordDecoder {
         return (entries(from: data), data?.count ?? 0)
     }
 
+    func pageEntries(from record: TranscriptRecordStream.Record) -> ([TranscriptEntry], Int) {
+        let data = record.bytes.map { bytes in
+            Data(bytesNoCopy: UnsafeMutableRawPointer(mutating: bytes.baseAddress!), count: bytes.count, deallocator: .none)
+        }
+        return pageEntries(from: data) { Data(record.head.prefix($0)) }
+    }
+
     func entries(from data: Data?) -> [TranscriptEntry] {
         guard let data else {
             return [TranscriptEntry(id: 0, content: .note("This record is too large to preview."), timestamp: nil, startsTurn: false)]

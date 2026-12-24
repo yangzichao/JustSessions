@@ -1362,7 +1362,7 @@ Each tab now has its own Files panel (FIL-09), so the browser must not read whic
 **Change:** as PERF-97 states.
 
 - **List:** `CodexRolloutStream` decompresses from the start and stops once it has the title. The model is the last one named, so it takes the whole file; the files are read side by side, and `SessionFileSummaryCache` keeps what was found until a file changes.
-- **Reader, map, and search:** `DecompressedRolloutCopy` writes the decompressed bytes to a temporary file with no name, 1 MiB at a time, and `CodexRolloutLogOpener` keeps it for the next page. It goes when its reader does, or with the app, even after a crash.
+- **Reader, map, and, until item 50, search:** `DecompressedRolloutCopy` writes the decompressed bytes to a temporary file with no name, 1 MiB at a time, and `CodexRolloutLogOpener` keeps it for the next page. It goes when its reader does, or with the app, even after a crash.
 - **Forks and reverted sessions:** the earlier files never change, so they are opened once for each reader, and decompressed only as far as the fork.
 
 **Measured:** Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, release builds, load average 5 to 12. `CompressedCodexSessionMeasurements`, 20 sessions of 53 MiB, 19 MiB compressed; medians of five, the two listings once:
@@ -1531,6 +1531,34 @@ Generated sessions, with `CompressedCodexSessionMeasurements`, `ConversationOutl
 **Same output:** both builds read each of the 2,616 sessions for search and in the preview: the latest page and the one before, the first page and the one after, and a page in the middle. The text, entries, 883 images, and timestamps were the same in every session but one, which a CLI was writing to at the time.
 
 **Limits of the result:** what is left of Codex's time is mostly decompressing, and the largest session, 805 MB compressed, takes seconds on one core. The update reads every session again once, because the saved text's format changed. That contributor has no Antigravity, Kiro, OpenCode, or Pi sessions the probe could list, so those are covered only by tests.
+
+### 50. Searching compressed Codex sessions without a copy
+
+**Evidence:** after item 49, the first message search spent 11.1 of its 16.6 s of CPU on that contributor's 1,214 Codex sessions, 3.9 GB, most of them compressed, 8.9 GB decompressed. `sample` showed 41% of it in zstd, 17% writing the decompressed copies of item 44, 5% closing them, and 13% reading them back twice, once to find the lines and once for the records. The copies have no name, but macOS still wrote them to the disk: 8.5 GB for one search. zstd alone (1.6.0 from Homebrew; the app builds 1.5.7), decompressing the same files on 7 threads and keeping nothing, takes 5.5 s of CPU.
+
+**Change:** a search goes through a session once from the start, so it needs no copy to go back in.
+
+- `CompressedCodexSessionTextReader` reads the records while decompressing. `TranscriptRecordStream` finds them in one buffer of 1 MiB, which grows for a longer record, up to the 16 MiB a reader shows, and keeps only the start of one past that. Pages end where `TranscriptPageReader` ends them, since a page's end decides which tool calls are joined and so what the search finds.
+- A fork or a reverted thread still goes through the copies, because its earlier files have to be checked before its own records are numbered. 3 of the 1,257 compressed files are one.
+- `ZstandardStreamDecoder` decompresses into the caller's buffer, so the reader's and the map's copies no longer clear a new 1 MiB for each step.
+
+**Measured:** release builds of `44e1fed4` and of this change, alternating, on an Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, with files in the page cache. The whole first search had a load average of 8 to 10, three runs each; the Codex sessions over 30, four runs each; the largest one under 20, four runs each. The generated session is `CompressedCodexSessionMeasurements`, two runs each:
+
+| | Before | After |
+| --- | --- | --- |
+| First search of all 2,617 sessions, wall time | 4.3–6.0 s | 2.6 s |
+| First search of all 2,617 sessions, CPU | 16.6–16.8 s | 13.7–13.8 s |
+| Reading the 1,214 Codex sessions, wall time | 3.0–4.8 s | 2.0 s |
+| Reading the 1,214 Codex sessions, CPU | 11.1–11.3 s | 8.4–8.5 s |
+| Written to the disk by that | 8.5 GB | 67 MB |
+| The largest Codex session alone, 805 MiB compressed | 1.59 s | 1.24–1.26 s |
+| Generated Codex session, 53 MiB, compressed: reading the search text | 52–54 ms | 39–40 ms |
+
+Opening the same generated session's preview, 35 → 33–34 ms, and its map, 55–57 → 54–56 ms, changed no more than the runs differ. The highest memory footprint of the first search was 355–390 MB before and 359–427 MB after.
+
+**Same output:** both builds read all 2,617 sessions for search and in the preview, as item 49 describes, and gave the same text, entries, images, and timestamps for each.
+
+**Limits of the result:** zstd is now 57% of what reading the Codex sessions takes, about what it takes alone, so there is little left to win there. The largest session still takes over a second, because one session is read on one core.
 
 ## How to profile
 

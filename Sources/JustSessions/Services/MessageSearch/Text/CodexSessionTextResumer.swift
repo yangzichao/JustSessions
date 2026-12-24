@@ -82,7 +82,7 @@ enum CodexSessionTextResumer {
             )
             finalPageRecord = page.records.lowerBound
             committedEntryCount = entries.count
-            entries += try SessionMessageTextReader.searchedEntries(in: page)
+            entries += try SessionMessageTextReader.searchedEntries(among: page.entries)
             decodedRecordCount += page.records.count
             guard page.hasLater else { break }
             request = .after(page.records.upperBound)
