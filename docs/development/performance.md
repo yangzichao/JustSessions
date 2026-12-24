@@ -222,7 +222,7 @@ No difference stands out from the noise:
 | 8 | [Scrolling re-rendered every transcript entry](#8-scrolling-re-rendered-every-transcript-entry) | Done: scrolling PR |
 | 9 | [SwiftUI's scroll position tracking](#9-swiftuis-scroll-position-tracking) | Done: issue #55 |
 | 10 | [Message search decoded every image](#10-message-search-decoded-every-image) | Done: issue #59 |
-| 11 | [Codex's compacted records are parsed in full](#11-codexs-compacted-records-are-parsed-in-full) | To investigate |
+| 11 | [Codex's compacted records are parsed in full](#11-codexs-compacted-records-are-parsed-in-full) | Done: this change |
 | 12 | [Every reader decoded its own images](#12-every-reader-decoded-its-own-images) | Done: issue #62 |
 | 13 | [Each OpenCode page read every message's data](#13-each-opencode-page-read-every-messages-data) | Done: issue #60 |
 | 14 | [A CLI activity change updates only the rows in view](#14-a-cli-activity-change-updates-only-the-rows-in-view) | Measured, no change: issue #61 |
@@ -430,9 +430,12 @@ The gain is smaller on real sessions. On one contributor's 46 Claude Code and 16
 
 ### 11. Codex's compacted records are parsed in full
 
-**Evidence:** a Codex `compacted` record carries the conversation it replaced, images included. The reader only shows a note for it, but `CodexTranscriptReader.mightContainTranscriptItem` lets the line through, so the whole record is JSON-parsed. In the 163 Codex sessions of item 10, these records held 306 MiB of image base64, 16% of all of it, and more than the messages themselves.
+**Evidence:** a Codex `compacted` record carries the conversation it replaced, images included. The reader only shows a note for it, but the line check let the line through, so the whole record was JSON-parsed. In the 163 Codex sessions of item 10, these records held 306 MiB of image base64, 16% of all of it, and more than the messages themselves. In the 1,257 compressed files of item 50, 259 hold 1,365 of them, 744 MiB of 8.3 GiB. The median is 283 KiB, a tenth are over 1.4 MiB, and the largest is 11.3 MiB. One over the 16 MiB a reader takes showed "This record is too large to preview." instead of the note.
 
-**Plan:** measure how much reading time these records take. If it matters, add the note from the line's start, which holds the timestamp and type, without parsing the rest.
+**Change:** `CodexTranscriptLineFilter` tells a compaction, with its time, from the start of its line, so nothing after it is parsed and its size no longer matters. A line in any other layout than Codex's own is still parsed.
+
+**Measured:** a temporary probe read all 1,214 listed Codex sessions three times for search and once page by page, in release builds of `d960b866` and of this change, alternating, two rounds each, on an Apple M4 Max, macOS 27.0.1, Swift 6.4. It counted instructions, because other work kept the load average above 50. The whole run took 602–603 billion instructions before and 587–588 after, 2.5% less, and its peak footprint went from 203–212 to 184 MB. Both builds gave the same search text, entries, and timestamps for every session, among them 1,269 notes.
+
 ### 12. Every reader decoded its own images
 
 **Evidence:** each `TranscriptImageView` decoded its image in a detached task of its own and kept the result. The reader lays out every loaded entry, so opening a session decodes all the images in its loaded pages at once. Opening the session again, after reading another one, decoded them all again. A second reader of the same session, such as a reading window beside the preview, decoded them a second time and kept a second copy.
