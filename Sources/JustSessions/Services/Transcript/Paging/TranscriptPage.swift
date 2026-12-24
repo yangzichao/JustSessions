@@ -43,6 +43,11 @@ struct TranscriptPageLimits: Sendable {
     var maximumRecordByteCount = 16 << 20
     var maximumTextLength = 12_000
     var maximumMergedToolCallCount = 50
+
+    func areReached(entryCount: Int, recordCount: Int, byteCount: Int) -> Bool {
+        entryCount > 0
+            && (entryCount >= targetEntryCount || recordCount >= maximumRecordCount || byteCount >= targetByteCount)
+    }
 }
 
 enum TranscriptPagingError: LocalizedError {

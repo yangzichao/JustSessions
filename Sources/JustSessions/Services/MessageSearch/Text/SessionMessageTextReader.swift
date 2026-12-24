@@ -13,20 +13,21 @@ enum SessionMessageTextReader {
     }
 
     static func read(_ conversation: Conversation, limits: TranscriptPageLimits? = nil) async throws -> SessionMessageText {
-        try await readInFull(
-            conversation, keepsResumeState: false, limits: limits ?? wholeSessionLimits(for: conversation.provider)
-        ).text
+        let limits = limits ?? wholeSessionLimits(for: conversation.provider)
+        if let read = try readWhileDecompressing(conversation, limits: limits) { return read.text }
+        return try await readInFull(conversation, keepsResumeState: false, limits: limits).text
     }
 
     /// Reads a session whose saved text is older than the session. A Codex session on this Mac resumes from `saved` when
     /// its file has only grown since, and is otherwise read in full; either way the read keeps where the next one can
     /// resume, since a session seen changing is likely to change again. Other providers, and sessions on an SSH host,
     /// are read in full, keeping nothing: rsync replaces a mirrored session's file with a new one at every copy, so it
-    /// could never resume.
+    /// could never resume. Nor could a compressed session, which Codex makes a new, plain file of to go on with.
     static func readChanged(
         _ conversation: Conversation, resuming saved: SessionMessageTextCache.ResumableText?, limits: TranscriptPageLimits? = nil
     ) async throws -> SessionMessageTextRead {
         let limits = limits ?? wholeSessionLimits(for: conversation.provider)
+        if let read = try readWhileDecompressing(conversation, limits: limits) { return read }
         guard conversation.provider == .codex, conversation.host == .thisMac else {
             return try await readInFull(conversation, keepsResumeState: false, limits: limits)
         }
@@ -34,6 +35,13 @@ enum SessionMessageTextReader {
             return resumed
         }
         return try await readInFull(conversation, keepsResumeState: true, limits: limits)
+    }
+
+    private static func readWhileDecompressing(
+        _ conversation: Conversation, limits: TranscriptPageLimits
+    ) throws -> SessionMessageTextRead? {
+        guard conversation.provider == .codex else { return nil }
+        return try CompressedCodexSessionTextReader.read(conversation.sourceFile, limits: limits)
     }
 
     static func readInFull(
@@ -54,7 +62,7 @@ enum SessionMessageTextReader {
             if request == .first { sourceLineage = page.sourceLineage }
             guard page.sourceLineage == sourceLineage else { throw TranscriptPagingError.sourceChanged }
             committedEntryCount = entries.count
-            entries += try searchedEntries(in: page)
+            entries += try searchedEntries(among: page.entries)
             decodedRecordCount += page.records.count
             decodedByteCount += UInt64(page.decodedByteCount)
             guard page.hasLater else {
@@ -83,8 +91,8 @@ enum SessionMessageTextReader {
         }
     }
 
-    static func searchedEntries(in page: TranscriptPage) throws -> [SessionMessageText.Entry] {
-        try page.entries.compactMap { entry in
+    static func searchedEntries(among entries: [TranscriptEntry]) throws -> [SessionMessageText.Entry] {
+        try entries.compactMap { entry in
             try Task.checkCancellation()
             return searchedEntry(entry)
         }

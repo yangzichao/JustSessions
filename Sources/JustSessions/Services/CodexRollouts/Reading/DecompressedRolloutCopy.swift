@@ -9,15 +9,17 @@ enum DecompressedRolloutCopy {
     static func make(of compressedFile: FileHandle, upTo byteLimit: UInt64 = .max) throws -> (handle: FileHandle, byteCount: UInt64) {
         let decoder = try ZstandardStreamDecoder(decoding: compressedFile)
         let copy = try makeUnnamedFile()
+        let chunk = UnsafeMutableRawBufferPointer.allocate(byteCount: chunkByteCount, alignment: 1)
+        defer { chunk.deallocate() }
         var byteCount: UInt64 = 0
         while byteCount < byteLimit {
             try Task.checkCancellation()
-            let decodedByteCount = try autoreleasepool {
-                let chunk = try decoder.read(upToCount: Int(min(UInt64(chunkByteCount), byteLimit - byteCount)))
-                if !chunk.isEmpty { try copy.write(contentsOf: chunk) }
-                return chunk.count
-            }
+            let wantedByteCount = Int(min(UInt64(chunkByteCount), byteLimit - byteCount))
+            let decodedByteCount = try decoder.decode(into: UnsafeMutableRawBufferPointer(rebasing: chunk[..<wantedByteCount]))
             if decodedByteCount == 0 { break }
+            try autoreleasepool {
+                try copy.write(contentsOf: Data(bytesNoCopy: chunk.baseAddress!, count: decodedByteCount, deallocator: .none))
+            }
             byteCount += UInt64(decodedByteCount)
         }
         return (copy, byteCount)

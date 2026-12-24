@@ -47,12 +47,7 @@ enum TranscriptPageReader {
             lowerBound = min(lowerBound, position)
             upperBound = max(upperBound, position + 1)
             position += backwards ? -1 : 1
-            if entryCount > 0
-                && (entryCount >= limits.targetEntryCount
-                    || scannedRecordCount >= limits.maximumRecordCount || byteCount >= limits.targetByteCount)
-            {
-                break
-            }
+            if limits.areReached(entryCount: entryCount, recordCount: scannedRecordCount, byteCount: byteCount) { break }
             if entries.isEmpty { records.removeLast() }
         }
         return TranscriptPage(
