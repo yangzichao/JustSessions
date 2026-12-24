@@ -13,9 +13,11 @@ struct BorrowedJSONValue {
     var isTrue: Bool { yyjson_is_true(pointer) }
 
     var string: String? {
-        yyjson_get_str(pointer).map { characters in
-            String(decoding: UnsafeRawBufferPointer(start: characters, count: yyjson_get_len(pointer)), as: UTF8.self)
-        }
+        withUTF8 { String(decoding: $0, as: UTF8.self) }
+    }
+
+    func withUTF8<Result>(_ body: (UnsafeRawBufferPointer) -> Result) -> Result? {
+        yyjson_get_str(pointer).map { body(UnsafeRawBufferPointer(start: $0, count: yyjson_get_len(pointer))) }
     }
 
     var strings: [String]? {

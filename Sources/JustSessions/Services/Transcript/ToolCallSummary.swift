@@ -43,13 +43,25 @@ enum ToolCallSummary {
     }
 
     private static func line(toolName: String, detail: String?) -> String {
-        let firstDetailLine = detail?
-            .components(separatedBy: .newlines)
-            .lazy
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .first { !$0.isEmpty }
-        guard let firstDetailLine else { return toolName }
+        guard let firstDetailLine = detail.flatMap(firstVisibleLine) else { return toolName }
         let text = "\(toolName) · \(firstDetailLine)"
-        return text.count > maximumLength ? String(text.prefix(maximumLength)) + "…" : text
+        guard let end = text.index(text.startIndex, offsetBy: maximumLength, limitedBy: text.endIndex), end < text.endIndex
+        else { return text }
+        return text[..<end] + "…"
+    }
+
+    private static func firstVisibleLine(of text: String) -> String? {
+        let scalars = text.unicodeScalars
+        guard let start = scalars.firstIndex(where: { !isLineBreak($0) && !isBlank($0) }) else { return nil }
+        let end = scalars[start...].firstIndex(where: isLineBreak) ?? scalars.endIndex
+        return text[start..<end].trimmingCharacters(in: .whitespaces)
+    }
+
+    private static func isLineBreak(_ scalar: Unicode.Scalar) -> Bool {
+        scalar.isASCII ? (0x0A...0x0D).contains(scalar.value) : CharacterSet.newlines.contains(scalar)
+    }
+
+    private static func isBlank(_ scalar: Unicode.Scalar) -> Bool {
+        scalar.isASCII ? scalar == " " || scalar == "\t" : CharacterSet.whitespaces.contains(scalar)
     }
 }

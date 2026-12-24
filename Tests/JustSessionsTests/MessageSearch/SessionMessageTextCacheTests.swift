@@ -129,12 +129,11 @@ struct SessionMessageTextCacheTests {
         let conversation = try conversation(in: directory)
         let fingerprint = SessionMessageTextFingerprint(conversation)
         cache.save(text, for: conversation.id, fingerprint: fingerprint)
-        let encoder = JSONEncoder()
         let firstFormat = try JSONSerialization.data(withJSONObject: [
             "version": 1,
             "conversationID": conversation.id,
-            "fingerprint": try JSONSerialization.jsonObject(with: encoder.encode(fingerprint)),
-            "text": try JSONSerialization.jsonObject(with: encoder.encode(text)),
+            "fingerprint": try JSONSerialization.jsonObject(with: JSONEncoder().encode(fingerprint)),
+            "text": ["entries": [["id": 4, "segments": ["Saved text"]]]],
         ])
 
         try firstFormat.write(to: try savedFile(in: cacheDirectory))
@@ -209,6 +208,43 @@ struct SessionMessageTextCacheTests {
         guard case .changed(nil) = cache.lookup(for: conversation.id, fingerprint: SessionMessageTextFingerprint(conversation)) else {
             Issue.record("Cut-short text should not be resumed from")
             return
+        }
+    }
+
+    @Test func savedTextWithADamagedNumberReadsAsMissing() throws {
+        let encoded = SearchableSessionText(SessionMessageText(entries: [.init(id: 4, segments: ["Saved text", "Café"])])).encoded()
+        let entryAndSegmentCounts = [0, 1]
+        let endsOfEntriesAndSegments = [3, 4, 5, 6, 7]
+
+        for number in entryAndSegmentCounts + endsOfEntriesAndSegments {
+            for damaged in [-1, 1_000, Int.max, Int.min] {
+                var data = encoded
+                withUnsafeBytes(of: damaged) { data.replaceSubrange(number * 8..<number * 8 + 8, with: $0) }
+                #expect(SearchableSessionText(decoding: data) == nil, "number \(number) as \(damaged)")
+            }
+        }
+        for byteCount in 0..<encoded.count {
+            #expect(SearchableSessionText(decoding: encoded.prefix(byteCount)) == nil)
+        }
+        #expect(SearchableSessionText(decoding: encoded + [0]) == nil)
+    }
+
+    @Test func savedTextIsSearchedAsItWasBeforeItWasSaved() throws {
+        let texts = [
+            SessionMessageText(entries: []),
+            SessionMessageText(entries: [.init(id: -3, segments: [""]), .init(id: 0, segments: [])]),
+            SessionMessageText(entries: [
+                .init(id: 1, segments: ["Fixed. Café ☕️ 修好了", "ÅNGSTRÖM"]), .init(id: 2, segments: ["Plain ASCII"]),
+            ]),
+        ]
+        for text in texts {
+            let searched = SearchableSessionText(text)
+            let read = try #require(SearchableSessionText(decoding: searched.encoded()))
+            #expect(read.text == text)
+            for typed in ["cafe", "angstrom", "修好", "ascii", "missing"] {
+                let query = try #require(SessionMessageQuery(typed))
+                #expect(read.firstMatch(of: query) == searched.firstMatch(of: query))
+            }
         }
     }
 

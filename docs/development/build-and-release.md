@@ -87,7 +87,7 @@ Codex compresses sessions it hasn't used for a week (DSC-63), and macOS has no p
 
 ## yyjson
 
-Claude Code's transcripts are read with [yyjson](https://github.com/ibireme/yyjson), a JSON parser in C, which `Package.swift` pins exactly and builds from source (PERF-99). `Services/JSONDocuments/` is the only code that calls it. `JSONSerialization` builds a dictionary of every field in a record; yyjson lets the reader copy out only the ones it shows. `JSONDocumentParserTests` checks that both read and turn down the same input, such as invalid UTF-8, half an emoji, and numbers too large for a `Double`. They differ on three things that no CLI writes: yyjson turns down a comma before a closing bracket and a byte order mark, and reads records nested deeper than 512 levels. `Scripts/build-app.sh` copies its license into the app.
+Claude Code's and Codex's transcripts are read with [yyjson](https://github.com/ibireme/yyjson), a JSON parser in C, which `Package.swift` pins exactly and builds from source (PERF-99, PERF-100). `Services/JSONDocuments/` is the only code that calls it. `JSONSerialization` builds a dictionary of every field in a record; yyjson lets the reader copy out only the ones it shows. `JSONDocumentParserTests` checks that both read and turn down the same input, such as invalid UTF-8, half an emoji, and numbers too large for a `Double`. They differ on three things that no CLI writes: yyjson turns down a comma before a closing bracket and a byte order mark, and reads records nested deeper than 512 levels. `Scripts/build-app.sh` copies its license into the app.
 
 ## Gherkin features
 

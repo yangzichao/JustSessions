@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 
 struct SessionMessageTextResumeState: Sendable, Codable, Equatable {
@@ -80,10 +79,10 @@ enum CodexSessionTextResumer {
                         return decoder.pageEntries(from: data) { Data(tail[range.prefix($0)]) }
                     }
                 }
-            ).preparingMarkdown()
+            )
             finalPageRecord = page.records.lowerBound
             committedEntryCount = entries.count
-            entries += SessionMessageTextReader.searchedEntries(in: page)
+            entries += try SessionMessageTextReader.searchedEntries(in: page)
             decodedRecordCount += page.records.count
             guard page.hasLater else { break }
             request = .after(page.records.upperBound)
@@ -132,11 +131,8 @@ enum CodexSessionTextResumer {
         guard !bytes.isEmpty else { return [] }
         var starts = [0]
         bytes.withUnsafeBytes { buffer in
-            guard let base = buffer.baseAddress else { return }
-            var offset = 0
-            while offset < buffer.count, let newline = memchr(base + offset, Int32(UInt8(ascii: "\n")), buffer.count - offset) {
-                offset = base.distance(to: UnsafeRawPointer(newline)) + 1
-                if offset < buffer.count { starts.append(offset) }
+            LineBreakOffsets.forEach(in: buffer) { lineBreak in
+                if lineBreak + 1 < buffer.count { starts.append(lineBreak + 1) }
             }
         }
         return starts

@@ -53,8 +53,13 @@ enum TranscriptMarkdownParser {
 
     private static func preservingLineBreaks(in text: AttributedString) -> AttributedString {
         var result = AttributedString()
+        guard text.runs.contains(where: isSoftBreak) else {
+            result = text
+            result.presentationIntent = nil
+            return result
+        }
         for run in text.runs {
-            if run.inlinePresentationIntent?.contains(.softBreak) == true {
+            if isSoftBreak(run) {
                 var attributes = run.attributes
                 attributes.inlinePresentationIntent = run.inlinePresentationIntent?.subtracting(.softBreak)
                 result.append(AttributedString("\n", attributes: attributes))
@@ -64,6 +69,10 @@ enum TranscriptMarkdownParser {
         }
         result.presentationIntent = nil
         return result
+    }
+
+    private static func isSoftBreak(_ run: AttributedString.Runs.Run) -> Bool {
+        run.inlinePresentationIntent?.contains(.softBreak) == true
     }
 
     private static func appendTableCell(

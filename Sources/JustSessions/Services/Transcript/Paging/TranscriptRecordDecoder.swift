@@ -8,7 +8,11 @@ struct TranscriptRecordDecoder {
     private let jsonDecoder = JSONDecoder()
 
     func pageEntries(from data: Data?, head: (_ byteCount: Int) throws -> Data) rethrows -> ([TranscriptEntry], Int) {
-        if data == nil, provider == .codex, !CodexTranscriptReader.mightContainTranscriptItem(try head(512)) { return ([], 0) }
+        if data == nil, provider == .codex,
+            !CodexTranscriptLineFilter.mightContainTranscriptItem(try head(CodexTranscriptLineFilter.headByteCount))
+        {
+            return ([], 0)
+        }
         return (entries(from: data), data?.count ?? 0)
     }
 
@@ -24,9 +28,8 @@ struct TranscriptRecordDecoder {
                 ClaudeTranscriptReader(includesSidechains: isSubagentTranscript).append(record, to: &builder)
             }
         case .codex:
-            guard CodexTranscriptReader.mightContainTranscriptItem(data), let record = ConversationMetadata.object(from: data)
-            else { return [] }
-            CodexTranscriptReader().append(record, to: &builder)
+            guard CodexTranscriptLineFilter.mightContainTranscriptItem(data) else { return [] }
+            JSONDocumentParser.withRoot(of: data) { CodexTranscriptReader().append($0, to: &builder) }
         case .kiro:
             guard let record = ConversationMetadata.object(from: data) else { return [] }
             KiroTranscriptReader().append(record, to: &builder)

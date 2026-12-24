@@ -15,6 +15,13 @@ enum TranscriptPageRequest: Sendable, Equatable {
     case before(Int)
     case after(Int)
     case around(Int)
+
+    var readsBackwards: Bool {
+        switch self {
+        case .latest, .before: true
+        case .first, .after, .around: false
+        }
+    }
 }
 
 struct TranscriptPage: Sendable {

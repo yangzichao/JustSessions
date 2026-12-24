@@ -1,7 +1,7 @@
 import Foundation
 
-struct SessionMessageText: Sendable, Codable, Equatable {
-    struct Entry: Sendable, Codable, Equatable {
+struct SessionMessageText: Sendable, Equatable {
+    struct Entry: Sendable, Equatable {
         let id: Int
         let segments: [String]
     }

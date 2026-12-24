@@ -8,10 +8,6 @@ struct SessionMessageQuery: Sendable, Equatable {
         let text = typedText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         self.text = text
-        foldedBytes = Array(Self.folded(text).utf8)
-    }
-
-    static func folded(_ text: String) -> String {
-        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        foldedBytes = Array(SessionMessageFolding.folded(text).utf8)
     }
 }

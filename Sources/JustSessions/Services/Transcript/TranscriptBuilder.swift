@@ -41,10 +41,7 @@ struct TranscriptBuilder {
     mutating func append(_ kind: EntryKind, text: String, timestamp: Date?) {
         let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedText.isEmpty else { return }
-        let limitedText =
-            trimmedText.count > maximumTextLength
-            ? String(trimmedText.prefix(maximumTextLength)) + "\n…"
-            : trimmedText
+        let limitedText = limited(trimmedText)
 
         switch kind {
         case .userMessage:
@@ -62,6 +59,13 @@ struct TranscriptBuilder {
                 pendingEntries.append(PendingEntry(content: .toolCalls([limitedText]), timestamp: timestamp))
             }
         }
+    }
+
+    private func limited(_ text: String) -> String {
+        guard text.utf8.count > maximumTextLength,
+            let end = text.index(text.startIndex, offsetBy: maximumTextLength, limitedBy: text.endIndex), end < text.endIndex
+        else { return text }
+        return text[..<end] + "\n…"
     }
 
     mutating func appendUserImage(_ image: @autoclosure () -> TranscriptImage, timestamp: Date?) {
