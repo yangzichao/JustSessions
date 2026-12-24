@@ -45,22 +45,17 @@ struct CodexTranscriptReaderTests {
             ])
     }
 
-    @Test func lineCheckSkipsEventsAndToolOutputsWithoutParsing() {
-        func line(_ text: String) -> Data { Data(text.utf8) }
+    @Test func onlyMessagesAndToolCallsNeedParsing() {
+        func verdict(_ line: String) -> CodexTranscriptLineFilter.Verdict { CodexTranscriptLineFilter.verdict(on: Data(line.utf8)) }
 
+        #expect(verdict(#"{"timestamp":"t","ordinal":1,"type":"event_msg","payload":{"type":"item_completed"}}"#) == .showsNothing)
+        #expect(verdict(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call_output"}}"#) == .showsNothing)
         #expect(
-            !CodexTranscriptLineFilter.mightContainTranscriptItem(
-                line(#"{"timestamp":"t","ordinal":1,"type":"event_msg","payload":{"type":"item_completed"}}"#)))
-        #expect(
-            !CodexTranscriptLineFilter.mightContainTranscriptItem(
-                line(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call_output"}}"#)))
-        #expect(
-            CodexTranscriptLineFilter.mightContainTranscriptItem(
-                line(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call","name":"shell"}}"#)))
-        #expect(
-            CodexTranscriptLineFilter.mightContainTranscriptItem(
-                line(#"{"timestamp":"t","type":"response_item","payload":{"type":"message"}}"#)))
-        #expect(CodexTranscriptLineFilter.mightContainTranscriptItem(line(#"{"type":"event_msg","timestamp":"t"}"#)))
+            verdict(#"{"timestamp":"2026-09-24T10:00:03.000Z","ordinal":4,"type":"compacted","payload":{"message":"","replacement_"#)
+                == .showsCompactionNote(timestamp: ConversationMetadata.date("2026-09-24T10:00:03.000Z")))
+        #expect(verdict(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call","name":"shell"}}"#) == .needsParsing)
+        #expect(verdict(#"{"timestamp":"t","type":"response_item","payload":{"type":"message"}}"#) == .needsParsing)
+        #expect(verdict(#"{"type":"event_msg","timestamp":"t"}"#) == .needsParsing)
     }
 
     private func codexItem(_ payload: [String: Any]) -> [String: Any] {

@@ -16,13 +16,17 @@ struct CompressedCodexSessionTextReaderTests {
     private static func lines() -> [CodexThreadLine] {
         var generator = SeededRandomNumberGenerator(seed: 0xC0DE)
         return (0..<recordCount).map { number in
-            switch Int.random(in: 0..<10, using: &generator) {
+            switch Int.random(in: 0..<11, using: &generator) {
             case 0: .user("Question \(number) 先写 lexer")
             case 1: .userWithImage("Screenshot \(number)")
             case 2, 3: .assistant("Reply \(number) with **bold** and `code`")
             case 4, 5, 6: .toolCall("swift test --filter Suite\(number)")
             case 7: .event("task_started")
             case 8: .assistant("Long \(number) " + String(repeating: "x", count: tooLargeRecordByteCount))
+            case 9:
+                CodexThreadLine(
+                    type: "compacted",
+                    payload: #"{"message":"","replacement_history":["\#(String(repeating: "z", count: tooLargeRecordByteCount))"]}"#)
             default:
                 CodexThreadLine(
                     type: "response_item",
