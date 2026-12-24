@@ -9,7 +9,7 @@ enum TranscriptSearchSegments {
         switch content {
         case .userMessage(let text), .note(let text): [text]
         case .toolCalls(let summaries): summaries
-        case .assistantMessage(let text): TranscriptMarkdownParser.blocks(from: text).flatMap(texts(in:))
+        case .assistantMessage(let text): TranscriptMarkdownText.segments(of: text)
         case .userImage, .toolResultImage: []
         }
     }

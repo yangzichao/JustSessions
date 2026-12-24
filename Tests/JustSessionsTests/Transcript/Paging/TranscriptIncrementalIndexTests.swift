@@ -26,9 +26,9 @@ struct TranscriptIncrementalIndexTests {
         #expect(updated.fingerprint.identifiesSameFile(as: before.fingerprint))
         #expect(updated.lineStarts == fresh.lineStarts)
         #expect(updated.contentLineage != before.contentLineage)
-        let log = try TranscriptLog(file: fixture.file)
+        let window = TranscriptRecordWindow(log: try TranscriptLog(file: fixture.file), index: updated)
         for record in [50, 51] {
-            let data = try #require(try updated.readRecord(at: record, from: log, maximumByteCount: 1 << 20))
+            let data = try #require(try window.record(at: record, maximumByteCount: 1 << 20))
             #expect((try JSONSerialization.jsonObject(with: data)) is [String: Any])
         }
     }

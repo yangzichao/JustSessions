@@ -71,12 +71,12 @@ struct TranscriptPageSourceTests {
         try Data(records.joined().utf8).write(to: fixture.file)
         let index = try TranscriptFileIndex.read(fixture.file, chunkSize: 3)
         #expect(index.lineStarts.count == records.count)
-        let log = try TranscriptLog(file: fixture.file)
+        let window = TranscriptRecordWindow(log: try TranscriptLog(file: fixture.file), index: index)
         for record in records.indices {
-            let data = try #require(try index.readRecord(at: record, from: log, maximumByteCount: 100))
+            let data = try #require(try window.record(at: record, maximumByteCount: 100))
             #expect(String(decoding: data, as: UTF8.self) == records[record])
         }
-        #expect(try index.readRecord(at: 0, from: log, maximumByteCount: 2) == nil)
+        #expect(try window.record(at: 0, maximumByteCount: 2) == nil)
     }
 
     @Test func refreshHandlesCompletedPartialLinesAppendsAndTruncation() async throws {

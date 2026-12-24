@@ -1,7 +1,7 @@
 import Foundation
 
 struct SessionMessageTextCache: Sendable {
-    static let formatVersion = 4
+    static let formatVersion = 5
     static let unlistedRetention: TimeInterval = 30 * 24 * 60 * 60
 
     let directory: URL
@@ -18,7 +18,7 @@ struct SessionMessageTextCache: Sendable {
     }
 
     enum Lookup: Sendable {
-        case current(SessionMessageText)
+        case current(SearchableSessionText)
         case changed(ResumableText?)
         case missing
     }
@@ -34,35 +34,28 @@ struct SessionMessageTextCache: Sendable {
     private static let maximumHeaderByteCount = 1 << 20
 
     func lookup(for conversationID: String, fingerprint: SessionMessageTextFingerprint) -> Lookup {
-        guard let handle = try? FileHandle(forReadingFrom: file(for: conversationID)) else { return .missing }
-        defer { try? handle.close() }
-        guard let header = try? Self.header(from: handle), header.version == Self.formatVersion,
-            header.conversationID == conversationID
+        guard let saved = try? Data(contentsOf: file(for: conversationID)), let (header, textData) = try? Self.parts(of: saved),
+            header.version == Self.formatVersion, header.conversationID == conversationID
         else { return .missing }
         if header.fingerprint == fingerprint {
-            return (try? Self.text(from: handle)).map(Lookup.current) ?? .missing
+            return SearchableSessionText(decoding: textData).map(Lookup.current) ?? .missing
         }
         guard let state = header.resumeState, header.fingerprint.sourceFilePath == fingerprint.sourceFilePath,
-            let text = try? Self.text(from: handle), state.isConsistent(with: text)
+            let text = SearchableSessionText(decoding: textData)?.text, state.isConsistent(with: text)
         else { return .changed(nil) }
         return .changed(ResumableText(text: text, state: state))
     }
 
-    func text(for conversationID: String, fingerprint: SessionMessageTextFingerprint) -> SessionMessageText? {
-        guard case .current(let text) = lookup(for: conversationID, fingerprint: fingerprint) else { return nil }
-        return text
-    }
-
     func save(
-        _ text: SessionMessageText, resumeState: SessionMessageTextResumeState? = nil,
+        _ text: SearchableSessionText, resumeState: SessionMessageTextResumeState? = nil,
         for conversationID: String, fingerprint: SessionMessageTextFingerprint
     ) {
         let header = Header(version: Self.formatVersion, conversationID: conversationID, fingerprint: fingerprint, resumeState: resumeState)
-        guard let headerData = try? JSONEncoder().encode(header), let textData = try? JSONEncoder().encode(text) else { return }
+        guard let headerData = try? JSONEncoder().encode(header) else { return }
         var data = Self.magic
         withUnsafeBytes(of: UInt32(headerData.count).bigEndian) { data.append(contentsOf: $0) }
         data.append(headerData)
-        data.append(textData)
+        data.append(text.encoded())
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try? data.write(to: file(for: conversationID), options: .atomic)
     }
@@ -80,20 +73,16 @@ struct SessionMessageTextCache: Sendable {
         }
     }
 
-    private static func header(from handle: FileHandle) throws -> Header {
+    private static func parts(of saved: Data) throws -> (header: Header, textData: Data) {
         let lengthByteCount = MemoryLayout<UInt32>.size
-        guard let start = try handle.read(upToCount: magic.count + lengthByteCount), start.count == magic.count + lengthByteCount,
-            start.prefix(magic.count) == magic
+        let start = saved.prefix(magic.count + lengthByteCount)
+        guard start.count == magic.count + lengthByteCount, start.prefix(magic.count) == magic
         else { throw CocoaError(.fileReadCorruptFile) }
         let headerByteCount = start.suffix(lengthByteCount).reduce(0) { $0 << 8 | Int($1) }
-        guard headerByteCount <= maximumHeaderByteCount, let headerData = try handle.read(upToCount: headerByteCount),
-            headerData.count == headerByteCount
+        let headerData = saved.dropFirst(start.count).prefix(headerByteCount)
+        guard headerByteCount <= maximumHeaderByteCount, headerData.count == headerByteCount
         else { throw CocoaError(.fileReadCorruptFile) }
-        return try JSONDecoder().decode(Header.self, from: headerData)
-    }
-
-    private static func text(from handle: FileHandle) throws -> SessionMessageText {
-        try JSONDecoder().decode(SessionMessageText.self, from: handle.readToEnd() ?? Data())
+        return (try JSONDecoder().decode(Header.self, from: headerData), saved.dropFirst(start.count + headerByteCount))
     }
 
     private func file(for conversationID: String) -> URL {

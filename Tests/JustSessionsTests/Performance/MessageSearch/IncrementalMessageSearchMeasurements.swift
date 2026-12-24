@@ -227,7 +227,7 @@ struct IncrementalMessageSearchMeasurements {
             let read: SessionMessageTextRead
             switch cache.lookup(for: conversation.id, fingerprint: fingerprint) {
             case .current(let text):
-                return (SearchableSessionText(text), nil, false)
+                return (text, nil, false)
             case .changed(let saved):
                 read = try await SessionMessageTextReader.readChanged(conversation, resuming: saved)
             case .missing:
@@ -235,8 +235,9 @@ struct IncrementalMessageSearchMeasurements {
                     conversation, keepsResumeState: false, limits: SessionMessageTextReader.codexWholeSessionLimits
                 )
             }
-            cache.save(read.text, resumeState: read.resumeState, for: conversation.id, fingerprint: fingerprint)
-            return (SearchableSessionText(read.text), read, true)
+            let text = SearchableSessionText(read.text)
+            cache.save(text, resumeState: read.resumeState, for: conversation.id, fingerprint: fingerprint)
+            return (text, read, true)
         }
 
         private var cacheFile: URL { cacheDirectory.appendingPathComponent("saved.json") }
@@ -286,7 +287,12 @@ struct IncrementalMessageSearchMeasurements {
             let version: Int
             let conversationID: String
             let fingerprint: SessionMessageTextFingerprint
-            let text: SessionMessageText
+            let entries: [SavedEntry]
+        }
+
+        private struct SavedEntry: Codable {
+            let id: Int
+            let segments: [String]
         }
 
         static func text(at file: URL, for conversationID: String, fingerprint: SessionMessageTextFingerprint) -> SessionMessageText? {
@@ -294,11 +300,13 @@ struct IncrementalMessageSearchMeasurements {
                 let saved = try? JSONDecoder().decode(SavedText.self, from: data),
                 saved.version == 1, saved.conversationID == conversationID, saved.fingerprint == fingerprint
             else { return nil }
-            return saved.text
+            return SessionMessageText(entries: saved.entries.map { .init(id: $0.id, segments: $0.segments) })
         }
 
         static func save(_ text: SessionMessageText, at file: URL, for conversationID: String, fingerprint: SessionMessageTextFingerprint) {
-            let saved = SavedText(version: 1, conversationID: conversationID, fingerprint: fingerprint, text: text)
+            let saved = SavedText(
+                version: 1, conversationID: conversationID, fingerprint: fingerprint,
+                entries: text.entries.map { SavedEntry(id: $0.id, segments: $0.segments) })
             guard let data = try? JSONEncoder().encode(saved) else { return }
             try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? data.write(to: file, options: .atomic)

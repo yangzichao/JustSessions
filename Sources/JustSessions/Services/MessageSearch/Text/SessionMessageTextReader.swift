@@ -50,11 +50,11 @@ enum SessionMessageTextReader {
         var request = TranscriptPageRequest.first
         var sourceLineage: UUID?
         while true {
-            let page = try await source.read(request)
+            let page = try await source.read(request, preparesMarkdown: false)
             if request == .first { sourceLineage = page.sourceLineage }
             guard page.sourceLineage == sourceLineage else { throw TranscriptPagingError.sourceChanged }
             committedEntryCount = entries.count
-            entries += searchedEntries(in: page)
+            entries += try searchedEntries(in: page)
             decodedRecordCount += page.records.count
             decodedByteCount += UInt64(page.decodedByteCount)
             guard page.hasLater else {
@@ -83,8 +83,11 @@ enum SessionMessageTextReader {
         }
     }
 
-    static func searchedEntries(in page: TranscriptPage) -> [SessionMessageText.Entry] {
-        page.entries.compactMap(searchedEntry)
+    static func searchedEntries(in page: TranscriptPage) throws -> [SessionMessageText.Entry] {
+        try page.entries.compactMap { entry in
+            try Task.checkCancellation()
+            return searchedEntry(entry)
+        }
     }
 
     private static func searchedEntry(_ entry: TranscriptEntry) -> SessionMessageText.Entry? {

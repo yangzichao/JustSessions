@@ -284,7 +284,7 @@ On 10,163 text blocks from real Claude replies, the 26.5 SDK build took 348 ms t
 
 **Change:** these call sites now use `plainText`, which converts through the slice. Search highlighting also stops converting the text before each run again, which made it quadratic in the number of runs.
 
-The Markdown parse itself stays. The search index stores the text as the reader displays it, block by block, so it needs the parsed blocks.
+The Markdown parse itself stays. The search index stores the text as the reader displays it, block by block, so it needs the parsed blocks. Item 49 reads their text without the styles.
 
 ### 4. One position marker view per transcript entry
 
@@ -1485,6 +1485,52 @@ The generated session gains less. It has more reply text for its size, and so mo
 **Same output:** the old and new readers gave the same entries, images, and timestamps for each of 998,426 records in 1,419 local transcripts, 7.6 GB, subagents' included.
 
 **Limits of the result:** Apple M4 Max, macOS 27.0, Swift 6.4, files already in the page cache, with a load average of 5–9 from other work. Search reads 3 sessions at once; that wasn't timed.
+
+### 49. Reading every session for message search
+
+**Evidence:** the first message search of one contributor's 2,616 sessions, 1,402 of Claude Code (7.6 GB) and 1,214 of Codex (3.9 GB, most of them compressed), took 15 s and 42 s of CPU. A later one, a minute after the last, took 0.45 s to load the saved text. `sample` on release builds showed where it went:
+
+- **Codex:** decompressing 27%, a tool call's summary line 21%, telling from a line's start whether to skip it 12%, `JSONSerialization` 11%, finding the lines 9%, a seek and a read for each record 8%. The summary shows one line of a tool's input, and the code split all of it into lines first, often a whole patch.
+- **Claude Code:** Markdown 25%, finding the lines 21%, a seek and a read for each record 20%, yyjson 18%.
+- With those done, Markdown was 65% of Codex's CPU and half of Claude Code's. Foundation builds an `AttributedString` for each reply, which takes a random number at each change under one lock, so the threads waited for each other. The search needs only the text.
+- **Saved text** was JSON, and all of it was folded for matching again after each load.
+
+**Change:**
+
+- `TranscriptRecordWindow` reads 1 MiB at a time and hands out the records in it. `PositionedFileReading` reads with `pread`, and `LineBreakOffsets` finds lines with `memchr`.
+- `CodexTranscriptReader` uses yyjson, as Claude Code's has since item 48. `CodexTranscriptLineFilter` compares a line's bytes instead of making a `String` of its start. `ToolCallSummary` stops at the end of the line it shows.
+- `TranscriptMarkdownText` has the same parser build an `NSAttributedString`, which takes no lock, and keeps the text: 45,177 replies, 16 MB, took 590 ms instead of 3,407 on one thread, with the same text for each.
+- The cache saves a session's text and its folded text end to end, with the places where each part ends, and a search reads them as they are. Folding ASCII text no longer goes through Foundation.
+- Sessions are read as many at once as half the Mac's cores, at least 3, instead of always 3.
+
+**Measured:** release builds of `257862bf` and of this change, alternating, on an Apple M4 Max (14 cores), 36 GB, macOS 27.0.1, Swift 6.4, with files in the page cache and a load average of 5 to 11. The contributor's own sessions, read by a probe that isn't in the repository, four runs before and four after, but two before for opening a session:
+
+| Real sessions | Before | After |
+| --- | --- | --- |
+| First search of all 2,616, wall time | 14.6–16.0 s | 3.6–4.3 s |
+| First search of all 2,616, CPU | 41.8–42.2 s | 16.4–16.7 s |
+| A search after the text left memory | 448–457 ms | 39–46 ms |
+| Finding one query in it | 25–38 ms | 26–38 ms |
+| Opening a Claude Code session, 325 MB | 101 ms | 28 ms |
+| Opening a Claude Code session, 130 MB | 41 ms | 11 ms |
+| Highest memory footprint | 414–423 MB | 399–407 MB |
+| Saved text on disk | 81 MB | 149 MB |
+
+Generated sessions, with `CompressedCodexSessionMeasurements`, `ConversationOutlineMeasurements`, `IncrementalMessageSearchMeasurements`, and `ClaudeMessageSearchMeasurements`, one test at a time (`--no-parallel`), two runs each:
+
+| | Before | After |
+| --- | --- | --- |
+| Codex, 53 MiB: opening the preview | 17 ms | 5 ms |
+| Codex, 53 MiB: reading the map | 264–266 ms | 24–25 ms |
+| Codex, 53 MiB: reading the search text | 253 ms | 23 ms |
+| Codex, 53 MiB, compressed: reading the search text | 280–284 ms | 49 ms |
+| Codex, 27 MiB: search text after a one-record append | 23 ms | 5 ms |
+| Claude Code, 64 MiB: reading the search text | 206–209 ms | 49–50 ms |
+| Pi, 95 MiB: reading the map | 576–584 ms | 485 ms |
+
+**Same output:** both builds read each of the 2,616 sessions for search and in the preview: the latest page and the one before, the first page and the one after, and a page in the middle. The text, entries, 883 images, and timestamps were the same in every session but one, which a CLI was writing to at the time.
+
+**Limits of the result:** what is left of Codex's time is mostly decompressing, and the largest session, 805 MB compressed, takes seconds on one core. The update reads every session again once, because the saved text's format changed. That contributor has no Antigravity, Kiro, OpenCode, or Pi sessions the probe could list, so those are covered only by tests.
 
 ## How to profile
 

@@ -22,12 +22,13 @@ struct CodexLineFilterPropertyTests {
 
         for _ in 0..<3_000 {
             let line = Data(Self.randomLine(using: &generator).utf8)
-            let record = try #require(ConversationMetadata.object(from: line), "\(String(decoding: line, as: UTF8.self))")
             var builder = TranscriptBuilder()
-            CodexTranscriptReader().append(record, to: &builder)
+            try #require(
+                JSONDocumentParser.withRoot(of: line) { CodexTranscriptReader().append($0, to: &builder) } != nil,
+                "\(String(decoding: line, as: UTF8.self))")
             let addsToTranscript = !builder.build().entries.isEmpty
 
-            if !CodexTranscriptReader.mightContainTranscriptItem(line) {
+            if !CodexTranscriptLineFilter.mightContainTranscriptItem(line) {
                 skippedLineCount += 1
                 #expect(!addsToTranscript, "\(String(decoding: line, as: UTF8.self))")
             }
@@ -45,7 +46,7 @@ struct CodexLineFilterPropertyTests {
         #"{"timestamp":"t","meta":{"type":"event_msg"},"type":"compacted"}"#,
     ])
     func linesInAnotherLayoutAreParsed(_ line: String) {
-        #expect(CodexTranscriptReader.mightContainTranscriptItem(Data(line.utf8)))
+        #expect(CodexTranscriptLineFilter.mightContainTranscriptItem(Data(line.utf8)))
     }
 
     @Test(arguments: [
@@ -54,7 +55,7 @@ struct CodexLineFilterPropertyTests {
         #"{"timestamp":"t","type":"turn_context","payload":{"cwd":"/tmp"}}"#,
     ])
     func linesCodexWritesThatShowNothingAreSkipped(_ line: String) {
-        #expect(!CodexTranscriptReader.mightContainTranscriptItem(Data(line.utf8)))
+        #expect(!CodexTranscriptLineFilter.mightContainTranscriptItem(Data(line.utf8)))
     }
 
     private static func randomLine(using generator: inout SeededRandomNumberGenerator) -> String {

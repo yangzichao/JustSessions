@@ -29,7 +29,7 @@ final class SessionMessageIndexer: ObservableObject {
     private var consecutiveFailures = 0
     var waitBeforeRetry: @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
 
-    static let concurrentReadCount = 3
+    static let concurrentReadCount = max(3, ProcessInfo.processInfo.activeProcessorCount / 2)
     var unloadDelay: Duration = .seconds(60)
     var publishInterval: Duration = .milliseconds(250)
     var retryDelay: Duration = .seconds(1)

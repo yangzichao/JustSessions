@@ -70,17 +70,19 @@ actor SessionMessageIndex {
     ) async -> SearchableSessionText? {
         switch cache.lookup(for: conversation.id, fingerprint: fingerprint) {
         case .current(let text):
-            return SearchableSessionText(text)
+            return text
         case .changed(let saved):
             guard let read = try? await SessionMessageTextReader.readChanged(conversation, resuming: saved),
                 !Task.isCancelled
             else { return nil }
-            cache.save(read.text, resumeState: read.resumeState, for: conversation.id, fingerprint: fingerprint)
-            return SearchableSessionText(read.text)
+            let text = SearchableSessionText(read.text)
+            cache.save(text, resumeState: read.resumeState, for: conversation.id, fingerprint: fingerprint)
+            return text
         case .missing:
-            guard let text = try? await SessionMessageTextReader.read(conversation), !Task.isCancelled else { return nil }
+            guard let read = try? await SessionMessageTextReader.read(conversation), !Task.isCancelled else { return nil }
+            let text = SearchableSessionText(read)
             cache.save(text, for: conversation.id, fingerprint: fingerprint)
-            return SearchableSessionText(text)
+            return text
         }
     }
 }

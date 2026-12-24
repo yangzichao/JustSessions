@@ -59,8 +59,8 @@ struct TranscriptFileIndex: Sendable {
                 hasher.update(data: chunk)
                 lastByte = chunk.last
                 chunk.withUnsafeBytes { bytes in
-                    for index in bytes.indices where bytes[index] == UInt8(ascii: "\n") {
-                        let nextStart = offset + UInt64(index) + 1
+                    LineBreakOffsets.forEach(in: bytes) { lineBreak in
+                        let nextStart = offset + UInt64(lineBreak) + 1
                         if nextStart < byteCount { lineStarts.append(nextStart) }
                     }
                 }
@@ -87,13 +87,5 @@ struct TranscriptFileIndex: Sendable {
             if lineStarts[middle] < offset { lower = middle + 1 } else { upper = middle }
         }
         return lower
-    }
-
-    func readRecord(at record: Int, from log: TranscriptLog, maximumByteCount: Int) throws -> Data? {
-        let range = byteRange(at: record)
-        guard range.count <= maximumByteCount else { return nil }
-        let data = try log.read(at: range.lowerBound, upToCount: range.count)
-        guard data.count == range.count else { throw TranscriptPagingError.sourceChanged }
-        return data
     }
 }

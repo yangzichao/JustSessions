@@ -82,13 +82,14 @@ actor TranscriptPageSource {
             isSubagentTranscript: isSubagentTranscript,
             decodesImages: decodesImages
         )
+        let window = TranscriptRecordWindow(log: log, index: index, startsBackwards: request.readsBackwards)
         var page = try TranscriptPageReader.read(
             request, recordCount: recordCount, limits: limits,
             sourceID: { recordIndices?[$0] ?? $0 - earlierRecordCount },
             decode: { position in
                 let record = recordIndices?[position] ?? position
                 return try autoreleasepool {
-                    let data = try index.readRecord(at: record, from: log, maximumByteCount: limits.maximumRecordByteCount)
+                    let data = try window.record(at: record, maximumByteCount: limits.maximumRecordByteCount)
                     return try decoder.pageEntries(from: data) { byteCount in
                         try log.read(at: index.byteRange(at: record).lowerBound, upToCount: byteCount)
                     }

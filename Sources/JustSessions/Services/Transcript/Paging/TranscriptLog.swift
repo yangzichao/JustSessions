@@ -55,13 +55,13 @@ struct TranscriptLog {
             let position = offset + UInt64(data.count)
             guard position < partEnd, data.count < byteCount else { continue }
             let wantedByteCount = min(byteCount - data.count, Int(partEnd - position))
-            let read = try Self.read(part.handle, at: position - partStart, upToCount: wantedByteCount)
+            let read = try PositionedFileReading.read(part.handle, at: position - partStart, upToCount: wantedByteCount)
             guard read.count == wantedByteCount else { throw TranscriptPagingError.sourceChanged }
             data.append(read)
         }
         guard data.count < byteCount else { return data }
         let position = offset + UInt64(data.count) - earlierByteCount
-        let own = try Self.read(ownHandle, at: position, upToCount: byteCount - data.count)
+        let own = try PositionedFileReading.read(ownHandle, at: position, upToCount: byteCount - data.count)
         guard !data.isEmpty else { return own }
         data.append(own)
         return data
@@ -72,10 +72,5 @@ struct TranscriptLog {
         case .file(let handle): handle
         case .decodedCopy(let copy): copy.handle
         }
-    }
-
-    private static func read(_ handle: FileHandle, at offset: UInt64, upToCount byteCount: Int) throws -> Data {
-        try handle.seek(toOffset: offset)
-        return try handle.read(upToCount: byteCount) ?? Data()
     }
 }

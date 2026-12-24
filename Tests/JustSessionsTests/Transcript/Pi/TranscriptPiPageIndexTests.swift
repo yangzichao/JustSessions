@@ -105,9 +105,10 @@ struct TranscriptPiPageIndexTests {
     }
 
     private static func lineAtATime(in index: TranscriptFileIndex, log: TranscriptLog) throws -> [Int] {
+        let window = TranscriptRecordWindow(log: log, index: index)
         let links = try index.lineStarts.indices.compactMap { record -> PiEntryLink? in
             var data = try #require(
-                try index.readRecord(at: record, from: log, maximumByteCount: TranscriptPageLimits().maximumRecordByteCount))
+                try window.record(at: record, maximumByteCount: TranscriptPageLimits().maximumRecordByteCount))
             while data.last == 10 || data.last == 13 { data.removeLast() }
             return PiEntryLink(line: data, lineIndex: record)
         }

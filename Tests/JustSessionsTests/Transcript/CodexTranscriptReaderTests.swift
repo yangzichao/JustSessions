@@ -49,18 +49,18 @@ struct CodexTranscriptReaderTests {
         func line(_ text: String) -> Data { Data(text.utf8) }
 
         #expect(
-            !CodexTranscriptReader.mightContainTranscriptItem(
+            !CodexTranscriptLineFilter.mightContainTranscriptItem(
                 line(#"{"timestamp":"t","ordinal":1,"type":"event_msg","payload":{"type":"item_completed"}}"#)))
         #expect(
-            !CodexTranscriptReader.mightContainTranscriptItem(
+            !CodexTranscriptLineFilter.mightContainTranscriptItem(
                 line(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call_output"}}"#)))
         #expect(
-            CodexTranscriptReader.mightContainTranscriptItem(
+            CodexTranscriptLineFilter.mightContainTranscriptItem(
                 line(#"{"timestamp":"t","type":"response_item","payload":{"type":"function_call","name":"shell"}}"#)))
         #expect(
-            CodexTranscriptReader.mightContainTranscriptItem(
+            CodexTranscriptLineFilter.mightContainTranscriptItem(
                 line(#"{"timestamp":"t","type":"response_item","payload":{"type":"message"}}"#)))
-        #expect(CodexTranscriptReader.mightContainTranscriptItem(line(#"{"type":"event_msg","timestamp":"t"}"#)))
+        #expect(CodexTranscriptLineFilter.mightContainTranscriptItem(line(#"{"type":"event_msg","timestamp":"t"}"#)))
     }
 
     private func codexItem(_ payload: [String: Any]) -> [String: Any] {
