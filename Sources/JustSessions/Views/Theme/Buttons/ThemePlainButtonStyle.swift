@@ -27,21 +27,23 @@ private struct ThemePlainButtonSurface<Label: View>: View {
     let showsHover: Bool
 
     @Environment(\.isEnabled) private var isEnabled
-    @State private var isHovered = false
 
     private var shape: AnyShape {
         cornerRadius.map { AnyShape(RoundedRectangle($0)) } ?? AnyShape(Circle())
     }
 
     var body: some View {
+        if showsHover {
+            surface.modifier(ThemeButtonHoverFill(shape: shape))
+        } else {
+            surface
+        }
+    }
+
+    private var surface: some View {
         label
             .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
-            .background {
-                if isEnabled && showsHover && isHovered {
-                    shape.fill(ThemePalette.hoverFill)
-                }
-            }
             .overlay {
                 if isEnabled && isPressed {
                     shape.fill(ThemePalette.pressedFill).allowsHitTesting(false)
@@ -49,6 +51,20 @@ private struct ThemePlainButtonSurface<Label: View>: View {
             }
             .contentShape(shape)
             .opacity(isEnabled ? 1 : 0.4)
+    }
+}
+
+private struct ThemeButtonHoverFill: ViewModifier {
+    let shape: AnyShape
+
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var isHovered = false
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                if isEnabled && isHovered { shape.fill(ThemePalette.hoverFill) }
+            }
             .onHover { isHovered = $0 }
     }
 }

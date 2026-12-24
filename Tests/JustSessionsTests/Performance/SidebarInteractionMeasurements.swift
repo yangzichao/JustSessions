@@ -136,7 +136,7 @@ final class SidebarPerfHarness {
     let conversations: [Conversation]
     let listedHost: SessionHost
     let controls: SidebarPerfControls
-    private let window: NSWindow
+    let window: NSWindow
     private let hostingView: NSHostingView<AnyView>
 
     var hostedViews: [NSView] {
@@ -429,7 +429,7 @@ final class SidebarPerfHarness {
         }
     }
 
-    private func settle() async throws {
+    func settle() async throws {
         for _ in 0..<8 {
             hostingView.layoutSubtreeIfNeeded()
             window.displayIfNeeded()
