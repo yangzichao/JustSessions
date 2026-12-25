@@ -1609,6 +1609,31 @@ The footprint also holds the 200 MB or so that Metal takes for any program that 
 
 **Tried and dropped:** a `contentShape(Rectangle())` around a row, a tab, a tab group, the tab bar, the sidebar, or the detail pane, so that SwiftUI could answer for the whole container (debug builds). None was cheaper by more than the runs differ. Around rows it cost 9–16% more over the sidebar, around tabs and groups 8–14% more over the tab bar, and around the detail pane about 55% more over the tab bar.
 
+### 53. What the syncs of each second did while nothing changed
+
+**Evidence:** in the app in use, v1.6.7, with 24 Claude Code tabs running and 9 reopened tabs waiting to be shown, the syncs that run once a second did the same work again although nothing had changed. In a `sample` of the idle app they were two thirds of the main thread's work, and the live-name sync alone was almost half; `sample` slows file calls down, so the true shares are smaller.
+
+- The live-name sync read and parsed the registry file of every Claude Code tab on the main thread, about 2.2 ms a second there. The activity sync read and parsed them all again in the background. Asking for the status of the same files takes 0.06 ms.
+- For each tab with a name chosen by `/rename`, it then went through the listed sessions twice to find the tab's own.
+- Following appended names opened and closed every tab's session file to ask for its size.
+- The lookup of the CLIs' process IDs in tmux ran `tmux list-panes` every second. It skips a tab once its process is known, but a tab waiting to be shown has no CLI yet, so one such tab was enough to keep it going.
+
+**Change:** `ClaudeLiveSessionRecordCache` keeps each registry record until its file's date, size, or number changes, for both syncs and every window. A chosen name finds its session through the id index, as PERF-88 does. `AppendedJSONLinesReader` opens a file only when it doesn't end where the last read stopped. The process lookup asks only for tabs whose CLI runs. What each sync finds, and how soon, stays the same.
+
+**Measured:** `IdleSyncMeasurements`: 3,000 sessions listed, 24 running tabs with a chosen name, and 9 waiting ones, with nothing changing. It counts instructions, as item 52 does, because the Mac was busy with other work. Release builds of `0e79be6d` and of this change, alternating, two rounds each, median of 60 syncs on an Apple M4 Max, macOS 27.0.1, Swift 6.4:
+
+| Million instructions a sync | Before | After |
+| --- | --- | --- |
+| Live names, on the main thread | 14.75–14.90 | 1.95–1.96 |
+| Activity | 11.65–11.80 | 3.69–3.72 |
+| Appended names | 5.62–5.82 | 2.27–2.28 |
+| Process lookup in tmux, in the app | 5.90 | 0.12 |
+| Process lookup in tmux, in `tmux` itself | 24.5 | none |
+
+In the app itself, a build of #466 and one of this change started together as isolated copies, each with one Claude Code tab running and seven waiting: in their first 40 seconds they ran `tmux list-panes` 29 times and twice. With this change a new name and status in the registry file still showed in the tab and the sidebar about a second later. Both copies ran a stand-in for `claude` that writes the registry file.
+
+SSH tabs read names and activity from the terminal's title, so of these only the id index concerns them.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1646,6 +1671,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `SSHHostDiscoveryMeasurements`: listing the copy of an SSH host with 200 sessions in projects under `/home`, for the first time and again (PERF-27).
   - `HiddenGhosttyTabMemoryMeasurements`: the memory of 10 Ghostty tabs shown once and hidden, then after the window changes size (PERF-101).
   - `PointerMoveMeasurements`: what one move of the pointer costs over the sidebar, the tab bar, and the terminal (PERF-102).
+  - `IdleSyncMeasurements`: the syncs that run once a second for tabs on this Mac, while nothing changes (PERF-103).
   - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
 
 ## Measurement suites

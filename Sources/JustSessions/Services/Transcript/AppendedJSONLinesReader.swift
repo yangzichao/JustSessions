@@ -12,6 +12,7 @@ struct AppendedJSONLinesReader {
     }
 
     mutating func newLines() -> [Data] {
+        if hasReadEverything { return [] }
         guard let handle = try? FileHandle(forReadingFrom: file) else { return [] }
         defer { try? handle.close() }
         guard let endOffset = try? handle.seekToEnd() else { return [] }
@@ -30,5 +31,10 @@ struct AppendedJSONLinesReader {
         self.readOffset = startOffset + UInt64(completeLines.count)
         let lines = completeLines.split(separator: Self.newline).map { Data($0) }
         return startOffset > readOffset ? Array(lines.dropFirst()) : lines
+    }
+
+    private var hasReadEverything: Bool {
+        guard let readOffset, let status = FileStatus(of: file), status.isRegularFile else { return false }
+        return status.byteCount == readOffset
     }
 }

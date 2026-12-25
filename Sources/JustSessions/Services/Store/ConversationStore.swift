@@ -307,8 +307,9 @@ final class ConversationStore {
     }
 
     func applySuggestedTitle(_ title: String, toSessionID sessionID: String, provider: ConversationProvider, on host: SessionHost) {
-        guard let index = conversations.firstIndex(where: { $0.provider == provider && $0.host == host && $0.sessionID == sessionID }),
-            conversations[index].suggestedTitle != title
+        let conversationID = Conversation.id(provider: provider, sessionID: sessionID, host: host)
+        guard let conversation = conversationIndex.conversation(withID: conversationID), conversation.suggestedTitle != title,
+            let index = conversations.firstIndex(where: { $0.id == conversationID })
         else { return }
         conversations[index] = conversations[index].withSuggestedTitle(title)
     }
