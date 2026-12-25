@@ -24,9 +24,13 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     var acceptsDroppedFiles = false {
         didSet { registerForDroppedFilesOnlyWhileShown() }
     }
-    private var isShownInWorkspace = true {
-        didSet { registerForDroppedFilesOnlyWhileShown() }
+    private(set) var isShownInWorkspace = true {
+        didSet {
+            registerForDroppedFilesOnlyWhileShown()
+            drawNewSizesOnlyWhileShown()
+        }
     }
+    var hasNewSizeToDrawOnceShown = false
     var copyDroppedFilesToHost: ((_ fileURLs: [URL]) -> Bool)?
     let imagePaste = TerminalImagePaste()
     lazy var promptSelection = TerminalPromptSelection(terminal: self)
@@ -106,7 +110,10 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
 
     func setWorkspaceActive(_ isActive: Bool) {
         outputCoalescer.isActive = isActive
-        if !isActive { promptSelection.cancel() }
+        if !isActive {
+            promptSelection.cancel()
+            drawAnyNewSizeBeforeHiding()
+        }
         setSurfaceVisible(isActive)
         isShownInWorkspace = isActive
     }
@@ -161,7 +168,10 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
 
     override func setFrameSize(_ newSize: NSSize) {
         outputCoalescer.flush()
-        if newSize != frame.size { promptSelection.cancel() }
+        if newSize != frame.size {
+            promptSelection.cancel()
+            if !isShownInWorkspace { hasNewSizeToDrawOnceShown = true }
+        }
         super.setFrameSize(newSize)
     }
 
@@ -382,6 +392,7 @@ extension GhosttyTabTerminalView: TerminalSurfaceTitleDelegate {
 extension GhosttyTabTerminalView: TerminalSurfaceLifecycleDelegate {
     func terminalDidAttachSurface(_ surface: TerminalSurface) {
         terminalSurface = surface
+        drawNewSizesOnlyWhileShown()
     }
 
     func terminalDidDetachSurface() {

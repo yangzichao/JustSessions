@@ -15,11 +15,16 @@ struct CodexTranscriptReader {
             offset += UInt64(chunk.count)
             return chunk
         }
-        try JSONLinesReader.forEachLine(inChunks: nextChunk) { line in
-            guard CodexTranscriptLineFilter.mightContainTranscriptItem(line) else { return }
-            JSONDocumentParser.withRoot(of: line) { append($0, to: &builder) }
-        }
+        try JSONLinesReader.forEachLine(inChunks: nextChunk) { append(line: $0, to: &builder) }
         return builder.build()
+    }
+
+    func append(line: Data, to builder: inout TranscriptBuilder) {
+        switch CodexTranscriptLineFilter.verdict(on: line) {
+        case .showsNothing: return
+        case .showsCompactionNote(let timestamp): builder.appendCompactionNote(timestamp: timestamp)
+        case .needsParsing: JSONDocumentParser.withRoot(of: line) { append($0, to: &builder) }
+        }
     }
 
     func append(_ record: BorrowedJSONValue, to builder: inout TranscriptBuilder) {

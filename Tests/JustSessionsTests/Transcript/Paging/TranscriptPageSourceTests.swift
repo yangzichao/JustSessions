@@ -114,6 +114,27 @@ struct TranscriptPageSourceTests {
         #expect(page.decodedByteCount < 1_024)
     }
 
+    @Test func anOversizedCompactionStillShowsItsNote() async throws {
+        let fixture = try TranscriptPagingFixture(count: 1)
+        defer { fixture.remove() }
+        let compaction =
+            #"{"timestamp":"2026-10-02T12:00:00.000Z","type":"compacted","payload":{"message":"","replacement_history":[""#
+            + String(repeating: "x", count: 200_000) + "\"]}}\n"
+        let handle = try FileHandle(forWritingTo: fixture.file)
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data(compaction.utf8))
+        try handle.close()
+        var limits = TranscriptPageLimits()
+        limits.maximumRecordByteCount = 1_024
+
+        let page = try await TranscriptPageSource(file: fixture.file, provider: .codex, limits: limits).read(.latest)
+
+        let note = try #require(page.entries.last)
+        #expect(note.content == .note(TranscriptBuilder.compactionNoteText))
+        #expect(note.timestamp == ConversationMetadata.date("2026-10-02T12:00:00.000Z"))
+        #expect(page.decodedByteCount < 1_024)
+    }
+
     @Test func cancellationDoesNotReturnAnObsoletePage() async throws {
         let fixture = try TranscriptPagingFixture()
         defer { fixture.remove() }

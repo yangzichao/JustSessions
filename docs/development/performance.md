@@ -222,7 +222,7 @@ No difference stands out from the noise:
 | 8 | [Scrolling re-rendered every transcript entry](#8-scrolling-re-rendered-every-transcript-entry) | Done: scrolling PR |
 | 9 | [SwiftUI's scroll position tracking](#9-swiftuis-scroll-position-tracking) | Done: issue #55 |
 | 10 | [Message search decoded every image](#10-message-search-decoded-every-image) | Done: issue #59 |
-| 11 | [Codex's compacted records are parsed in full](#11-codexs-compacted-records-are-parsed-in-full) | To investigate |
+| 11 | [Codex's compacted records are parsed in full](#11-codexs-compacted-records-are-parsed-in-full) | Done: this change |
 | 12 | [Every reader decoded its own images](#12-every-reader-decoded-its-own-images) | Done: issue #62 |
 | 13 | [Each OpenCode page read every message's data](#13-each-opencode-page-read-every-messages-data) | Done: issue #60 |
 | 14 | [A CLI activity change updates only the rows in view](#14-a-cli-activity-change-updates-only-the-rows-in-view) | Measured, no change: issue #61 |
@@ -430,9 +430,12 @@ The gain is smaller on real sessions. On one contributor's 46 Claude Code and 16
 
 ### 11. Codex's compacted records are parsed in full
 
-**Evidence:** a Codex `compacted` record carries the conversation it replaced, images included. The reader only shows a note for it, but `CodexTranscriptReader.mightContainTranscriptItem` lets the line through, so the whole record is JSON-parsed. In the 163 Codex sessions of item 10, these records held 306 MiB of image base64, 16% of all of it, and more than the messages themselves.
+**Evidence:** a Codex `compacted` record carries the conversation it replaced, images included. The reader only shows a note for it, but the line check let the line through, so the whole record was JSON-parsed. In the 163 Codex sessions of item 10, these records held 306 MiB of image base64, 16% of all of it, and more than the messages themselves. In the 1,257 compressed files of item 50, 259 hold 1,365 of them, 744 MiB of 8.3 GiB. The median is 283 KiB, a tenth are over 1.4 MiB, and the largest is 11.3 MiB. One over the 16 MiB a reader takes showed "This record is too large to preview." instead of the note.
 
-**Plan:** measure how much reading time these records take. If it matters, add the note from the line's start, which holds the timestamp and type, without parsing the rest.
+**Change:** `CodexTranscriptLineFilter` tells a compaction, with its time, from the start of its line, so nothing after it is parsed and its size no longer matters. A line in any other layout than Codex's own is still parsed.
+
+**Measured:** a temporary probe read all 1,214 listed Codex sessions three times for search and once page by page, in release builds of `d960b866` and of this change, alternating, two rounds each, on an Apple M4 Max, macOS 27.0.1, Swift 6.4. It counted instructions, because other work kept the load average above 50. The whole run took 602–603 billion instructions before and 587–588 after, 2.5% less, and its peak footprint went from 203–212 to 184 MB. Both builds gave the same search text, entries, and timestamps for every session, among them 1,269 notes.
+
 ### 12. Every reader decoded its own images
 
 **Evidence:** each `TranscriptImageView` decoded its image in a detached task of its own and kept the result. The reader lays out every loaded entry, so opening a session decodes all the images in its loaded pages at once. Opening the session again, after reading another one, decoded them all again. A second reader of the same session, such as a reading window beside the preview, decoded them a second time and kept a second copy.
@@ -1560,6 +1563,52 @@ Opening the same generated session's preview, 35 → 33–34 ms, and its map, 55
 
 **Limits of the result:** zstd is now 57% of what reading the Codex sessions takes, about what it takes alone, so there is little left to win there. The largest session still takes over a second, because one session is read on one core.
 
+### 51. Hidden Ghostty tabs took their graphics memory back at every new window size
+
+**Evidence:** Ghostty frees a surface's render targets and buffers when the surface is hidden ([ghostty#14017](https://github.com/ghostty-org/ghostty/pull/14017), in the pinned library). But its layer sets `needsDisplayOnBoundsChange`, and the layer's `display` draws a frame whether or not the surface shows, which makes them all again. Nothing frees them until the tab is shown and hidden once more. In Ghostty's own app a hidden tab is in a window of its own; here it stays in the shown tab's window at zero opacity and is laid out with it, so each new window, sidebar, or Files panel width did this for every hidden tab. Changing the theme, light or dark, or the font size of a hidden tab, or taking its window off the screen and back, did not.
+
+**Change:** `GhosttyTabTerminalView+HiddenDrawing` turns `needsDisplayOnBoundsChange` off while the tab is hidden. A tab whose size changed meanwhile draws once as it is shown, before its first frame on screen. A tab hidden in the same turn as it gets a new size draws it first, while its memory will still be freed. A hidden tab's terminal and its CLI still get each new size at once. SwiftTerm tabs are unchanged.
+
+**Measured:** `HiddenGhosttyTabMemoryMeasurements`: 10 tabs, each shown once, in a 1,400 × 900 window at 2×. Release builds of `d960b866` and of this change, alternating, two rounds each, on an Apple M4 Max, macOS 27.0.1, Swift 6.4.
+
+| Held by Metal / memory footprint | Before | After |
+| --- | --- | --- |
+| One tab shown, nine hidden | 61 / 411–418 MB | 61 / 445–452 MB |
+| After making the window smaller | 213 / 552–554 MB | 54 / 357–360 MB |
+| Then with every tab hidden | 160 / 305–307 MB | 1 / 110–112 MB |
+
+The app itself, v1.6.7 against this change: isolated copies side by side, 8 plain terminals, a 1,400 × 850 window, `top`'s memory 6 s after each step.
+
+| Step | Before | After |
+| --- | --- | --- |
+| Each tab shown once | 401 MB | 418 MB |
+| Window made smaller, then larger again | 484, then 611 MB | 396, then 409 MB |
+| Sidebar hidden, then shown | 575, then 675 MB | 418, then 416 MB |
+| Files panel shown, then hidden | 486, then 617 MB | 401, then 418 MB |
+
+Showing each tab again brought the old build back to about 400 MB. In both builds a tab resized while hidden showed its new size in the first frame captured after the switch, in 4 of 4 tries.
+
+The footprint also holds the 200 MB or so that Metal takes for any program that draws and gives back after about 3 idle seconds (item 47), which is why its first row moves by more than the change does.
+
+**Not worth doing:** the layer keeps a hidden tab's last frame as its contents. Clearing that too made no difference to the footprint: 360 and 112 MB in the last two rows against 363 and 115 MB.
+
+### 52. Moving the pointer
+
+**Evidence:** in a 20-second `sample` of the app in use, with 23 tabs, the main thread was busy 14.5% of the time, and 30% of that was SwiftUI finding what is under the pointer. At each move it walks down the views there, asking each one whether it holds the pointer.
+
+**Measured:** `PointerMoveMeasurements` moves the pointer over the sidebar, the tab bar, and the terminal, with 2,000 sessions and 24 tabs. It counts instructions, because a move's CPU time varied two- to threefold with the Mac's load, while its instructions repeat within 2%. A move costs the same with 300 sessions as with 2,000, within 3%.
+
+**Change:** `ThemePlainButtonStyle` followed the pointer also for the buttons that show no hover fill: project rows, session rows, and tabs, which draw their own. It now does so only for the ones that show it. Release builds of `d960b866` and of this change, alternating, two rounds each, median of 200 moves:
+
+| Million instructions a move | Before | After |
+| --- | --- | --- |
+| Over the sidebar, projects collapsed | 8.89 | 8.05–8.09 |
+| Over the sidebar, projects expanded | 8.62–8.68 | 7.88–7.93 |
+| Over the tab bar | 12.31–12.66 | 11.64–11.98 |
+| Over the terminal | 0.96–1.02 | 0.96–1.01 |
+
+**Tried and dropped:** a `contentShape(Rectangle())` around a row, a tab, a tab group, the tab bar, the sidebar, or the detail pane, so that SwiftUI could answer for the whole container (debug builds). None was cheaper by more than the runs differ. Around rows it cost 9–16% more over the sidebar, around tabs and groups 8–14% more over the tab bar, and around the detail pane about 55% more over the tab bar.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1595,6 +1644,8 @@ Or open the trace in Instruments. Keep these points in mind:
   - `FilesPanelResizeMeasurements`: one pointer move on the sidebar's and on the Files panel's edge, beside the file list, Markdown, and code, and returning to an open file's tab (PERF-96).
   - `TabBarDragMeasurements`: one pointer move while a tab, or a group by its label, is dragged along a bar of 18 tabs in 3 groups.
   - `SSHHostDiscoveryMeasurements`: listing the copy of an SSH host with 200 sessions in projects under `/home`, for the first time and again (PERF-27).
+  - `HiddenGhosttyTabMemoryMeasurements`: the memory of 10 Ghostty tabs shown once and hidden, then after the window changes size (PERF-101).
+  - `PointerMoveMeasurements`: what one move of the pointer costs over the sidebar, the tab bar, and the terminal (PERF-102).
   - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
 
 ## Measurement suites
@@ -1612,6 +1663,7 @@ Most suites report `Perf | <scenario> | <metric> | <value>` lines. These notes s
 - `IncrementalMessageSearchMeasurements`: each run of the resumed path is checked against a clean full read: entry IDs, segments, and the first match of several queries. The steps mirror `SessionMessageIndex.searchableText`: look the session up in the cache, read it, save it, and fold it for searching. Memory is how far the physical footprint rose above where it started during the operation, from the kernel's footprint high-water mark, reset before it. `JUSTSESSIONS_PERF_FIXTURES` picks fixtures, such as `10,realistic`; all four run by default.
 - `MessageSearchReadingMeasurements`: image size 0 is the text-only control. 160 KiB and 745 KiB are the median and 90th percentile base64 length of 6,619 images in one contributor's Codex sessions, October 2026.
 - `OpenCodeTranscriptPagingMeasurements`: paging through a long OpenCode session in its database, as the reader and message search do: the latest page, five pages back from it, a page in the middle, and the whole session read for search. Each reader keeps one page source, as the reader does. Medians of five. Messages carry what OpenCode stores: an assistant reply's model, token counts, cost, and paths, and on every fifth prompt a summary with file diffs, which hold whole files.
+- `PointerMoveMeasurements`: sends the moves to the views that follow the pointer, as AppKit does for the key window, because a test process never has one. SwiftUI ignores them until its tracking area's owner has had a `mouseEntered` with that area's number. It reports the process's instructions, not time: the same work counts the same on a fast and a slow core and at any clock speed.
 - `ProjectFileCodeMeasurements`: opening 1 MB of Swift, JSON, and HTML in the Files panel, each a short snippet repeated: the loader with and without tokens, then on the main thread a fresh `NSTextView` given the text as a plain string, as before item 37, as colored text without tokens, and with them, setting colored text built beforehand, and finding its line numbers. Medians of five.
 - `ProjectFileDiffMeasurements`: showing a 1 MB Swift diff in the Changes tab: finding its tokens, then on the main thread a fresh `NSTextView` given the diff's text without tokens and with them, setting colored text built beforehand, and finding its line numbers. Medians of five.
 - `RemoteToolStepMeasurements`: listing one tool's copy from an SSH host with thousands of sessions when the copy found what the last one did, which is what most of a refresh's 6 tool steps find. Before item 32 each step sorted, compared, and published the whole list again.
