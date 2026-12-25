@@ -18,7 +18,7 @@ extension ConversationStore {
 
     func lookUpTmuxPaneProcesses() async {
         let tabs = terminalSessions.filter {
-            $0.host == .thisMac && !$0.isPlainTerminal && $0.tmuxSessionName != nil && $0.tmuxPaneProcessID == nil && !$0.hasExited
+            $0.host == .thisMac && !$0.isPlainTerminal && $0.tmuxSessionName != nil && $0.tmuxPaneProcessID == nil && $0.isRunning
         }
         guard !tabs.isEmpty, let tmuxServer = commandResolver.thisMacTmuxServer() else { return }
         let processIDs = await Task.detached(priority: .utility) {

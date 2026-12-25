@@ -16,9 +16,8 @@ extension ConversationStore {
 
     func applyChosenName(_ name: String, toSessionID sessionID: String, provider: ConversationProvider, shownIn tab: TerminalSession) {
         applySuggestedTitle(name, toSessionID: sessionID, provider: provider, on: tab.host)
-        let matchingConversation = conversations.first {
-            $0.provider == provider && $0.host == tab.host && $0.sessionID == sessionID
-        }
+        let matchingConversation = conversationIndex.conversation(
+            withID: Conversation.id(provider: provider, sessionID: sessionID, host: tab.host))
         tab.updateDisplayTitle(matchingConversation.map(title(for:)) ?? name)
     }
 }

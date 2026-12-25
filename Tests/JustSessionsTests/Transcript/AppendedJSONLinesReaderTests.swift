@@ -68,6 +68,21 @@ struct AppendedJSONLinesReaderTests {
         #expect(reader.newLines() == jsonLines(["{\"last\":1}"]))
     }
 
+    @Test func followsAFileReachedThroughASymbolicLink() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent("session.jsonl")
+        let link = directory.appendingPathComponent("link.jsonl")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: file)
+        try Data(String(repeating: "x", count: file.path.utf8.count - 1).appending("\n").utf8).write(to: file)
+        var reader = AppendedJSONLinesReader(file: link)
+        _ = reader.newLines()
+
+        try append("{\"after\":1}\n", to: file)
+
+        #expect(reader.newLines() == jsonLines(["{\"after\":1}"]))
+    }
+
     @Test func readsNothingFromAMissingFile() {
         var reader = AppendedJSONLinesReader(file: URL(fileURLWithPath: "/tmp/justsessions-tests/missing-\(UUID().uuidString).jsonl"))
 
