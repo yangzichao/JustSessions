@@ -198,6 +198,7 @@ final class ConversationStore {
         self.keptHostChecks = KeptHostChecks.load(from: userDefaults)
         copyOnSelectSubscription = followCopyOnSelect()
         applyRemoteShellStartups()
+        applyKeptRemoteCLILocations()
         sshHostsLoggedIn = SSHLoginConnections.shared.loggedInHosts
         LoginShellEnvironment.warmUpInBackground()
         ClaudeSessionIDFlagSupport.shared.warmUpInBackground()

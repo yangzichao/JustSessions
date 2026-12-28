@@ -61,6 +61,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
     private var themeReporting = TerminalThemeReporting()
     private var themeReportWaitingForGhosttysBackgroundAnswer: String?
     private(set) var outputModeScanner = TerminalOutputModeScanner()
+    private var titleScanner = TerminalTitleScanner()
 
     override convenience init(frame: NSRect) {
         self.init(frame: frame, appearanceStore: .shared, themeStore: .shared)
@@ -273,6 +274,7 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         processInput.outputArrived(bytes)
         inMemorySession.receive(Data(bytes))
         outputBackpressure.outputPassedToGhostty(byteCount: bytes.count)
+        for title in titleScanner.titles(in: bytes) { processObserver?.titleChanged(title) }
         themeReportsToSendAfterFeeding.forEach(sendTerminalReport)
         promptSelection.terminalOutputArrived()
     }
@@ -380,12 +382,6 @@ final class GhosttyTabTerminalView: AppTerminalView, TabTerminalView {
         } else if let previousPalette, previousPalette.isDark != palette.isDark {
             onUnheardLightDarkChange?()
         }
-    }
-}
-
-extension GhosttyTabTerminalView: TerminalSurfaceTitleDelegate {
-    func terminalDidChangeTitle(_ title: String) {
-        processObserver?.titleChanged(title)
     }
 }
 
