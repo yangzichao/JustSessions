@@ -74,6 +74,18 @@ struct TabTerminalLifecycleTests {
     }
 
     @Test(arguments: TerminalEngine.allCases)
+    func aTitleAsLongAsClaudeCodesRelayOnAnSSHHostSendsReachesTheTab(_ engine: TerminalEngine) async throws {
+        let longTitle = RemoteClaudeSessionTitle.titlePrefix + String(repeating: "a", count: 4000) + ":"
+        let fixture = try TabTerminalFixture(
+            engine: engine, script: "printf '\\033]0;%s\\007' 'Short title' '\(longTitle)'; exec sleep 30")
+        defer { fixture.tearDown() }
+
+        fixture.tab.startIfNeeded()
+
+        try await expectEventually { fixture.tab.terminalTitle == longTitle }
+    }
+
+    @Test(arguments: TerminalEngine.allCases)
     func closingTheTabHangsUpOnTheProcessAndReapsIt(_ engine: TerminalEngine) async throws {
         // Ignores SIGTERM, the signal `terminate()` sends, so only the SIGHUP of closing ends it.
         let fixture = try TabTerminalFixture(engine: engine, script: "trap '' TERM; echo READY; while :; do sleep 0.1; done")
