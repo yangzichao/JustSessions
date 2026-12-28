@@ -99,10 +99,7 @@ extension ConversationStore {
         if let status {
             setTmuxSessionNames(status.tmuxSessionNames, on: .ssh(host))
             setTmuxServerProblem(status.tmuxServerProblem, on: host)
-            if let locations = status.cliLocations {
-                RemoteHostCLILocations.shared.setLocations(locations, on: host)
-                setInstalledProviders(Set(locations.keys), on: .ssh(host))
-            }
+            if let locations = status.cliLocations { applyRemoteCLILocations(locations, on: host) }
             checkClaudeSessionIDFlagIfUnanswered(on: host)
         }
         setRemoteHostRefreshStatus(.refreshed(refreshedAt), host: host)
@@ -200,8 +197,7 @@ extension ConversationStore {
         windowRegistry.latestRemoteHostCopies.forget(host)
         remoteSessionCopySteps.removeValue(forKey: .ssh(host))
         tmuxSessionNamesByHost.removeValue(forKey: .ssh(host))
-        installedProvidersByHost.removeValue(forKey: .ssh(host))
-        RemoteHostCLILocations.shared.forgetLocations(on: host)
+        forgetRemoteCLILocations(on: host)
         replaceConversations(on: .ssh(host), with: [])
         Task.detached(priority: .utility) { [weak self] in
             for task in cancelled { await task.value }

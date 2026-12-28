@@ -83,10 +83,7 @@ extension ConversationStore {
         if let shellStartupResult = outcome.shellStartupResult {
             applyRemoteShellStartupCheckResult(shellStartupResult, on: host)
         }
-        if let cliLocations = outcome.cliLocations {
-            RemoteHostCLILocations.shared.setLocations(cliLocations, on: host)
-            setInstalledProviders(Set(cliLocations.keys), on: .ssh(host))
-        }
+        if let cliLocations = outcome.cliLocations { applyRemoteCLILocations(cliLocations, on: host) }
         keepHostCheck(KeptHostCheck(report: outcome.report, appVersion: FeedbackEnvironment.current.appVersion), on: host)
     }
 }
