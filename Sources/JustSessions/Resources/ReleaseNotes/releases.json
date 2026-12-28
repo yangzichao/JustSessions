@@ -1,5 +1,45 @@
 [
   {
+    "version": "1.6.9",
+    "publishedOn": "2026-12-27",
+    "title": {
+      "en": "Faster message search",
+      "zh-Hans": "消息搜索更快"
+    },
+    "sections": [
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "The first message search across Claude Code and Codex sessions is several times faster.",
+            "zh-Hans": "首次在 Claude Code 和 Codex 会话中搜索消息，速度快了数倍。"
+          },
+          {
+            "en": "With many tabs open, Claude Code tabs use less CPU and hidden Ghostty tabs less graphics memory.",
+            "zh-Hans": "打开许多标签页时，Claude Code 标签页占用的 CPU 更少，隐藏的 Ghostty 标签页占用的显存更少。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed names and activity of Claude Code tabs on SSH hosts not updating in the Ghostty engine.",
+            "zh-Hans": "修复了使用 Ghostty 引擎时，SSH 主机上 Claude Code 标签页的名称和状态不更新的问题。"
+          },
+          {
+            "en": "Fixed reopened SSH tabs failing to start when the host's login shell doesn't find the CLI.",
+            "zh-Hans": "修复了主机的登录 shell 找不到 CLI 时，重新打开的 SSH 标签页无法启动的问题。"
+          },
+          {
+            "en": "Small bug fixes.",
+            "zh-Hans": "修复了一些小问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.8",
     "publishedOn": "2026-12-23",
     "title": {
