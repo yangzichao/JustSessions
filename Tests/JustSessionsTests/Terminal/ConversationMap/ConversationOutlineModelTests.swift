@@ -10,6 +10,11 @@ struct ConversationOutlineModelTests {
         ConversationOutlineModel(checkInterval: .milliseconds(20), minimumReadInterval: minimumReadInterval)
     }
 
+    static func model(holding reads: HeldOutlineReads) -> ConversationOutlineModel {
+        ConversationOutlineModel(
+            checkInterval: .milliseconds(20), minimumReadInterval: .milliseconds(40), readOutline: reads.read(with:))
+    }
+
     @Test func theCadenceIsTheBudgets() {
         #expect(ConversationOutlineModel.checkInterval(on: .thisMac) == .seconds(1))
         #expect(ConversationOutlineModel.checkInterval(on: .ssh("host")) == .seconds(5))
@@ -121,84 +126,87 @@ struct ConversationOutlineModelTests {
     }
 
     @Test func aCancelledReadDoesNotDelayTheNext() async throws {
-        let fixture = try TranscriptPagingFixture(count: 200_000)
+        let fixture = try TranscriptPagingFixture(count: 10)
         defer { fixture.remove() }
-        let model = Self.model()
+        let reads = HeldOutlineReads()
+        let model = Self.model(holding: reads)
         let first = OutlineWatch(model, fixture.conversation)
         try await expectEventually { model.readCount == 1 }
-        try await Task.sleep(for: .milliseconds(500))
-        try #require(model.outline == nil, "the first read must still be running when it is cancelled")
+        let nextReadAt = model.nextReadAt
         first.cancel()
+        reads.release(fixture.conversation)
         try await expectEventually { first.hasEnded }
+        #expect(model.nextReadAt == nextReadAt)
         let second = OutlineWatch(model, fixture.conversation)
         defer { second.cancel() }
-        try await expectEventually(timeout: .seconds(1)) { model.readCount == 2 }
+        try await expectEventually { model.readCount == 2 }
     }
 
     @Test func aReadUnwindingAfterARelinkDoesNotDelayTheNewSession() async throws {
-        let large = try TranscriptPagingFixture(count: 200_000)
-        let small = try TranscriptPagingFixture(count: 10)
+        let left = try TranscriptPagingFixture(count: 5)
+        let shown = try TranscriptPagingFixture(count: 10)
         defer {
-            large.remove()
-            small.remove()
+            left.remove()
+            shown.remove()
         }
-        let model = Self.model()
-        let clock = ContinuousClock()
-        let first = OutlineWatch(model, large.conversation)
+        let reads = HeldOutlineReads()
+        let model = Self.model(holding: reads)
+        let first = OutlineWatch(model, left.conversation)
         try await expectEventually { model.readCount == 1 }
-        let firstReadSeenRunning = clock.now
-        try await Task.sleep(for: .milliseconds(500))
-        try #require(model.outline == nil, "the first read must still be running when the tab relinks")
-        let cancelled = clock.now
         first.cancel()
-        let second = OutlineWatch(model, small.conversation)
+        let second = OutlineWatch(model, shown.conversation)
         defer { second.cancel() }
+        try await expectEventually { model.readCount == 2 }
+        let nextReadAt = model.nextReadAt
+        reads.release(left.conversation)
+        try await expectEventually { first.hasEnded }
+        #expect(model.nextReadAt == nextReadAt)
+        reads.release(shown.conversation)
         try await expectEventually { model.outline?.blocks.count == 10 }
-        let spacingTheOldReadWouldHaveCaused = (cancelled - firstReadSeenRunning) * ConversationOutlineModel.readCostMultiple
-        #expect(clock.now - cancelled < spacingTheOldReadWouldHaveCaused)
     }
 
     @Test func aRelinkReadsTheNewSessionWhileTheOldReadRuns() async throws {
-        let large = try TranscriptPagingFixture(count: 200_000)
-        let small = try TranscriptPagingFixture(count: 10)
+        let left = try TranscriptPagingFixture(count: 5)
+        let shown = try TranscriptPagingFixture(count: 10)
         defer {
-            large.remove()
-            small.remove()
+            left.remove()
+            shown.remove()
         }
-        let model = Self.model()
-        let first = OutlineWatch(model, large.conversation)
+        let reads = HeldOutlineReads()
+        let model = Self.model(holding: reads)
+        let first = OutlineWatch(model, left.conversation)
         try await expectEventually { model.readCount == 1 }
-        try await Task.sleep(for: .milliseconds(100))
-        try #require(model.outline == nil, "the first read must still be running when the tab relinks")
-        let second = OutlineWatch(model, small.conversation)
+        reads.release(shown.conversation)
+        let second = OutlineWatch(model, shown.conversation)
         defer {
-            first.cancel()
             second.cancel()
+            reads.release(left.conversation)
         }
-        try await expectEventually { model.outline?.blocks.count == 10 || first.hasEnded }
-        try #require(!first.hasEnded, "the first read must still be running when the new session's outline shows")
-        #expect(model.outline?.blocks.count == 10)
+        try await expectEventually { model.outline?.blocks.count == 10 }
+        #expect(!first.hasEnded)
     }
 
     @Test func aDiscardedReadDoesNotDelayTheNewSession() async throws {
-        let large = try TranscriptPagingFixture(count: 30_000)
-        let small = try TranscriptPagingFixture(count: 10)
+        let left = try TranscriptPagingFixture(count: 5)
+        let shown = try TranscriptPagingFixture(count: 10)
         defer {
-            large.remove()
-            small.remove()
+            left.remove()
+            shown.remove()
         }
-        let model = Self.model()
-        let first = OutlineWatch(model, large.conversation)
+        let reads = HeldOutlineReads()
+        let model = Self.model(holding: reads)
+        let first = OutlineWatch(model, left.conversation)
         try await expectEventually { model.readCount == 1 }
-        try await Task.sleep(for: .milliseconds(100))
-        try #require(model.outline == nil, "the first read must still be running when the new session's watch starts")
-        let second = OutlineWatch(model, small.conversation)
-        defer {
-            first.cancel()
-            second.cancel()
-        }
+        let second = OutlineWatch(model, shown.conversation)
+        defer { second.cancel() }
+        try await expectEventually { model.readCount == 2 }
+        let nextReadAt = model.nextReadAt
+        reads.release(left.conversation)
         try await expectEventually { first.hasEnded }
-        try await expectEventually(timeout: .seconds(1)) { model.outline?.blocks.count == 10 }
+        #expect(model.outline == nil)
+        #expect(model.nextReadAt == nextReadAt)
+        reads.release(shown.conversation)
+        try await expectEventually { model.outline?.blocks.count == 10 }
     }
 
     @Test func aBookmarkForTheSessionLeftLeavesTheMapFollowing() async throws {
@@ -216,7 +224,7 @@ struct ConversationOutlineModelTests {
         #expect(latest?.entry.id == TranscriptPageIdentity.entryID(record: 9, part: 0))
         #expect(model.outline?.blocks.count == 5)
         try shown.append(Self.record(5))
-        try await expectEventually(timeout: .seconds(5)) { model.outline?.blocks.count == 6 }
+        try await expectEventually { model.outline?.blocks.count == 6 }
     }
 
     @Test func followingPublishesNothingThroughTheStore() async throws {
