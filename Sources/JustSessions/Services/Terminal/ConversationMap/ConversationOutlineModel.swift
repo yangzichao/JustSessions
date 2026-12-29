@@ -12,19 +12,25 @@ final class ConversationOutlineModel {
     private(set) var outline: ConversationOutline?
     private(set) var couldNotRead = false
     @ObservationIgnored private(set) var readCount = 0
+    @ObservationIgnored private(set) var nextReadAt = ContinuousClock.now
     @ObservationIgnored private var reader: ConversationOutlineReader?
     @ObservationIgnored private var sourceKey: String?
     @ObservationIgnored private var watchGeneration = 0
     @ObservationIgnored private var runningWatch: Int?
     @ObservationIgnored private var readingReader: ConversationOutlineReader?
-    @ObservationIgnored private var nextReadAt = ContinuousClock.now
     @ObservationIgnored private var revision = 0
     @ObservationIgnored private let checkIntervalOverride: Duration?
     @ObservationIgnored private let minimumInterval: Duration
+    @ObservationIgnored private let readOutline: @MainActor (ConversationOutlineReader) async throws -> ConversationOutline?
 
-    init(checkInterval: Duration? = nil, minimumReadInterval: Duration = ConversationOutlineModel.minimumReadInterval) {
+    init(
+        checkInterval: Duration? = nil,
+        minimumReadInterval: Duration = ConversationOutlineModel.minimumReadInterval,
+        readOutline: @escaping @MainActor (ConversationOutlineReader) async throws -> ConversationOutline? = { try await $0.update() }
+    ) {
         checkIntervalOverride = checkInterval
         minimumInterval = minimumReadInterval
+        self.readOutline = readOutline
     }
 
     func watch(_ conversation: Conversation) async {
@@ -77,7 +83,7 @@ final class ConversationOutlineModel {
         let started = ContinuousClock.now
         readCount += 1
         do {
-            if let updated = try await reader.update(), reader === self.reader {
+            if let updated = try await readOutline(reader), reader === self.reader {
                 revision += 1
                 var stamped = updated
                 stamped.revision = revision

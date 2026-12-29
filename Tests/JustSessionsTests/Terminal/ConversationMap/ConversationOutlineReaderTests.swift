@@ -50,6 +50,19 @@ struct ConversationOutlineReaderTests {
         #expect(updated == (try await Self.fullRead(conversation)))
     }
 
+    @Test func aCancelledReadLeavesTheSessionToRead() async throws {
+        let fixture = try TranscriptPagingFixture(count: 600)
+        defer { fixture.remove() }
+        let reader = ConversationOutlineReader(fixture.conversation)
+        let read = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await reader.update()?.blocks.count
+        }
+        await #expect(throws: CancellationError.self) { try await read.value }
+        #expect(await reader.hasChanged())
+        #expect(try await reader.update()?.blocks.count == 600)
+    }
+
     @Test func anAppendExtendsAsAFullReadWould() async throws {
         let fixture = try TranscriptPagingFixture(count: 600)
         defer { fixture.remove() }
