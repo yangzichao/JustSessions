@@ -11,6 +11,8 @@ struct BorrowedJSONValue {
     var isObject: Bool { yyjson_is_obj(pointer) }
     var isString: Bool { yyjson_is_str(pointer) }
     var isTrue: Bool { yyjson_is_true(pointer) }
+    var integer: Int64? { yyjson_is_int(pointer) ? yyjson_get_sint(pointer) : nil }
+    var number: Double? { yyjson_is_num(pointer) ? yyjson_get_num(pointer) : nil }
 
     var string: String? {
         withUTF8 { String(decoding: $0, as: UTF8.self) }
@@ -50,7 +52,7 @@ struct BorrowedJSONValue {
         }
     }
 
-    private var elements: [BorrowedJSONValue]? {
+    var elements: [BorrowedJSONValue]? {
         var iterator = yyjson_arr_iter()
         guard yyjson_arr_iter_init(pointer, &iterator) else { return nil }
         var elements: [BorrowedJSONValue] = []

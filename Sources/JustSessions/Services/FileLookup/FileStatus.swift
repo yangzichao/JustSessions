@@ -8,6 +8,7 @@ struct FileStatus {
     let isFolder: Bool
     let byteCount: UInt64
     let modificationDate: Date
+    let creationDate: Date
     let device: UInt64
     let fileNumber: UInt64
 
@@ -22,6 +23,7 @@ struct FileStatus {
         isFolder = status.st_mode & S_IFMT == S_IFDIR
         byteCount = UInt64(max(0, status.st_size))
         modificationDate = Self.date(status.st_mtimespec)
+        creationDate = Self.date(status.st_birthtimespec)
         device = UInt64(UInt32(bitPattern: status.st_dev))
         fileNumber = status.st_ino
     }

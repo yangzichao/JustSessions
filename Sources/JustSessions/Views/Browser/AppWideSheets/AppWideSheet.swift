@@ -1,9 +1,20 @@
-struct AppWideSheet: Identifiable, Equatable {
-    let selectedSettingsTab: SettingsTab
+enum AppWideSheet: Identifiable, Equatable {
+    case settingsPage(SettingsTab)
+    case statistics
 
-    static let settings = AppWideSheet(selectedSettingsTab: .general)
-    static let help = AppWideSheet(selectedSettingsTab: .help)
-    static let releaseNotes = AppWideSheet(selectedSettingsTab: .releaseNotes)
+    static let settings = AppWideSheet.settingsPage(.general)
+    static let help = AppWideSheet.settingsPage(.help)
+    static let releaseNotes = AppWideSheet.settingsPage(.releaseNotes)
 
-    var id: String { "settings" }
+    var id: String {
+        switch self {
+        case .settingsPage: "settings"
+        case .statistics: "statistics"
+        }
+    }
+
+    var settingsTab: SettingsTab? {
+        guard case .settingsPage(let tab) = self else { return nil }
+        return tab
+    }
 }

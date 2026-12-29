@@ -26,7 +26,7 @@ struct AppWideSheetPresentersTests {
         #expect(!openedAWorkspaceWindow)
     }
 
-    @Test(arguments: [AppWideSheet.help, .releaseNotes])
+    @Test(arguments: [AppWideSheet.help, .releaseNotes, .statistics])
     func aMenuRequestSwitchesPagesInTheExistingSettingsSheet(requestedSheet: AppWideSheet) async throws {
         let workspaceWindow = WorkspaceWindowStandIn()
         defer { workspaceWindow.close() }

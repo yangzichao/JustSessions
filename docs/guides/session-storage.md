@@ -41,6 +41,12 @@ Reading uses up to three nearby pages, normally about 80 entries per page. Pages
 
 Searching message text reads each listed session once, with the same code as the reader, and keeps the text it searches in `~/Library/Caches/dev.zichaoyang.justsessions/SessionMessages`, one file per session. Later searches, after a relaunch too, read again only sessions whose files changed; an SSH host's sessions are read from its local cache. The text of a session that is no longer listed is removed after 30 days. The text leaves memory a minute after the last window closes its search. Nothing is sent anywhere, and the CLIs' files are not changed.
 
+## Statistics
+
+The first time you open Statistics, the app reads the token counts in every listed session once and keeps them in `~/Library/Application Support/dev.zichaoyang.justsessions/UsageStatistics/usage.sqlite`: for each model response its time, model, token counts, and any cost or credits the CLI saved, and for each session its ID, CLI, host, and project path. It keeps no titles or message text, sends nothing anywhere, and doesn't change the CLIs' files. Later it reads only what was added to files that changed. An SSH host's sessions are read from their local cache.
+
+The counts of a session stay after you delete it, because its files can't be read again. To forget all counts, quit the app and delete that folder; the next time you open Statistics, the sessions that still exist are counted again.
+
 ## CLI launch and discovery
 
 The app runs each CLI in a pseudo-terminal with the original project as its working directory, using the CLI's own resume and fork commands. When started from Finder, it combines the inherited `PATH` with the user's login-shell `PATH` and common installation folders, including Homebrew and Node version manager locations. Session discovery reads existing files; app startup also reads the login shell's `PATH`, and tmux integration checks its version and running sessions.

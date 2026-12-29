@@ -42,6 +42,7 @@ Each requirement states the current behavior, not its history. When a later comm
 | CLI activity and notifications (`ACT`) | [activity/status-and-notifications.md](activity/status-and-notifications.md) |
 | Phone access (`PHN`) | [phone/phone-access.md](phone/phone-access.md) |
 | Settings and appearance (`SET`) | [app/settings-and-appearance.md](app/settings-and-appearance.md) |
+| Statistics (`STA`) | [app/statistics.md](app/statistics.md) |
 | Onboarding, help, feedback, crashes, updates (`HLP`) | [app/help-feedback-updates.md](app/help-feedback-updates.md) |
 | Performance budgets (`PERF`) | [performance/budgets.md](performance/budgets.md) |
 | Removed on purpose (`DNR`) | [removed-on-purpose.md](removed-on-purpose.md) |

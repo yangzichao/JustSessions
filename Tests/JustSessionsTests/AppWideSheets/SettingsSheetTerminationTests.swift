@@ -6,7 +6,7 @@ import Testing
 /// Sparkle's Install and Relaunch sends a normal quit request. AppKit rejects that request before consulting the
 /// app delegate if Settings is a termination-blocking sheet, even though its changes have already been saved.
 extension AppWideSheetPresentersTests {
-    @Test(arguments: [AppWideSheet.settings, .help, .releaseNotes])
+    @Test(arguments: [AppWideSheet.settings, .help, .releaseNotes, .statistics])
     func settingsAllowsUpdateRelaunchWhileOpen(requestedSheet: AppWideSheet) async throws {
         let workspaceWindow = WorkspaceWindowStandIn()
         defer { workspaceWindow.close() }

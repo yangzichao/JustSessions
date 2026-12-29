@@ -4,7 +4,7 @@ import AppKit
 enum AppWideSheetPresenters {
     private struct Registration {
         weak var window: NSWindow?
-        let isShowingSettings: () -> Bool
+        let isShowingAppWideSheet: () -> Bool
         let show: (AppWideSheet) -> Void
     }
 
@@ -13,11 +13,11 @@ enum AppWideSheetPresenters {
 
     static func register(
         _ window: NSWindow,
-        isShowingSettings: @escaping () -> Bool,
+        isShowingAppWideSheet: @escaping () -> Bool,
         show: @escaping (AppWideSheet) -> Void
     ) {
         unregister(window)
-        registrations.append(Registration(window: window, isShowingSettings: isShowingSettings, show: show))
+        registrations.append(Registration(window: window, isShowingAppWideSheet: isShowingAppWideSheet, show: show))
     }
 
     static func unregister(_ window: NSWindow) {
@@ -39,7 +39,7 @@ enum AppWideSheetPresenters {
         }
         if window.isMiniaturized { window.deminiaturize(nil) }
         window.makeKeyAndOrderFront(nil)
-        if window.attachedSheet == nil || registration.isShowingSettings() { registration.show(sheet) }
+        if window.attachedSheet == nil || registration.isShowingAppWideSheet() { registration.show(sheet) }
     }
 
     static func takeSheetForNewWorkspaceWindow() -> AppWideSheet? {

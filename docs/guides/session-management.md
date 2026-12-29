@@ -211,6 +211,17 @@ A refresh, a new session, or a resume on a host runs programs installed there, s
 - A CLI found on the host but failing to print its version, as when it is a Node program and `node` isn't on the login shell's `PATH`, fails to start sessions too.
 - tmux on the host needs version 2.6 or later. A tmux server started by another tmux version than the one on your `PATH`, as after upgrading tmux while sessions run, can't be reached: its sessions keep running but can't be opened, and a tab that tries ends at once with an error. Reattach them with the tmux that started the server, or end them with it and start them again.
 
+## Statistics
+
+Click the chart button at the bottom of the sidebar, or choose **Statistics…** from the app menu, to see what your sessions used: today, in the last 7, 30, or 90 days, or in all.
+
+- **Cost at API prices** is what the same tokens cost at the providers' public API prices. It is an estimate, and a subscription such as Claude Max or ChatGPT Pro doesn't bill it. OpenCode and Pi save their own cost, which is shown instead. Models without a known price, such as local ones, are left out of the cost and named under the totals.
+- **Codex credits** are estimated from the same tokens at OpenAI's rates. **Kiro CLI credits** are the ones Kiro saved; it saves no token counts.
+- The table splits the usage by CLI, model, project, or session, and by host once you have an SSH host. A subagent's usage is part of the session that started it. Switch the chart between cost and tokens, and point at a bar to read its values.
+- The first count reads every session once and can take a while; a line at the bottom shows how far it is, and the numbers grow as it goes. After that only new usage is read. Once you have opened Statistics, the app also counts about once a day, so sessions a CLI removes by itself stay counted.
+- Sessions you delete stay counted, together as **Sessions no longer listed**.
+- For SSH hosts, usage of Claude Code's and OpenCode's subagents and of archived Codex sessions isn't counted, because the app doesn't copy those from the host.
+
 ## Clean up
 
 - Delete sessions one at a time, in a multi-selection (⌘-click, ⇧-click), or per project, always after a confirmation. The one exception is a session started with **Delete the session when its tab closes**: its box was the confirmation.

@@ -12,6 +12,7 @@ final class WorkspaceReadService: ObservableObject {
     }
 
     let messageIndexer: SessionMessageIndexer
+    let usageStatistics: UsageStatisticsService
     let adapters: [any ConversationAdapter]
     let commandResolver: NativeCLICommandResolver
     private let discovery = ThisMacDiscoveryCoordinator()
@@ -21,11 +22,13 @@ final class WorkspaceReadService: ObservableObject {
             ClaudeAdapter(), CodexAdapter(), AntigravityAdapter(), KiroAdapter(), OpenCodeAdapter(), PiAdapter(),
         ],
         commandResolver: NativeCLICommandResolver = NativeCLICommandResolver(),
-        messageIndexer: SessionMessageIndexer = SessionMessageIndexer()
+        messageIndexer: SessionMessageIndexer = SessionMessageIndexer(),
+        usageStatistics: UsageStatisticsService = UsageStatisticsService(ledger: UsageLedger(file: nil))
     ) {
         self.adapters = adapters
         self.commandResolver = commandResolver
         self.messageIndexer = messageIndexer
+        self.usageStatistics = usageStatistics
     }
 
     func discoverThisMac(coordinatingWith hostWork: HostSessionWorkCoordinator? = nil) async throws -> ThisMacDiscovery {
