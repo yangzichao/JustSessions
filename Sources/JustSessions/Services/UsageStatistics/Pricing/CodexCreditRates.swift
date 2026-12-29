@@ -7,8 +7,10 @@ enum CodexCreditRates {
         "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna",
     ]
 
-    static func credits(for tokens: TokenCounts, modelName: String, speed: UsagePricingConditions.Speed) -> Double? {
-        guard listedModels.contains(modelName), let price = ModelPriceList.price(ofModelNamed: modelName) else { return nil }
+    static func credits(
+        for tokens: TokenCounts, modelName: String, price: ModelPrice?, speed: UsagePricingConditions.Speed
+    ) -> Double? {
+        guard listedModels.contains(modelName), let price else { return nil }
         let dollars =
             Double(tokens.uncachedInput + tokens.allCacheWrites) * price.uncachedInput
             + Double(tokens.cacheRead) * price.cacheRead + Double(tokens.output) * price.output

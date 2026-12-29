@@ -35,8 +35,8 @@ struct ModelPriceTests {
     }
 
     @Test func anUnlistedModelHasNoPrice() {
-        #expect(ModelPriceList.price(ofModelNamed: "my-local-model") == nil)
-        #expect(ModelPriceList.price(ofModelNamed: "claude-opus-5-6") != nil)
+        #expect(ModelPriceList.bundled.price(ofModelNamed: "my-local-model") == nil)
+        #expect(ModelPriceList.bundled.price(ofModelNamed: "claude-opus-5-6") != nil)
     }
 
     @Test func pricingConditionsAreTheSameWhenReadFromTheLedger() {
@@ -52,12 +52,13 @@ struct ModelPriceTests {
     }
 
     @Test func codexCreditsAre25ForADollarOfTheApiPrice() throws {
-        let price = try #require(ModelPriceList.price(ofModelNamed: "gpt-6.2-sol"))
+        let price = try #require(ModelPriceList.bundled.price(ofModelNamed: "gpt-6.2-sol"))
         let tokens = TokenCounts(uncachedInput: 1_000_000, cacheRead: 1_000_000, output: 1_000_000)
         let credits = 25 * (price.uncachedInput + price.cacheRead + price.output)
 
-        #expect(CodexCreditRates.credits(for: tokens, modelName: "gpt-6.2-sol", speed: .standard) == credits)
-        #expect(CodexCreditRates.credits(for: tokens, modelName: "gpt-6.2-sol", speed: .fast) == credits * price.fastMultiplier)
-        #expect(CodexCreditRates.credits(for: tokens, modelName: "my-local-model", speed: .standard) == nil)
+        #expect(CodexCreditRates.credits(for: tokens, modelName: "gpt-6.2-sol", price: price, speed: .standard) == credits)
+        #expect(
+            CodexCreditRates.credits(for: tokens, modelName: "gpt-6.2-sol", price: price, speed: .fast) == credits * price.fastMultiplier)
+        #expect(CodexCreditRates.credits(for: tokens, modelName: "my-local-model", price: price, speed: .standard) == nil)
     }
 }

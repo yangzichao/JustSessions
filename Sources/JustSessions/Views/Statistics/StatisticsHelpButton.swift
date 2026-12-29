@@ -1,12 +1,17 @@
 import SwiftUI
 
 struct StatisticsHelpButton: View {
+    private let checkDate = ModelPriceList.bundled.checkedAt.formatted(.iso8601.year().month().day())
+
     var body: some View {
         HelpPopoverButton(
             title: "How usage is counted",
             explanation: """
                 Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, \
-                checked on \(ModelPriceList.checkedOn), unless the CLI saved its own cost. A subscription doesn't bill it.
+                unless the CLI saved its own cost. A subscription doesn't bill it.
+
+                Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were \
+                checked on \(checkDate).
 
                 Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
 

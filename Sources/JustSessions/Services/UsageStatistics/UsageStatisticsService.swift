@@ -14,6 +14,7 @@ final class UsageStatisticsService {
     @ObservationIgnored private let ledger: UsageLedger
     @ObservationIgnored private let updater: UsageLedgerUpdater
     @ObservationIgnored private let publishInterval: Duration
+    @ObservationIgnored private let claudeCodePriceFile: ClaudeCodePriceFile?
     @ObservationIgnored private var users: Set<UUID> = []
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     @ObservationIgnored private var queuedConversations: [Conversation]?
@@ -21,8 +22,12 @@ final class UsageStatisticsService {
 
     private static let backgroundUpdateInterval: TimeInterval = 20 * 60 * 60
 
-    init(ledger: UsageLedger, reader: UsageLedgerUpdater.Reader? = nil, publishInterval: Duration = .milliseconds(400)) {
+    init(
+        ledger: UsageLedger, reader: UsageLedgerUpdater.Reader? = nil, publishInterval: Duration = .milliseconds(400),
+        claudeCodePriceFile: ClaudeCodePriceFile? = nil
+    ) {
         self.ledger = ledger
+        self.claudeCodePriceFile = claudeCodePriceFile
         self.publishInterval = publishInterval
         var updater = UsageLedgerUpdater(ledger: ledger)
         if let reader { updater.reader = reader }
@@ -60,7 +65,7 @@ final class UsageStatisticsService {
     func summary(of period: UsagePeriod, by measure: UsageMeasure, now: Date = .now, timeZone: TimeZone = .current) async -> UsageSummary? {
         let today = UsageDay(containing: now, in: timeZone)
         do {
-            return try await Self.summary(of: period, by: measure, today: today, in: ledger)
+            return try await Self.summary(of: period, by: measure, today: today, in: ledger, claudeCodePriceFile: claudeCodePriceFile)
         } catch {
             failure = error.localizedDescription
             return nil
@@ -68,10 +73,13 @@ final class UsageStatisticsService {
     }
 
     private nonisolated static func summary(
-        of period: UsagePeriod, by measure: UsageMeasure, today: UsageDay, in ledger: UsageLedger
+        of period: UsagePeriod, by measure: UsageMeasure, today: UsageDay, in ledger: UsageLedger, claudeCodePriceFile: ClaudeCodePriceFile?
     ) async throws -> UsageSummary {
         let totals = try await ledger.totals(since: period.firstDay(endingOn: today))
-        let builder = UsageSummaryBuilder(sessions: try await ledger.sessions(), period: period, measure: measure, today: today)
+        let bundledPrices = ModelPriceList.bundled
+        let builder = UsageSummaryBuilder(
+            sessions: try await ledger.sessions(), period: period, measure: measure, today: today,
+            prices: claudeCodePriceFile?.priceList().map(bundledPrices.merged) ?? bundledPrices)
         return builder.summary(of: totals)
     }
 

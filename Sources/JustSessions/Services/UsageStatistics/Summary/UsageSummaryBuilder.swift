@@ -21,6 +21,7 @@ struct UsageSummaryBuilder {
     let period: UsagePeriod
     let measure: UsageMeasure
     let today: UsageDay
+    var prices = ModelPriceList.bundled
 
     func summary(of totals: [DailyUsageTotal]) -> UsageSummary {
         let firstDay = period.firstDay(endingOn: today) ?? totals.lazy.map(\.day).min() ?? today
@@ -59,7 +60,7 @@ struct UsageSummaryBuilder {
             } else {
                 let name = UsageModelName.canonical(daily.modelID)
                 model = PricedModel(
-                    name: name, price: ModelPriceList.price(ofModelNamed: name), position: modelNames.position(of: .model(name)))
+                    name: name, price: prices.price(ofModelNamed: name), position: modelNames.position(of: .model(name)))
                 models[daily.modelID] = model
             }
             let intervalStart = intervalStarts[daily.day] ?? interval.start(of: daily.day)
@@ -113,7 +114,8 @@ struct UsageSummaryBuilder {
         switch provider {
         case .codex:
             amounts.codexCredits =
-                CodexCreditRates.credits(for: sums.tokens, modelName: model.name, speed: daily.conditions.speed) ?? 0
+                CodexCreditRates.credits(
+                    for: sums.tokens, modelName: model.name, price: model.price, speed: daily.conditions.speed) ?? 0
         case .kiro: amounts.kiroCredits = sums.credits
         case .claude, .antigravity, .opencode, .pi: break
         }

@@ -3926,12 +3926,12 @@
         }
       }
     },
-    "Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
+    "Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nClaude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额（价格核对于 %@），CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
+            "value": "统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\n如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
           }
         }
       }

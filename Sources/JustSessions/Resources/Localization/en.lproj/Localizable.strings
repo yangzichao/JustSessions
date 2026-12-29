@@ -668,12 +668,16 @@
 	<string>Couldn't start: %@</string>
 	<key>Counting your sessions…</key>
 	<string>Counting your sessions…</string>
-	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.
+	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
 
 Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
 
 Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
-	<string>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.
+	<string>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
 
 Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
 

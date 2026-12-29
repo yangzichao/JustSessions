@@ -33,6 +33,7 @@ For people who prefer the command line. JustSessions adds a native Mac workspace
 - Search projects and sessions, down to the text of their messages; pin and rename favorites.
 - List subagents' sessions under the session that started them, once turned on in Settings.
 - Hide the sessions of a CLI you don't use by unticking it in Settings.
+- See the tokens, estimated API cost, and credits your sessions used in [**Statistics**](docs/guides/session-management.md#statistics).
 - Start or resume a session in its original CLI and project folder.
 
 ![The real Claude Code CLI running in JustSessions, with the Projects sidebar grouping two Claude Code sessions, Codex, OpenCode, and Pi under one project](docs/images/native-terminal.jpg)

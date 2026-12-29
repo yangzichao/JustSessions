@@ -43,7 +43,7 @@ Searching message text reads each listed session once, with the same code as the
 
 ## Statistics
 
-The first time you open Statistics, the app reads the token counts in every listed session once and keeps them in `~/Library/Application Support/dev.zichaoyang.justsessions/UsageStatistics/usage.sqlite`: for each model response its time, model, token counts, and any cost or credits the CLI saved, and for each session its ID, CLI, host, and project path. It keeps no titles or message text, sends nothing anywhere, and doesn't change the CLIs' files. Later it reads only what was added to files that changed. An SSH host's sessions are read from their local cache.
+The first time you open Statistics, the app reads the token counts in every listed session once and keeps them in `~/Library/Application Support/dev.zichaoyang.justsessions/UsageStatistics/usage.sqlite`: for each model response its time, model, token counts, and any cost or credits the CLI saved, and for each session its ID, CLI, host, and project path. It keeps no titles or message text, sends nothing anywhere, and doesn't change the CLIs' files. Later it reads only what was added to files that changed. An SSH host's sessions are read from their local cache. For Claude prices it also reads the list Claude Code keeps in `~/.claude.json`, or in `$CLAUDE_CONFIG_DIR`, and uses nothing else in that file.
 
 The counts of a session stay after you delete it, because its files can't be read again. To forget all counts, quit the app and delete that folder; the next time you open Statistics, the sessions that still exist are counted again.
 
