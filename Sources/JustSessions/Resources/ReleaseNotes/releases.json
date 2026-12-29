@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.7.0",
+    "publishedOn": "2026-12-29",
+    "title": {
+      "en": "Usage statistics",
+      "zh-Hans": "用量统计"
+    },
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "See tokens, estimated API cost, and credits for your sessions in Statistics, at the bottom of the sidebar.",
+            "zh-Hans": "点击侧栏底部的“统计”，查看会话用了多少 Token 和积分，以及按 API 价格估算的费用。"
+          },
+          {
+            "en": "Compare usage by day, CLI, model, project, session, or host.",
+            "zh-Hans": "按日期、CLI、模型、项目、会话或主机比较用量。"
+          },
+          {
+            "en": "Kiro CLI sessions show only credits, because Kiro CLI saves no token counts.",
+            "zh-Hans": "Kiro CLI 会话只显示积分，因为 Kiro CLI 不保存 Token 数。"
+          },
+          {
+            "en": "SSH hosts count too, except Claude Code and OpenCode subagents and archived Codex sessions.",
+            "zh-Hans": "SSH 主机也计入，但不含 Claude Code 和 OpenCode 的子代理以及已归档的 Codex 会话。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.6.9",
     "publishedOn": "2026-12-27",
     "title": {

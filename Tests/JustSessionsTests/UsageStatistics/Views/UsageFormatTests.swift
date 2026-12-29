@@ -11,7 +11,7 @@ struct UsageFormatTests {
         #expect(format.tokens(count) == text)
     }
 
-    @Test(arguments: [(0, "$0.00"), (0.004, "<$0.01"), (12.346, "$12.35"), (13_027.4, "$13,027.40")] as [(Double, String)])
+    @Test(arguments: [(0, "$0.00"), (0.004, "<$0.01"), (12.346, "$12.35"), (1_234.5, "$1,234.50")] as [(Double, String)])
     func aCostUnderACentIsNeverShownAsNothing(dollars: Double, text: String) {
         #expect(format.cost(dollars) == text)
     }
