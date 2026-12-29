@@ -20,6 +20,7 @@ final class ConversationStore {
     @ObservationIgnored var cachedSidebarProjection: SidebarProjection?
     @ObservationIgnored var cachedFilteredSidebarProjection: FilteredSidebarProjection?
     var messageIndexer: SessionMessageIndexer { readService.messageIndexer }
+    var usageStatistics: UsageStatisticsService { readService.usageStatistics }
     private(set) var alert: StoreAlert?
     var showsAllBookmarks = false
     var filesPanelPreviewRequest: FilesPanelPreviewRequest?
@@ -261,6 +262,7 @@ final class ConversationStore {
                 )
                 self.linkWaitingTabsByAppearance(on: .thisMac)
                 self.recoverLostKiroCLIs()
+                self.countUsageInBackgroundIfDue()
                 self.hostRefreshStatuses[.thisMac] =
                     result.failures.isEmpty
                     ? .refreshed(.now)

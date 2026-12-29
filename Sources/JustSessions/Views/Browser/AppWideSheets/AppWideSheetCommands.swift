@@ -9,6 +9,7 @@ struct AppWideSheetCommands: Commands {
         CommandGroup(replacing: .appSettings) {
             Button(AppLocalization.string("Settings…", language: languageStore.language)) { show(.settings) }
                 .keyboardShortcut(",", modifiers: .command)
+            Button(AppLocalization.string("Statistics…", language: languageStore.language)) { show(.statistics) }
         }
 
         CommandGroup(replacing: .help) {

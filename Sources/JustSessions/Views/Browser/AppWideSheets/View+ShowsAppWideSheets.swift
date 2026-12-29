@@ -8,15 +8,20 @@ extension View {
     ) -> some View {
         environment(\.showAppWideSheet, ShowAppWideSheetAction { sheet.wrappedValue = $0 })
             .background(AppWideSheetWindowRegistration(sheet: sheet))
-            .sheet(item: sheet) { _ in
-                SettingsSheet(
-                    selectedTab: Binding(
-                        get: { sheet.wrappedValue?.selectedSettingsTab ?? .general },
-                        set: { sheet.wrappedValue = AppWideSheet(selectedSettingsTab: $0) }
-                    ),
-                    store: store,
-                    onCheckForUpdates: onCheckForUpdates
-                )
+            .sheet(item: sheet) { shownSheet in
+                switch shownSheet {
+                case .settingsPage:
+                    SettingsSheet(
+                        selectedTab: Binding(
+                            get: { sheet.wrappedValue?.settingsTab ?? .general },
+                            set: { sheet.wrappedValue = .settingsPage($0) }
+                        ),
+                        store: store,
+                        onCheckForUpdates: onCheckForUpdates
+                    )
+                case .statistics:
+                    StatisticsSheet(store: store)
+                }
             }
             .dismissesOnClickOutside(item: sheet)
             .onAppear {

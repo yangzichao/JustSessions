@@ -1,21 +1,21 @@
 import AppKit
 import SwiftUI
 
-struct SettingsSheetTerminationPolicy: NSViewRepresentable {
-    func makeNSView(context: Context) -> SettingsSheetTerminationPolicyView {
-        SettingsSheetTerminationPolicyView()
+struct AppWideSheetTerminationPolicy: NSViewRepresentable {
+    func makeNSView(context: Context) -> AppWideSheetTerminationPolicyView {
+        AppWideSheetTerminationPolicyView()
     }
 
-    func updateNSView(_ view: SettingsSheetTerminationPolicyView, context: Context) {
+    func updateNSView(_ view: AppWideSheetTerminationPolicyView, context: Context) {
         view.allowTermination()
     }
 
-    static func dismantleNSView(_ view: SettingsSheetTerminationPolicyView, coordinator: ()) {
+    static func dismantleNSView(_ view: AppWideSheetTerminationPolicyView, coordinator: ()) {
         view.restoreTerminationPolicy()
     }
 }
 
-final class SettingsSheetTerminationPolicyView: NSView {
+final class AppWideSheetTerminationPolicyView: NSView {
     private weak var configuredWindow: NSWindow?
     private var previousPreventsTermination = true
 

@@ -28,7 +28,7 @@ final class AppWideSheetWindowRegistrationView: NSView {
         registeredWindow = window
         AppWideSheetPresenters.register(
             window,
-            isShowingSettings: { [weak self] in
+            isShowingAppWideSheet: { [weak self] in
                 self?.sheet?.wrappedValue != nil
             }
         ) { [weak self] shownSheet in

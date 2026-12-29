@@ -39,11 +39,11 @@ struct SettingsSheet: View {
             .padding(.vertical, 12)
         }
         .background(ThemePalette.contentSurface)
-        .background(SettingsSheetTerminationPolicy())
+        .background(AppWideSheetTerminationPolicy())
         .environment(
             \.showAppWideSheet,
             ShowAppWideSheetAction { requestedSheet in
-                selectedTab = requestedSheet.selectedSettingsTab
+                if let tab = requestedSheet.settingsTab { selectedTab = tab }
             }
         )
         .appLanguage(from: .shared)

@@ -136,6 +136,16 @@
         }
       }
     },
+    "%@ credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 积分"
+          }
+        }
+      }
+    },
     "%@ deletes it permanently.": {
       "localizations": {
         "zh-Hans": {
@@ -662,6 +672,16 @@
         }
       }
     },
+    "%lld more with less usage": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 项用量更少"
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "zh-Hans": {
@@ -972,6 +992,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 次工具调用"
+          }
+        }
+      }
+    },
+    "30 days": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 天"
+          }
+        }
+      }
+    },
+    "7 days": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 天"
+          }
+        }
+      }
+    },
+    "90 days": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 天"
           }
         }
       }
@@ -2008,6 +2058,16 @@
         }
       }
     },
+    "Break down by": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分类方式"
+          }
+        }
+      }
+    },
     "Browse and resume sessions on another machine.": {
       "localizations": {
         "zh-Hans": {
@@ -2034,6 +2094,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "浏览…"
+          }
+        }
+      }
+    },
+    "CLIs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI"
           }
         }
       }
@@ -3048,6 +3118,16 @@
         }
       }
     },
+    "Codex credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex 积分"
+          }
+        }
+      }
+    },
     "Collapse all groups": {
       "localizations": {
         "zh-Hans": {
@@ -3606,6 +3686,26 @@
         }
       }
     },
+    "Cost": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "费用"
+          }
+        }
+      }
+    },
+    "Cost at API prices": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 API 价格估算"
+          }
+        }
+      }
+    },
     "Could not change launch at login: %@": {
       "localizations": {
         "zh-Hans": {
@@ -3800,6 +3900,42 @@
         }
       }
     },
+    "Counting your sessions…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在统计你的会话…"
+          }
+        }
+      }
+    },
+    "Counting… %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Counting… %1$lld of %2$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在统计… %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额（价格核对于 %@），CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
+          }
+        }
+      }
+    },
     "Create folder and add": {
       "localizations": {
         "zh-Hans": {
@@ -3866,6 +4002,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "深色"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期"
           }
         }
       }
@@ -5353,6 +5499,16 @@
         }
       }
     },
+    "Hosts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机"
+          }
+        }
+      }
+    },
     "Hosts run Linux or macOS. For Windows, connect to WSL over SSH.": {
       "localizations": {
         "zh-Hans": {
@@ -5369,6 +5525,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用方式"
+          }
+        }
+      }
+    },
+    "How usage is counted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用量如何统计"
           }
         }
       }
@@ -5489,6 +5655,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "在大多数 CLI 标签页中，⌘A 只选中正在输入的文字，方便复制或替换。"
+          }
+        }
+      }
+    },
+    "Input %@ · Cache reads %@ · Cache writes %@ · Output %@ · Responses %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Input %1$@ · Cache reads %2$@ · Cache writes %3$@ · Output %4$@ · Responses %5$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 %1$@ · 缓存读取 %2$@ · 缓存写入 %3$@ · 输出 %4$@ · 响应 %5$@"
           }
         }
       }
@@ -5802,6 +5984,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "键盘快捷键"
+          }
+        }
+      }
+    },
+    "Kiro CLI credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiro CLI 积分"
           }
         }
       }
@@ -6175,6 +6367,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "与应用主题一致"
+          }
+        }
+      }
+    },
+    "Measure": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "度量"
+          }
+        }
+      }
+    },
+    "Models": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型"
           }
         }
       }
@@ -6889,6 +7101,16 @@
         }
       }
     },
+    "No project": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无项目"
+          }
+        }
+      }
+    },
     "No session is running": {
       "localizations": {
         "zh-Hans": {
@@ -6961,6 +7183,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "本机未找到支持的 CLI。请安装 %@，然后刷新。"
+          }
+        }
+      }
+    },
+    "No usage in this period": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这段时间没有用量"
           }
         }
       }
@@ -7571,6 +7803,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "主机上的路径，例如 ~/code/app"
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间范围"
           }
         }
       }
@@ -9011,6 +9253,16 @@
         }
       }
     },
+    "See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想看所有会话用了多少 Token、大约花了多少钱？打开 **JustSessions → 统计…**，可按天、项目或模型查看。"
+          }
+        }
+      }
+    },
     "See which sessions are waiting on you: filter by **Waiting for you**.": {
       "localizations": {
         "zh-Hans": {
@@ -9141,12 +9393,32 @@
         }
       }
     },
+    "Sessions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话"
+          }
+        }
+      }
+    },
     "Sessions failing on an SSH host? Right-click it and choose **Check this host…** to see why and fix it with an agent.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "SSH 主机上的会话出问题了？右键单击主机，选择 **检查此主机…** 查看原因，再让代理修复。"
+          }
+        }
+      }
+    },
+    "Sessions no longer listed (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已不在列表中的会话（%lld）"
           }
         }
       }
@@ -10027,6 +10299,26 @@
         }
       }
     },
+    "Statistics": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计"
+          }
+        }
+      }
+    },
+    "Statistics…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计…"
+          }
+        }
+      }
+    },
     "Step %lld of %lld": {
       "localizations": {
         "zh-Hans": {
@@ -10517,6 +10809,22 @@
         }
       }
     },
+    "The cost leaves out %@ tokens of models without a known price: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The cost leaves out %1$@ tokens of models without a known price: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "费用不包含 %1$@ 个 Token，它们所属的模型没有已知价格：%2$@"
+          }
+        }
+      }
+    },
     "The file %@ no longer exists.": {
       "localizations": {
         "zh-Hans": {
@@ -10713,6 +11021,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "引导会指出窗口中的主要控件。之后，你第一次用到各个部分时（例如标签页或拆分视图），提示会再次出现。"
+          }
+        }
+      }
+    },
+    "The usage counts couldn't be read or saved: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取或保存用量统计：%@"
           }
         }
       }
@@ -10985,6 +11303,26 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        }
+      }
+    },
+    "Tokens": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token"
+          }
+        }
+      }
+    },
     "Too large to preview": {
       "localizations": {
         "zh-Hans": {
@@ -11163,6 +11501,16 @@
         }
       }
     },
+    "Unknown model": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知模型"
+          }
+        }
+      }
+    },
     "Unpin project": {
       "localizations": {
         "zh-Hans": {
@@ -11189,6 +11537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "上方标签组高度"
+          }
+        }
+      }
+    },
+    "Usage couldn't be counted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法统计用量。"
           }
         }
       }
@@ -11399,6 +11757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "按住 ⌘ 点击文件时"
+          }
+        }
+      }
+    },
+    "Whole period": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整段时间"
           }
         }
       }

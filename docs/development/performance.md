@@ -1634,6 +1634,46 @@ In the app itself, a build of #466 and one of this change started together as is
 
 SSH tabs read names and activity from the terminal's title, so of these only the id index concerns them.
 
+### 54. Counting usage for Statistics
+
+**Evidence:** on the Mac this was written on, 4,384 session files and databases hold 13.8 GB. Reading all of them takes seconds on half the cores, and longer every month.
+
+**Design:** nothing is read twice.
+
+- **A ledger keeps the counts.** `usage.sqlite` has one small row for each model response, keyed by a hash of its ID, so reading it again changes nothing, and one sum for each day, session, model, and price condition. A summary reads only the sums. An update changes the responses and their sums in one transaction, so quitting halfway loses at most the last batch.
+- **An update skips what didn't change.** It compares each source's size and date with the saved ones, one file status each, and opens only those that differ.
+- **A file that grew is read from where the last read stopped.** The saved position has a checksum of the 4 KB before it. When that no longer matches, because the file was rewritten, it is read from the start.
+- **Lines without usage aren't parsed.** The readers look for the marker of a usage record in the raw bytes, and yyjson parses only the lines that have it.
+- **Changed sources are read several at once,** on half the cores, and recorded in order by one writer.
+- **Prices are applied when a summary is made,** so new prices or a new model need no recount.
+
+Nothing is counted before Statistics is first opened. While no window shows it, the database is closed.
+
+**Measured:** release builds on an Apple M4 Max, macOS 27.0.1, Swift 6.4, while other work kept the Mac busy at a load of 40 to 110, which is what the ranges show. The real sessions above, 307,000 responses:
+
+| | Time |
+| --- | --- |
+| First count of 13.8 GB | 5.1–7.2 s |
+| Counting again with nothing changed: finding the 4,384 sources and comparing them | 0.1–0.4 s |
+| Summary of today / 30 days / all time | 2–9 ms / 4–23 ms / 10–64 ms |
+
+The ledger of those sessions is 15 MB.
+
+`UsageStatisticsMeasurements`, with generated sessions:
+
+| | Time |
+| --- | --- |
+| First count of 100 Claude Code sessions, 368 MiB | 0.18–0.37 s |
+| Counting again, nothing changed | 0.3 ms |
+| Counting again, one reply added | 0.3–0.5 ms |
+| Ledger of 1,000,000 responses in 20,000 sessions over 10 years: size | 43 MiB |
+| The same ledger: summary of today / 90 days / all time | 6–46 ms / 7–119 ms / 0.35–0.54 s |
+| The same ledger: recording one more response | 0.2–14 ms |
+
+The first version of the summary took 9–14 seconds for all ten years. Sessions with the same cost were put in order by `String(describing:)`, which looks the type up by reflection for every comparison. They are now ordered by their ID. Each session's project and host are also looked up once instead of for every sum. The totals of the real sessions that had not changed in between stayed the same to the last digit.
+
+SSH hosts' sessions are read from the app's local copies the same way.
+
 ## How to profile
 
 Attach to a running copy, so you keep your windows and sessions. Record in chunks, so you can analyze finished chunks while still using the app:
@@ -1673,6 +1713,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `PointerMoveMeasurements`: what one move of the pointer costs over the sidebar, the tab bar, and the terminal (PERF-102).
   - `IdleSyncMeasurements`: the syncs that run once a second for tabs on this Mac, while nothing changes (PERF-103).
   - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
+  - `UsageStatisticsMeasurements`: counting usage in generated Claude Code sessions for the first time, again, and after one reply; and summaries of a ledger of 1,000,000 responses over 10 years (PERF-104).
 
 ## Measurement suites
 

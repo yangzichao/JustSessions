@@ -30,6 +30,8 @@
 	<string>%@ Click to see what the check found.</string>
 	<key>%@ could not be refreshed: %@</key>
 	<string>%@ could not be refreshed: %@</string>
+	<key>%@ credits</key>
+	<string>%@ credits</string>
 	<key>%@ deletes it permanently.</key>
 	<string>%@ deletes it permanently.</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
@@ -98,6 +100,8 @@
 	<string>%lld earlier entries are not shown. Resume the session to see all of it.</string>
 	<key>%lld hours</key>
 	<string>%lld hours</string>
+	<key>%lld more with less usage</key>
+	<string>%lld more with less usage</string>
 	<key>%lld of %lld</key>
 	<string>%lld of %lld</string>
 	<key>%lld points</key>
@@ -144,6 +148,12 @@
 	<string>1 subagent session stays on disk.</string>
 	<key>1 tool call</key>
 	<string>1 tool call</string>
+	<key>30 days</key>
+	<string>30 days</string>
+	<key>7 days</key>
+	<string>7 days</string>
+	<key>90 days</key>
+	<string>90 days</string>
 	<key>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</key>
 	<string>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</string>
 	<key>A blue dot means a CLI finished a turn you haven't seen yet.</key>
@@ -326,12 +336,16 @@
 	<string>Bottom view</string>
 	<key>Branch</key>
 	<string>Branch</string>
+	<key>Break down by</key>
+	<string>Break down by</string>
 	<key>Browse and resume sessions on another machine.</key>
 	<string>Browse and resume sessions on another machine.</string>
 	<key>Browse and resume sessions on other machines with **Add SSH host…**.</key>
 	<string>Browse and resume sessions on other machines with **Add SSH host…**.</string>
 	<key>Browse…</key>
 	<string>Browse…</string>
+	<key>CLIs</key>
+	<string>CLIs</string>
 	<key>CLIs run in %@ on %@, so they keep running when a tab closes or the connection drops.</key>
 	<string>CLIs run in %@ on %@, so they keep running when a tab closes or the connection drops.</string>
 	<key>CLIs skip your interactive shell startup, which starts another program</key>
@@ -514,6 +528,8 @@
 	<string>Closing tabs</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
 	<string>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</string>
+	<key>Codex credits</key>
+	<string>Codex credits</string>
 	<key>Collapse all groups</key>
 	<string>Collapse all groups</string>
 	<key>Collapse group</key>
@@ -620,6 +636,10 @@
 	<string>Copying sessions…</string>
 	<key>Copying to %@…</key>
 	<string>Copying to %@…</string>
+	<key>Cost</key>
+	<string>Cost</string>
+	<key>Cost at API prices</key>
+	<string>Cost at API prices</string>
 	<key>Could not change launch at login: %@</key>
 	<string>Could not change launch at login: %@</string>
 	<key>Could not copy conversation</key>
@@ -646,6 +666,18 @@
 	<string>Couldn't sign in on %@</string>
 	<key>Couldn't start: %@</key>
 	<string>Couldn't start: %@</string>
+	<key>Counting your sessions…</key>
+	<string>Counting your sessions…</string>
+	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
+	<string>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</string>
 	<key>Create folder and add</key>
 	<string>Create folder and add</string>
 	<key>Create folder and open terminal</key>
@@ -660,6 +692,8 @@
 	<string>Customized</string>
 	<key>Dark</key>
 	<string>Dark</string>
+	<key>Date</key>
+	<string>Date</string>
 	<key>Default size</key>
 	<string>Default size</string>
 	<key>Delete 1 session</key>
@@ -930,10 +964,14 @@
 	<string>Host</string>
 	<key>Host check</key>
 	<string>Host check</string>
+	<key>Hosts</key>
+	<string>Hosts</string>
 	<key>Hosts run Linux or macOS. For Windows, connect to WSL over SSH.</key>
 	<string>Hosts run Linux or macOS. For Windows, connect to WSL over SSH.</string>
 	<key>How it works</key>
 	<string>How it works</string>
+	<key>How usage is counted</key>
+	<string>How usage is counted</string>
 	<key>If a session is missing</key>
 	<string>If a session is missing</string>
 	<key>If a session opens a shell instead of its CLI, the host's shell startup starts another program first, such as tmux or zsh. The app checks for this and works around it when it can; the host's **⋯** says what it found.</key>
@@ -1022,6 +1060,8 @@
 	<string>Keyboard and engine</string>
 	<key>Keyboard shortcuts</key>
 	<string>Keyboard shortcuts</string>
+	<key>Kiro CLI credits</key>
+	<string>Kiro CLI credits</string>
 	<key>Label</key>
 	<string>Label</string>
 	<key>Label and tag the bookmark of the message you're reading</key>
@@ -1098,6 +1138,10 @@
 	<string>Match app</string>
 	<key>Match app theme</key>
 	<string>Match app theme</string>
+	<key>Measure</key>
+	<string>Measure</string>
+	<key>Models</key>
+	<string>Models</string>
 	<key>Modified</key>
 	<string>Modified</string>
 	<key>More actions</key>
@@ -1240,6 +1284,8 @@
 	<string>No messages yet</string>
 	<key>No open tabs</key>
 	<string>No open tabs</string>
+	<key>No project</key>
+	<string>No project</string>
 	<key>No session is running</key>
 	<string>No session is running</string>
 	<key>No session selected</key>
@@ -1252,6 +1298,8 @@
 	<string>No sessions in the past seven days</string>
 	<key>No supported CLI found on this Mac. Install %@, then refresh.</key>
 	<string>No supported CLI found on this Mac. Install %@, then refresh.</string>
+	<key>No usage in this period</key>
+	<string>No usage in this period</string>
 	<key>Not Now</key>
 	<string>Not Now</string>
 	<key>Not allowed</key>
@@ -1374,6 +1422,8 @@
 	<string>Paste</string>
 	<key>Path on the host, such as ~/code/app</key>
 	<string>Path on the host, such as ~/code/app</string>
+	<key>Period</key>
+	<string>Period</string>
 	<key>Permissions</key>
 	<string>Permissions</string>
 	<key>Phone access</key>
@@ -1646,6 +1696,8 @@
 	<string>See each CLI tab's conversation beside it, and click a message to read it: **View → Show Conversation Map**.</string>
 	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
 	<string>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</string>
+	<key>See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**.</key>
+	<string>See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**.</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
 	<string>See which sessions are waiting on you: filter by **Waiting for you**.</string>
 	<key>Select All</key>
@@ -1672,8 +1724,12 @@
 	<string>Separate views</string>
 	<key>Session %lld of %lld</key>
 	<string>Session %lld of %lld</string>
+	<key>Sessions</key>
+	<string>Sessions</string>
 	<key>Sessions failing on an SSH host? Right-click it and choose **Check this host…** to see why and fix it with an agent.</key>
 	<string>Sessions failing on an SSH host? Right-click it and choose **Check this host…** to see why and fix it with an agent.</string>
+	<key>Sessions no longer listed (%lld)</key>
+	<string>Sessions no longer listed (%lld)</string>
 	<key>Sessions of %@ are copied with python3 on %@, which isn't on its login shell's PATH.</key>
 	<string>Sessions of %@ are copied with python3 on %@, which isn't on its login shell's PATH.</string>
 	<key>Sessions on %@ can work, but see the warnings below.</key>
@@ -1834,6 +1890,10 @@
 	<string>Starts in your home folder on this Mac, outside tmux, and reaches %@ with ssh.</string>
 	<key>Startup</key>
 	<string>Startup</string>
+	<key>Statistics</key>
+	<string>Statistics</string>
+	<key>Statistics…</key>
+	<string>Statistics…</string>
 	<key>Step %lld of %lld</key>
 	<string>Step %lld of %lld</string>
 	<key>Stop copying; nothing is typed</key>
@@ -1972,6 +2032,8 @@
 	<string>The tmux sessions the app starts on a host have no prefix key, so every key reaches the CLI. To use your own tmux prefix there, point at the host's heading, click its **⋯**, and choose **Use this host's tmux prefix**.</string>
 	<key>The tour points at the main controls in the window. Afterwards, tips show again the first time you use each part, such as tabs or split view.</key>
 	<string>The tour points at the main controls in the window. Afterwards, tips show again the first time you use each part, such as tabs or split view.</string>
+	<key>The usage counts couldn't be read or saved: %@</key>
+	<string>The usage counts couldn't be read or saved: %@</string>
 	<key>Theme</key>
 	<string>Theme</string>
 	<key>There is no folder %@ on this Mac. Check the path, or create the folder.</key>
@@ -2016,6 +2078,10 @@
 	<string>Tip</string>
 	<key>Tips</key>
 	<string>Tips</string>
+	<key>Today</key>
+	<string>Today</string>
+	<key>Tokens</key>
+	<string>Tokens</string>
 	<key>Too large to preview</key>
 	<string>Too large to preview</string>
 	<key>Too many search results? Choose **Names only** under the search field to match project and session names.</key>
@@ -2046,12 +2112,16 @@
 	<string>Unknown</string>
 	<key>Unknown error</key>
 	<string>Unknown error</string>
+	<key>Unknown model</key>
+	<string>Unknown model</string>
 	<key>Unpin project</key>
 	<string>Unpin project</string>
 	<key>Unpin session</key>
 	<string>Unpin session</string>
 	<key>Upper tab group height</key>
 	<string>Upper tab group height</string>
+	<key>Usage couldn't be counted.</key>
+	<string>Usage couldn't be counted.</string>
 	<key>Use Option as Meta</key>
 	<string>Use Option as Meta</string>
 	<key>Use a readable width</key>
@@ -2094,6 +2164,8 @@
 	<string>When you close this tab, choose **Keep running**: the CLI carries on, even after you quit. Click its session to return.</string>
 	<key>When you ⌘-click a file</key>
 	<string>When you ⌘-click a file</string>
+	<key>Whole period</key>
+	<string>Whole period</string>
 	<key>Widen the panel to show the file list beside the file</key>
 	<string>Widen the panel to show the file list beside the file</string>
 	<key>Without a check command, sign in every</key>

@@ -26,6 +26,8 @@
 	<string>%@ 点按以查看检查结果。</string>
 	<key>%@ could not be refreshed: %@</key>
 	<string>无法刷新 %@：%@</string>
+	<key>%@ credits</key>
+	<string>%@ 积分</string>
 	<key>%@ deletes it permanently.</key>
 	<string>%@ 会永久删除它。</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
@@ -106,6 +108,8 @@
 	<string>%lld 条消息</string>
 	<key>%lld more tabs</key>
 	<string>还有 %lld 个标签页</string>
+	<key>%lld more with less usage</key>
+	<string>还有 %lld 项用量更少</string>
 	<key>%lld of %lld</key>
 	<string>%lld / %lld</string>
 	<key>%lld points</key>
@@ -158,6 +162,12 @@
 	<string>1 个子代理会话将保留在磁盘上。</string>
 	<key>1 tool call</key>
 	<string>1 次工具调用</string>
+	<key>30 days</key>
+	<string>30 天</string>
+	<key>7 days</key>
+	<string>7 天</string>
+	<key>90 days</key>
+	<string>90 天</string>
 	<key>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</key>
 	<string>仍在 tmux 中运行的 CLI 和普通终端的 shell 会重新连接。其他会话在选中标签时继续，包括 Mac 重启后的会话；其他普通终端会在原文件夹打开新 shell。关闭此项时，退出应用会结束普通终端的 shell。</string>
 	<key>A blue dot means a CLI finished a turn you haven't seen yet.</key>
@@ -350,12 +360,16 @@
 	<string>分支</string>
 	<key>Branch %lld sessions</key>
 	<string>为 %lld 个会话创建分支</string>
+	<key>Break down by</key>
+	<string>分类方式</string>
 	<key>Browse and resume sessions on another machine.</key>
 	<string>浏览并继续其他机器上的会话。</string>
 	<key>Browse and resume sessions on other machines with **Add SSH host…**.</key>
 	<string>**添加 SSH 主机…** 后，可以浏览和继续其他机器上的会话。</string>
 	<key>Browse…</key>
 	<string>浏览…</string>
+	<key>CLIs</key>
+	<string>CLI</string>
 	<key>CLIs run in %@ on %@, so they keep running when a tab closes or the connection drops.</key>
 	<string>CLI 使用 %@ 运行于 %@ 上，因此关闭标签页或连接断开时它们会继续运行。</string>
 	<key>CLIs skip your interactive shell startup, which starts another program</key>
@@ -546,6 +560,8 @@
 	<string>关闭标签</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
 	<string>关闭标签会结束 CLI 并删除会话，不再询问。关闭窗口或退出 JustSessions 会保留它，直到它的标签关闭。在标签菜单中选择“保留会话”即可改为保留。</string>
+	<key>Codex credits</key>
+	<string>Codex 积分</string>
 	<key>Collapse all groups</key>
 	<string>折叠所有标签组</string>
 	<key>Collapse group</key>
@@ -654,6 +670,10 @@
 	<string>正在复制会话…</string>
 	<key>Copying to %@…</key>
 	<string>正在复制到 %@…</string>
+	<key>Cost</key>
+	<string>费用</string>
+	<key>Cost at API prices</key>
+	<string>按 API 价格估算</string>
 	<key>Could not change launch at login: %@</key>
 	<string>无法更改开机启动设置：%@</string>
 	<key>Could not connect to %@. Check that `ssh %@` works in Terminal.</key>
@@ -688,6 +708,20 @@
 	<string>无法在 %@ 上验证身份</string>
 	<key>Couldn't start: %@</key>
 	<string>无法启动：%@</string>
+	<key>Counting your sessions…</key>
+	<string>正在统计你的会话…</string>
+	<key>Counting… %lld of %lld</key>
+	<string>正在统计… %1$lld/%2$lld</string>
+	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, checked on %@, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
+	<string>统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额（价格核对于 %@），CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。
+
+Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。
+
+删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。</string>
 	<key>Create folder and add</key>
 	<string>创建文件夹并添加</string>
 	<key>Create folder and open terminal</key>
@@ -702,6 +736,8 @@
 	<string>已自定义</string>
 	<key>Dark</key>
 	<string>深色</string>
+	<key>Date</key>
+	<string>日期</string>
 	<key>Default size</key>
 	<string>默认字号</string>
 	<key>Delete %lld sessions</key>
@@ -980,10 +1016,14 @@
 	<string>主机</string>
 	<key>Host check</key>
 	<string>主机检查</string>
+	<key>Hosts</key>
+	<string>主机</string>
 	<key>Hosts run Linux or macOS. For Windows, connect to WSL over SSH.</key>
 	<string>主机需运行 Linux 或 macOS。Windows 请通过 SSH 连接到 WSL。</string>
 	<key>How it works</key>
 	<string>使用方式</string>
+	<key>How usage is counted</key>
+	<string>用量如何统计</string>
 	<key>If a session is missing</key>
 	<string>找不到会话时</string>
 	<key>If a session opens a shell instead of its CLI, the host's shell startup starts another program first, such as tmux or zsh. The app checks for this and works around it when it can; the host's **⋯** says what it found.</key>
@@ -1008,6 +1048,8 @@
 	<string>在已关联会话的标签页中，在阅读窗口中前往上一个书签</string>
 	<key>In most CLI tabs, ⌘A selects just the prompt you're typing, to copy or replace it.</key>
 	<string>在大多数 CLI 标签页中，⌘A 只选中正在输入的文字，方便复制或替换。</string>
+	<key>Input %@ · Cache reads %@ · Cache writes %@ · Output %@ · Responses %@</key>
+	<string>输入 %1$@ · 缓存读取 %2$@ · 缓存写入 %3$@ · 输出 %4$@ · 响应 %5$@</string>
 	<key>Install `rsync` and the CLIs you use on the host.</key>
 	<string>在主机上安装 `rsync` 和需要使用的 CLI。</string>
 	<key>Interface language</key>
@@ -1070,6 +1112,8 @@
 	<string>键盘与引擎</string>
 	<key>Keyboard shortcuts</key>
 	<string>键盘快捷键</string>
+	<key>Kiro CLI credits</key>
+	<string>Kiro CLI 积分</string>
 	<key>Label</key>
 	<string>名称</string>
 	<key>Label and tag the bookmark of the message you're reading</key>
@@ -1144,6 +1188,10 @@
 	<string>与应用一致</string>
 	<key>Match app theme</key>
 	<string>与应用主题一致</string>
+	<key>Measure</key>
+	<string>度量</string>
+	<key>Models</key>
+	<string>模型</string>
 	<key>Modified</key>
 	<string>已修改</string>
 	<key>More actions</key>
@@ -1286,6 +1334,8 @@
 	<string>暂无消息</string>
 	<key>No open tabs</key>
 	<string>暂无打开的标签</string>
+	<key>No project</key>
+	<string>无项目</string>
 	<key>No session is running</key>
 	<string>没有正在运行的会话</string>
 	<key>No session selected</key>
@@ -1300,6 +1350,8 @@
 	<string>在 %@ 上未找到支持的 CLI。请在该主机安装 %@，然后刷新。</string>
 	<key>No supported CLI found on this Mac. Install %@, then refresh.</key>
 	<string>本机未找到支持的 CLI。请安装 %@，然后刷新。</string>
+	<key>No usage in this period</key>
+	<string>这段时间没有用量</string>
 	<key>Not Now</key>
 	<string>以后再说</string>
 	<key>Not allowed</key>
@@ -1422,6 +1474,8 @@
 	<string>粘贴</string>
 	<key>Path on the host, such as ~/code/app</key>
 	<string>主机上的路径，例如 ~/code/app</string>
+	<key>Period</key>
+	<string>时间范围</string>
 	<key>Permissions</key>
 	<string>权限</string>
 	<key>Phone access</key>
@@ -1702,6 +1756,8 @@
 	<string>选择 **显示 → 显示对话地图**，在每个 CLI 标签页旁看到它的对话，点按消息即可阅读。</string>
 	<key>See the sessions a session's subagents ran: turn them on in Settings → Sidebar.</key>
 	<string>想看子代理跑出的会话？在 设置 → 侧栏 中打开。</string>
+	<key>See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**.</key>
+	<string>想看所有会话用了多少 Token、大约花了多少钱？打开 **JustSessions → 统计…**，可按天、项目或模型查看。</string>
 	<key>See which sessions are waiting on you: filter by **Waiting for you**.</key>
 	<string>筛选 **等待我处理**，一眼看到哪些会话在等你。</string>
 	<key>Select All</key>
@@ -1728,8 +1784,12 @@
 	<string>取消拆分视图</string>
 	<key>Session %lld of %lld</key>
 	<string>会话 %lld / %lld</string>
+	<key>Sessions</key>
+	<string>会话</string>
 	<key>Sessions failing on an SSH host? Right-click it and choose **Check this host…** to see why and fix it with an agent.</key>
 	<string>SSH 主机上的会话出问题了？右键单击主机，选择 **检查此主机…** 查看原因，再让代理修复。</string>
+	<key>Sessions no longer listed (%lld)</key>
+	<string>已不在列表中的会话（%lld）</string>
 	<key>Sessions of %@ are copied with python3 on %@, which isn't on its login shell's PATH.</key>
 	<string>%@ 的会话需要用 %@ 上的 python3 复制，但它不在登录 shell 的 PATH 中。</string>
 	<key>Sessions on %@ can work, but see the warnings below.</key>
@@ -1898,6 +1958,10 @@
 	<string>在此 Mac 的个人文件夹中启动，不在 tmux 中运行，并通过 ssh 连接 %@。</string>
 	<key>Startup</key>
 	<string>启动</string>
+	<key>Statistics</key>
+	<string>统计</string>
+	<key>Statistics…</key>
+	<string>统计…</string>
 	<key>Step %lld of %lld</key>
 	<string>第 %lld 步，共 %lld 步</string>
 	<key>Stop copying; nothing is typed</key>
@@ -1996,6 +2060,8 @@
 	<string>检查命令未能在 %@ 的登录 shell 中运行，因此无法检查其他项目。App 的命令以同样方式启动，所以那里的会话也无法启动。</string>
 	<key>The conversation itself isn't changed.</key>
 	<string>对话本身不会改变。</string>
+	<key>The cost leaves out %@ tokens of models without a known price: %@</key>
+	<string>费用不包含 %1$@ 个 Token，它们所属的模型没有已知价格：%2$@</string>
 	<key>The file %@ no longer exists.</key>
 	<string>文件 %@ 已不存在。</string>
 	<key>The folder %@ no longer exists.</key>
@@ -2036,6 +2102,8 @@
 	<string>App 在主机上启动的 tmux 会话没有前缀键，所以每个按键都会传给 CLI。如果想在那里使用你自己的 tmux 前缀键，请将指针移到该主机的标题上，点按它的 **⋯**，然后选择 **使用此主机的 tmux 前缀键**。</string>
 	<key>The tour points at the main controls in the window. Afterwards, tips show again the first time you use each part, such as tabs or split view.</key>
 	<string>引导会指出窗口中的主要控件。之后，你第一次用到各个部分时（例如标签页或拆分视图），提示会再次出现。</string>
+	<key>The usage counts couldn't be read or saved: %@</key>
+	<string>无法读取或保存用量统计：%@</string>
 	<key>Theme</key>
 	<string>主题</string>
 	<key>There is no folder %@ on %@. Check the path, or create the folder.</key>
@@ -2086,6 +2154,10 @@
 	<string>提示</string>
 	<key>Tips</key>
 	<string>提示</string>
+	<key>Today</key>
+	<string>今天</string>
+	<key>Tokens</key>
+	<string>Token</string>
 	<key>Too large to preview</key>
 	<string>文件过大，无法预览</string>
 	<key>Too many search results? Choose **Names only** under the search field to match project and session names.</key>
@@ -2118,12 +2190,16 @@
 	<string>未知</string>
 	<key>Unknown error</key>
 	<string>未知错误</string>
+	<key>Unknown model</key>
+	<string>未知模型</string>
 	<key>Unpin project</key>
 	<string>取消置顶项目</string>
 	<key>Unpin session</key>
 	<string>取消置顶会话</string>
 	<key>Upper tab group height</key>
 	<string>上方标签组高度</string>
+	<key>Usage couldn't be counted.</key>
+	<string>无法统计用量。</string>
 	<key>Use Option as Meta</key>
 	<string>将 Option 用作 Meta 键</string>
 	<key>Use a readable width</key>
@@ -2166,6 +2242,8 @@
 	<string>关闭这个标签页时选择 **保持运行**：CLI 会继续运行，退出 App 后也不会停。单击它的会话即可回来。</string>
 	<key>When you ⌘-click a file</key>
 	<string>按住 ⌘ 点击文件时</string>
+	<key>Whole period</key>
+	<string>整段时间</string>
 	<key>Widen the panel to show the file list beside the file</key>
 	<string>加宽面板，即可在文件旁显示文件列表</string>
 	<key>Without a check command, sign in every</key>

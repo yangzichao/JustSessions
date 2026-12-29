@@ -31,6 +31,8 @@ final class CodexRolloutDirectory: Sendable {
         codexDirectory.appendingPathComponent(sessionsFolderName)
     }
 
+    var archivedSessionFiles: [URL] { Array(archivedFiles().values) }
+
     func file(ofRolloutID rolloutID: String) -> URL? {
         let rolloutID = rolloutID.lowercased()
         return sessionFilesByRolloutID[rolloutID] ?? archivedFiles()[rolloutID]
