@@ -25,7 +25,7 @@ struct UsageStatisticsServiceTests {
         return .fixture(sessionID: id, sourceFile: file)
     }
 
-    @Test(.timeLimit(.minutes(2))) func sessionsThatAppearWhileCountingAreCountedNext() async throws {
+    @Test func sessionsThatAppearWhileCountingAreCountedNext() async throws {
         defer { temporary.remove() }
         let user = UUID()
         service.beginUse(by: user)
@@ -34,11 +34,21 @@ struct UsageStatisticsServiceTests {
         service.update(with: [first, try conversation("b", output: 2)])
 
         try await expectEventually { readCount.value == 2 }
-        while await service.summary(of: .allTime, by: .tokens)?.total.tokens.output != 3 { try await Task.sleep(for: .milliseconds(10)) }
 
+        #expect(try await outputTokensOnceTheyReach(3) == 3)
         #expect(service.hasFinishedAnUpdate)
         #expect(service.failure == nil)
         service.endUse(by: user)
+    }
+
+    private func outputTokensOnceTheyReach(_ expected: Int64) async throws -> Int64? {
+        let deadline = ContinuousClock.now + conditionTimeoutForASlowFullRun
+        var counted: Int64?
+        while counted != expected, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+            counted = await service.summary(of: .allTime, by: .tokens)?.total.tokens.output
+        }
+        return counted
     }
 
     @Test func nothingIsCountedInTheBackgroundUntilStatisticsWasOpened() async throws {
