@@ -1,5 +1,8 @@
 /// https://platform.claude.com/docs/en/about-claude/pricing
 enum ClaudeModelPrices {
+    static let usOnlyMultiplier = 1.1
+    static let webSearch = 0.01
+
     static let prices: [String: ModelPrice] = [
         "claude-fable-5-2": price(8, cacheRead: 0.20, output: 40, fast: 2),
         "claude-mythos-5-2": price(8, cacheRead: 0.20, output: 40, fast: 2),
@@ -30,10 +33,10 @@ enum ClaudeModelPrices {
 
     private static func price(
         _ input: Double, cacheRead: Double, output: Double, longContext: ModelPrice.LongContext? = nil, fast: Double = 1,
-        usOnly: Double = 1.1
+        usOnly: Double = usOnlyMultiplier
     ) -> ModelPrice {
         ModelPrice(
             uncachedInput: input, cacheRead: cacheRead, cacheWrite: input * 1.25, longLivedCacheWrite: input * 2, output: output,
-            longContext: longContext, fastMultiplier: fast, usOnlyMultiplier: usOnly, webSearch: 0.01)
+            longContext: longContext, fastMultiplier: fast, usOnlyMultiplier: usOnly, webSearch: webSearch)
     }
 }

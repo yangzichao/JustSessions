@@ -29,7 +29,7 @@ struct UsageSummaryBuilderTests {
     }
 
     @Test func costComesFromThePriceListUnlessTheCLISavedIt() throws {
-        let price = try #require(ModelPriceList.price(ofModelNamed: "claude-opus-5-6"))
+        let price = try #require(ModelPriceList.bundled.price(ofModelNamed: "claude-opus-5-6"))
 
         let summary = summary(
             [1: session("a"), 2: session("b", provider: .pi)], [total(1, output: 1_000_000), total(2, output: 1_000_000, cost: 0.5)])

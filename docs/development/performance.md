@@ -1645,7 +1645,7 @@ SSH tabs read names and activity from the terminal's title, so of these only the
 - **A file that grew is read from where the last read stopped.** The saved position has a checksum of the 4 KB before it. When that no longer matches, because the file was rewritten, it is read from the start.
 - **Lines without usage aren't parsed.** The readers look for the marker of a usage record in the raw bytes, and yyjson parses only the lines that have it.
 - **Changed sources are read several at once,** on half the cores, and recorded in order by one writer.
-- **Prices are applied when a summary is made,** so new prices or a new model need no recount.
+- **Prices are applied when a summary is made,** so new prices or a new model need no recount. Claude Code's price list is read then too.
 
 Nothing is counted before Statistics is first opened. While no window shows it, the database is closed.
 
