@@ -9,7 +9,7 @@ enum LinkedExecutable {
         var argumentPointers = arguments.map { strdup($0) }
         argumentPointers.append(nil)
         execv(target, &argumentPointers)
-        argumentPointers.forEach { free($0) }
+        for pointer in argumentPointers { free(pointer) }
     }
 
     static func target(ofLinkAt path: String) -> String? {

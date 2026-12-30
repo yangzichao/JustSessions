@@ -3,8 +3,7 @@ enum SessionCommandParser {
     static let versionWords: Set<String> = ["--version"]
 
     static func request(from words: [String]) throws -> SessionCommandRequest {
-        guard let subcommand = words.first, !words.contains(where: helpWords.subtracting(["help"]).contains), subcommand != "help"
-        else { return .help }
+        guard let subcommand = words.first, !helpWords.contains(subcommand), !asksForHelp(words) else { return .help }
         if versionWords.contains(subcommand) { return .version }
         var options = SessionCommandOptions(words: words.dropFirst())
         switch subcommand {
@@ -13,6 +12,10 @@ enum SessionCommandParser {
         case "search": return .searchSessions(try searchRequest(&options))
         default: throw SessionCommandUsageError(message: "There is no command named “\(subcommand)”.")
         }
+    }
+
+    private static func asksForHelp(_ words: [String]) -> Bool {
+        words.prefix { $0 != "--" }.contains { $0 == "--help" || $0 == "-h" }
     }
 
     private static func listRequest(_ options: inout SessionCommandOptions) throws -> SessionListRequest {

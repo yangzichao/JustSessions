@@ -35,7 +35,7 @@ final class RecordingDelegate: NSObject, SCRecordingOutputDelegate {
 func demoProcessIdentifier() -> pid_t? {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/pgrep")
-    process.arguments = ["-f", environment["DEMO_APP_EXECUTABLE"]!]
+    process.arguments = ["-f", "^" + environment["DEMO_APP_EXECUTABLE"]!]
     let pipe = Pipe()
     process.standardOutput = pipe
     try? process.run()

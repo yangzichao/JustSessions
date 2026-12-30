@@ -75,7 +75,7 @@ func dump(_ element: AXUIElement, depth: Int, maximumDepth: Int) {
 func demoProcessIdentifier() -> pid_t {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/pgrep")
-    process.arguments = ["-f", demoExecutable]
+    process.arguments = ["-f", "^" + demoExecutable]
     let pipe = Pipe()
     process.standardOutput = pipe
     try? process.run()

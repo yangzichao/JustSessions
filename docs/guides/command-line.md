@@ -48,7 +48,7 @@ These options choose the sessions for all three:
 
 Names you gave sessions, archived sessions, and CLIs hidden in Settings are as in the app. Subagents' sessions are left out, and `search` leaves out the session it is run from, which holds the text you are asking about.
 
-`--json` prints JSON for scripts. `running` is missing when the command can't tell: for a session on an SSH host, and inside a sandbox such as Codex's, where `--running` fails too. Notes and errors go to standard error. The exit status is 0 when the command worked, also with nothing found, 1 when it failed, and 2 for a wrong option.
+`--json` prints JSON for scripts. `host` is there only for a session on an SSH host. `running` is missing when the command can't tell: for a session on an SSH host, and inside a sandbox such as Codex's, where `--running` fails too. Notes and errors go to standard error. The exit status is 0 when the command worked, also with nothing found, 1 when it failed, and 2 for a wrong option.
 
 ## What to keep in mind
 

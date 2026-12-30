@@ -42,8 +42,10 @@ struct SessionCommandParserTests {
         #expect(
             try request("search", "login", "timeout", "--all-projects")
                 == .searchSessions(SessionSearchRequest(query: query, scope: SessionCatalogScope(projects: .all))))
-        let option = try #require(SessionMessageQuery("--json"))
-        #expect(try request("search", "--", "--json") == .searchSessions(SessionSearchRequest(query: option)))
+        for text in ["--json", "--help"] {
+            let query = try #require(SessionMessageQuery(text))
+            #expect(try request("search", "--", text) == .searchSessions(SessionSearchRequest(query: query)))
+        }
     }
 
     @Test func readTakesTheLastMessagesOrThoseAroundOne() throws {
