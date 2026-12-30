@@ -32,6 +32,8 @@
 	<string>%@ 会永久删除它。</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
 	<string>%@ 未在 %lld 秒内回应其余检查，或连接已断开。</string>
+	<key>%@ didn't say how much is left</key>
+	<string>%@ 没有返回剩余额度</string>
 	<key>%@ doesn't allow forwarding to this port: %@</key>
 	<string>%1$@ 不允许转发到这个端口：%2$@</string>
 	<key>%@ has a problem: %@</key>
@@ -64,6 +66,8 @@
 	<string>%@ 输出：</string>
 	<key>%@ tab group</key>
 	<string>%@ 标签组</string>
+	<key>%@ used</key>
+	<string>已用 %@</string>
 	<key>%@ wasn't checked: the check can't pass a path with quotes, $, or backslashes to %@.</key>
 	<string>未检查 %@：检查无法把含引号、$ 或反斜杠的路径传给 %@。</string>
 	<key>%@ will permanently delete this session using its native CLI. This cannot be undone.</key>
@@ -96,6 +100,8 @@
 	<string>%lld 个书签</string>
 	<key>%lld bookmarks belong to sessions no host lists now.</key>
 	<string>%lld 个书签属于目前没有主机列出的会话。</string>
+	<key>%lld days</key>
+	<string>%lld 天</string>
 	<key>%lld earlier entries are not shown. Resume the session to see all of it.</key>
 	<string>未显示前面的 %lld 条记录。继续会话可查看全部内容。</string>
 	<key>%lld hours</key>
@@ -404,6 +410,8 @@
 	<string>检查更新</string>
 	<key>Check host</key>
 	<string>检查主机</string>
+	<key>Check plan limits again</key>
+	<string>重新查询套餐额度</string>
 	<key>Check that the CLI runs in your usual terminal and has saved a conversation. **New session** offers only the CLIs it finds installed.</key>
 	<string>确认 CLI 能在你常用的终端里运行，并且已保存过对话。**新建会话** 只提供检测到已安装的 CLI。</string>
 	<key>Check this host…</key>
@@ -418,6 +426,8 @@
 	<string>正在检查 %@…</string>
 	<key>Checking its shell startup</key>
 	<string>正在检查它的 shell 启动配置</string>
+	<key>Checking plan limits</key>
+	<string>正在查询套餐额度</string>
 	<key>Checking the folder on %@…</key>
 	<string>正在检查 %@ 上的文件夹…</string>
 	<key>Checking the start command on %@…</key>
@@ -712,20 +722,6 @@
 	<string>正在统计你的会话…</string>
 	<key>Counting… %lld of %lld</key>
 	<string>正在统计… %1$lld/%2$lld</string>
-	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
-
-Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
-
-Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
-
-Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
-	<string>统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。
-
-如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。
-
-Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。
-
-删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。</string>
 	<key>Create folder and add</key>
 	<string>创建文件夹并添加</string>
 	<key>Create folder and open terminal</key>
@@ -1336,6 +1332,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>此会话中还没有消息。</string>
 	<key>No messages yet</key>
 	<string>暂无消息</string>
+	<key>No new answer. These are from %@</key>
+	<string>没有新结果，以上是 %@ 的数据</string>
 	<key>No open tabs</key>
 	<string>暂无打开的标签</string>
 	<key>No project</key>
@@ -1502,6 +1500,26 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>并排显示视图</string>
 	<key>Plain text (.txt)…</key>
 	<string>纯文本（.txt）…</string>
+	<key>Plan limits</key>
+	<string>套餐额度</string>
+	<key>Plan limits are what each CLI's provider says now, for the account signed in on this Mac.
+
+Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
+	<string>套餐额度是各 CLI 的提供商当前给出的数据，对应此 Mac 上登录的账号。
+
+统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。
+
+如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。
+
+Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。
+
+删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。</string>
 	<key>Port %@ on this Mac already forwards to port %@ on %@.</key>
 	<string>此 Mac 的端口 %1$@ 已转发到 %3$@ 的端口 %2$@。</string>
 	<key>Port on %@</key>
@@ -1640,6 +1658,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>报告这次崩溃，能帮我们修复它。报告打开时已填好崩溃详情：补充你当时在做什么，然后发送。崩溃报告文件会在访达中显示，方便你附上。</string>
 	<key>Reset</key>
 	<string>重置</string>
+	<key>Resets %@</key>
+	<string>%@ 重置</string>
 	<key>Restore</key>
 	<string>恢复</string>
 	<key>Restore %@</key>
@@ -2234,6 +2254,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>警告</string>
 	<key>Website</key>
 	<string>网站</string>
+	<key>Week</key>
+	<string>每周</string>
 	<key>What the tab showed when it ended:</key>
 	<string>标签页结束时显示的内容：</string>
 	<key>When a CLI is off, its sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>

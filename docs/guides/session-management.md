@@ -215,6 +215,7 @@ A refresh, a new session, or a resume on a host runs programs installed there, s
 
 Click the chart button at the bottom of the sidebar, or choose **Statistics…** from the app menu, to see what your sessions used: today, in the last 7, 30, or 90 days, or in all.
 
+- **Plan limits** shows how much of your Claude Code, Codex, and Antigravity plans is used on this Mac's accounts, and when each limit resets. The app asks each CLI, which asks its provider, when you open Statistics and every 3 minutes while it stays open; click the arrow beside the title to ask again. It starts no turn, so it uses none of your plan. A CLI that is signed out or uses an API key isn't listed.
 - **Cost at API prices** is what the same tokens cost at the providers' public API prices. Claude prices come from Claude Code's own list on this Mac when that is newer than the app's; the help button gives the date the app's prices were checked. It is an estimate, and a subscription such as Claude Max or ChatGPT Pro doesn't bill it. OpenCode and Pi save their own cost, which is shown instead. Models without a known price, such as local ones, are left out of the cost and named under the totals.
 - **Codex credits** are estimated from the same tokens at OpenAI's rates. **Kiro CLI credits** are the ones Kiro saved; it saves no token counts.
 - The table splits the usage by CLI, model, project, or session, and by host once you have an SSH host. A subagent's usage is part of the session that started it. Switch the chart between cost and tokens, and point at a bar to read its values.

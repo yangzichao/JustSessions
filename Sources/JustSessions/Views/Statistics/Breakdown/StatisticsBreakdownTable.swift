@@ -12,23 +12,21 @@ struct StatisticsBreakdownTable: View {
         VStack(spacing: 0) {
             StatisticsTableHeader()
             ThemeDivider()
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(rows.rows) { row in
-                        StatisticsTableRow(row: row, share: share(of: row.amounts))
-                    }
-                    if let removedSessions = rows.removedSessions {
-                        StatisticsTableRow(
-                            title: Text("Sessions no longer listed (\(rows.removedSessionCount))"), amounts: removedSessions,
-                            share: share(of: removedSessions))
-                    }
-                    if rows.hiddenRowCount > 0 {
-                        Text("\(rows.hiddenRowCount) more with less usage")
-                            .font(ThemeFont.detail)
-                            .foregroundStyle(ThemePalette.secondaryText)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                    }
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(rows.rows) { row in
+                    StatisticsTableRow(row: row, share: share(of: row.amounts))
+                }
+                if let removedSessions = rows.removedSessions {
+                    StatisticsTableRow(
+                        title: Text("Sessions no longer listed (\(rows.removedSessionCount))"), amounts: removedSessions,
+                        share: share(of: removedSessions))
+                }
+                if rows.hiddenRowCount > 0 {
+                    Text("\(rows.hiddenRowCount) more with less usage")
+                        .font(ThemeFont.detail)
+                        .foregroundStyle(ThemePalette.secondaryText)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
                 }
             }
         }
