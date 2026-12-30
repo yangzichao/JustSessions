@@ -1,5 +1,45 @@
 [
   {
+    "version": "1.7.1",
+    "publishedOn": "2026-12-30",
+    "title": {
+      "en": "Quick navigation and plan limits",
+      "zh-Hans": "快速跳转与套餐额度"
+    },
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "Press ⌘K to go to any tab, session, or project by name.",
+            "zh-Hans": "按 ⌘K，输入名称即可跳转到任意标签页、会话或项目。"
+          },
+          {
+            "en": "See in Statistics how much of this Mac's Claude Code, Codex, and Antigravity plans is used.",
+            "zh-Hans": "在“统计”中查看此 Mac 上的 Claude Code、Codex 和 Antigravity 套餐额度已用多少。"
+          },
+          {
+            "en": "Agents and scripts on this Mac can find and read past sessions with the new justsessions command.",
+            "zh-Hans": "此 Mac 上的 Agent 和脚本可以用新的 justsessions 命令查找和阅读以往会话。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "Fixed several sheets, statuses, dates, and error messages not following the language chosen in Settings.",
+            "zh-Hans": "修复了部分弹窗、状态、日期和错误信息不跟随设置中所选语言的问题。"
+          },
+          {
+            "en": "Small bug fixes.",
+            "zh-Hans": "修复了一些小问题。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.7.0",
     "publishedOn": "2026-12-29",
     "title": {
