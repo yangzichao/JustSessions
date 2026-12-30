@@ -21,6 +21,12 @@ extension ConversationStore {
         return true
     }
 
+    func showTabOfAnyWindow(_ tabID: UUID) {
+        guard let store = ([self] + otherWindowStores).first(where: { $0.terminalSessions.contains { $0.id == tabID } }) else { return }
+        store.selectTerminal(tabID)
+        if store !== self { windowRegistry.bringForward(store) }
+    }
+
     func hasTerminalInAnotherWindow(for conversation: Conversation) -> Bool {
         otherWindowStores.contains { store in
             store.terminalSessions.contains { $0.conversation?.id == conversation.id }

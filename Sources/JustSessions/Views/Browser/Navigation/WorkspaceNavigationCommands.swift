@@ -12,6 +12,12 @@ struct WorkspaceNavigationCommands: Commands {
             Button(AppLocalization.string("Forward", language: languageStore.language)) { navigation?.goForward() }
                 .keyboardShortcut("]", modifiers: .command)
                 .disabled(navigation?.canGoForward != true)
+
+            Divider()
+
+            Button(AppLocalization.string("Go to…", language: languageStore.language)) { navigation?.openJumpPalette?() }
+                .keyboardShortcut("k", modifiers: .command)
+                .disabled(navigation?.openJumpPalette == nil)
         }
     }
 }

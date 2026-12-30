@@ -38,6 +38,16 @@ Split view has [its own file](split-view.md). Sizes are in `WorkspaceTabMetrics`
 | TAB-41 | ⌘W closes the selected tab as its × does, with its confirmation. In a preview with tabs open it is disabled; with no tabs it closes the window. | `bb692ae` | `TabNavigationTests` |
 | TAB-42 | The File and Tabs menus list the tab commands, and Settings → Help lists every shortcut. | `bb692ae`, `52b82b9` | Manual |
 
+## Go to…
+
+| ID | Requirement | Origin | Related tests |
+| --- | --- | --- | --- |
+| TAB-80 | ⌘K, or **Go → Go to…**, opens a field over the window to go to a tab, session, or project by typing part of its name, also while a CLI has focus. Keys typed right after ⌘K land in the field, and none of them reach the CLI. ⌘K again, Esc, ⌘W, a press outside it, or another app coming forward closes it, and the keyboard goes back to where it was. It doesn't open over a sheet. | Comparison with Orca, 30 December 2026 | Manual |
+| TAB-81 | Before typing, it lists what waits for you, in the bell's order, then the 8 open tabs selected last, then the 8 most recent sessions without a tab. The tab on screen is left out, so ⌘K Return goes back to the tab before it. | Comparison with Orca, 30 December 2026 | `JumpPaletteResultsTests`, `JumpPaletteItemsTests` |
+| TAB-82 | Typing matches titles, project names, CLIs, hosts, folder paths, and session IDs, ignoring case and accents; every word must match, in any order. A name that is what you typed comes first, then names starting with it, then words starting with it; among equals, tabs come before sessions and projects, the most recent first. Message text isn't searched; the sidebar's search does that (SBF-01). | Comparison with Orca, 30 December 2026 | `JumpPaletteResultsTests` |
+| TAB-83 | It lists tabs of every window, and every host's sessions and projects, whatever the sidebar's filters hide. Archived sessions, subagents, and CLIs turned off in Settings (SBF-25) stay out, but their open tabs are listed. | Comparison with Orca, 30 December 2026 | `JumpPaletteItemsTests` |
+| TAB-84 | Return does what a click in the sidebar does: it shows a tab, bringing its window forward, or shows a session without starting its CLI. ⌘Return resumes a session. Return on a project opens **New session** with its host and folder filled in. The line at the bottom says what each does. | Comparison with Orca, 30 December 2026 | `JumpPaletteModelTests`, manual |
+
 ## Windows
 
 | ID | Requirement | Origin | Related tests |

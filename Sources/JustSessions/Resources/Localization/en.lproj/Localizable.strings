@@ -922,12 +922,18 @@
 	<string>Go</string>
 	<key>Go to a tab by its position</key>
 	<string>Go to a tab by its position</string>
+	<key>Go to a tab, session, or project</key>
+	<string>Go to a tab, session, or project</string>
+	<key>Go to a tab, session, or project by name</key>
+	<string>Go to a tab, session, or project by name</string>
 	<key>Go to bookmark %@</key>
 	<string>Go to bookmark %@</string>
 	<key>Go to the first available message</key>
 	<string>Go to the first available message</string>
 	<key>Go to the latest message</key>
 	<string>Go to the latest message</string>
+	<key>Go to…</key>
+	<string>Go to…</string>
 	<key>Got it</key>
 	<string>Got it</string>
 	<key>Help</key>
@@ -1214,6 +1220,8 @@
 	<string>New session (⌘N)</string>
 	<key>New session in %@</key>
 	<string>New session in %@</string>
+	<key>New session in this project</key>
+	<string>New session in this project</string>
 	<key>New session…</key>
 	<string>New session…</string>
 	<key>New split view below current tab</key>
@@ -1298,6 +1306,8 @@
 	<string>No sessions in the past seven days</string>
 	<key>No supported CLI found on this Mac. Install %@, then refresh.</key>
 	<string>No supported CLI found on this Mac. Install %@, then refresh.</string>
+	<key>No tab, session, or project matches</key>
+	<string>No tab, session, or project matches</string>
 	<key>No usage in this period</key>
 	<string>No usage in this period</string>
 	<key>Not Now</key>
@@ -1474,6 +1484,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Port on this Mac</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</string>
+	<key>Press ⌘K and type part of a name to go to a tab, session, or project.</key>
+	<string>Press ⌘K and type part of a name to go to a tab, session, or project.</string>
 	<key>Preview</key>
 	<string>Preview</string>
 	<key>Preview in Files Panel</key>
@@ -1532,6 +1544,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Reading width</string>
 	<key>Recent projects</key>
 	<string>Recent projects</string>
+	<key>Recent sessions</key>
+	<string>Recent sessions</string>
 	<key>Reconnect</key>
 	<string>Reconnect</string>
 	<key>Reconnecting…</key>
@@ -1816,6 +1830,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Show or hide the Files panel</string>
 	<key>Show rendered Markdown</key>
 	<string>Show rendered Markdown</string>
+	<key>Show session</key>
+	<string>Show session</string>
 	<key>Show sessions from</key>
 	<string>Show sessions from</string>
 	<key>Show sidebar</key>
@@ -1826,6 +1842,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Show subagent sessions of %@</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>Show subagents under the sessions that started them</string>
+	<key>Show tab</key>
+	<string>Show tab</string>
 	<key>Show the file list</key>
 	<string>Show the file list</string>
 	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>

@@ -79,6 +79,13 @@ extension ConversationSidebarView {
             .modifier(
                 SidebarListFollowingShownTab(store: store, listRow: listRow(ofShownTab:), listedRowID: listedRowID(of:))
             )
+            .modifier(
+                ProjectListFollowingShownSession(
+                    shownSessionID: sessionSelection.onlySelectedConversationID,
+                    listRow: listRow(ofShownSession:),
+                    listedRowID: listedRowID(ofShownSession:)
+                )
+            )
         }
     }
 

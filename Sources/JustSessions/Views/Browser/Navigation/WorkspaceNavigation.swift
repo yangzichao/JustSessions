@@ -11,6 +11,7 @@ struct WorkspaceNavigation {
     var backDestinations: [Destination] = []
     var forwardDestinations: [Destination] = []
     var go: (Destination) -> Void = { _ in }
+    var openJumpPalette: (() -> Void)?
 
     var canGoBack: Bool { !backDestinations.isEmpty }
     var canGoForward: Bool { !forwardDestinations.isEmpty }
@@ -31,7 +32,8 @@ extension WorkspaceNavigation {
         shown: WorkspaceLocation?,
         store: ConversationStore,
         listedConversationIDs: Set<String>,
-        go: @escaping (Destination) -> Void
+        go: @escaping (Destination) -> Void,
+        openJumpPalette: @escaping () -> Void
     ) {
         let canShow = { store.canShow($0, listedConversationIDs: listedConversationIDs) }
         func destinations(_ entryIndices: [Int]) -> [Destination] {
@@ -43,7 +45,8 @@ extension WorkspaceNavigation {
         self.init(
             backDestinations: destinations(history.backEntryIndices(shown: shown, canShow: canShow)),
             forwardDestinations: destinations(history.forwardEntryIndices(shown: shown, canShow: canShow)),
-            go: go
+            go: go,
+            openJumpPalette: openJumpPalette
         )
     }
 }

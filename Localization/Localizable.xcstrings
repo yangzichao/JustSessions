@@ -5329,6 +5329,26 @@
         }
       }
     },
+    "Go to a tab, session, or project": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳转到标签、会话或项目"
+          }
+        }
+      }
+    },
+    "Go to a tab, session, or project by name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按名称跳转到标签、会话或项目"
+          }
+        }
+      }
+    },
     "Go to bookmark %@": {
       "localizations": {
         "zh-Hans": {
@@ -5355,6 +5375,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "跳到最新消息"
+          }
+        }
+      }
+    },
+    "Go to…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳转到…"
           }
         }
       }
@@ -6819,6 +6849,16 @@
         }
       }
     },
+    "New session in this project": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此项目中新建会话"
+          }
+        }
+      }
+    },
     "New session…": {
       "localizations": {
         "zh-Hans": {
@@ -7251,6 +7291,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "本机未找到支持的 CLI。请安装 %@，然后刷新。"
+          }
+        }
+      }
+    },
+    "No tab, session, or project matches": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有匹配的标签、会话或项目"
           }
         }
       }
@@ -8005,6 +8055,16 @@
         }
       }
     },
+    "Plan limits are what each CLI's provider says now, for the account signed in on this Mac.\n\nCounts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nClaude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "套餐额度是各 CLI 的提供商当前给出的数据，对应此 Mac 上登录的账号。\n\n统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\n如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
+          }
+        }
+      }
+    },
     "Port %@ on this Mac already forwards to port %@ on %@.": {
       "localizations": {
         "en": {
@@ -8057,6 +8117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "想用 Ghostty 渲染终端？在 设置 → 终端 → 引擎 里选择，之后新开的标签页生效。"
+          }
+        }
+      }
+    },
+    "Press ⌘K and type part of a name to go to a tab, session, or project.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 ⌘K，输入名称的一部分，即可跳转到标签、会话或项目。"
           }
         }
       }
@@ -8347,6 +8417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "最近的项目"
+          }
+        }
+      }
+    },
+    "Recent sessions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近的会话"
           }
         }
       }
@@ -9875,6 +9955,16 @@
         }
       }
     },
+    "Show session": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示会话"
+          }
+        }
+      }
+    },
     "Show sessions from": {
       "localizations": {
         "zh-Hans": {
@@ -9921,6 +10011,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "在启动子代理的会话下显示子代理"
+          }
+        }
+      }
+    },
+    "Show tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示标签"
           }
         }
       }
@@ -12264,16 +12364,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘ 单击可多选会话，一次全部继续或删除。"
-          }
-        }
-      }
-    },
-    "Plan limits are what each CLI's provider says now, for the account signed in on this Mac.\n\nCounts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nClaude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "套餐额度是各 CLI 的提供商当前给出的数据，对应此 Mac 上登录的账号。\n\n统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\n如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
           }
         }
       }

@@ -8,6 +8,7 @@ struct WorkspaceNavigationControls: ViewModifier {
     @Binding var isFilesPanelShown: Bool
     let listedConversationIDs: Set<String>
     let isEnabled: Bool
+    let onNewSession: (ProjectLocation) -> Void
 
     private var shownLocation: WorkspaceLocation? {
         WorkspaceLocation.shown(
@@ -33,8 +34,32 @@ struct WorkspaceNavigationControls: ViewModifier {
             shown: shownLocation,
             store: store,
             listedConversationIDs: listedConversationIDs,
-            go: show
+            go: show,
+            openJumpPalette: openJumpPalette
         )
+    }
+
+    private func openJumpPalette() {
+        guard let window = store.windowRegistry.window(of: store), window.attachedSheet == nil else { return }
+        JumpPalettePresenter.shared.show(store.jumpPaletteItems(), over: window, onChoose: show)
+    }
+
+    private func show(_ choice: JumpPaletteChoice) {
+        switch choice.target {
+        case .tab(let tabID):
+            store.showTabOfAnyWindow(tabID)
+        case .conversation(let conversationID):
+            guard let conversation = store.conversation(withID: conversationID) else { return }
+            if choice.resumesSession {
+                store.resume(conversation)
+            } else if store.showRunningCLI(for: conversation) {
+                sessionSelection.clear()
+            } else {
+                show(.conversation(conversationID))
+            }
+        case .project(let projectPath):
+            onNewSession(ProjectLocation(key: projectPath))
+        }
     }
 
     private func recordShownLocation(_ location: WorkspaceLocation?, after previous: WorkspaceLocation?) {
@@ -48,7 +73,11 @@ struct WorkspaceNavigationControls: ViewModifier {
 
     private func show(_ destination: WorkspaceNavigation.Destination) {
         history.moveBeforeShowing(entryAt: destination.entryIndex)
-        switch destination.location {
+        show(destination.location)
+    }
+
+    private func show(_ location: WorkspaceLocation) {
+        switch location {
         case .tab(let tabID):
             store.selectTerminal(tabID)
         case .conversation(let conversationID):

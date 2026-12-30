@@ -974,12 +974,18 @@
 	<string>前往</string>
 	<key>Go to a tab by its position</key>
 	<string>按位置切换到标签页</string>
+	<key>Go to a tab, session, or project</key>
+	<string>跳转到标签、会话或项目</string>
+	<key>Go to a tab, session, or project by name</key>
+	<string>按名称跳转到标签、会话或项目</string>
 	<key>Go to bookmark %@</key>
 	<string>前往书签 %@</string>
 	<key>Go to the first available message</key>
 	<string>跳到第一条可用消息</string>
 	<key>Go to the latest message</key>
 	<string>跳到最新消息</string>
+	<key>Go to…</key>
+	<string>跳转到…</string>
 	<key>Got it</key>
 	<string>知道了</string>
 	<key>Help</key>
@@ -1266,6 +1272,8 @@
 	<string>新建会话（⌘N）</string>
 	<key>New session in %@</key>
 	<string>在 %@ 中新建会话</string>
+	<key>New session in this project</key>
+	<string>在此项目中新建会话</string>
 	<key>New session…</key>
 	<string>新建会话…</string>
 	<key>New split view below current tab</key>
@@ -1352,6 +1360,8 @@
 	<string>在 %@ 上未找到支持的 CLI。请在该主机安装 %@，然后刷新。</string>
 	<key>No supported CLI found on this Mac. Install %@, then refresh.</key>
 	<string>本机未找到支持的 CLI。请安装 %@，然后刷新。</string>
+	<key>No tab, session, or project matches</key>
+	<string>没有匹配的标签、会话或项目</string>
 	<key>No usage in this period</key>
 	<string>这段时间没有用量</string>
 	<key>Not Now</key>
@@ -1530,6 +1540,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>此 Mac 上的端口</string>
 	<key>Prefer Ghostty's renderer? Pick it in Settings → Terminal → Engine. New tabs use it.</key>
 	<string>想用 Ghostty 渲染终端？在 设置 → 终端 → 引擎 里选择，之后新开的标签页生效。</string>
+	<key>Press ⌘K and type part of a name to go to a tab, session, or project.</key>
+	<string>按 ⌘K，输入名称的一部分，即可跳转到标签、会话或项目。</string>
 	<key>Preview</key>
 	<string>预览</string>
 	<key>Preview in Files Panel</key>
@@ -1588,6 +1600,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>阅读宽度</string>
 	<key>Recent projects</key>
 	<string>最近的项目</string>
+	<key>Recent sessions</key>
+	<string>最近的会话</string>
 	<key>Reconnect</key>
 	<string>重新连接</string>
 	<key>Reconnecting…</key>
@@ -1882,6 +1896,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>显示或隐藏文件面板</string>
 	<key>Show rendered Markdown</key>
 	<string>显示渲染后的 Markdown</string>
+	<key>Show session</key>
+	<string>显示会话</string>
 	<key>Show sessions from</key>
 	<string>显示这些 CLI 的会话</string>
 	<key>Show sidebar</key>
@@ -1892,6 +1908,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>显示 %@ 的子代理会话</string>
 	<key>Show subagents under the sessions that started them</key>
 	<string>在启动子代理的会话下显示子代理</string>
+	<key>Show tab</key>
+	<string>显示标签</string>
 	<key>Show the file list</key>
 	<string>显示文件列表</string>
 	<key>Showing the first %lld matches. Type more of the name to narrow them.</key>
