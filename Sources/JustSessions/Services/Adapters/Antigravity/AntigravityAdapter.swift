@@ -4,6 +4,8 @@ struct AntigravityAdapter: ConversationAdapter {
     let configurationDirectory: URL
     let host: SessionHost
     var provider: ConversationProvider { .antigravity }
+    var sessionLocations: [URL] { [conversationsDirectory] }
+    private var conversationsDirectory: URL { configurationDirectory.appendingPathComponent("conversations") }
 
     static var defaultConfigurationDirectory: URL {
         URL(fileURLWithPath: NSHomeDirectory() + "/.gemini/antigravity-cli")
@@ -16,7 +18,6 @@ struct AntigravityAdapter: ConversationAdapter {
 
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation] {
         try cancellation.checkCancellation()
-        let conversationsDirectory = configurationDirectory.appendingPathComponent("conversations")
         guard
             let files = try? FileManager.default.contentsOfDirectory(
                 at: conversationsDirectory,
@@ -64,8 +65,10 @@ struct AntigravityAdapter: ConversationAdapter {
     }
 
     static func fallbackTitle(forSessionID sessionID: String) -> String {
-        "Antigravity session \(sessionID.prefix(8))"
+        "Antigravity session \(shortened(sessionID: sessionID))"
     }
+
+    static func shortened(sessionID: String) -> String { String(sessionID.prefix(8)) }
 
     func arguments(for conversation: Conversation, action: ConversationAction) -> [String] {
         switch action {

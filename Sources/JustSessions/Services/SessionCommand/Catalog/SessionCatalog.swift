@@ -63,39 +63,33 @@ struct SessionCatalog: Sendable {
     private func conversations(
         on hosts: [SessionHost], of providers: [ConversationProvider]
     ) async -> (conversations: [Conversation], failures: [String]) {
-        await withTaskGroup(of: Result<[Conversation], ReadFailure>.self) { group in
+        await withTaskGroup(of: (conversations: [Conversation], failures: [String]).self) { group in
             for host in hosts {
                 for provider in providers {
-                    group.addTask {
-                        do {
-                            return .success(try read(provider, on: host))
-                        } catch {
-                            return .failure(ReadFailure(provider: provider, host: host, reason: error.localizedDescription))
-                        }
-                    }
+                    group.addTask { read(provider, on: host) }
                 }
             }
-            return await group.reduce(into: ([], [])) { found, result in
-                switch result {
-                case .success(let conversations): found.0 += conversations.filter { !$0.isSubagent }
-                case .failure(let failure): found.1.append(failure.text)
-                }
+            return await group.reduce(into: ([], [])) { found, read in
+                found.0 += read.conversations
+                found.1 += read.failures
             }
         }
     }
 
-    private func read(_ provider: ConversationProvider, on host: SessionHost) throws -> [Conversation] {
-        switch host {
-        case .thisMac: try adapters.filter { $0.provider == provider }.flatMap { try $0.discover() }
-        case .ssh(let destination): try readRemoteCopy(destination, provider)
+    private func read(
+        _ provider: ConversationProvider, on host: SessionHost
+    ) -> (conversations: [Conversation], failures: [String]) {
+        func failure(_ reason: String) -> String { "Couldn’t read \(provider.rawValue)’s sessions on \(host.nameInSentence): \(reason)" }
+        do {
+            switch host {
+            case .thisMac:
+                let adapters = adapters.filter { $0.provider == provider }
+                let blockedLocations = adapters.flatMap(\.sessionLocations).compactMap(BlockedSessionLocation.init)
+                return (try adapters.flatMap { try $0.discover() }, blockedLocations.map { failure($0.reason) })
+            case .ssh(let destination): return (try readRemoteCopy(destination, provider), [])
+            }
+        } catch {
+            return ([], [failure(error.localizedDescription)])
         }
-    }
-
-    private struct ReadFailure: Error {
-        let provider: ConversationProvider
-        let host: SessionHost
-        let reason: String
-
-        var text: String { "Couldn’t read \(provider.rawValue)’s sessions on \(host.nameInSentence): \(reason)" }
     }
 }

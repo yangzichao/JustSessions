@@ -59,6 +59,25 @@ struct SessionCatalogTests {
         #expect(sessions.map(\.isRunning) == [nil, nil])
     }
 
+    @Test func aSubagentThatAsksCountsAsTheSessionsThatStartedIt() async throws {
+        let main = Self.openCodeSession("ses_main", parent: nil)
+        let subagent = Self.openCodeSession("ses_child", parent: "ses_main")
+        let itsOwnSubagent = Self.openCodeSession("ses_grandchild", parent: "ses_child")
+        let another = Self.openCodeSession("ses_another", parent: nil)
+        let running = RunningAppSessions(
+            tmuxSessionNames: nil, currentSessionIDs: AskingAgentEnvironment.sessionIDs(in: ["OPENCODE_SESSION_ID": "ses_grandchild"]))
+        let catalog = SessionCatalog(
+            adapters: [StaticConversationAdapter(discoveredConversations: [main, subagent, itsOwnSubagent, another])],
+            customizations: SessionCatalogCustomizations(), runningSessions: { running }, workingDirectory: "/usr/lib",
+            homeDirectory: "/Users/someone")
+
+        let listing = try await catalog.listing(in: SessionCatalogScope())
+
+        #expect(listing.project?.path == main.projectPath)
+        #expect(listing.sessions.filter(\.isCurrent).sessionIDs == ["ses_main"])
+        #expect(Set(listing.sessions.sessionIDs) == ["ses_main", "ses_another"])
+    }
+
     @Test func anotherProjectIsNamedByItsPathAlsoARelativeOne() async throws {
         let fixture = try SessionCommandFixture()
         defer { fixture.remove() }
@@ -130,5 +149,34 @@ struct SessionCatalogTests {
         #expect(listing.sessions.count == 1)
         #expect(listing.failures.count == 1)
         #expect(listing.failures.first?.contains("OpenCode’s sessions on build") == true)
+    }
+
+    @Test func aFolderTheCommandMayNotReadIsNamedInsteadOfLookingEmpty() async throws {
+        let fixture = try SessionCommandFixture()
+        let conversations = fixture.root.appendingPathComponent(".gemini/antigravity-cli/conversations")
+        try FileManager.default.createDirectory(at: conversations, withIntermediateDirectories: true)
+        defer {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: conversations.path)
+            fixture.remove()
+        }
+        let here = try fixture.addSession(in: fixture.appProject, prompts: ["Here"])
+        var catalog = fixture.catalog()
+        catalog.adapters.append(AntigravityAdapter(configurationDirectory: conversations.deletingLastPathComponent()))
+        catalog.adapters.append(PiAdapter(sessionsDirectory: fixture.root.appendingPathComponent("never-used")))
+
+        #expect(try await catalog.listing(in: SessionCatalogScope()).failures.isEmpty)
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: conversations.path)
+        let listing = try await catalog.listing(in: SessionCatalogScope())
+
+        #expect(listing.sessions.sessionIDs == [here])
+        #expect(listing.failures.count == 1)
+        #expect(listing.failures.first?.contains("Antigravity’s sessions on this Mac") == true)
+        #expect(listing.failures.first?.contains(conversations.path) == true)
+    }
+
+    private static func openCodeSession(_ sessionID: String, parent: String?) -> Conversation {
+        Conversation(
+            provider: .opencode, sessionID: sessionID, projectPath: "/srv/shop", suggestedTitle: sessionID, updatedAt: .now,
+            sourceFile: URL(fileURLWithPath: "/srv/opencode.db"), host: .thisMac, parentSessionID: parent)
     }
 }

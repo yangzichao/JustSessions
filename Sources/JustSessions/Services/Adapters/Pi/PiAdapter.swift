@@ -5,6 +5,7 @@ struct PiAdapter: ConversationAdapter {
     let host: SessionHost
     let moveToTrash: (@Sendable (URL) throws -> Void)?
     var provider: ConversationProvider { .pi }
+    var sessionLocations: [URL] { [sessionsDirectory] }
 
     init(
         sessionsDirectory: URL = PiSessionsDirectory.standard(), host: SessionHost = .thisMac,

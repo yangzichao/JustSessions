@@ -4,6 +4,8 @@ struct ClaudeAdapter: ConversationAdapter {
     let configurationDirectory: URL
     let host: SessionHost
     var provider: ConversationProvider { .claude }
+    var sessionLocations: [URL] { [projectsDirectory] }
+    private var projectsDirectory: URL { configurationDirectory.appendingPathComponent("projects") }
 
     static var defaultConfigurationDirectory: URL {
         standardConfigurationDirectory()
@@ -30,7 +32,6 @@ struct ClaudeAdapter: ConversationAdapter {
 
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation] {
         try cancellation.checkCancellation()
-        let projectsDirectory = configurationDirectory.appendingPathComponent("projects")
         guard let projects = FolderEntries(of: projectsDirectory) else { return [] }
 
         var transcriptFiles: [URL] = []

@@ -1,9 +1,17 @@
 import Foundation
 
 struct SessionCatalogEntries {
-    let conversations: [Conversation]
+    private let conversations: [Conversation]
+    private let askingSessions: AskingSessions
     let running: RunningAppSessions
-    let customizations: SessionCatalogCustomizations
+    private let customizations: SessionCatalogCustomizations
+
+    init(conversations: [Conversation], running: RunningAppSessions, customizations: SessionCatalogCustomizations) {
+        self.conversations = conversations.filter { !$0.isSubagent }
+        askingSessions = AskingSessions(among: conversations, running: running)
+        self.running = running
+        self.customizations = customizations
+    }
 
     func currentProject(workingDirectory: String, homeDirectory: String) -> ProjectLocation {
         let workingProject = ProjectLocation(host: .thisMac, path: workingDirectory)
@@ -11,7 +19,7 @@ struct SessionCatalogEntries {
         let homeKey = ProjectLocation(host: .thisMac, path: homeDirectory).key
         let key =
             Self.projectKey(holding: workingProject.key, among: projectKeys, below: homeKey)
-            ?? conversations.first(where: running.isCurrent)?.projectDirectoryKey
+            ?? conversations.first(where: askingSessions.contains)?.projectDirectoryKey
             ?? workingProject.key
         return ProjectLocation(key: key)
     }
@@ -23,7 +31,7 @@ struct SessionCatalogEntries {
                 CatalogedSession(
                     conversation: conversation, title: customizations.titles.title(for: conversation),
                     isArchived: customizations.archivedSessions.isArchived(conversationID: conversation.id),
-                    isRunning: running.isRunning(conversation), isCurrent: running.isCurrent(conversation))
+                    isRunning: running.isRunning(conversation), isCurrent: askingSessions.contains(conversation))
             }
             .filter { includesArchived || !$0.isArchived }
             .sorted {
