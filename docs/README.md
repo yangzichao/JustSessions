@@ -8,6 +8,7 @@
 | --- | --- |
 | [Getting started](guides/getting-started.md) | Install, discover existing sessions, resume, and troubleshoot missing tools. |
 | [Session management](guides/session-management.md) | Search, reading windows and controls, pins, branching, project tabs, shortcuts, notifications, SSH, cleanup, and themes. |
+| [The justsessions command](guides/command-line.md) | Finding and reading past sessions from an agent, a script, or a terminal. |
 | [Session storage and privacy](guides/session-storage.md) | CLI file locations, capability limits, SSH caching, native deletion, and tmux behavior. |
 
 ## Develop and publish

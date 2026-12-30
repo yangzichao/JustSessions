@@ -8,7 +8,7 @@ extension NativeCLICommandResolver {
         shellPath: String = LoginShellEnvironment.userLoginShellPath()
     ) throws -> NativeCLICommand {
         try requireProjectDirectory(projectPath)
-        var environment = TerminalColorEnvironment.embeddedTerminalEnvironment(from: inheritedEnvironment)
+        var environment = environmentOfATab
         environment["SHELL"] = shellPath
         return NativeCLICommand(
             executablePath: shellPath,

@@ -1553,6 +1553,16 @@
         }
       }
     },
+    "An agent can search and read your past sessions, from any CLI. Tell it to run **\"$JUSTSESSIONS_CLI\" --help**.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent 可以搜索和读取你以前的会话，不限 CLI。让它运行 **\"$JUSTSESSIONS_CLI\" --help** 即可。"
+          }
+        }
+      }
+    },
     "An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.": {
       "localizations": {
         "zh-Hans": {

@@ -5,17 +5,20 @@ struct NativeCLICommandResolver: Sendable {
     let bundledTmuxRuntime: BundledTmuxRuntime?
     let tmuxSelection = ThisMacTmuxSelection()
     let liveSessionReporting: LiveSessionReporting?
+    let sessionCommandPath: String?
     private let searchDirectoriesOverride: [String]?
 
     init(
         searchDirectories: [String]? = nil,
         inheritedEnvironment: [String: String] = ProcessInfo.processInfo.environment,
         bundledTmuxDirectory: URL? = BundledTmuxRuntime.appBundleDirectory,
-        liveSessionReporting: LiveSessionReporting? = .ofThePackagedApp
+        liveSessionReporting: LiveSessionReporting? = .ofThePackagedApp,
+        sessionCommandPath: String? = SessionCommand.packagedExecutablePath
     ) {
         self.inheritedEnvironment = inheritedEnvironment
         self.bundledTmuxRuntime = bundledTmuxDirectory.map { BundledTmuxRuntime(directory: $0) }
         self.liveSessionReporting = liveSessionReporting
+        self.sessionCommandPath = sessionCommandPath
         self.searchDirectoriesOverride = searchDirectories
     }
 
@@ -32,6 +35,12 @@ struct NativeCLICommandResolver: Sendable {
     /// PATH for spawned CLIs, so npm-installed ones can find `node` via `#!/usr/bin/env node`.
     var pathEnvironmentValue: String {
         searchDirectories.joined(separator: ":")
+    }
+
+    var environmentOfATab: [String: String] {
+        var environment = TerminalColorEnvironment.embeddedTerminalEnvironment(from: inheritedEnvironment)
+        if let sessionCommandPath { environment[SessionCommand.executableVariable] = sessionCommandPath }
+        return environment
     }
 
     func resolve(
@@ -75,7 +84,7 @@ struct NativeCLICommandResolver: Sendable {
             throw NativeCLICommandError.missingExecutable(provider.executableName)
         }
 
-        var environment = TerminalColorEnvironment.embeddedTerminalEnvironment(from: inheritedEnvironment)
+        var environment = environmentOfATab
         environment["PATH"] = pathEnvironmentValue
         let reporterLaunch = liveSessionReporting?.launchAdditions(for: provider, environment: environment)
         environment.merge(reporterLaunch?.environment ?? [:]) { _, reporterValue in reporterValue }
