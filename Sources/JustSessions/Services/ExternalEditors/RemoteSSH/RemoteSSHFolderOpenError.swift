@@ -7,9 +7,9 @@ enum RemoteSSHFolderOpenError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .editorCannotOpenSSHFolders: "This editor can't open folders on SSH hosts."
-        case .didNotFinish: "The editor's command-line tool did not finish."
-        case .failed(let output): output.isEmpty ? "The editor's command-line tool failed." : output
+        case .editorCannotOpenSSHFolders: AppLocalization.string("This editor can't open folders on SSH hosts.")
+        case .didNotFinish: AppLocalization.string("The editor's command-line tool did not finish.")
+        case .failed(let output): output.isEmpty ? AppLocalization.string("The editor's command-line tool failed.") : output
         }
     }
 }

@@ -7,11 +7,11 @@ enum ConversationAction: Sendable, CaseIterable {
 
     var startsNewSession: Bool { self != .resume }
 
-    var displayName: String {
+    func localizedName(in locale: Locale) -> String {
         switch self {
-        case .new: "New"
-        case .resume: "Resume"
-        case .branch: "Branch"
+        case .new: AppLocalization.string("New session", in: locale)
+        case .resume: AppLocalization.string("Resume", in: locale)
+        case .branch: AppLocalization.string("Branch", in: locale)
         }
     }
 }

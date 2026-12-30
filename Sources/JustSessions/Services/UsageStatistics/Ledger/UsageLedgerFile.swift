@@ -32,7 +32,9 @@ enum UsageLedgerFile {
             switch try versionStatement.firstRow(read: { versionStatement.integer(0) }) {
             case UsageLedgerSchema.version: break
             case 0: try connection.execute(UsageLedgerSchema.creation)
-            default: throw UsageLedgerError(resultCode: SQLITE_MISMATCH, message: "they are from a newer version of JustSessions")
+            default:
+                throw UsageLedgerError(
+                    resultCode: SQLITE_MISMATCH, message: AppLocalization.string("they are from a newer version of JustSessions"))
             }
         }
         return connection

@@ -35,7 +35,7 @@ struct ProjectOpenInEditorMenu: View {
             do {
                 try await editorStore.open(location, in: editor)
             } catch {
-                onError("Could not open \(projectName) in \(editor.name): \(error.localizedDescription)")
+                onError(AppLocalization.string("Could not open \(projectName) in \(editor.name): \(error.localizedDescription)"))
             }
         }
     }

@@ -14,7 +14,7 @@ struct SessionDeletionReport: Sendable {
     static let maximumTitleLengthInAlertTitle = 40
 
     static func oneSessionTitle(_ sessionTitle: String) -> String {
-        "Couldn't delete “\(shortened(sessionTitle, to: maximumTitleLengthInAlertTitle))”"
+        AppLocalization.string("Couldn't delete “\(shortened(sessionTitle, to: maximumTitleLengthInAlertTitle))”")
     }
 
     func alert(titleOf: (Conversation) -> String) -> StoreAlert? {
@@ -24,15 +24,16 @@ struct SessionDeletionReport: Sendable {
             return StoreAlert(
                 title: failure.isStillListed
                     ? Self.oneSessionTitle(sessionTitle)
-                    : "“\(Self.shortened(sessionTitle, to: Self.maximumTitleLengthInAlertTitle))” was deleted with an error",
+                    : AppLocalization.string(
+                        "“\(Self.shortened(sessionTitle, to: Self.maximumTitleLengthInAlertTitle))” was deleted with an error"),
                 message: Self.boundedOneSessionReason(failure.reason),
                 retryConversationIDs: retryConversationIDs
             )
         }
         return StoreAlert(
             title: notDeletedCount > 0
-                ? "\(Self.sessionsPhrase(notDeletedCount)) \(notDeletedCount == 1 ? "wasn't" : "weren't") deleted"
-                : "Deletion finished with errors",
+                ? AppLocalization.string("\(notDeletedCount) sessions weren't deleted")
+                : AppLocalization.string("Deletion finished with errors"),
             message: messageAfterDeletingSeveralSessions(titleOf: titleOf),
             retryConversationIDs: retryConversationIDs
         )
@@ -59,14 +60,15 @@ struct SessionDeletionReport: Sendable {
             let unresponsiveHost = hostFailures.first?.unresponsiveHost
             let explanation = Self.sentence(unresponsiveHost?.explanation ?? "")
             let notDeletedCount = hostFailures.filter(\.isStillListed).count
-            let outcome: String
-            if case .didNotRespondInTime? = unresponsiveHost {
-                outcome = "may not have been deleted"
-            } else {
-                outcome = notDeletedCount == 1 ? "wasn't deleted" : "weren't deleted"
-            }
+            let hostName = Self.shortened(host, to: 60)
+            let outcome =
+                if case .didNotRespondInTime? = unresponsiveHost {
+                    AppLocalization.string("\(notDeletedCount) sessions on \(hostName) may not have been deleted.")
+                } else {
+                    AppLocalization.string("\(notDeletedCount) sessions on \(hostName) weren't deleted.")
+                }
             return Cause(
-                text: explanation + " \(Self.sessionsPhrase(notDeletedCount)) on \(Self.shortened(host, to: 60)) \(outcome).",
+                text: Self.paragraph(of: [explanation, outcome]),
                 explanation: explanation,
                 sessionCount: hostFailures.count,
                 notDeletedCount: notDeletedCount
@@ -110,18 +112,25 @@ struct SessionDeletionReport: Sendable {
     }
 
     private func summary(telling explanation: String?) -> String {
-        let stillListedCount = requestedCount - deletedCount
-        let whenStopped = wasCanceled ? " before you canceled" : ""
-        let because = explanation.map { " " + $0 } ?? ""
         guard deletedCount > 0 else {
-            return "None of the \(requestedCount.formatted()) sessions were deleted\(whenStopped).\(because)"
+            let noneDeleted =
+                wasCanceled
+                ? AppLocalization.string("None of the \(requestedCount) sessions were deleted before you canceled.")
+                : AppLocalization.string("None of the \(requestedCount) sessions were deleted.")
+            return Self.paragraph(of: [noneDeleted, explanation])
         }
-        let deleted = "Deleted \(deletedCount.formatted()) of \(Self.sessionsPhrase(requestedCount))\(whenStopped).\(because)"
-        switch stillListedCount {
-        case ...0: return deleted
-        case 1: return deleted + " The other one is still listed."
-        default: return deleted + " The other \(stillListedCount.formatted()) are still listed."
-        }
+        let deleted =
+            wasCanceled
+            ? AppLocalization.string("Deleted \(deletedCount) of \(requestedCount) sessions before you canceled.")
+            : AppLocalization.string("Deleted \(deletedCount) of \(requestedCount) sessions.")
+        let stillListedCount = requestedCount - deletedCount
+        let stillListed: String? =
+            switch stillListedCount {
+            case ...0: nil
+            case 1: AppLocalization.string("The other one is still listed.")
+            default: AppLocalization.string("The other \(stillListedCount) are still listed.")
+            }
+        return Self.paragraph(of: [deleted, explanation, stillListed])
     }
 
     private var tryAgainStep: String? {
@@ -131,18 +140,20 @@ struct SessionDeletionReport: Sendable {
         for host in retriableFailures.compactMap(\.unresponsiveHost) where !hosts.contains(where: { $0.host == host.host }) {
             hosts.append(host)
         }
-        let hostNames =
-            hosts.count <= 2
-            ? Self.listed(hosts.map { Self.shortened($0.host, to: 60) })
-            : "\(hosts.count) hosts"
+        let hostNames = hosts.map { Self.shortened($0.host, to: 60) }
         guard retriableFailures.count < notDeletedCount else {
             let couldNotConnect = hosts.allSatisfy { if case .couldNotConnect = $0 { true } else { false } }
-            guard couldNotConnect else { return "Choose Try Again to retry them." }
-            let isOneHost = hosts.count == 1
-            return "Choose Try Again once \(isOneHost ? hostNames : "the hosts") \(isOneHost ? "is" : "are") reachable."
+            guard couldNotConnect else { return AppLocalization.string("Choose Try Again to retry them.") }
+            return hostNames.count == 1
+                ? AppLocalization.string("Choose Try Again once \(hostNames[0]) is reachable.")
+                : AppLocalization.string("Choose Try Again once the hosts are reachable.")
         }
-        let sessions = retriableFailures.count == 1 ? "the session" : "the \(Self.sessionsPhrase(retriableFailures.count))"
-        return "Try Again retries \(sessions) on \(hostNames)."
+        return switch hostNames.count {
+        case 1: AppLocalization.string("Try Again retries the \(retriableFailures.count) sessions on \(hostNames[0]).")
+        case 2:
+            AppLocalization.string("Try Again retries the \(retriableFailures.count) sessions on \(hostNames[0]) and \(hostNames[1]).")
+        default: AppLocalization.string("Try Again retries the \(retriableFailures.count) sessions on \(hostNames.count) hosts.")
+        }
     }
 
     private struct Cause {
@@ -166,16 +177,7 @@ struct SessionDeletionReport: Sendable {
         }
         let leftOutCount = causes.dropFirst(kept.count).reduce(0) { $0 + $1.sessionCount }
         guard leftOutCount > 0 else { return kept }
-        return kept + ["Another \(sessionsPhrase(leftOutCount)) \(leftOutCount == 1 ? "wasn't" : "weren't") deleted."]
-    }
-
-    private static func listed(_ items: [String]) -> String {
-        switch items.count {
-        case 0: ""
-        case 1: items[0]
-        case 2: "\(items[0]) and \(items[1])"
-        default: items.dropLast().joined(separator: ", ") + ", and " + (items.last ?? "")
-        }
+        return kept + [AppLocalization.string("Another \(leftOutCount) sessions weren't deleted.")]
     }
 
     private static func boundedOneSessionReason(_ reason: String) -> String {
@@ -203,18 +205,25 @@ struct SessionDeletionReport: Sendable {
             .map { (key: $0.element, failures: failuresByKey[$0.element] ?? []) }
     }
 
-    private static func sessionsPhrase(_ count: Int) -> String {
-        "\(count.formatted()) \(count == 1 ? "session" : "sessions")"
+    private static func namedSessions(_ conversations: [Conversation], titleOf: (Conversation) -> String) -> String {
+        let titles = conversations.prefix(2).map { shortened(titleOf($0), to: 24) }
+        return conversations.count == 2
+            ? AppLocalization.string("\(conversations.count) sessions, “\(titles[0])” and “\(titles[1])”")
+            : AppLocalization.string("\(conversations.count) sessions, including “\(titles[0])” and “\(titles[1])”")
     }
 
-    private static func namedSessions(_ conversations: [Conversation], titleOf: (Conversation) -> String) -> String {
-        let titles = conversations.prefix(2).map { "“\(shortened(titleOf($0), to: 24))”" }.joined(separator: " and ")
-        return "\(sessionsPhrase(conversations.count)), \(conversations.count > 2 ? "including " : "")\(titles)"
-    }
+    private static let endingsOfFullWidthSentences: Set<Character> = ["。", "！", "？"]
 
     private static func sentence(_ text: String) -> String {
-        guard let last = text.last, !".!?…".contains(last) else { return text }
-        return text + "."
+        guard let last = text.last, !".!?…".contains(last), !endingsOfFullWidthSentences.contains(last) else { return text }
+        return AppLocalization.string("\(text).")
+    }
+
+    private static func paragraph(of sentences: [String?]) -> String {
+        sentences.compactMap { $0 }.reduce(into: "") { paragraph, sentence in
+            if let last = paragraph.last, !endingsOfFullWidthSentences.contains(last) { paragraph += " " }
+            paragraph += sentence
+        }
     }
 
     private static func shortened(_ text: String, to limit: Int) -> String {

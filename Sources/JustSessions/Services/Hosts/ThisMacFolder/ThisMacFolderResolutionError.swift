@@ -8,11 +8,11 @@ enum ThisMacFolderResolutionError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .missingFolder(let folder):
-            "There is no folder \(folder) on this Mac."
+            AppLocalization.string("There is no folder \(folder) on this Mac.")
         case .notAFolder(let folder):
-            "\(folder) is a file, not a folder."
+            AppLocalization.string("\(folder) is a file, not a folder.")
         case .couldNotCreateFolder(let folder):
-            "Could not create the folder \(folder). Check that you can write to its parent folder."
+            AppLocalization.string("Could not create the folder \(folder). Check that you can write to its parent folder.")
         }
     }
 }

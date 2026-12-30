@@ -66,8 +66,10 @@ struct HostModelTests {
     }
 
     @Test func hostNamesReadWithinASentence() {
-        #expect("The CLI stops on \(SessionHost.thisMac.nameInSentence)." == "The CLI stops on this Mac.")
-        #expect("The CLI stops on \(SessionHost.ssh("me@devbox").nameInSentence)." == "The CLI stops on me@devbox.")
+        #expect("The CLI stops on \(SessionHost.thisMac.nameInSentence(in: Locale(identifier: "en")))." == "The CLI stops on this Mac.")
+        #expect(
+            "The CLI stops on \(SessionHost.ssh("me@devbox").nameInSentence(in: Locale(identifier: "en")))."
+                == "The CLI stops on me@devbox.")
     }
 
     @Test func sidebarListsEveryHostInOrderIncludingOnesWithoutProjects() {
@@ -89,9 +91,9 @@ struct HostModelTests {
     @Test func syncAgeReadsLikeTheSessionAges() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!
-        let locale = Locale(identifier: "en_US")
+        let chinese = Locale(identifier: "zh-Hans")
         let now = Date(timeIntervalSince1970: 1_790_337_600)
-        func syncAge(secondsAgo: TimeInterval) -> String {
+        func syncAge(secondsAgo: TimeInterval, locale: Locale = Locale(identifier: "en_US")) -> String {
             HostSyncAgeFormatter.string(
                 forSyncedAt: now.addingTimeInterval(-secondsAgo),
                 relativeTo: now,
@@ -104,6 +106,9 @@ struct HostModelTests {
         #expect(syncAge(secondsAgo: 5 * 60) == "synced 5m ago")
         #expect(syncAge(secondsAgo: 3 * 60 * 60) == "synced 3h ago")
         #expect(syncAge(secondsAgo: 7 * 24 * 60 * 60) == "synced Sep 18")
+        #expect(syncAge(secondsAgo: 20, locale: chinese) == "刚刚同步")
+        #expect(syncAge(secondsAgo: 5 * 60, locale: chinese) == "5m 前同步")
+        #expect(syncAge(secondsAgo: 7 * 24 * 60 * 60, locale: chinese) == "9月18日同步")
     }
 
     private func conversation(

@@ -20,7 +20,7 @@ enum ConversationProvider: String, CaseIterable, Codable, Identifiable, Sendable
         }
     }
 
-    var newSessionTabTitle: String { "New \(rawValue) session" }
+    var newSessionTabTitle: String { AppLocalization.string("New \(rawValue) session") }
 
     var supportsBranchFromLauncher: Bool {
         switch self {

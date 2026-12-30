@@ -41,6 +41,6 @@ enum AntigravityDatabaseError: LocalizedError {
     case unreadable
 
     var errorDescription: String? {
-        "The Antigravity conversation database could not be read or updated. Close its CLI and try again."
+        AppLocalization.string("The Antigravity conversation database could not be read or updated. Close its CLI and try again.")
     }
 }

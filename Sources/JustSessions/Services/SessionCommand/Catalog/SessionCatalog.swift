@@ -79,7 +79,7 @@ struct SessionCatalog: Sendable {
     private func read(
         _ provider: ConversationProvider, on host: SessionHost
     ) -> (conversations: [Conversation], failures: [String]) {
-        func failure(_ reason: String) -> String { "Couldn’t read \(provider.rawValue)’s sessions on \(host.nameInSentence): \(reason)" }
+        func failure(_ reason: String) -> String { "Couldn’t read \(provider.rawValue)’s sessions on \(host.nameInSentence()): \(reason)" }
         do {
             switch host {
             case .thisMac:

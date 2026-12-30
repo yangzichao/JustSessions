@@ -67,7 +67,7 @@ struct SessionStatusAcrossWindowsTests {
         await second.synchronizeCLIActivity(claudeRegistry: claudeRegistry)
 
         #expect(second.detachedCLIActivities.isEmpty)
-        #expect(second.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 idle")
+        #expect(second.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 idle")
     }
 
     @Test func aClickedNotificationShowsTheTabInTheWindowThatHasIt() throws {

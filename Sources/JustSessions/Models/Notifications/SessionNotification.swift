@@ -13,8 +13,8 @@ struct SessionNotification: Equatable, Sendable {
 
     var body: String {
         switch reason {
-        case .needsInput(let reason): SessionRunStatus.running(.needsInput(reason: reason)).summary
-        case .finishedTurn: "Finished, waiting for your next prompt"
+        case .needsInput(let reason): SessionRunStatus.running(.needsInput(reason: reason)).summary()
+        case .finishedTurn: AppLocalization.string("Finished, waiting for your next prompt")
         }
     }
 }

@@ -89,7 +89,7 @@ struct RemoteCLIActivityTitleTests {
 
         await sync(record: "busy:")
         #expect(tab.cliActivity == .working)
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 working")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 working")
 
         await sync(record: "waiting:input needed")
         #expect(tab.cliActivity == .needsInput(reason: "input needed"))

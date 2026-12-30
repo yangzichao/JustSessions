@@ -152,7 +152,7 @@ struct RemoteDetachedActivityTests {
 
         await sync(option: "busy:")
         #expect(store.detachedCLIActivities == [conversation.id: .working])
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 working")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 working")
 
         await sync(option: "waiting:permission prompt")
         #expect(store.detachedCLIActivities == [conversation.id: .needsInput(reason: "permission prompt")])

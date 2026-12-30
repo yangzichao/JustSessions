@@ -12,6 +12,7 @@ struct TerminalTabGroupLabel: View {
     let onToggleCollapsed: () -> Void
     let menuItems: TabGroupMenuItems
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
 
     private var labelShape: RoundedRectangle {
@@ -33,7 +34,7 @@ struct TerminalTabGroupLabel: View {
                     Text("\(hiddenTabCount)")
                         .monospacedDigit()
                     if let status = hiddenTabsActivity.mostPressingStatus {
-                        SessionStatusIndicator(status: status, description: hiddenTabsActivity.summary)
+                        SessionStatusIndicator(status: status, description: hiddenTabsActivity.summary(in: locale))
                     }
                 }
             }
@@ -49,7 +50,7 @@ struct TerminalTabGroupLabel: View {
         .onHover { isHovered = $0 }
         .accessibilityHint(Text(verbatim: location.copyablePath))
         .accessibilityLabel("\(projectName) tab group")
-        .accessibilityValue("\(isCollapsed ? "Collapsed" : "Expanded"), \(CountedNoun.phrase(count: tabCount, singular: "tab"))")
+        .accessibilityValue(isCollapsed ? "Collapsed, \(tabCount) tabs" : "Expanded, \(tabCount) tabs")
         .contextMenu { menuItems }
     }
 

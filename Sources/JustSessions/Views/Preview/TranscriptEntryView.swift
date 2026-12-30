@@ -5,6 +5,7 @@ struct TranscriptEntryView: View {
     let assistantName: String
     let assistantNameColor: ThemeColor
     @Environment(\.transcriptReadingFontSize) private var fontSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -39,13 +40,21 @@ struct TranscriptEntryView: View {
             TranscriptToolCallsView(summaries: summaries)
         case .note(let text):
             TranscriptTextBlock(
-                source: AttributedString(text),
+                source: AttributedString(shownNote(text)),
                 style: TranscriptTextStyle(
                     fontSize: TranscriptReadingTextSize.noteSize(forReadingSize: fontSize), lineSpacing: 0, tone: .tertiary)
             )
             .frame(maxWidth: .infinity)
         case .userImage(let image), .toolResultImage(let image):
             TranscriptImageView(image: image)
+        }
+    }
+
+    private func shownNote(_ text: String) -> String {
+        switch text {
+        case TranscriptBuilder.compactionNoteText: AppLocalization.string("Earlier messages were compacted", in: locale)
+        case TranscriptBuilder.recordTooLargeNoteText: AppLocalization.string("This record is too large to preview.", in: locale)
+        default: text
         }
     }
 

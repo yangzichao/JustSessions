@@ -43,7 +43,8 @@ final class SSHPortForwardConnection: @unchecked Sendable {
             let output = SSHLoginOutput(file: directory.appendingPathComponent("ssh-output")),
             let outputHandle = output.makeWritingHandle()
         else {
-            return .failed(.other(sshMessage: "The app could not make a private folder for the connection in /tmp."))
+            return .failed(
+                .other(sshMessage: AppLocalization.string("The app could not make a private folder for the connection in /tmp.")))
         }
         defer { try? outputHandle.close() }
         let process = Process()
@@ -60,7 +61,7 @@ final class SSHPortForwardConnection: @unchecked Sendable {
         }
         do { try process.run() } catch {
             try? FileManager.default.removeItem(at: directory)
-            return .failed(.other(sshMessage: "The app could not start ssh."))
+            return .failed(.other(sshMessage: AppLocalization.string("The app could not start ssh.")))
         }
 
         let deadline = Date().addingTimeInterval(timeout)

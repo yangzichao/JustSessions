@@ -15,6 +15,7 @@ enum SessionCommand {
     static func runAndExitIfAsked(arguments: [String] = CommandLine.arguments) {
         guard let words = words(in: arguments) else { return }
         LinkedExecutable.restartFromItsAppIfNeeded(arguments: arguments)
+        AppLocalization.useEnglishInThisProcess()
         Task.detached {
             let result = await result(of: words)
             result.write()

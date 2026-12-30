@@ -141,7 +141,8 @@ struct KiroConversationDeletion {
         else { throw KiroConversationDeletionError.didNotFinish }
         let details = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
         guard result.exitStatus == 0 else {
-            throw KiroConversationDeletionError.failed(details.isEmpty ? "Exit code \(result.exitStatus)" : String(details.prefix(500)))
+            throw KiroConversationDeletionError.failed(
+                details.isEmpty ? AppLocalization.string("Exit code \(result.exitStatus)") : String(details.prefix(500)))
         }
     }
 }

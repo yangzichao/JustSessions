@@ -4,6 +4,7 @@ struct TerminalSplitAcrossProjectsSection: View {
     let store: ConversationStore
     private var tabDragBetweenWindows: TabDragBetweenWindows { .shared }
     @Environment(\.tabHoverCards) private var hoverCards
+    @Environment(\.locale) private var locale
     let split: TerminalSplit
     let tabs: [TerminalSession]
     let colorsByProjectKey: [String: ThemeColor]
@@ -31,7 +32,7 @@ struct TerminalSplitAcrossProjectsSection: View {
                 TerminalTab(
                     session: session,
                     projectDisplayName: projectName,
-                    hostDisplayName: store.hasRemoteHosts ? session.host.displayName : nil,
+                    hostDisplayName: store.hasRemoteHosts ? session.host.localizedName(in: locale) : nil,
                     width: WorkspaceTabWidth.splitTabWidth(forTabWidth: tabWidth),
                     isSelected: store.selectedTerminalID == session.id,
                     isActive: store.shownSplit?.id == split.id,

@@ -3,6 +3,7 @@ import SwiftUI
 struct TabHoverCardOverlay: View {
     let store: ConversationStore
     @ObservedObject var controller: TabHoverCardController
+    @Environment(\.locale) private var locale
 
     var body: some View {
         GeometryReader { geometry in
@@ -31,7 +32,7 @@ struct TabHoverCardOverlay: View {
                 TerminalTabHoverCard(
                     session: tab,
                     projectDisplayName: store.projectDisplayName(forProjectPath: tab.projectDirectoryKey),
-                    hostDisplayName: store.hasRemoteHosts ? tab.host.displayName : nil
+                    hostDisplayName: store.hasRemoteHosts ? tab.host.localizedName(in: locale) : nil
                 )
             }
         case .group(let projectKey):

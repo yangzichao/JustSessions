@@ -4,6 +4,7 @@ struct TerminalTabHoverCard: View {
     @ObservedObject var session: TerminalSession
     let projectDisplayName: String
     let hostDisplayName: String?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         TabHoverCardSurface {
@@ -22,7 +23,7 @@ struct TerminalTabHoverCard: View {
                     .padding(.vertical, 4)
                 HStack(spacing: 6) {
                     SessionStatusIndicator(status: session.runStatus)
-                    Text(verbatim: session.runStatus.summary)
+                    Text(verbatim: session.runStatus.summary(in: locale))
                         .lineLimit(1)
                 }
                 .font(ThemeFont.detail)
@@ -32,8 +33,11 @@ struct TerminalTabHoverCard: View {
     }
 
     private var location: String {
-        [projectDisplayName, hostDisplayName, session.provider?.rawValue ?? "Terminal", session.conversation?.model?.label]
-            .compactMap { $0 }
-            .joined(separator: " · ")
+        [
+            projectDisplayName, hostDisplayName, session.provider?.rawValue ?? AppLocalization.string("Terminal", in: locale),
+            session.conversation?.model?.label,
+        ]
+        .compactMap { $0 }
+        .joined(separator: " · ")
     }
 }

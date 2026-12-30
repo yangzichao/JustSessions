@@ -8,6 +8,7 @@ struct SidebarSubagentRow: View {
     let onClick: (Conversation) -> Void
     let onToggleSubagents: () -> Void
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
     var isHoveredForTests: Bool? = nil
     private var hovered: Bool { isHoveredForTests ?? isHovered }
@@ -69,7 +70,7 @@ struct SidebarSubagentRow: View {
     }
 
     private func helpText(title: String, conversation: Conversation) -> LocalizedStringKey {
-        let date = SidebarSessionDateText.shared.text(for: conversation.updatedAt)
+        let date = SidebarSessionDateText.shared.text(for: conversation.updatedAt, in: locale)
         guard let model = conversation.model else { return "\(title) · \(conversation.provider.rawValue) subagent · \(date)" }
         return "\(title) · \(conversation.provider.rawValue) subagent · \(model.label) · \(date)"
     }

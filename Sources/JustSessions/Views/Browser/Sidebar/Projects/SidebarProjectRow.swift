@@ -17,6 +17,7 @@ struct SidebarProjectRow: View {
     let onRemoveSelectedProjects: () -> Void
     let onRemoveSelectedProjectsAndDeleteSessions: () -> Void
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
     var isHoveredForTests: Bool? = nil
     private var hovered: Bool { isHoveredForTests ?? isHovered }
@@ -45,14 +46,14 @@ struct SidebarProjectRow: View {
             }
             .buttonStyle(ThemePlainButtonStyle(showsHover: false))
             .help(isExpanded ? "Collapse project" : "Expand project")
-            .accessibilityLabel("\(isExpanded ? "Collapse" : "Expand") \(project.displayName)")
+            .accessibilityLabel(isExpanded ? "Collapse \(project.displayName)" : "Expand \(project.displayName)")
 
             Button(action: onClick) {
                 HStack(spacing: 7) {
                     SidebarProjectLabel(project: project, parentLabel: parentLabel)
                     Spacer(minLength: 4)
                     if let status = activitySummary.mostPressingStatus {
-                        SessionStatusIndicator(status: status, description: activitySummary.summary)
+                        SessionStatusIndicator(status: status, description: activitySummary.summary(in: locale))
                     }
                 }
                 .padding(.trailing, 6)
@@ -62,9 +63,7 @@ struct SidebarProjectRow: View {
             .buttonStyle(ThemePlainButtonStyle(showsHover: false))
             .frame(maxWidth: .infinity)
             .help("\(project.location.copyablePath) · ⌘-click to select multiple projects; Shift-click to select a range")
-            .accessibilityLabel(
-                "\(project.displayName)\(project.isPinned ? ", pinned" : ""), \(CountedNoun.phrase(count: project.sessionCount, singular: "session")), \(activitySummary.runningCount == 0 ? "none running" : activitySummary.summary)"
-            )
+            .accessibilityLabel(accessibilityLabel(activitySummary))
             .accessibilityAddTraits(isSelected ? .isSelected : [])
 
             sessionCountOrHoverActions
@@ -73,6 +72,12 @@ struct SidebarProjectRow: View {
         .background(SidebarRowBackground(isSelected: isSelected, isHovered: hovered))
         .onHover { isHovered = $0 }
         .contextMenu { menuItems }
+    }
+
+    private func accessibilityLabel(_ activitySummary: SessionActivitySummary) -> Text {
+        let pinned = project.isPinned ? Text(", pinned") : Text(verbatim: "")
+        let activity = activitySummary.runningCount == 0 ? Text("none running") : Text(verbatim: activitySummary.summary(in: locale))
+        return Text("\(project.displayName)\(pinned), \(Text("\(project.sessionCount) sessions")), \(activity)")
     }
 
     @ViewBuilder

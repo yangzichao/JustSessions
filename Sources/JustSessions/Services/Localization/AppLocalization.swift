@@ -28,6 +28,22 @@ enum AppLocalization {
         return String(localized: value, bundle: localizedBundle, locale: locale)
     }
 
+    static func string(_ value: String.LocalizationValue, in locale: Locale) -> String {
+        string(value, language: .followSystem, preferredLanguages: [locale.identifier])
+    }
+
+    static var chosenLocale: Locale { locale(of: nil) }
+
+    static func locale(of language: AppInterfaceLanguage?) -> Locale {
+        locale(language: language, bundle: resourceBundle, preferredLanguages: Locale.preferredLanguages)
+    }
+
+    static func useEnglishInThisProcess() {
+        var launchArguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        launchArguments[AppInterfaceLanguage.userDefaultsKey] = "en"
+        UserDefaults.standard.setVolatileDomain(launchArguments, forName: UserDefaults.argumentDomain)
+    }
+
     static func string(
         resource: LocalizedStringResource,
         language: AppInterfaceLanguage? = nil,

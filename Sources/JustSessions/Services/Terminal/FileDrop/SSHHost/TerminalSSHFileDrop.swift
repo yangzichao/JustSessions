@@ -26,7 +26,8 @@ final class TerminalSSHFileDrop: ObservableObject {
         if let folderURL = fileURLs.first(where: Self.isFolder) {
             if copy == nil {
                 status = .failed(
-                    explanation: "Folders aren't copied to \(host). Drop the files in \(folderURL.lastPathComponent) instead."
+                    explanation: AppLocalization.string(
+                        "Folders aren't copied to \(host). Drop the files in \(folderURL.lastPathComponent) instead.")
                 )
             }
             return false
@@ -41,7 +42,8 @@ final class TerminalSSHFileDrop: ObservableObject {
             fileURL = try TerminalPastedImageFile.write(image, in: pastedImagesFolder)
         } catch {
             if copy == nil {
-                status = .failed(explanation: "The pasted image couldn't be saved on this Mac to copy it to \(host).")
+                status = .failed(
+                    explanation: AppLocalization.string("The pasted image couldn't be saved on this Mac to copy it to \(host)."))
             }
             return
         }

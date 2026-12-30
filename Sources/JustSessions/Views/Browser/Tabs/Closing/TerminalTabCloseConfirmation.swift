@@ -7,6 +7,7 @@ struct TerminalTabCloseConfirmation: ViewModifier {
     @Binding var closingSessionID: UUID?
     let tabCloseChoiceSettingsStore: TabCloseChoiceSettingsStore
     let plainTerminalCloseChoiceSettingsStore: PlainTerminalCloseChoiceSettingsStore
+    @Environment(\.locale) private var locale
     @State private var savesCloseChoice = false
 
     private enum ClosingDialog {
@@ -36,7 +37,7 @@ struct TerminalTabCloseConfirmation: ViewModifier {
             } message: {
                 if let closingTabTmuxHost {
                     Text(
-                        "Keep running leaves the CLI running in tmux on \(closingTabTmuxHost.nameInSentence); click the session to reattach. End session stops it."
+                        "Keep running leaves the CLI running in tmux on \(closingTabTmuxHost.nameInSentence(in: locale)); click the session to reattach. End session stops it."
                     )
                 }
             }
@@ -64,7 +65,7 @@ struct TerminalTabCloseConfirmation: ViewModifier {
 
     private var dontAskAgainLabel: Text {
         if let closingTabTmuxHost {
-            Text("Don't ask again on \(closingTabTmuxHost.nameInSentence)")
+            Text("Don't ask again on \(closingTabTmuxHost.nameInSentence(in: locale))")
         } else {
             Text("Don't ask again")
         }

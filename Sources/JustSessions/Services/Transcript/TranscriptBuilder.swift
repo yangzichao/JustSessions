@@ -27,6 +27,7 @@ struct TranscriptBuilder {
     }
 
     static let compactionNoteText = "Earlier messages were compacted"
+    static let recordTooLargeNoteText = "This record is too large to preview."
 
     let maximumEntryCount: Int
     let maximumTextLength: Int

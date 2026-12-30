@@ -8,6 +8,7 @@ struct TerminalSplitChooserPane: View {
     let onNewSession: () -> Void
 
     @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
+    @Environment(\.locale) private var locale
     @FocusState private var hasKeyboard: Bool
     @State private var highlightedTabID: UUID?
 
@@ -103,8 +104,8 @@ struct TerminalSplitChooserPane: View {
     private func details(of tab: TerminalSession) -> String {
         [
             store.projectDisplayName(forProjectPath: tab.projectDirectoryKey),
-            store.hasRemoteHosts ? tab.host.displayName : nil,
-            tab.provider?.rawValue ?? "Terminal",
+            store.hasRemoteHosts ? tab.host.localizedName(in: locale) : nil,
+            tab.provider?.rawValue ?? AppLocalization.string("Terminal", in: locale),
         ]
         .compactMap { $0 }
         .joined(separator: " · ")

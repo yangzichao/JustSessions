@@ -12,6 +12,7 @@ struct SidebarHostHeading: View {
     let onShowArchivedProjects: () -> Void
     let sshHostActions: SidebarSSHHostActions?
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
 
     var body: some View {
@@ -150,10 +151,13 @@ struct SidebarHostHeading: View {
         case .refreshed(let syncDate)?:
             if host != .thisMac {
                 TimelineView(.everyMinute) { context in
-                    Text(HostSyncAgeFormatter.string(forSyncedAt: syncDate, relativeTo: context.date))
-                        .font(ThemeFont.caption)
-                        .foregroundStyle(ThemePalette.tertiaryText)
-                        .fixedSize()
+                    Text(
+                        HostSyncAgeFormatter.string(
+                            forSyncedAt: syncDate, relativeTo: context.date, locale: locale.withDateSettingsOfThisMac)
+                    )
+                    .font(ThemeFont.caption)
+                    .foregroundStyle(ThemePalette.tertiaryText)
+                    .fixedSize()
                 }
             }
         case nil:
@@ -180,20 +184,26 @@ struct SidebarHostHeading: View {
 
     private var helpText: String {
         let summary =
-            host == .thisMac
-            ? "Sessions on this Mac"
-            : "Sessions on \(host.displayName), copied over SSH"
+            host.sshDestination.map { AppLocalization.string("Sessions on \($0), copied over SSH.", in: locale) }
+            ?? AppLocalization.string("Sessions on this Mac.", in: locale)
         if isDisconnected {
-            guard case .refreshed(let date)? = refreshStatus else { return "\(summary). Disconnected." }
-            return "\(summary). Disconnected; last refreshed at \(date.formatted(date: .omitted, time: .shortened))."
+            guard case .refreshed(let date)? = refreshStatus else {
+                return AppLocalization.string("\(summary) Disconnected.", in: locale)
+            }
+            return AppLocalization.string("\(summary) Disconnected; last refreshed at \(timeOfDay(date)).", in: locale)
         }
         switch refreshStatus {
         case .refreshing?:
-            guard let copyStep else { return "\(summary). Refreshing…" }
-            return "\(summary). Copying \(copyStep.provider.rawValue) sessions (\(copyStep.number) of \(copyStep.count))…"
-        case .failed(let message)?: return "\(summary). \(message)"
-        case .refreshed(let date)?: return "\(summary). Refreshed at \(date.formatted(date: .omitted, time: .shortened))."
+            guard let copyStep else { return AppLocalization.string("\(summary) Refreshing…", in: locale) }
+            return AppLocalization.string(
+                "\(summary) Copying \(copyStep.provider.rawValue) sessions (\(copyStep.number) of \(copyStep.count))…", in: locale)
+        case .failed(let message)?: return "\(summary) \(message)"
+        case .refreshed(let date)?: return AppLocalization.string("\(summary) Refreshed at \(timeOfDay(date)).", in: locale)
         case nil: return summary
         }
+    }
+
+    private func timeOfDay(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale.withDateSettingsOfThisMac))
     }
 }

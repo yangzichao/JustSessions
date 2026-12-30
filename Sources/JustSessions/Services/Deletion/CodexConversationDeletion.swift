@@ -49,7 +49,8 @@ struct CodexConversationDeletion {
             if CodexRolloutDirectory(codexDirectory: codexDirectory, checkCancellation: {}).hasFork(ofThreadID: conversation.sessionID) {
                 throw ConversationDeletionError.codexBranchesRemain
             }
-            throw ConversationDeletionError.codexFailed(details.isEmpty ? "Exit code \(result.exitStatus)" : String(details.prefix(500)))
+            throw ConversationDeletionError.codexFailed(
+                details.isEmpty ? AppLocalization.string("Exit code \(result.exitStatus)") : String(details.prefix(500)))
         }
         guard !CodexRolloutFile.existsInEitherForm(sourceFile) else {
             throw ConversationDeletionError.sourceStillPresent

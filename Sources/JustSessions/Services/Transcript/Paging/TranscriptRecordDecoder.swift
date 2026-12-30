@@ -24,7 +24,7 @@ struct TranscriptRecordDecoder {
 
     func entries(from data: Data?) -> [TranscriptEntry] {
         guard let data else {
-            return [TranscriptEntry(id: 0, content: .note("This record is too large to preview."), timestamp: nil, startsTurn: false)]
+            return [TranscriptEntry(id: 0, content: .note(TranscriptBuilder.recordTooLargeNoteText), timestamp: nil, startsTurn: false)]
         }
         var builder = TranscriptBuilder(maximumEntryCount: .max, maximumTextLength: maximumTextLength)
         builder.decodesImages = decodesImages

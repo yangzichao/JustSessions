@@ -5,6 +5,7 @@ struct SessionPreviewHeader: View {
     let conversation: Conversation
     let onRename: () -> Void
     let onDelete: () -> Void
+    @Environment(\.locale) private var locale
     @State private var missingProjectFolder: ProjectLocation?
 
     private var isProjectFolderMissing: Bool {
@@ -83,7 +84,7 @@ struct SessionPreviewHeader: View {
                         Text("·")
                     }
                     if store.hasRemoteHosts {
-                        Label(conversation.host.displayName, systemImage: conversation.host.symbolName)
+                        Label(conversation.host.localizedName(in: locale), systemImage: conversation.host.symbolName)
                         Text("·")
                     }
                     Text(store.projectDisplayName(forProjectPath: conversation.projectDirectoryKey))

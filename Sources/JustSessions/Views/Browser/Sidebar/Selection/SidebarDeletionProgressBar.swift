@@ -43,11 +43,13 @@ struct SidebarDeletionProgressBar: View {
         .onChange(of: progress.isStopping) { _, isStopping in
             guard isStopping else { return }
             wasStopped = true
-            AccessibilityNotification.Announcement("Stopping deletion after the current session").post()
+            AccessibilityNotification.Announcement(AppLocalization.string("Stopping deletion after the current session")).post()
         }
         .onDisappear {
             guard progress.totalCount == 0 else { return }
-            AccessibilityNotification.Announcement(wasStopped ? "Deletion stopped" : "Deletion finished").post()
+            AccessibilityNotification.Announcement(
+                wasStopped ? AppLocalization.string("Deletion stopped") : AppLocalization.string("Deletion finished")
+            ).post()
         }
     }
 }

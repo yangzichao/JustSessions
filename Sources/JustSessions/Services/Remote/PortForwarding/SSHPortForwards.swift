@@ -350,7 +350,7 @@ final class SSHPortForwards {
         )
         guard let result, result.exitStatus == 0 else {
             // The connection says why; `ssh -O forward` itself only says that it failed.
-            let sshMessage = route.newOutput() ?? nonEmptyLines(of: result?.output ?? "") ?? "ssh didn't answer."
+            let sshMessage = route.newOutput() ?? nonEmptyLines(of: result?.output ?? "") ?? AppLocalization.string("ssh didn't answer.")
             if !isLocalPortFree(forward.localPort) { return .localPortInUse(port: forward.localPort, sshMessage: sshMessage) }
             return .refused(sshMessage: sshMessage)
         }

@@ -41,7 +41,9 @@ enum SessionDeletionConfirmationText {
         case .closingTab:
             AppLocalization.string("Its tab closes and its CLI ends first.", language: language)
         case .endingCLIInTmux:
-            AppLocalization.string("Its CLI, still running on \(host.nameInSentence), ends first.", language: language)
+            AppLocalization.string(
+                "Its CLI, still running on \(host.nameInSentence(in: AppLocalization.locale(of: language))), ends first.",
+                language: language)
         }
     }
 

@@ -20,7 +20,9 @@ extension ConversationStore {
     func logInFromHeading(to host: String, asking ask: @escaping @Sendable (SSHAskpassQuestion) async -> String?) {
         Task {
             guard case .failed(let problem) = await logIn(to: host, asking: ask) else { return }
-            show(StoreAlert(title: "Couldn't log in to \(host)", message: problem.loginFailureExplanation(host: host)))
+            show(
+                StoreAlert(
+                    title: AppLocalization.string("Couldn't log in to \(host)"), message: problem.loginFailureExplanation(host: host)))
         }
     }
 

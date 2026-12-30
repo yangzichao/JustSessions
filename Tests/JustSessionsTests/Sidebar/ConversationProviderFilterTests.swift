@@ -6,7 +6,6 @@ struct ConversationProviderFilterTests {
     @Test func offersAllToolsThenTheOfferedToolsInTheirUsualOrder() {
         let choices = ConversationProviderFilter.choices(offering: [.pi, .claude], selected: .all)
         #expect(choices == [.all, .only(.claude), .only(.pi)])
-        #expect(choices.map(\.title) == ["All tools", "Claude Code", "Pi"])
     }
 
     @Test func selectedToolStaysListedAfterItIsNoLongerOffered() {

@@ -9,8 +9,8 @@ enum RemoteConversationDeletionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .couldNotRun, .sshFailed: unresponsiveHost?.explanation
-        case .failed(let host, let details): "Could not delete the session on \(host): \(details)"
-        case .notAttempted(let unresponsiveHost): "Not attempted. \(unresponsiveHost.explanation)"
+        case .failed(let host, let details): AppLocalization.string("Could not delete the session on \(host): \(details)")
+        case .notAttempted(let unresponsiveHost): AppLocalization.string("Not attempted. \(unresponsiveHost.explanation)")
         }
     }
 
