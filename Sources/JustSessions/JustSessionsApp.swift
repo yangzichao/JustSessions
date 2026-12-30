@@ -4,6 +4,7 @@ import SwiftUI
 enum JustSessionsMain {
     static func main() {
         if let exitStatus = SSHAskpassRelay.exitStatusIfStartedAsAskpass() { exit(exitStatus) }
+        SessionCommand.runAndExitIfAsked()
         JustSessionsApp.main()
     }
 }

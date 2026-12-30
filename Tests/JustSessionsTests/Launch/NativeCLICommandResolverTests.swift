@@ -63,6 +63,19 @@ struct NativeCLICommandResolverTests {
         }
     }
 
+    @Test func whatATabRunsIsToldWhereTheSessionCommandIs() throws {
+        let root = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        try writeExecutableScript("#!/bin/sh\nexit 0\n", to: root.appendingPathComponent("claude"))
+        let resolver = NativeCLICommandResolver(
+            searchDirectories: [root.path], inheritedEnvironment: ["HOME": root.path, "JUSTSESSIONS_CLI": "/old/copy"],
+            liveSessionReporting: nil, sessionCommandPath: "/Applications/My Apps/JustSessions.app/Contents/MacOS/JustSessions")
+        let variable = "JUSTSESSIONS_CLI=/Applications/My Apps/JustSessions.app/Contents/MacOS/JustSessions"
+
+        #expect(try resolver.resolveNewSession(provider: .claude, projectPath: root.path).environment.contains(variable))
+        #expect(try resolver.resolvePlainTerminal(projectPath: root.path, shellPath: "/bin/zsh").environment.contains(variable))
+    }
+
     @Test func piAndOpenCodeStartWithTheExtensionThatReportsTheirSession() throws {
         let root = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }

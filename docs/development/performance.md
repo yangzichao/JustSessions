@@ -1714,6 +1714,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `IdleSyncMeasurements`: the syncs that run once a second for tabs on this Mac, while nothing changes (PERF-103).
   - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
   - `JumpPaletteMeasurements`: listing 2,000 and 10,000 sessions as ⌘K opens, then finding what matches each typed text (PERF-105).
+- **The `justsessions` command (PERF-106):** time a release build's `.build/release/JustSessions sessions`, `search`, and `read` several times, with `HOME` and `CFFIXED_USER_HOME` set to a folder that links to your CLIs' folders and holds a copy of the app's caches, so the run doesn't write to the app's own. The first run after a build is slower. To time it with nothing saved, delete the copy's `SessionMessages` or `SessionSummaries`; without the summaries, the first list took 22 s on a busy Mac, which the app's own first refresh normally spares it.
   - `UsageStatisticsMeasurements`: counting usage in generated Claude Code sessions for the first time, again, and after one reply; and summaries of a ledger of 1,000,000 responses over 10 years (PERF-104).
 
 ## Measurement suites

@@ -95,6 +95,8 @@ extension RandomTip {
             "See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**."
         case .goToByName:
             "Press ⌘K and type part of a name to go to a tab, session, or project."
+        case .agentsFindSessions:
+            "An agent can search and read your past sessions, from any CLI. Tell it to run **\"$JUSTSESSIONS_CLI\" --help**."
         }
     }
 }

@@ -252,6 +252,8 @@
 	<string>Already added as %@, which also connects to %@.</string>
 	<key>Also resumes %@ sessions on this Mac. JustSessions adds its own arguments after it.</key>
 	<string>Also resumes %@ sessions on this Mac. JustSessions adds its own arguments after it.</string>
+	<key>An agent can search and read your past sessions, from any CLI. Tell it to run **"$JUSTSESSIONS_CLI" --help**.</key>
+	<string>An agent can search and read your past sessions, from any CLI. Tell it to run **"$JUSTSESSIONS_CLI" --help**.</string>
 	<key>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</key>
 	<string>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</string>
 	<key>Another program on this Mac uses port %@. Choose another port on this Mac.</key>

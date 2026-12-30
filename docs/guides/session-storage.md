@@ -41,6 +41,8 @@ Reading uses up to three nearby pages, normally about 80 entries per page. Pages
 
 Searching message text reads each listed session once, with the same code as the reader, and keeps the text it searches in `~/Library/Caches/dev.zichaoyang.justsessions/SessionMessages`, one file per session. Later searches, after a relaunch too, read again only sessions whose files changed; an SSH host's sessions are read from its local cache. The text of a session that is no longer listed is removed after 30 days. The text leaves memory a minute after the last window closes its search. Nothing is sent anywhere, and the CLIs' files are not changed.
 
+The [`justsessions` command](command-line.md) searches and reads the same way, and keeps the same text. What it prints goes to whoever runs it: when an agent does, to that agent's session and its provider.
+
 ## Statistics
 
 The first time you open Statistics, the app reads the token counts in every listed session once and keeps them in `~/Library/Application Support/dev.zichaoyang.justsessions/UsageStatistics/usage.sqlite`: for each model response its time, model, token counts, and any cost or credits the CLI saved, and for each session its ID, CLI, host, and project path. It keeps no titles or message text, sends nothing anywhere, and doesn't change the CLIs' files. Later it reads only what was added to files that changed. An SSH host's sessions are read from their local cache. For Claude prices it also reads the list Claude Code keeps in `~/.claude.json`, or in `$CLAUDE_CONFIG_DIR`, and uses nothing else in that file.

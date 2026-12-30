@@ -268,6 +268,8 @@
 	<string>在 %2$@ 上恢复 %1$@ 会话时也会用它。JustSessions 会在它后面加上自己的参数。</string>
 	<key>Also resumes %@ sessions on this Mac. JustSessions adds its own arguments after it.</key>
 	<string>在这台 Mac 上恢复 %@ 会话时也会用它。JustSessions 会在它后面加上自己的参数。</string>
+	<key>An agent can search and read your past sessions, from any CLI. Tell it to run **"$JUSTSESSIONS_CLI" --help**.</key>
+	<string>Agent 可以搜索和读取你以前的会话，不限 CLI。让它运行 **"$JUSTSESSIONS_CLI" --help** 即可。</string>
 	<key>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</key>
 	<string>已归档的项目会从侧栏中隐藏。其文件夹和会话仍保留在磁盘上，恢复后会重新列出。在其文件夹中新建会话也会恢复该项目。</string>
 	<key>Another program on this Mac uses port %@. Choose another port on this Mac.</key>
