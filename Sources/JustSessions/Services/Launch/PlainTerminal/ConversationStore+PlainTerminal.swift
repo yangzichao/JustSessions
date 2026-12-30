@@ -41,7 +41,7 @@ extension ConversationStore {
             provider: nil,
             projectPath: projectPath,
             action: nil,
-            displayTitle: "Terminal · \(projectDisplayName(forProjectPath: location.key))",
+            displayTitle: AppLocalization.string("Terminal · \(projectDisplayName(forProjectPath: location.key))"),
             command: command,
             host: location.host,
             tmuxSessionName: runningTmuxSessionName,

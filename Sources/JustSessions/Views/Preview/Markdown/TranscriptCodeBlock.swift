@@ -13,7 +13,7 @@ struct TranscriptCodeBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text(language.flatMap { $0.isEmpty ? nil : $0 } ?? "Code")
+                (language.flatMap { $0.isEmpty ? nil : Text(verbatim: $0) } ?? Text("Code"))
                     .font(ThemeFont.caption.weight(.medium))
                     .foregroundStyle(ThemePalette.secondaryText)
                 Spacer()

@@ -14,6 +14,7 @@ struct SidebarSessionRow: View {
     let onRename: (Conversation) -> Void
     let onRequestDeletion: (SessionDeletionRequest) -> Void
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
     var isHoveredForTests: Bool? = nil
     private var hovered: Bool { isHoveredForTests ?? isHovered }
@@ -21,9 +22,9 @@ struct SidebarSessionRow: View {
     private func statusDescription(of source: SessionRowStatusSource) -> String {
         switch source {
         case .tab(let tab):
-            tab.runStatus.summary
+            tab.runStatus.summary(in: locale)
         case .detachedCLI(let status):
-            SessionStatusIndicator.descriptionOfDetachedCLI(status, on: conversation.host)
+            SessionStatusIndicator.descriptionOfDetachedCLI(status, on: conversation.host, in: locale)
         }
     }
 
@@ -60,10 +61,10 @@ struct SidebarSessionRow: View {
         }
         .buttonStyle(ThemePlainButtonStyle(showsHover: false))
         .help(
-            "\(title) · \(conversation.provider.rawValue) · \(SidebarSessionDateText.shared.text(for: conversation.updatedAt))\(statusDescription.map { " · \($0)" } ?? "")"
+            "\(title) · \(conversation.provider.rawValue) · \(SidebarSessionDateText.shared.text(for: conversation.updatedAt, in: locale))\(statusDescription.map { " · \($0)" } ?? "")"
         )
         .accessibilityLabel(
-            "\(title), \(conversation.provider.rawValue)\(isPinned ? ", pinned" : "")\(isArchived ? ", archived" : "")\(statusDescription.map { ", \($0)" } ?? "")"
+            "\(title), \(conversation.provider.rawValue)\(isPinned ? Text(", pinned") : Text(verbatim: ""))\(isArchived ? Text(", archived") : Text(verbatim: ""))\(statusDescription.map { ", \($0)" } ?? "")"
         )
         .overlay(alignment: .leading) {
             if subagentCount > 0 {

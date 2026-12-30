@@ -14,12 +14,6 @@
         }
       }
     },
-    "%@ %@": {
-      "shouldTranslate": false
-    },
-    "%@ %@ — %@": {
-      "shouldTranslate": false
-    },
     "%@ (%lld of %lld)": {
       "localizations": {
         "en": {
@@ -126,12 +120,136 @@
         }
       }
     },
+    "%@ Copying %@ sessions (%lld of %lld)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ Copying %2$@ sessions (%3$lld of %4$lld)…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@正在复制 %2$@ 会话（%3$lld/%4$lld）…"
+          }
+        }
+      }
+    },
+    "%@ Disconnected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@已断开连接。"
+          }
+        }
+      }
+    },
+    "%@ Disconnected; last refreshed at %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ Disconnected; last refreshed at %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@已断开连接，上次刷新时间 %2$@。"
+          }
+        }
+      }
+    },
+    "%@ Refreshed at %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ Refreshed at %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@刷新时间 %2$@。"
+          }
+        }
+      }
+    },
+    "%@ Refreshing…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@正在刷新…"
+          }
+        }
+      }
+    },
+    "%@ asks for a password, a passphrase, or a code. Click Connect… on its heading to log in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 要求输入密码、密钥口令或验证码。点按其标题上的“连接…”登录。"
+          }
+        }
+      }
+    },
+    "%@ asks for a password, a passphrase, or a code. Click Connect… to log in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 要求输入密码、密钥口令或验证码。点按“连接…”登录。"
+          }
+        }
+      }
+    },
     "%@ could not be refreshed: %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "无法刷新 %@：%@"
+          }
+        }
+      }
+    },
+    "%@ couldn't be found. Check the host name and your network or VPN.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到 %@。请检查主机名以及网络或 VPN。"
+          }
+        }
+      }
+    },
+    "%@ couldn't be read on this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法在此 Mac 上读取 %@。"
+          }
+        }
+      }
+    },
+    "%@ couldn't be written on %@. Its disk may be full.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ couldn't be written on %2$@. Its disk may be full."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将 %1$@ 写入 %2$@。它的磁盘可能已满。"
           }
         }
       }
@@ -162,6 +280,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 未在 %lld 秒内回应其余检查，或连接已断开。"
+          }
+        }
+      }
+    },
+    "%@ didn't answer. Check your network or VPN.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 没有响应。请检查网络或 VPN。"
           }
         }
       }
@@ -208,6 +336,22 @@
         }
       }
     },
+    "%@ has no room for dropped files: ~/%@ couldn't be made.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ has no room for dropped files: ~/%2$@ couldn't be made."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 上没有存放拖入文件的位置：无法创建 ~/%2$@。"
+          }
+        }
+      }
+    },
     "%@ has no tool that lists its ports. Type the port instead.": {
       "localizations": {
         "zh-Hans": {
@@ -234,6 +378,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 上的 tmux 版本为 %@。JustSessions 需要 tmux 2.6 或更高版本，才能把 Control-B 传给 CLI，并在删除会话前结束它。"
+          }
+        }
+      }
+    },
+    "%@ is a file, not a folder.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 是文件，不是文件夹。"
           }
         }
       }
@@ -344,6 +498,46 @@
         }
       }
     },
+    "%@ refused the SSH connection. Check that SSH is running on it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 拒绝了 SSH 连接。请检查它是否在运行 SSH 服务。"
+          }
+        }
+      }
+    },
+    "%@ refused the login. Check the password, passphrase, or code, then try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 拒绝了登录。请检查密码、密钥口令或验证码，然后重试。"
+          }
+        }
+      }
+    },
+    "%@ runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 运行的是 Windows，JustSessions 不支持。请在它的 WSL 中运行 CLI，并改为通过 SSH 连接 WSL。"
+          }
+        }
+      }
+    },
+    "%@ stopped taking the file. Check the connection, then drop or paste it again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 中途停止接收文件。请检查连接，然后重新拖入或粘贴。"
+          }
+        }
+      }
+    },
     "%@ tab group": {
       "localizations": {
         "zh-Hans": {
@@ -435,6 +629,22 @@
         }
       }
     },
+    "%@ · in tmux on %@, no tab open; click to reattach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · in tmux on %2$@, no tab open; click to reattach"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · 在 %2$@ 的 tmux 中，没有打开的标签；点击即可重新接入"
+          }
+        }
+      }
+    },
     "%@ · ⌘-click to select multiple projects; Shift-click to select a range": {
       "localizations": {
         "zh-Hans": {
@@ -450,6 +660,42 @@
     },
     "%@%@, %@, %@": {
       "shouldTranslate": false
+    },
+    "%@'s host key has changed. Check it with “ssh %@” in Terminal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@'s host key has changed. Check it with “ssh %2$@” in Terminal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 的主机密钥已更改。请在“终端”中用“ssh %2$@”确认。"
+          }
+        }
+      }
+    },
+    "%@'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的主机密钥尚未受信任，或已更改。点按其标题上的“连接…”确认。"
+          }
+        }
+      }
+    },
+    "%@'s host key isn't trusted yet, or has changed. Click Connect… to check it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的主机密钥尚未受信任，或已更改。点按“连接…”确认。"
+          }
+        }
+      }
     },
     "%@'s interactive startup files start another program, so CLIs start without them. A PATH set only in those files doesn't reach the CLIs.": {
       "localizations": {
@@ -549,6 +795,16 @@
         }
       }
     },
+    "%@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@。"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -616,6 +872,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 小时"
+          }
+        }
+      }
+    },
+    "%lld idle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个空闲"
           }
         }
       }
@@ -730,6 +996,44 @@
         }
       }
     },
+    "%lld need your input": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld needs your input"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld need your input"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个需要你的输入"
+          }
+        }
+      }
+    },
+    "%lld not seen yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个还没看"
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "zh-Hans": {
@@ -788,6 +1092,16 @@
         }
       }
     },
+    "%lld running": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个运行中"
+          }
+        }
+      }
+    },
     "%lld selected": {
       "localizations": {
         "zh-Hans": {
@@ -836,6 +1150,62 @@
         }
       }
     },
+    "%lld sessions on %@ may not have been deleted.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session on %@ may not have been deleted."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions on %@ may not have been deleted."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 上的 %1$lld 个会话可能未被删除。"
+          }
+        }
+      }
+    },
+    "%lld sessions on %@ weren't deleted.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session on %@ wasn't deleted."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions on %@ weren't deleted."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 上的 %1$lld 个会话未被删除。"
+          }
+        }
+      }
+    },
     "%lld sessions selected": {
       "localizations": {
         "zh-Hans": {
@@ -846,12 +1216,72 @@
         }
       }
     },
+    "%lld sessions weren't deleted": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session wasn't deleted"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions weren't deleted"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个会话未被删除"
+          }
+        }
+      }
+    },
     "%lld sessions with open terminals will be skipped.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "将跳过 %lld 个终端已打开的会话。"
+          }
+        }
+      }
+    },
+    "%lld sessions, including “%@” and “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld sessions, including “%2$@” and “%3$@”"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 个会话，包括“%2$@”和“%3$@”"
+          }
+        }
+      }
+    },
+    "%lld sessions, “%@” and “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld sessions, “%2$@” and “%3$@”"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 个会话，“%2$@”和“%3$@”"
           }
         }
       }
@@ -900,6 +1330,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 次工具调用"
+          }
+        }
+      }
+    },
+    "%lld working": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个工作中"
           }
         }
       }
@@ -970,6 +1410,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld"
+          }
+        }
+      }
+    },
+    ", ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，"
+          }
+        }
+      }
+    },
+    ", archived": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，已归档"
+          }
+        }
+      }
+    },
+    ", pinned": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，已置顶"
           }
         }
       }
@@ -1084,12 +1554,32 @@
         }
       }
     },
+    "A Kiro CLI is still running this session. Quit it, then delete the session again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍有 Kiro CLI 在运行此会话。请先退出它，再删除此会话。"
+          }
+        }
+      }
+    },
     "A blue dot means a CLI finished a turn you haven't seen yet.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "蓝点表示 CLI 完成了一轮，你还没看。"
+          }
+        }
+      }
+    },
+    "A branch of this session still uses it. Delete its branches first, also those archived in Codex.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此会话的分支仍在使用它。请先删除它的分支，包括在 Codex 中归档的分支。"
           }
         }
       }
@@ -1120,6 +1610,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "端口要写在 `~/.ssh/config` 中。把下面几行加进去，再输入 %@。"
+          }
+        }
+      }
+    },
+    "A quote or parenthesis in the start command isn't closed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动命令中有引号或括号没有闭合。"
           }
         }
       }
@@ -1573,6 +2073,34 @@
         }
       }
     },
+    "Another %lld sessions weren't deleted.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Another %lld session wasn't deleted."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Another %lld sessions weren't deleted."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另有 %lld 个会话未被删除。"
+          }
+        }
+      }
+    },
     "Another program on this Mac uses port %@. Choose another port on this Mac.": {
       "localizations": {
         "zh-Hans": {
@@ -1599,6 +2127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antigravity 和 OpenCode 需要 `python3`；删除 Antigravity 会话还需要 `lsof`。"
+          }
+        }
+      }
+    },
+    "Antigravity session %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 会话 %@"
           }
         }
       }
@@ -2442,6 +2980,32 @@
         }
       }
     },
+    "Checking the start command did not finish within %lld seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查启动命令未能在 %lld 秒内完成。"
+          }
+        }
+      }
+    },
+    "Checking the start command on %@ did not finish within %lld seconds.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Checking the start command on %1$@ did not finish within %2$lld seconds."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查 %1$@ 上的启动命令未能在 %2$lld 秒内完成。"
+          }
+        }
+      }
+    },
     "Checking the start command on %@…": {
       "localizations": {
         "zh-Hans": {
@@ -2488,6 +3052,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "在侧边栏底部选择 **添加 SSH 主机…**，然后输入 `user@hostname` 或 `~/.ssh/config` 中的别名。代码和 CLI 在主机上运行，它的历史记录会缓存到这台 Mac。"
+          }
+        }
+      }
+    },
+    "Choose Try Again once %@ is reachable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等 %@ 可以连接后，选择“重试”。"
+          }
+        }
+      }
+    },
+    "Choose Try Again once the hosts are reachable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等这些主机可以连接后，选择“重试”。"
+          }
+        }
+      }
+    },
+    "Choose Try Again to retry them.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择“重试”再试一次。"
+          }
+        }
+      }
+    },
+    "Choose a conversation to copy or export.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择要复制或导出的对话。"
           }
         }
       }
@@ -3116,6 +3720,16 @@
         }
       }
     },
+    "Close this conversation's terminal tab, or end it on its remote host, before deleting it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先关闭此对话的终端标签，或在远程主机上结束它，再删除。"
+          }
+        }
+      }
+    },
     "Close this tab?": {
       "localizations": {
         "zh-Hans": {
@@ -3196,12 +3810,78 @@
         }
       }
     },
+    "Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码"
+          }
+        }
+      }
+    },
+    "Codex could not delete this session: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex 无法删除此会话：%@"
+          }
+        }
+      }
+    },
     "Codex credits": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Codex 积分"
+          }
+        }
+      }
+    },
+    "Codex did not finish deleting this session. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex 没有完成对此会话的删除。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Codex reported success, but the session file is still present. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex 报告删除成功，但会话文件仍然存在。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Collapse %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "折叠 %@"
+          }
+        }
+      }
+    },
+    "Collapse %@ — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Collapse %1$@ — %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "折叠 %1$@ — %2$@"
           }
         }
       }
@@ -3252,6 +3932,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "已折叠的文件夹"
+          }
+        }
+      }
+    },
+    "Collapsed, %lld tabs": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Collapsed, %lld tab"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Collapsed, %lld tabs"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已折叠，%lld 个标签"
           }
         }
       }
@@ -3744,12 +4452,64 @@
         }
       }
     },
+    "Copying sessions from %@ did not start or took longer than 10 minutes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 %@ 复制会话未能开始，或用时超过 10 分钟。"
+          }
+        }
+      }
+    },
+    "Copying sessions from %@ failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Copying sessions from %1$@ failed: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 %1$@ 复制会话失败：%2$@"
+          }
+        }
+      }
+    },
     "Copying sessions…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "正在复制会话…"
+          }
+        }
+      }
+    },
+    "Copying to %@ did not start.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能开始复制到 %@。"
+          }
+        }
+      }
+    },
+    "Copying to %@ failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Copying to %1$@ failed: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制到 %1$@ 失败：%2$@"
           }
         }
       }
@@ -3794,6 +4554,26 @@
         }
       }
     },
+    "Could not check whether Antigravity is using this session. Try deleting it after closing the CLI.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确认 Antigravity 是否正在使用此会话。请关闭该 CLI 后再删除。"
+          }
+        }
+      }
+    },
+    "Could not complete action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法完成操作"
+          }
+        }
+      }
+    },
     "Could not connect to %@. Check that `ssh %@` works in Terminal.": {
       "localizations": {
         "en": {
@@ -3810,6 +4590,22 @@
         }
       }
     },
+    "Could not connect to %@. Check that `ssh %@` works in Terminal. If it asks for a password or a code, click Connect… on the host's heading first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not connect to %1$@. Check that `ssh %2$@` works in Terminal. If it asks for a password or a code, click Connect… on the host's heading first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 %1$@。请检查 `ssh %2$@` 能否在“终端”中使用。如果它要求输入密码或验证码，请先点按主机标题上的“连接…”。"
+          }
+        }
+      }
+    },
     "Could not copy conversation": {
       "localizations": {
         "zh-Hans": {
@@ -3820,12 +4616,70 @@
         }
       }
     },
+    "Could not create the folder %@ on %@. Check that you can write to its parent folder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not create the folder %1$@ on %2$@. Check that you can write to its parent folder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法在 %2$@ 上创建文件夹 %1$@。请检查你能否写入它的上层文件夹。"
+          }
+        }
+      }
+    },
+    "Could not create the folder %@. Check that you can write to its parent folder.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法创建文件夹 %@。请检查你能否写入它的上层文件夹。"
+          }
+        }
+      }
+    },
+    "Could not delete the session on %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not delete the session on %1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除 %1$@ 上的会话：%2$@"
+          }
+        }
+      }
+    },
     "Could not export conversation": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "无法导出对话"
+          }
+        }
+      }
+    },
+    "Could not find the %@ CLI in your shell PATH or common install locations. Install it, then check that `%@` runs in a new Terminal window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not find the %1$@ CLI in your shell PATH or common install locations. Install it, then check that `%2$@` runs in a new Terminal window."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 shell 的 PATH 和常见安装位置中都找不到 %1$@ CLI。请安装它，然后检查 `%2$@` 能否在新的“终端”窗口中运行。"
           }
         }
       }
@@ -3908,12 +4762,58 @@
         }
       }
     },
+    "Could not read “%@”: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not read “%1$@”: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取“%1$@”：%2$@"
+          }
+        }
+      }
+    },
+    "Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法为 Antigravity 会话创建快照。SSH 主机需要 python3，且会话数据库可读取。"
+          }
+        }
+      }
+    },
+    "Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法为 OpenCode 会话创建快照。SSH 主机需要 python3，且 OpenCode 数据库可读取。"
+          }
+        }
+      }
+    },
     "Could not start session": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "无法启动会话"
+          }
+        }
+      }
+    },
+    "Could not write the conversation to the clipboard.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将对话写入剪贴板。"
           }
         }
       }
@@ -3938,6 +4838,22 @@
         }
       }
     },
+    "Couldn't connect to %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Couldn't connect to %1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 %1$@：%2$@"
+          }
+        }
+      }
+    },
     "Couldn't copy to %@": {
       "localizations": {
         "zh-Hans": {
@@ -3948,12 +4864,32 @@
         }
       }
     },
+    "Couldn't delete “%@”": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除“%@”"
+          }
+        }
+      }
+    },
     "Couldn't find iTerm2's default profile. A dynamic profile can't be imported.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "找不到 iTerm2 的默认 Profile。动态 Profile 无法导入。"
+          }
+        }
+      }
+    },
+    "Couldn't log in to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法登录 %@"
           }
         }
       }
@@ -4230,6 +5166,38 @@
         }
       }
     },
+    "Deleted %lld of %lld sessions before you canceled.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Deleted %1$lld of %2$lld sessions before you canceled."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你取消之前，已删除 %1$lld 个会话，共 %2$lld 个。"
+          }
+        }
+      }
+    },
+    "Deleted %lld of %lld sessions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Deleted %1$lld of %2$lld sessions."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除 %1$lld 个会话，共 %2$lld 个。"
+          }
+        }
+      }
+    },
     "Deleted when its tab closes": {
       "localizations": {
         "zh-Hans": {
@@ -4260,6 +5228,16 @@
         }
       }
     },
+    "Deleting on %@ didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 上的删除未能开始，或未能在一分钟内完成。请刷新，看看正在删除的会话是否已消失。"
+          }
+        }
+      }
+    },
     "Deleting sessions": {
       "localizations": {
         "zh-Hans": {
@@ -4280,12 +5258,52 @@
         }
       }
     },
+    "Deletion failed and some session files remain in the Trash. Restore them before resuming this session.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除失败，部分会话文件仍在废纸篓中。请先恢复这些文件，再继续此会话。"
+          }
+        }
+      }
+    },
+    "Deletion finished": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除已完成"
+          }
+        }
+      }
+    },
+    "Deletion finished with errors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除已完成，但有错误"
+          }
+        }
+      }
+    },
     "Deletion progress": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "删除进度"
+          }
+        }
+      }
+    },
+    "Deletion stopped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除已停止"
           }
         }
       }
@@ -4450,6 +5468,16 @@
         }
       }
     },
+    "Earlier messages were compacted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更早的消息已被压缩"
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "zh-Hans": {
@@ -4608,6 +5636,16 @@
         }
       }
     },
+    "Exit code %d": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出代码 %d"
+          }
+        }
+      }
+    },
     "Exited (%d)": {
       "localizations": {
         "zh-Hans": {
@@ -4624,6 +5662,32 @@
           "stringUnit": {
             "state": "translated",
             "value": "启动后立即退出（%d）"
+          }
+        }
+      }
+    },
+    "Expand %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开 %@"
+          }
+        }
+      }
+    },
+    "Expand %@ — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Expand %1$@ — %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开 %1$@ — %2$@"
           }
         }
       }
@@ -4684,6 +5748,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "已展开的文件夹"
+          }
+        }
+      }
+    },
+    "Expanded, %lld tabs": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Expanded, %lld tab"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Expanded, %lld tabs"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已展开，%lld 个标签"
           }
         }
       }
@@ -4976,6 +6068,26 @@
         }
       }
     },
+    "Finished its turn, not seen yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成一轮，你还没看"
+          }
+        }
+      }
+    },
+    "Finished, waiting for your next prompt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成，等待你的下一条提示"
+          }
+        }
+      }
+    },
     "Finishes its turn": {
       "localizations": {
         "zh-Hans": {
@@ -5022,6 +6134,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "修复"
+          }
+        }
+      }
+    },
+    "Folders aren't copied to %@. Drop the files in %@ instead.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Folders aren't copied to %1$@. Drop the files in %2$@ instead."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹不会复制到 %1$@。请改为拖入 %2$@ 中的文件。"
           }
         }
       }
@@ -5637,6 +6765,16 @@
         }
       }
     },
+    "Idle, waiting for your next prompt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空闲，等待你的下一条提示"
+          }
+        }
+      }
+    },
     "If a session is missing": {
       "localizations": {
         "zh-Hans": {
@@ -6086,12 +7224,42 @@
         }
       }
     },
+    "Kiro CLI could not delete this session: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiro CLI 无法删除此会话：%@"
+          }
+        }
+      }
+    },
     "Kiro CLI credits": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Kiro CLI 积分"
+          }
+        }
+      }
+    },
+    "Kiro CLI did not finish deleting this session. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiro CLI 没有完成对此会话的删除。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Kiro CLI said it deleted this session but kept its files, as it does while a Kiro CLI runs the session. Quit that Kiro CLI, then delete the session again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiro CLI 称已删除此会话，但保留了它的文件；有 Kiro CLI 正在运行该会话时就会这样。请退出那个 Kiro CLI，再删除此会话。"
           }
         }
       }
@@ -6402,6 +7570,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在查找各个 CLI"
+          }
+        }
+      }
+    },
+    "Looking up the folder on %@ did not finish within 30 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %@ 上查找文件夹未能在 30 秒内完成。"
           }
         }
       }
@@ -6769,6 +7947,16 @@
         }
       }
     },
+    "Needs your input (%@)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要你的输入（%@）"
+          }
+        }
+      }
+    },
     "Nerd Font icons": {
       "localizations": {
         "zh-Hans": {
@@ -6795,6 +7983,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "新增"
+          }
+        }
+      }
+    },
+    "New %@ session": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新 %@ 会话"
           }
         }
       }
@@ -7325,6 +8523,26 @@
         }
       }
     },
+    "None of the %lld sessions were deleted before you canceled.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你取消之前，%lld 个会话均未被删除。"
+          }
+        }
+      }
+    },
+    "None of the %lld sessions were deleted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个会话均未被删除。"
+          }
+        }
+      }
+    },
     "Not Now": {
       "localizations": {
         "zh-Hans": {
@@ -7351,6 +8569,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "尚未请求"
+          }
+        }
+      }
+    },
+    "Not attempted. %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未尝试。%@"
           }
         }
       }
@@ -7471,6 +8699,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code、Codex 或其他支持的 CLI 保存对话后，它会按项目出现在这里。"
+          }
+        }
+      }
+    },
+    "Only part of %@ reached %@. Drop or paste it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Only part of %1$@ reached %2$@. Drop or paste it again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 只有一部分传到了 %2$@。请重新拖入或粘贴。"
           }
         }
       }
@@ -7801,6 +9045,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 GitHub 上查看源代码"
+          }
+        }
+      }
+    },
+    "OpenCode could not delete this session: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 无法删除此会话：%@"
+          }
+        }
+      }
+    },
+    "OpenCode did not finish deleting this session. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 没有完成对此会话的删除。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "OpenCode reported success, but the session is still in its database. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode 报告删除成功，但会话仍在其数据库中。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Operating system": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作系统"
           }
         }
       }
@@ -8731,6 +10015,16 @@
         }
       }
     },
+    "Reopened from last time; starts when you select its tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次打开的标签；选中后开始运行"
+          }
+        }
+      }
+    },
     "Reopening tabs": {
       "localizations": {
         "zh-Hans": {
@@ -9647,12 +10941,32 @@
         }
       }
     },
+    "Sessions on %@, copied over SSH.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 上的会话，通过 SSH 复制。"
+          }
+        }
+      }
+    },
     "Sessions on other machines": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "其他机器上的会话"
+          }
+        }
+      }
+    },
+    "Sessions on this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上的会话。"
           }
         }
       }
@@ -10577,6 +11891,16 @@
         }
       }
     },
+    "Stopping deletion after the current session": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将在当前会话删除后停止"
+          }
+        }
+      }
+    },
     "Stopping…": {
       "localizations": {
         "zh-Hans": {
@@ -10847,6 +12171,16 @@
         }
       }
     },
+    "Terminal · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端 · %@"
+          }
+        }
+      }
+    },
     "Text and accents": {
       "localizations": {
         "zh-Hans": {
@@ -10907,6 +12241,16 @@
         }
       }
     },
+    "The Antigravity conversation database could not be read or updated. Close its CLI and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取或更新 Antigravity 对话数据库。请关闭它的 CLI 后重试。"
+          }
+        }
+      }
+    },
     "The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.": {
       "localizations": {
         "zh-Hans": {
@@ -10947,6 +12291,16 @@
         }
       }
     },
+    "The OpenCode session database could not be read. Try again in a moment.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 OpenCode 会话数据库。请稍后重试。"
+          }
+        }
+      }
+    },
     "The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.": {
       "localizations": {
         "zh-Hans": {
@@ -10963,6 +12317,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pi 会话文件及其关联文件夹将移到 macOS 废纸篓。"
+          }
+        }
+      }
+    },
+    "The app could not listen for the login's questions.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 无法接收登录过程中的提问。"
+          }
+        }
+      }
+    },
+    "The app could not make a private folder for the connection in /tmp.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 无法在 /tmp 中为此连接创建私有文件夹。"
+          }
+        }
+      }
+    },
+    "The app could not start ssh.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 无法启动 ssh。"
           }
         }
       }
@@ -10997,6 +12381,46 @@
         }
       }
     },
+    "The compressed session file is damaged or incomplete.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压缩的会话文件已损坏或不完整。"
+          }
+        }
+      }
+    },
+    "The connection closed after logging in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录后连接被关闭。"
+          }
+        }
+      }
+    },
+    "The connection to %@ closed during the login, for example because the host stopped waiting for an answer. Try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录过程中，到 %@ 的连接被关闭，例如主机不再等待回答。请重试。"
+          }
+        }
+      }
+    },
+    "The connection to %@ was lost, for example because the Mac slept or the network changed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到 %@ 的连接已断开，例如因为 Mac 进入睡眠或网络发生变化。"
+          }
+        }
+      }
+    },
     "The conversation itself isn't changed.": {
       "localizations": {
         "zh-Hans": {
@@ -11019,6 +12443,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "费用不包含 %1$@ 个 Token，它们所属的模型没有已知价格：%2$@"
+          }
+        }
+      }
+    },
+    "The editor's command-line tool did not finish.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑器的命令行工具没有运行完。"
+          }
+        }
+      }
+    },
+    "The editor's command-line tool failed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑器的命令行工具运行失败。"
           }
         }
       }
@@ -11063,6 +12507,36 @@
         }
       }
     },
+    "The other %lld are still listed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其余 %lld 个仍在列表中。"
+          }
+        }
+      }
+    },
+    "The other one is still listed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另外一个仍在列表中。"
+          }
+        }
+      }
+    },
+    "The pasted image couldn't be saved on this Mac to copy it to %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法在此 Mac 上保存粘贴的图片，因此没有复制到 %@。"
+          }
+        }
+      }
+    },
     "The phone asks to pair, and you allow it here.": {
       "localizations": {
         "zh-Hans": {
@@ -11079,6 +12553,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "这台手机会立即断开，需要重新配对才能使用这台 Mac。"
+          }
+        }
+      }
+    },
+    "The project directory no longer exists: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "项目文件夹已不存在：%@"
           }
         }
       }
@@ -11153,6 +12637,46 @@
         }
       }
     },
+    "The session changed while it was being read. Try loading it again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取期间会话发生了变化。请重新载入。"
+          }
+        }
+      }
+    },
+    "The session file is no longer present. Refresh the conversation list.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话文件已不存在。请刷新会话列表。"
+          }
+        }
+      }
+    },
+    "The session file is outside the expected history folder. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话文件不在预期的历史记录文件夹中。请刷新后重试。"
+          }
+        }
+      }
+    },
+    "The session file no longer matches this session. Refresh and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话文件与此会话不再匹配。请刷新后重试。"
+          }
+        }
+      }
+    },
     "The shell and anything still running in it will stop.": {
       "localizations": {
         "zh-Hans": {
@@ -11189,6 +12713,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "身份验证命令运行超过 5 分钟，因此已被停止。"
+          }
+        }
+      }
+    },
+    "The start command can't contain %@. JustSessions adds its own arguments after it, so it has to be a single command; put anything more in a script and start that.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动命令不能包含 %@。JustSessions 会在它后面添加自己的参数，所以它必须是单个命令；其他内容请写进脚本，再启动该脚本。"
+          }
+        }
+      }
+    },
+    "The start command doesn't name a program to run.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动命令没有指定要运行的程序。"
+          }
+        }
+      }
+    },
+    "The tab stays in the other window. JustSessions couldn't confirm that tmux on %@ runs its CLI, and without tmux, closing the tab would end the CLI.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签留在另一个窗口中。JustSessions 无法确认它的 CLI 是否在 %@ 的 tmux 中运行；如果没有 tmux，关闭标签会结束 CLI。"
           }
         }
       }
@@ -11243,6 +12797,22 @@
         }
       }
     },
+    "There is no folder %@ on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "There is no folder %1$@ on %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 上没有文件夹 %1$@。"
+          }
+        }
+      }
+    },
     "There is no folder %@ on %@. Check the path, or create the folder.": {
       "localizations": {
         "en": {
@@ -11275,12 +12845,68 @@
         }
       }
     },
+    "There is no folder %@ on this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上没有文件夹 %@。"
+          }
+        }
+      }
+    },
     "There is no folder %@ on this Mac. Check the path, or create the folder.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "此 Mac 上没有文件夹 %@。请检查路径，或创建该文件夹。"
+          }
+        }
+      }
+    },
+    "There is no program %@ on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "There is no program %1$@ on %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 上没有程序 %1$@。"
+          }
+        }
+      }
+    },
+    "There is no program %@ on this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上没有程序 %@。"
+          }
+        }
+      }
+    },
+    "There is not enough memory to decompress the session file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内存不足，无法解压会话文件。"
+          }
+        }
+      }
+    },
+    "This Antigravity session is open in another process. Close its CLI before deleting it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Antigravity 会话正由另一个进程打开。请先关闭它的 CLI，再删除。"
           }
         }
       }
@@ -11395,6 +13021,16 @@
         }
       }
     },
+    "This editor can't open folders on SSH hosts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此编辑器无法打开 SSH 主机上的文件夹。"
+          }
+        }
+      }
+    },
     "This file is %@. Files on an SSH host preview up to %@.": {
       "localizations": {
         "en": {
@@ -11437,6 +13073,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此项目不在 Git 仓库中。"
+          }
+        }
+      }
+    },
+    "This record is too large to preview.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此记录太大，无法预览。"
           }
         }
       }
@@ -11591,6 +13237,66 @@
         }
       }
     },
+    "Try Again retries the %lld sessions on %@ and %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Try Again retries the %1$lld sessions on %2$@ and %3$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“重试”会再次处理 %2$@ 和 %3$@ 上的 %1$lld 个会话。"
+          }
+        }
+      }
+    },
+    "Try Again retries the %lld sessions on %@.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Try Again retries the session on %2$@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Try Again retries the %lld sessions on %@."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“重试”会再次处理 %2$@ 上的 %1$lld 个会话。"
+          }
+        }
+      }
+    },
+    "Try Again retries the %lld sessions on %lld hosts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Try Again retries the %1$lld sessions on %2$lld hosts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“重试”会再次处理 %2$lld 台主机上的 %1$lld 个会话。"
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "zh-Hans": {
@@ -11725,6 +13431,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消置顶会话"
+          }
+        }
+      }
+    },
+    "Untitled conversation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未命名对话"
           }
         }
       }
@@ -11999,6 +13715,16 @@
         }
       }
     },
+    "Working": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作中"
+          }
+        }
+      }
+    },
     "Works once, for %@.": {
       "localizations": {
         "zh-Hans": {
@@ -12199,6 +13925,16 @@
         }
       }
     },
+    "exit status %d": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出状态 %d"
+          }
+        }
+      }
+    },
     "iTerm2 Color Preset File…": {
       "localizations": {
         "zh-Hans": {
@@ -12259,12 +13995,42 @@
         }
       }
     },
+    "none running": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有运行中的会话"
+          }
+        }
+      }
+    },
+    "now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚"
+          }
+        }
+      }
+    },
     "python3 on %@ can't load its sqlite3 module, so sessions of %@ can't be copied.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ 上的 python3 无法加载 sqlite3 模块，因此无法复制 %@ 的会话。"
+          }
+        }
+      }
+    },
+    "rsync is not installed on %@. Install it there, then refresh.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 上未安装 rsync。请在该主机安装后刷新。"
           }
         }
       }
@@ -12285,6 +14051,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "ssh 无法转发该端口：%@"
+          }
+        }
+      }
+    },
+    "ssh didn't answer.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ssh 没有响应。"
+          }
+        }
+      }
+    },
+    "ssh exited without saying why.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ssh 已退出，没有说明原因。"
+          }
+        }
+      }
+    },
+    "synced %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@同步"
+          }
+        }
+      }
+    },
+    "synced %@ ago": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 前同步"
+          }
+        }
+      }
+    },
+    "synced just now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚同步"
+          }
+        }
+      }
+    },
+    "the host didn't say where the file went.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机没有说明文件保存到了哪里。"
+          }
+        }
+      }
+    },
+    "they are from a newer version of JustSessions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它们来自较新版本的 JustSessions"
+          }
+        }
+      }
+    },
+    "this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac"
           }
         }
       }
@@ -12328,12 +14174,32 @@
     "·": {
       "shouldTranslate": false
     },
+    "“%@” has no saved messages yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”还没有已保存的消息。"
+          }
+        }
+      }
+    },
     "“%@” wants to use this Mac": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "“%@”想要使用这台 Mac"
+          }
+        }
+      }
+    },
+    "“%@” was deleted with an error": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”已删除，但出现错误"
           }
         }
       }

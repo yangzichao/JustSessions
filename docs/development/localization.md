@@ -13,7 +13,7 @@ No Swift enum, picker options, language-specific conditionals, or packaging list
 
 ## Add UI copy
 
-Use SwiftUI's localized initializers, such as `Text("New session")` and `Button("Save")`. For a label passed between views, use `LocalizedStringKey` rather than `String`. For native AppKit panels, use `AppLocalization.string("Export")`; its argument is a compiler-extractable `String.LocalizationValue`. For an explicit stable key or custom table, use `AppLocalization.string(resource:)` with a `LocalizedStringResource`; it preserves the key, default value, table, and bundle. Use interpolations in complete sentences instead of assembling translated words or adding English plural suffixes.
+Use SwiftUI's localized initializers, such as `Text("New session")` and `Button("Save")`. For a label passed between views, use `LocalizedStringKey` rather than `String`. For native AppKit panels, use `AppLocalization.string("Export")`; its argument is a compiler-extractable `String.LocalizationValue`. For an explicit stable key or custom table, use `AppLocalization.string(resource:)` with a `LocalizedStringResource`; it preserves the key, default value, table, and bundle. A view that builds a `String`, for a tooltip or an accessibility label for example, reads `@Environment(\.locale)` and uses `AppLocalization.string(_:in:)`, so that switching the language updates it. Use interpolations in complete sentences instead of assembling translated words or adding English plural suffixes.
 
 Keep session titles, paths, transcript text, CLI names, and other user data verbatim. Never treat an arbitrary user string as a translation key. Native CLI output and operating-system-owned dialogs keep their own language.
 
@@ -25,6 +25,6 @@ Run `make localization` after changing UI copy. Newly extracted strings must be 
 
 Follow System is the default and is stored by removing the override. Matching uses the ordered system language preferences, Foundation's region/script matching, and the English development language as fallback. Language identifiers are canonicalized because SwiftPM lowercases localization directory names. Invalid preferences or a removed translation are cleared and recover to Follow System. System locale change notifications refresh existing views when they follow the system.
 
-Workspace, Settings, Help, and independent reading windows receive the same locale through `appLanguage`. Updating that environment preserves view identity; it does not recreate terminals or conversation stores. Native panels resolve the saved choice through the same resource bundle.
+Workspace, Settings, Help, and independent reading windows receive the same locale through `appLanguage`. A sheet doesn't inherit it: give the content of each `.sheet` `.appLanguage(from: .shared)`, which `SheetLanguageContractTests` checks. The `justsessions` command uses English whatever the app's language is (CMD-09). Updating that environment preserves view identity; it does not recreate terminals or conversation stores. Native panels resolve the saved choice through the same resource bundle.
 
 Tests cover persistence, system language matching, fallback, interpolated user values, existing-view lifetime, and a temporary Japanese resource bundle that adds a language without any application-code changes.

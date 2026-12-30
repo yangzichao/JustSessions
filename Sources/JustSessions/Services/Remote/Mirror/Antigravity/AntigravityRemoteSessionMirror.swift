@@ -18,7 +18,8 @@ struct AntigravityRemoteSessionMirror {
         guard result.exitStatus == 0, let snapshotPath = AntigravityRemoteSnapshotCommand.snapshotPath(in: result.output) else {
             throw RemoteSessionMirrorError.rsyncFailed(
                 host: host,
-                output: "Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases.")
+                output: AppLocalization.string(
+                    "Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases."))
         }
         defer { _ = runner.run(host, "rm -rf -- " + ShellQuoting.quoted(snapshotPath), 30) }
         guard

@@ -8,7 +8,7 @@ struct CLIArgumentContractTests {
         let provider: ConversationProvider
         let action: ConversationAction
         let expectedArguments: [String]
-        var testDescription: String { "\(provider.rawValue) \(action.displayName)" }
+        var testDescription: String { "\(provider.rawValue) \(action)" }
     }
 
     static let sessionID = "3f2504e0-4f89-11d3-9a0c-0305e82c3301"
@@ -42,12 +42,11 @@ struct CLIArgumentContractTests {
     }
 
     @Test func everyToolAndActionHasACase() {
-        let coveredCases = Set(Self.argumentCases.map { "\($0.provider.rawValue) \($0.action.displayName)" })
+        let coveredCases = Set(Self.argumentCases.map { "\($0.provider.rawValue) \($0.action)" })
         #expect(coveredCases.count == ConversationProvider.allCases.count * ConversationAction.allCases.count)
     }
 
     @Test func onlyResumeContinuesTheSameSession() {
-        #expect(ConversationAction.allCases.map(\.displayName) == ["New", "Resume", "Branch"])
         #expect(ConversationAction.allCases.filter(\.startsNewSession) == [.new, .branch])
     }
 }

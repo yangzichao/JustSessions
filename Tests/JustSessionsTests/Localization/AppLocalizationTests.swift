@@ -33,6 +33,11 @@ struct AppLocalizationTests {
         #expect(AppLocalization.string("New session in \(projectName)", language: chinese) == "在 Settings 中新建会话")
     }
 
+    @Test(arguments: [("en", "This Mac"), ("en_GB", "This Mac"), ("zh-Hans", "此 Mac"), ("zh_CN", "此 Mac")])
+    func aViewsLocaleChoosesTheText(localeIdentifier: String, expectedText: String) {
+        #expect(AppLocalization.string("This Mac", in: Locale(identifier: localeIdentifier)) == expectedText)
+    }
+
     @Test func deduplicatesResourcesAndDoesNotExposeBaseAsALanguage() {
         let choices = AppInterfaceLanguage.choices(availableLocalizations: ["Base", "en", "ja", "en", ""])
         #expect(choices.map(\.id) == ["followSystem", "en", "ja"])

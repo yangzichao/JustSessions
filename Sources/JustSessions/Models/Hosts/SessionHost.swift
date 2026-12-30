@@ -18,13 +18,6 @@ enum SessionHost: Hashable, Sendable, Identifiable {
         }
     }
 
-    var nameInSentence: String {
-        switch self {
-        case .thisMac: "this Mac"
-        case .ssh(let destination): destination
-        }
-    }
-
     var symbolName: String {
         switch self {
         case .thisMac: "laptopcomputer"

@@ -54,6 +54,6 @@ enum TranscriptPagingError: LocalizedError {
     case sourceChanged
 
     var errorDescription: String? {
-        "The session changed while it was being read. Try loading it again."
+        AppLocalization.string("The session changed while it was being read. Try loading it again.")
     }
 }

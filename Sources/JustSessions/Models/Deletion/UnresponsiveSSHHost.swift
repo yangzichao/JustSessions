@@ -15,7 +15,9 @@ enum UnresponsiveSSHHost: Hashable, Sendable {
         case .couldNotConnect(let host, let problem):
             problem.explanation(host: host)
         case .didNotRespondInTime(let host):
-            "Deleting on \(host) didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone."
+            AppLocalization.string(
+                "Deleting on \(host) didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone."
+            )
         }
     }
 

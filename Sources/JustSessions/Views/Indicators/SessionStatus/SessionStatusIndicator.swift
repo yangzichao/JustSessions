@@ -3,17 +3,20 @@ import SwiftUI
 struct SessionStatusIndicator: View {
     let status: SessionRunStatus
     var description: String?
+    @Environment(\.locale) private var locale
 
-    static func descriptionOfDetachedCLI(_ status: SessionRunStatus, on host: SessionHost) -> String {
-        "\(status.summary) · in tmux on \(host.nameInSentence), no tab open; click to reattach"
+    static func descriptionOfDetachedCLI(_ status: SessionRunStatus, on host: SessionHost, in locale: Locale) -> String {
+        AppLocalization.string(
+            "\(status.summary(in: locale)) · in tmux on \(host.nameInSentence(in: locale)), no tab open; click to reattach", in: locale)
     }
 
     var body: some View {
+        let description = description ?? status.summary(in: locale)
         glyph
             .frame(width: InterfaceScale.points(10), height: InterfaceScale.points(10))
-            .help(description ?? status.summary)
+            .help(description)
             .accessibilityElement()
-            .accessibilityLabel(description ?? status.summary)
+            .accessibilityLabel(description)
     }
 
     @ViewBuilder

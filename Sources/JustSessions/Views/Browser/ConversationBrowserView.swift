@@ -227,6 +227,7 @@ struct ConversationBrowserView: View {
         }
         .sheet(item: hostCheckBinding) { state in
             HostCheckSheet(store: store, presentedState: state)
+                .appLanguage(from: .shared)
         }
         .dismissesOnClickOutside(item: hostCheckBinding)
         .showsAppWideSheets($appWideSheet, store: store, onCheckForUpdates: { updateManager.checkForUpdates() })

@@ -19,12 +19,12 @@ struct ConversationTitleAliases: Equatable {
     }
 
     func title(for conversation: Conversation) -> String {
-        customTitlesByConversationID[conversation.id] ?? conversation.suggestedTitle
+        customTitlesByConversationID[conversation.id] ?? conversation.titleBeforeRenaming
     }
 
     mutating func rename(_ conversation: Conversation, to proposedTitle: String) {
         let trimmedTitle = proposedTitle.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmedTitle.isEmpty || trimmedTitle == conversation.suggestedTitle {
+        if ["", conversation.suggestedTitle, conversation.titleBeforeRenaming].contains(trimmedTitle) {
             customTitlesByConversationID.removeValue(forKey: conversation.id)
         } else {
             customTitlesByConversationID[conversation.id] = trimmedTitle

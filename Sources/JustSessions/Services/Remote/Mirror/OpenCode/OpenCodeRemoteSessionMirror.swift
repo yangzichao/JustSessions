@@ -19,7 +19,9 @@ struct OpenCodeRemoteSessionMirror {
         }
         guard result.exitStatus == 0, let snapshotPath = OpenCodeRemoteSnapshotCommand.snapshotPath(in: result.output) else {
             throw RemoteSessionMirrorError.rsyncFailed(
-                host: host, output: "Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database."
+                host: host,
+                output: AppLocalization.string(
+                    "Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database.")
             )
         }
         defer { _ = runner.run(host, "rm -rf -- " + ShellQuoting.quoted(snapshotPath), 30) }

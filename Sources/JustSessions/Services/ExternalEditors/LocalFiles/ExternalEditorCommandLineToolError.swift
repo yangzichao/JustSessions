@@ -6,8 +6,8 @@ enum ExternalEditorCommandLineToolError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .didNotFinish: "The editor's command-line tool did not finish."
-        case .failed(let output): output.isEmpty ? "The editor's command-line tool failed." : output
+        case .didNotFinish: AppLocalization.string("The editor's command-line tool did not finish.")
+        case .failed(let output): output.isEmpty ? AppLocalization.string("The editor's command-line tool failed.") : output
         }
     }
 }

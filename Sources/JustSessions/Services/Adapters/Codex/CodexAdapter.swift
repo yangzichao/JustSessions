@@ -5,6 +5,7 @@ struct CodexAdapter: ConversationAdapter {
     let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .codex }
+    var sessionLocations: [URL] { [CodexRolloutDirectory.sessionsDirectory(in: codexDirectory)] }
 
     static var defaultCodexDirectory: URL {
         standardCodexDirectory()

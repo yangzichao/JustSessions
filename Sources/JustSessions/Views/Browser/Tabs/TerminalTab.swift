@@ -22,6 +22,7 @@ struct TerminalTab: View {
 
     @Environment(\.tabBarTerminalPalette) private var terminalPalette: TerminalPalette
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
 
     var body: some View {
@@ -83,9 +84,12 @@ struct TerminalTab: View {
     }
 
     private var details: String {
-        [projectDisplayName, hostDisplayName, session.provider?.rawValue ?? "Terminal", session.action?.displayName]
-            .compactMap { $0 }
-            .joined(separator: " · ")
+        [
+            projectDisplayName, hostDisplayName, session.provider?.rawValue ?? AppLocalization.string("Terminal", in: locale),
+            session.action?.localizedName(in: locale),
+        ]
+        .compactMap { $0 }
+        .joined(separator: " · ")
     }
 }
 

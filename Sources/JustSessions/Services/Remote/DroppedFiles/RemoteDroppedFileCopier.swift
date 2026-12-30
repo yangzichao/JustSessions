@@ -102,7 +102,8 @@ struct RemoteDroppedFileCopier: Sendable {
         guard let folder = RemoteDroppedFileCopyScript.folder(inOutput: output) else {
             throw RemoteDroppedFileCopyError.failed(
                 host: host,
-                output: SSHConnectionProblem.tellingLine(inOutput: output) ?? "the host didn't say where the file went."
+                output: SSHConnectionProblem.tellingLine(inOutput: output)
+                    ?? AppLocalization.string("the host didn't say where the file went.")
             )
         }
         progress(byteCount)
@@ -159,7 +160,7 @@ struct RemoteDroppedFileCopier: Sendable {
         default:
             throw RemoteDroppedFileCopyError.failed(
                 host: host,
-                output: SSHConnectionProblem.tellingLine(inOutput: output) ?? "exit status \(exitStatus)"
+                output: SSHConnectionProblem.tellingLine(inOutput: output) ?? AppLocalization.string("exit status \(exitStatus)")
             )
         }
     }

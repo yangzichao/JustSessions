@@ -3,6 +3,7 @@ import SwiftUI
 struct TerminalTabGroupSection: View {
     let store: ConversationStore
     @Environment(\.tabHoverCards) private var hoverCards
+    @Environment(\.locale) private var locale
     let group: TerminalTabGroup<TerminalSession>
     let color: ThemeColor
     let isCollapsed: Bool
@@ -133,7 +134,7 @@ struct TerminalTabGroupSection: View {
         TerminalTab(
             session: session,
             projectDisplayName: store.projectDisplayName(forProjectPath: session.projectDirectoryKey),
-            hostDisplayName: store.hasRemoteHosts ? session.host.displayName : nil,
+            hostDisplayName: store.hasRemoteHosts ? session.host.localizedName(in: locale) : nil,
             width: width,
             isSelected: store.selectedTerminalID == session.id
                 && !(store.selectsShownSplitChooser && store.splitChooser(beside: session.id) != nil),

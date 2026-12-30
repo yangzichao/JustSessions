@@ -5,6 +5,7 @@ struct HostCheckSheet: View {
     let store: ConversationStore
     let presentedState: HostCheckSheetState
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var hasCopiedReport = false
     @State private var fixAgentDraft: HostFixAgentDraft?
     @State private var isStartingFixAgent = false
@@ -146,12 +147,14 @@ struct HostCheckSheet: View {
             .overlay(RoundedRectangle(.card).stroke(ThemePalette.hairline, lineWidth: 1))
             .clipShape(RoundedRectangle(.card))
             .layoutPriority(1)
-            Text("Checked \(report.checkedAt.formatted(.relative(presentation: .named))) · This Mac: \(report.thisMacSummary)")
-                .font(ThemeFont.detail)
-                .foregroundStyle(ThemePalette.tertiaryText)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .textSelection(.enabled)
+            Text(
+                "Checked \(report.checkedAt.formatted(.relative(presentation: .named).locale(locale))) · This Mac: \(report.thisMacSummary)"
+            )
+            .font(ThemeFont.detail)
+            .foregroundStyle(ThemePalette.tertiaryText)
+            .lineLimit(1)
+            .truncationMode(.middle)
+            .textSelection(.enabled)
             Spacer(minLength: 0)
         }
     }

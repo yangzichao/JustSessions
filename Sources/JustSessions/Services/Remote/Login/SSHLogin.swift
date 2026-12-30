@@ -45,7 +45,8 @@ struct SSHLogin: Sendable {
         guard let directory = SSHSocketDirectory.makeLoginDirectory(at: socketRoot),
             let output = SSHLoginOutput(file: directory.appendingPathComponent("ssh-output"))
         else {
-            return .failed(.other(sshMessage: "The app could not make a private folder for the connection in /tmp."))
+            return .failed(
+                .other(sshMessage: AppLocalization.string("The app could not make a private folder for the connection in /tmp.")))
         }
         let controlPath = SSHLoginConnections.controlPath(in: directory)
         let run = LoginRun()
@@ -65,7 +66,7 @@ struct SSHLogin: Sendable {
                 })
         else {
             try? FileManager.default.removeItem(at: directory)
-            return .failed(.other(sshMessage: "The app could not listen for the login's questions."))
+            return .failed(.other(sshMessage: AppLocalization.string("The app could not listen for the login's questions.")))
         }
 
         let exitStatus = await runSSH(
@@ -92,7 +93,7 @@ struct SSHLogin: Sendable {
             outcome = .failed(
                 .other(
                     sshMessage: SSHConnectionProblem.tellingLine(inOutput: printed)
-                        ?? "The connection closed after logging in."))
+                        ?? AppLocalization.string("The connection closed after logging in.")))
         }
         if outcome == .loggedIn {
             connections.add(directory, for: host)

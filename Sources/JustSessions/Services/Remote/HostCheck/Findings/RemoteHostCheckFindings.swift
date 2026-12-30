@@ -37,7 +37,7 @@ enum RemoteHostCheckFindings {
         return HostCheckFinding(
             id: .system,
             status: .note,
-            title: AppLocalization.string("System"),
+            title: AppLocalization.string("Operating system"),
             summary: summary.isEmpty ? AppLocalization.string("Unknown") : summary,
             hostOutput: details.isEmpty ? nil : details
         )

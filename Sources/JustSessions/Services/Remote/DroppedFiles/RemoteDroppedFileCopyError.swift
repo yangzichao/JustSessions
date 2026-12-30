@@ -13,21 +13,22 @@ enum RemoteDroppedFileCopyError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .couldNotRead(let fileName):
-            "\(fileName) couldn't be read on this Mac."
+            AppLocalization.string("\(fileName) couldn't be read on this Mac.")
         case .couldNotRun(let host):
-            "Copying to \(host) did not start."
+            AppLocalization.string("Copying to \(host) did not start.")
         case .sshFailed(let host, let problem):
             problem.explanation(host: host)
         case .couldNotMakeFolder(let host):
-            "\(host) has no room for dropped files: ~/\(RemoteDroppedFileCopyScript.droppedFilesFolder) couldn't be made."
+            AppLocalization.string(
+                "\(host) has no room for dropped files: ~/\(RemoteDroppedFileCopyScript.droppedFilesFolder) couldn't be made.")
         case .couldNotWrite(let host, let fileName):
-            "\(fileName) couldn't be written on \(host). Its disk may be full."
+            AppLocalization.string("\(fileName) couldn't be written on \(host). Its disk may be full.")
         case .incomplete(let host, let fileName):
-            "Only part of \(fileName) reached \(host). Drop or paste it again."
+            AppLocalization.string("Only part of \(fileName) reached \(host). Drop or paste it again.")
         case .stalled(let host):
-            "\(host) stopped taking the file. Check the connection, then drop or paste it again."
+            AppLocalization.string("\(host) stopped taking the file. Check the connection, then drop or paste it again.")
         case .failed(let host, let output):
-            "Copying to \(host) failed: \(output)"
+            AppLocalization.string("Copying to \(host) failed: \(output)")
         }
     }
 }

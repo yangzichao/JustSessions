@@ -35,15 +35,15 @@ struct SessionActivitySummary: Equatable {
         return nil
     }
 
-    var summary: String {
+    func summary(in locale: Locale = AppLocalization.chosenLocale) -> String {
         [
-            needsInputCount > 0 ? "\(needsInputCount) \(needsInputCount == 1 ? "needs" : "need") your input" : nil,
-            finishedUnseenCount > 0 ? "\(finishedUnseenCount) not seen yet" : nil,
-            workingCount > 0 ? "\(workingCount) working" : nil,
-            idleCount > 0 ? "\(idleCount) idle" : nil,
-            otherRunningCount > 0 ? "\(otherRunningCount) running" : nil,
+            needsInputCount > 0 ? AppLocalization.string("\(needsInputCount) need your input", in: locale) : nil,
+            finishedUnseenCount > 0 ? AppLocalization.string("\(finishedUnseenCount) not seen yet", in: locale) : nil,
+            workingCount > 0 ? AppLocalization.string("\(workingCount) working", in: locale) : nil,
+            idleCount > 0 ? AppLocalization.string("\(idleCount) idle", in: locale) : nil,
+            otherRunningCount > 0 ? AppLocalization.string("\(otherRunningCount) running", in: locale) : nil,
         ]
         .compactMap { $0 }
-        .joined(separator: ", ")
+        .joined(separator: AppLocalization.string(", ", in: locale))
     }
 }

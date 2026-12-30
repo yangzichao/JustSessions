@@ -24,7 +24,7 @@ struct CLIActivitySyncTests {
         try CodexRolloutLines.append(CodexRolloutLines.text([CodexRolloutLines.turnStarted(at: cliStartedAt + 1)]), to: rolloutFile)
         await store.synchronizeCLIActivity(claudeRegistry: Self.emptyClaudeRegistry(in: directory))
         #expect(tab.cliActivity == .working)
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 working")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 working")
 
         try CodexRolloutLines.append(CodexRolloutLines.text([CodexRolloutLines.turnCompleted()]), to: rolloutFile)
         await store.synchronizeCLIActivity(claudeRegistry: Self.emptyClaudeRegistry(in: directory))
@@ -52,7 +52,7 @@ struct CLIActivitySyncTests {
 
         await store.synchronizeCLIActivity(claudeRegistry: claudeRegistry)
         #expect(store.detachedCLIActivities == [conversation.id: .needsInput(reason: "input needed")])
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 needs your input")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 needs your input")
 
         cli.terminate()
         cli.waitUntilExit()
@@ -80,7 +80,7 @@ struct CLIActivitySyncTests {
         store.openTerminal(Self.startTab(for: conversation, engine: engine, running: StandInCLI.executablePath, StandInCLI.arguments))
         await store.synchronizeCLIActivity(claudeRegistry: Self.emptyClaudeRegistry(in: directory))
         #expect(store.detachedCLIActivities.isEmpty)
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 idle")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 idle")
     }
 
     private static func makeStore(listing conversations: [Conversation], searching directory: URL) -> ConversationStore {

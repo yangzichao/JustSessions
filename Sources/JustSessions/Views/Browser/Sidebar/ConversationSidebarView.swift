@@ -186,10 +186,12 @@ struct ConversationSidebarView: View {
         .dismissesOnClickOutside(isPresented: $isAddRemoteHostSheetPresented)
         .sheet(item: $hostShowingArchivedProjects) { host in
             ArchivedProjectsSheet(store: store, host: host)
+                .appLanguage(from: .shared)
         }
         .dismissesOnClickOutside(item: $hostShowingArchivedProjects)
         .sheet(item: $sshHostAddingProject) { host in
             AddProjectOnSSHHostSheet(store: store, host: host, onAdded: revealAddedProject)
+                .appLanguage(from: .shared)
         }
         .dismissesOnClickOutside(item: $sshHostAddingProject)
         .sheet(item: $sshHostForwardingPort) { host in

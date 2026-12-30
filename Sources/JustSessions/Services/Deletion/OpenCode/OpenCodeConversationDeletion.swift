@@ -48,7 +48,8 @@ struct OpenCodeConversationDeletion {
         else { throw OpenCodeConversationDeletionError.didNotFinish }
         guard result.exitStatus == 0 else {
             let details = TerminalEscapeSequences.removed(from: result.output).trimmingCharacters(in: .whitespacesAndNewlines)
-            throw OpenCodeConversationDeletionError.failed(details.isEmpty ? "Exit code \(result.exitStatus)" : String(details.prefix(500)))
+            throw OpenCodeConversationDeletionError.failed(
+                details.isEmpty ? AppLocalization.string("Exit code \(result.exitStatus)") : String(details.prefix(500)))
         }
         guard try !OpenCodeDatabase.containsSession(conversation.sessionID, in: databaseFile) else {
             throw OpenCodeConversationDeletionError.sessionStillPresent

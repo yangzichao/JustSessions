@@ -18,6 +18,7 @@ struct ConversationDiscoveryCancellation: Sendable {
 
 protocol ConversationAdapter: Sendable {
     var provider: ConversationProvider { get }
+    var sessionLocations: [URL] { get }
     func discover(cancellation: ConversationDiscoveryCancellation) throws -> [Conversation]
     func arguments(for conversation: Conversation, action: ConversationAction) -> [String]
     func environment(for conversation: Conversation, action: ConversationAction) -> [String: String]
@@ -25,6 +26,8 @@ protocol ConversationAdapter: Sendable {
 }
 
 extension ConversationAdapter {
+    var sessionLocations: [URL] { [] }
+
     func environment(for conversation: Conversation, action: ConversationAction) -> [String: String] {
         [:]
     }

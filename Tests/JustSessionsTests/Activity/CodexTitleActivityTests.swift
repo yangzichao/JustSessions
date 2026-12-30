@@ -95,7 +95,7 @@ struct CodexTitleActivityTests {
 
         await sync(title: "⠧ Working | \(Self.cutThreadID)")
         #expect(tab.cliActivity == .working)
-        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary == "1 working")
+        #expect(store.activitySummary(forProjectDirectoryKey: conversation.projectDirectoryKey).summary() == "1 working")
 
         await sync(title: "[ ! ] Action Required | \(Self.cutThreadID)")
         #expect(tab.cliActivity == .needsInput(reason: nil))

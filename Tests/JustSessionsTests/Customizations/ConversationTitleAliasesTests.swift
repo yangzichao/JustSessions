@@ -16,6 +16,27 @@ struct ConversationTitleAliasesTests {
         #expect(aliases.title(for: onDevbox) == "On devbox")
     }
 
+    @Test func aSessionWithoutATitleIsNamedInTheChosenLanguage() {
+        let sessionID = "0a1b2c3d-0000-4000-8000-000000000000"
+        let untitled = Conversation.fixture(title: ConversationMetadata.untitledConversationTitle)
+        let unnamedAntigravitySession = Conversation.fixture(
+            provider: .antigravity, sessionID: sessionID, title: AntigravityAdapter.fallbackTitle(forSessionID: sessionID))
+        let chinese = Locale(identifier: "zh-Hans")
+
+        #expect(untitled.titleBeforeRenaming(in: chinese) == "未命名对话")
+        #expect(unnamedAntigravitySession.titleBeforeRenaming(in: chinese) == "Antigravity 会话 0a1b2c3d")
+        #expect(Conversation.fixture(title: "Fix the login").titleBeforeRenaming(in: chinese) == "Fix the login")
+    }
+
+    @Test func savingTheShownPlaceholderIsNotARename() {
+        let untitled = Conversation.fixture(title: ConversationMetadata.untitledConversationTitle)
+        var aliases = ConversationTitleAliases()
+
+        aliases.rename(untitled, to: untitled.titleBeforeRenaming)
+
+        #expect(aliases.customTitlesByConversationID.isEmpty)
+    }
+
     @Test func savedTitlesLoadBackUnchanged() throws {
         let isolatedUserDefaults = try IsolatedUserDefaults()
         defer { isolatedUserDefaults.removeSuite() }

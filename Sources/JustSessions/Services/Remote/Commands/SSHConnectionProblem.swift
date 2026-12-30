@@ -31,7 +31,7 @@ enum SSHConnectionProblem: Hashable, Sendable {
     }
 
     init(sshOutput output: String) {
-        self.init(sshMessage: Self.tellingLine(inOutput: output) ?? "ssh exited without saying why.")
+        self.init(sshMessage: Self.tellingLine(inOutput: output) ?? AppLocalization.string("ssh exited without saying why."))
     }
 
     /// Lines at the end of the output searched for a known problem. `ssh` can print a little after the cause, such
@@ -57,30 +57,32 @@ enum SSHConnectionProblem: Hashable, Sendable {
     func explanation(host: String) -> String {
         switch self {
         case .hostNotFound:
-            "\(host) couldn't be found. Check the host name and your network or VPN."
+            AppLocalization.string("\(host) couldn't be found. Check the host name and your network or VPN.")
         case .noAnswer:
-            "\(host) didn't answer. Check your network or VPN."
+            AppLocalization.string("\(host) didn't answer. Check your network or VPN.")
         case .refused:
-            "\(host) refused the SSH connection. Check that SSH is running on it."
+            AppLocalization.string("\(host) refused the SSH connection. Check that SSH is running on it.")
         case .connectionLost:
-            "The connection to \(host) was lost, for example because the Mac slept or the network changed."
+            AppLocalization.string("The connection to \(host) was lost, for example because the Mac slept or the network changed.")
         case .loginRefused:
-            "\(host) asks for a password, a passphrase, or a code. Click Connect… on its heading to log in."
+            AppLocalization.string("\(host) asks for a password, a passphrase, or a code. Click Connect… on its heading to log in.")
         case .hostKeyNotTrusted:
-            "\(host)'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it."
+            AppLocalization.string("\(host)'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it.")
         case .windowsHost:
-            "\(host) runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead."
+            AppLocalization.string(
+                "\(host) runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead."
+            )
         case .other(let sshMessage):
-            "Couldn't connect to \(host): \(sshMessage)"
+            AppLocalization.string("Couldn't connect to \(host): \(sshMessage)")
         }
     }
 
     func explanationBesideConnect(host: String) -> String {
         switch self {
         case .loginRefused:
-            "\(host) asks for a password, a passphrase, or a code. Click Connect… to log in."
+            AppLocalization.string("\(host) asks for a password, a passphrase, or a code. Click Connect… to log in.")
         case .hostKeyNotTrusted:
-            "\(host)'s host key isn't trusted yet, or has changed. Click Connect… to check it."
+            AppLocalization.string("\(host)'s host key isn't trusted yet, or has changed. Click Connect… to check it.")
         case .hostNotFound, .noAnswer, .refused, .connectionLost, .windowsHost, .other:
             explanation(host: host)
         }
@@ -92,11 +94,12 @@ enum SSHConnectionProblem: Hashable, Sendable {
     func loginFailureExplanation(host: String) -> String {
         switch self {
         case .loginRefused:
-            "\(host) refused the login. Check the password, passphrase, or code, then try again."
+            AppLocalization.string("\(host) refused the login. Check the password, passphrase, or code, then try again.")
         case .hostKeyNotTrusted:
-            "\(host)'s host key has changed. Check it with “ssh \(host)” in Terminal."
+            AppLocalization.string("\(host)'s host key has changed. Check it with “ssh \(host)” in Terminal.")
         case .connectionLost:
-            "The connection to \(host) closed during the login, for example because the host stopped waiting for an answer. Try again."
+            AppLocalization.string(
+                "The connection to \(host) closed during the login, for example because the host stopped waiting for an answer. Try again.")
         case .hostNotFound, .noAnswer, .refused, .windowsHost, .other:
             explanation(host: host)
         }

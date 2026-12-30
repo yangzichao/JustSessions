@@ -4,14 +4,7 @@ enum ConversationProviderFilter: Hashable, Identifiable {
     case all
     case only(ConversationProvider)
 
-    var id: String { title }
-
-    var title: String {
-        switch self {
-        case .all: "All tools"
-        case .only(let provider): provider.rawValue
-        }
-    }
+    var id: ConversationProvider? { provider }
 
     var provider: ConversationProvider? {
         switch self {

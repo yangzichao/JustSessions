@@ -73,6 +73,6 @@ enum OpenCodeDatabaseError: LocalizedError {
     case unreadable
 
     var errorDescription: String? {
-        "The OpenCode session database could not be read. Try again in a moment."
+        AppLocalization.string("The OpenCode session database could not be read. Try again in a moment.")
     }
 }

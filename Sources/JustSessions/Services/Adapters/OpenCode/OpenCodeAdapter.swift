@@ -5,6 +5,7 @@ struct OpenCodeAdapter: ConversationAdapter {
     let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .opencode }
+    var sessionLocations: [URL] { [databaseFile] }
 
     /// `OPENCODE_DB` when it is an absolute path, or else `opencode.db` in `$XDG_DATA_HOME/opencode`
     /// (`~/.local/share/opencode`), as OpenCode's stable releases use.

@@ -27,7 +27,7 @@ struct MessageBookmarkEditorPresenter: ViewModifier {
         let request = Binding(get: { requests.request }, set: { requests.request = $0 })
         content
             .sheet(item: request) { request in
-                if let store { MessageBookmarkEditorSheet(store: store, request: request) }
+                if let store { MessageBookmarkEditorSheet(store: store, request: request).appLanguage(from: .shared) }
             }
             .background { if isRequested { Color.clear.dismissesOnClickOutside(item: request) } }
     }

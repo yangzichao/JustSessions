@@ -8,8 +8,8 @@ enum ZstandardDecodingError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .outOfMemory: "There is not enough memory to decompress the session file."
-        case .damaged: "The compressed session file is damaged or incomplete."
+        case .outOfMemory: AppLocalization.string("There is not enough memory to decompress the session file.")
+        case .damaged: AppLocalization.string("The compressed session file is damaged or incomplete.")
         }
     }
 }

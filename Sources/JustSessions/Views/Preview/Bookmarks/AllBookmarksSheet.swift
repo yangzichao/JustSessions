@@ -199,7 +199,7 @@ struct AllBookmarksPresenter: ViewModifier {
     func body(content: Content) -> some View {
         let isPresented = Binding(get: { store.showsAllBookmarks }, set: { store.showsAllBookmarks = $0 })
         content
-            .sheet(isPresented: isPresented) { AllBookmarksSheet(store: store) }
+            .sheet(isPresented: isPresented) { AllBookmarksSheet(store: store).appLanguage(from: .shared) }
             .background { if store.showsAllBookmarks { Color.clear.dismissesOnClickOutside(isPresented: isPresented) } }
     }
 }

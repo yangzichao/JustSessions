@@ -8,10 +8,10 @@ enum ConversationExportError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .emptySelection: "Choose a conversation to copy or export."
-        case .noMessages(let selection): "“\(selection.title)” has no saved messages yet."
-        case .unreadable(let selection, let reason): "Could not read “\(selection.title)”: \(reason)"
-        case .clipboardUnavailable: "Could not write the conversation to the clipboard."
+        case .emptySelection: AppLocalization.string("Choose a conversation to copy or export.")
+        case .noMessages(let selection): AppLocalization.string("“\(selection.title)” has no saved messages yet.")
+        case .unreadable(let selection, let reason): AppLocalization.string("Could not read “\(selection.title)”: \(reason)")
+        case .clipboardUnavailable: AppLocalization.string("Could not write the conversation to the clipboard.")
         }
     }
 }

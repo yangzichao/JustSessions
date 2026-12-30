@@ -6,10 +6,6 @@
 	<string></string>
 	<key>#idea #todo</key>
 	<string>#idea #todo</string>
-	<key>%@ %@</key>
-	<string>%@ %@</string>
-	<key>%@ %@ — %@</key>
-	<string>%@ %@ — %@</string>
 	<key>%@ (imported)</key>
 	<string>%@ (imported)</string>
 	<key>%@ (not installed)</key>
@@ -28,14 +24,28 @@
 	<string>%@ Click to check %@.</string>
 	<key>%@ Click to see what the check found.</key>
 	<string>%@ Click to see what the check found.</string>
+	<key>%@ Disconnected.</key>
+	<string>%@ Disconnected.</string>
+	<key>%@ Refreshing…</key>
+	<string>%@ Refreshing…</string>
+	<key>%@ asks for a password, a passphrase, or a code. Click Connect… on its heading to log in.</key>
+	<string>%@ asks for a password, a passphrase, or a code. Click Connect… on its heading to log in.</string>
+	<key>%@ asks for a password, a passphrase, or a code. Click Connect… to log in.</key>
+	<string>%@ asks for a password, a passphrase, or a code. Click Connect… to log in.</string>
 	<key>%@ could not be refreshed: %@</key>
 	<string>%@ could not be refreshed: %@</string>
+	<key>%@ couldn't be found. Check the host name and your network or VPN.</key>
+	<string>%@ couldn't be found. Check the host name and your network or VPN.</string>
+	<key>%@ couldn't be read on this Mac.</key>
+	<string>%@ couldn't be read on this Mac.</string>
 	<key>%@ credits</key>
 	<string>%@ credits</string>
 	<key>%@ deletes it permanently.</key>
 	<string>%@ deletes it permanently.</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
 	<string>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</string>
+	<key>%@ didn't answer. Check your network or VPN.</key>
+	<string>%@ didn't answer. Check your network or VPN.</string>
 	<key>%@ didn't say how much is left</key>
 	<string>%@ didn't say how much is left</string>
 	<key>%@ has no tool that lists its ports. Type the port instead.</key>
@@ -44,6 +54,8 @@
 	<string>%@ has not saved this session yet · click to open its terminal</string>
 	<key>%@ has tmux %@. JustSessions needs tmux 2.6 or later to pass Control-B to the CLI and to end a session before deleting it.</key>
 	<string>%@ has tmux %@. JustSessions needs tmux 2.6 or later to pass Control-B to the CLI and to end a session before deleting it.</string>
+	<key>%@ is a file, not a folder.</key>
+	<string>%@ is a file, not a folder.</string>
 	<key>%@ is a folder on %@.</key>
 	<string>%@ is a folder on %@.</string>
 	<key>%@ is already added.</key>
@@ -62,6 +74,14 @@
 	<string>%@ isn't on the PATH of %@'s login shell, so this session can't start. If it's installed, add its folder to PATH in a startup file that shell reads.</string>
 	<key>%@ printed:</key>
 	<string>%@ printed:</string>
+	<key>%@ refused the SSH connection. Check that SSH is running on it.</key>
+	<string>%@ refused the SSH connection. Check that SSH is running on it.</string>
+	<key>%@ refused the login. Check the password, passphrase, or code, then try again.</key>
+	<string>%@ refused the login. Check the password, passphrase, or code, then try again.</string>
+	<key>%@ runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead.</key>
+	<string>%@ runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead.</string>
+	<key>%@ stopped taking the file. Check the connection, then drop or paste it again.</key>
+	<string>%@ stopped taking the file. Check the connection, then drop or paste it again.</string>
 	<key>%@ tab group</key>
 	<string>%@ tab group</string>
 	<key>%@ used</key>
@@ -78,6 +98,10 @@
 	<string>%@ — %@</string>
 	<key>%@%@, %@, %@</key>
 	<string>%@%@, %@, %@</string>
+	<key>%@'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it.</key>
+	<string>%@'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it.</string>
+	<key>%@'s host key isn't trusted yet, or has changed. Click Connect… to check it.</key>
+	<string>%@'s host key isn't trusted yet, or has changed. Click Connect… to check it.</string>
 	<key>%@'s interactive startup files start another program, so CLIs start without them. A PATH set only in those files doesn't reach the CLIs.</key>
 	<string>%@'s interactive startup files start another program, so CLIs start without them. A PATH set only in those files doesn't reach the CLIs.</string>
 	<key>%@'s shell startup starts another program before the app's commands run, so sessions open that program instead of their CLI.</key>
@@ -94,6 +118,8 @@
 	<string>%@, %@, open terminal, not saved yet</string>
 	<key>%@, no commits yet</key>
 	<string>%@, no commits yet</string>
+	<key>%@.</key>
+	<string>%@.</string>
 	<key>%lld</key>
 	<string>%lld</string>
 	<key>%lld bookmarks</key>
@@ -104,14 +130,20 @@
 	<string>%lld earlier entries are not shown. Resume the session to see all of it.</string>
 	<key>%lld hours</key>
 	<string>%lld hours</string>
+	<key>%lld idle</key>
+	<string>%lld idle</string>
 	<key>%lld more with less usage</key>
 	<string>%lld more with less usage</string>
+	<key>%lld not seen yet</key>
+	<string>%lld not seen yet</string>
 	<key>%lld of %lld</key>
 	<string>%lld of %lld</string>
 	<key>%lld points</key>
 	<string>%lld points</string>
 	<key>%lld pt</key>
 	<string>%lld pt</string>
+	<key>%lld running</key>
+	<string>%lld running</string>
 	<key>%lld selected</key>
 	<string>%lld selected</string>
 	<key>%lld sessions are still running: their tabs close and their CLIs end first.</key>
@@ -124,6 +156,8 @@
 	<string>%lld subagent sessions stay on disk.</string>
 	<key>%lld tool calls</key>
 	<string>%lld tool calls</string>
+	<key>%lld working</key>
+	<string>%lld working</string>
 	<key>%lld+ matches</key>
 	<string>%lld+ matches</string>
 	<key>**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.</key>
@@ -138,6 +172,12 @@
 	<string>**⌘N** starts a session in any installed CLI, or a plain terminal. Tabs group by project, and **Open tabs** in the sidebar lists them all. Right-click a tab, or press **⌥⌘N**, to show two side by side.</string>
 	<key>+%lld</key>
 	<string>+%lld</string>
+	<key>, </key>
+	<string>, </string>
+	<key>, archived</key>
+	<string>, archived</string>
+	<key>, pinned</key>
+	<string>, pinned</string>
 	<key>1 bookmark</key>
 	<string>1 bookmark</string>
 	<key>1 bookmark belongs to a session no host lists now.</key>
@@ -160,14 +200,20 @@
 	<string>90 days</string>
 	<key>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</key>
 	<string>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</string>
+	<key>A Kiro CLI is still running this session. Quit it, then delete the session again.</key>
+	<string>A Kiro CLI is still running this session. Quit it, then delete the session again.</string>
 	<key>A blue dot means a CLI finished a turn you haven't seen yet.</key>
 	<string>A blue dot means a CLI finished a turn you haven't seen yet.</string>
+	<key>A branch of this session still uses it. Delete its branches first, also those archived in Codex.</key>
+	<string>A branch of this session still uses it. Delete its branches first, also those archived in Codex.</string>
 	<key>A name to know it by</key>
 	<string>A name to know it by</string>
 	<key>A plain terminal has no conversation to bookmark.</key>
 	<string>A plain terminal has no conversation to bookmark.</string>
 	<key>A port goes in `~/.ssh/config`. Add these lines there, then enter %@.</key>
 	<string>A port goes in `~/.ssh/config`. Add these lines there, then enter %@.</string>
+	<key>A quote or parenthesis in the start command isn't closed.</key>
+	<string>A quote or parenthesis in the start command isn't closed.</string>
 	<key>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</key>
 	<string>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</string>
 	<key>A sleeping Mac can't answer the phone or send it notifications.</key>
@@ -262,6 +308,8 @@
 	<string>Answer</string>
 	<key>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</key>
 	<string>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</string>
+	<key>Antigravity session %@</key>
+	<string>Antigravity session %@</string>
 	<key>Appearance</key>
 	<string>Appearance</string>
 	<key>Applies immediately to all terminals. Some CLI apps use their own colors.</key>
@@ -404,6 +452,8 @@
 	<string>Checking plan limits</string>
 	<key>Checking the folder on %@…</key>
 	<string>Checking the folder on %@…</string>
+	<key>Checking the start command did not finish within %lld seconds.</key>
+	<string>Checking the start command did not finish within %lld seconds.</string>
 	<key>Checking the start command on %@…</key>
 	<string>Checking the start command on %@…</string>
 	<key>Checking the start command…</key>
@@ -414,6 +464,14 @@
 	<string>Choose</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</string>
+	<key>Choose Try Again once %@ is reachable.</key>
+	<string>Choose Try Again once %@ is reachable.</string>
+	<key>Choose Try Again once the hosts are reachable.</key>
+	<string>Choose Try Again once the hosts are reachable.</string>
+	<key>Choose Try Again to retry them.</key>
+	<string>Choose Try Again to retry them.</string>
+	<key>Choose a conversation to copy or export.</key>
+	<string>Choose a conversation to copy or export.</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>Choose a session in the sidebar to read its conversation.</string>
 	<key>Choose a tab</key>
@@ -522,6 +580,8 @@
 	<string>Close the tab, keep the CLI</string>
 	<key>Close the tab, or the window when no tabs are open</key>
 	<string>Close the tab, or the window when no tabs are open</string>
+	<key>Close this conversation's terminal tab, or end it on its remote host, before deleting it.</key>
+	<string>Close this conversation's terminal tab, or end it on its remote host, before deleting it.</string>
 	<key>Close this tab?</key>
 	<string>Close this tab?</string>
 	<key>Close this terminal?</key>
@@ -538,8 +598,18 @@
 	<string>Closing tabs</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
 	<string>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</string>
+	<key>Code</key>
+	<string>Code</string>
+	<key>Codex could not delete this session: %@</key>
+	<string>Codex could not delete this session: %@</string>
 	<key>Codex credits</key>
 	<string>Codex credits</string>
+	<key>Codex did not finish deleting this session. Refresh and try again.</key>
+	<string>Codex did not finish deleting this session. Refresh and try again.</string>
+	<key>Codex reported success, but the session file is still present. Refresh and try again.</key>
+	<string>Codex reported success, but the session file is still present. Refresh and try again.</string>
+	<key>Collapse %@</key>
+	<string>Collapse %@</string>
 	<key>Collapse all groups</key>
 	<string>Collapse all groups</string>
 	<key>Collapse group</key>
@@ -642,8 +712,12 @@
 	<string>Copying %@ sessions (%lld of %lld)…</string>
 	<key>Copying dropped files to %@</key>
 	<string>Copying dropped files to %@</string>
+	<key>Copying sessions from %@ did not start or took longer than 10 minutes.</key>
+	<string>Copying sessions from %@ did not start or took longer than 10 minutes.</string>
 	<key>Copying sessions…</key>
 	<string>Copying sessions…</string>
+	<key>Copying to %@ did not start.</key>
+	<string>Copying to %@ did not start.</string>
 	<key>Copying to %@…</key>
 	<string>Copying to %@…</string>
 	<key>Cost</key>
@@ -652,8 +726,14 @@
 	<string>Cost at API prices</string>
 	<key>Could not change launch at login: %@</key>
 	<string>Could not change launch at login: %@</string>
+	<key>Could not check whether Antigravity is using this session. Try deleting it after closing the CLI.</key>
+	<string>Could not check whether Antigravity is using this session. Try deleting it after closing the CLI.</string>
+	<key>Could not complete action</key>
+	<string>Could not complete action</string>
 	<key>Could not copy conversation</key>
 	<string>Could not copy conversation</string>
+	<key>Could not create the folder %@. Check that you can write to its parent folder.</key>
+	<string>Could not create the folder %@. Check that you can write to its parent folder.</string>
 	<key>Could not export conversation</key>
 	<string>Could not export conversation</string>
 	<key>Could not open terminal</key>
@@ -662,16 +742,26 @@
 	<string>Could not read this file</string>
 	<key>Could not read this session</key>
 	<string>Could not read this session</string>
+	<key>Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases.</key>
+	<string>Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases.</string>
+	<key>Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database.</key>
+	<string>Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database.</string>
 	<key>Could not start session</key>
 	<string>Could not start session</string>
+	<key>Could not write the conversation to the clipboard.</key>
+	<string>Could not write the conversation to the clipboard.</string>
 	<key>Couldn't ask %@ which ports it listens on. Type the port instead.</key>
 	<string>Couldn't ask %@ which ports it listens on. Type the port instead.</string>
 	<key>Couldn't connect to %@.</key>
 	<string>Couldn't connect to %@.</string>
 	<key>Couldn't copy to %@</key>
 	<string>Couldn't copy to %@</string>
+	<key>Couldn't delete “%@”</key>
+	<string>Couldn't delete “%@”</string>
 	<key>Couldn't find iTerm2's default profile. A dynamic profile can't be imported.</key>
 	<string>Couldn't find iTerm2's default profile. A dynamic profile can't be imported.</string>
+	<key>Couldn't log in to %@</key>
+	<string>Couldn't log in to %@</string>
 	<key>Couldn't sign in on %@</key>
 	<string>Couldn't sign in on %@</string>
 	<key>Couldn't start: %@</key>
@@ -718,12 +808,22 @@
 	<string>Delete…</string>
 	<key>Deleting %lld of %lld…</key>
 	<string>Deleting %lld of %lld…</string>
+	<key>Deleting on %@ didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone.</key>
+	<string>Deleting on %@ didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone.</string>
 	<key>Deleting sessions</key>
 	<string>Deleting sessions</string>
 	<key>Deleting when the tab closes</key>
 	<string>Deleting when the tab closes</string>
+	<key>Deletion failed and some session files remain in the Trash. Restore them before resuming this session.</key>
+	<string>Deletion failed and some session files remain in the Trash. Restore them before resuming this session.</string>
+	<key>Deletion finished</key>
+	<string>Deletion finished</string>
+	<key>Deletion finished with errors</key>
+	<string>Deletion finished with errors</string>
 	<key>Deletion progress</key>
 	<string>Deletion progress</string>
+	<key>Deletion stopped</key>
+	<string>Deletion stopped</string>
 	<key>Deny</key>
 	<string>Deny</string>
 	<key>Detached at %@</key>
@@ -756,6 +856,8 @@
 	<string>Drop files from Finder onto a terminal on this Mac to paste their paths.</string>
 	<key>Each host has its own choice for tabs whose CLI can keep running in tmux there. A terminal's shell always ends with its tab. Don't ask again in the close dialog sets these too.</key>
 	<string>Each host has its own choice for tabs whose CLI can keep running in tmux there. A terminal's shell always ends with its tab. Don't ask again in the close dialog sets these too.</string>
+	<key>Earlier messages were compacted</key>
+	<string>Earlier messages were compacted</string>
 	<key>Edit</key>
 	<string>Edit</string>
 	<key>Edit Bookmark…</key>
@@ -782,10 +884,14 @@
 	<string>Enter only the host, such as `devbox` or `me@devbox`. Options such as a key or a jump host go in `~/.ssh/config`.</string>
 	<key>Every open tab in one list</key>
 	<string>Every open tab in one list</string>
+	<key>Exit code %d</key>
+	<string>Exit code %d</string>
 	<key>Exited (%d)</key>
 	<string>Exited (%d)</string>
 	<key>Exited (%d) right after starting</key>
 	<string>Exited (%d) right after starting</string>
+	<key>Expand %@</key>
+	<string>Expand %@</string>
 	<key>Expand all groups</key>
 	<string>Expand all groups</string>
 	<key>Expand group</key>
@@ -850,6 +956,10 @@
 	<string>Finding the latest message…</string>
 	<key>Finished its turn</key>
 	<string>Finished its turn</string>
+	<key>Finished its turn, not seen yet</key>
+	<string>Finished its turn, not seen yet</string>
+	<key>Finished, waiting for your next prompt</key>
+	<string>Finished, waiting for your next prompt</string>
 	<key>Finishes its turn</key>
 	<string>Finishes its turn</string>
 	<key>First message</key>
@@ -978,6 +1088,8 @@
 	<string>How it works</string>
 	<key>How usage is counted</key>
 	<string>How usage is counted</string>
+	<key>Idle, waiting for your next prompt</key>
+	<string>Idle, waiting for your next prompt</string>
 	<key>If a session is missing</key>
 	<string>If a session is missing</string>
 	<key>If a session opens a shell instead of its CLI, the host's shell startup starts another program first, such as tmux or zsh. The app checks for this and works around it when it can; the host's **⋯** says what it found.</key>
@@ -1066,8 +1178,14 @@
 	<string>Keyboard and engine</string>
 	<key>Keyboard shortcuts</key>
 	<string>Keyboard shortcuts</string>
+	<key>Kiro CLI could not delete this session: %@</key>
+	<string>Kiro CLI could not delete this session: %@</string>
 	<key>Kiro CLI credits</key>
 	<string>Kiro CLI credits</string>
+	<key>Kiro CLI did not finish deleting this session. Refresh and try again.</key>
+	<string>Kiro CLI did not finish deleting this session. Refresh and try again.</string>
+	<key>Kiro CLI said it deleted this session but kept its files, as it does while a Kiro CLI runs the session. Quit that Kiro CLI, then delete the session again.</key>
+	<string>Kiro CLI said it deleted this session but kept its files, as it does while a Kiro CLI runs the session. Quit that Kiro CLI, then delete the session again.</string>
 	<key>Label</key>
 	<string>Label</string>
 	<key>Label and tag the bookmark of the message you're reading</key>
@@ -1130,6 +1248,8 @@
 	<string>Login shell</string>
 	<key>Looking up each CLI</key>
 	<string>Looking up each CLI</string>
+	<key>Looking up the folder on %@ did not finish within 30 seconds.</key>
+	<string>Looking up the folder on %@ did not finish within 30 seconds.</string>
 	<key>Looking up the ports %@ listens on…</key>
 	<string>Looking up the ports %@ listens on…</string>
 	<key>Make text bigger or smaller with ⌘+ and ⌘−, in terminals and conversations.</key>
@@ -1204,12 +1324,16 @@
 	<string>Needs my input, such as a permission prompt</string>
 	<key>Needs your input</key>
 	<string>Needs your input</string>
+	<key>Needs your input (%@)</key>
+	<string>Needs your input (%@)</string>
 	<key>Nerd Font icons</key>
 	<string>Nerd Font icons</string>
 	<key>Never connected</key>
 	<string>Never connected</string>
 	<key>New</key>
 	<string>New</string>
+	<key>New %@ session</key>
+	<string>New %@ session</string>
 	<key>New Session…</key>
 	<string>New Session…</string>
 	<key>New Tab…</key>
@@ -1312,12 +1436,18 @@
 	<string>No tab, session, or project matches</string>
 	<key>No usage in this period</key>
 	<string>No usage in this period</string>
+	<key>None of the %lld sessions were deleted before you canceled.</key>
+	<string>None of the %lld sessions were deleted before you canceled.</string>
+	<key>None of the %lld sessions were deleted.</key>
+	<string>None of the %lld sessions were deleted.</string>
 	<key>Not Now</key>
 	<string>Not Now</string>
 	<key>Not allowed</key>
 	<string>Not allowed</string>
 	<key>Not asked yet</key>
 	<string>Not asked yet</string>
+	<key>Not attempted. %@</key>
+	<string>Not attempted. %@</string>
 	<key>Not found on %@: %@.</key>
 	<string>Not found on %@: %@.</string>
 	<key>Not linked yet</key>
@@ -1408,6 +1538,14 @@
 	<string>Open the feedback form on the website</string>
 	<key>Open the source code on GitHub</key>
 	<string>Open the source code on GitHub</string>
+	<key>OpenCode could not delete this session: %@</key>
+	<string>OpenCode could not delete this session: %@</string>
+	<key>OpenCode did not finish deleting this session. Refresh and try again.</key>
+	<string>OpenCode did not finish deleting this session. Refresh and try again.</string>
+	<key>OpenCode reported success, but the session is still in its database. Refresh and try again.</key>
+	<string>OpenCode reported success, but the session is still in its database. Refresh and try again.</string>
+	<key>Operating system</key>
+	<string>Operating system</string>
 	<key>Option key</key>
 	<string>Option key</string>
 	<key>Option with a key sends Esc and that key, which shells and CLIs read as Alt shortcuts. Turn it off to type the characters your keyboard layout keeps behind Option, such as brackets, braces, or the pipe. Open tabs follow the change.</key>
@@ -1606,6 +1744,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Reopen the tab closed last</string>
 	<key>Reopen the tabs that were open when JustSessions quit</key>
 	<string>Reopen the tabs that were open when JustSessions quit</string>
+	<key>Reopened from last time; starts when you select its tab</key>
+	<string>Reopened from last time; starts when you select its tab</string>
 	<key>Reopening tabs</key>
 	<string>Reopening tabs</string>
 	<key>Report an issue</key>
@@ -1774,8 +1914,12 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Sessions on %@ can work, but see the warnings below.</string>
 	<key>Sessions on %@ open a shell instead of their CLI, because its shell startup starts another program first. Click for how to fix it.</key>
 	<string>Sessions on %@ open a shell instead of their CLI, because its shell startup starts another program first. Click for how to fix it.</string>
+	<key>Sessions on %@, copied over SSH.</key>
+	<string>Sessions on %@, copied over SSH.</string>
 	<key>Sessions on other machines</key>
 	<string>Sessions on other machines</string>
+	<key>Sessions on this Mac.</key>
+	<string>Sessions on this Mac.</string>
 	<key>Settings</key>
 	<string>Settings</string>
 	<key>Settings (⌘,)</key>
@@ -1948,6 +2092,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Stop the running CLIs of the selected sessions; they can be resumed</string>
 	<key>Stopping deletion</key>
 	<string>Stopping deletion</string>
+	<key>Stopping deletion after the current session</key>
+	<string>Stopping deletion after the current session</string>
 	<key>Stopping…</key>
 	<string>Stopping…</string>
 	<key>Subagent</key>
@@ -2002,6 +2148,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Terminal colors</string>
 	<key>Terminal engine</key>
 	<string>Terminal engine</string>
+	<key>Terminal · %@</key>
+	<string>Terminal · %@</string>
 	<key>Text and accents</key>
 	<string>Text and accents</string>
 	<key>Text can't stay readable on that color. Choose a darker one.</key>
@@ -2014,6 +2162,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Text you select with the mouse in a terminal is copied as you let go. Turn it off to copy only with ⌘C. Open tabs follow the change. A CLI on this Mac that handles the mouse itself, such as Claude Code in fullscreen, OpenCode, or Pi, copies on its own; for Claude Code, turn that off in its /config.</string>
 	<key>That answer wasn't accepted. Try again.</key>
 	<string>That answer wasn't accepted. Try again.</string>
+	<key>The Antigravity conversation database could not be read or updated. Close its CLI and try again.</key>
+	<string>The Antigravity conversation database could not be read or updated. Close its CLI and try again.</string>
 	<key>The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.</key>
 	<string>The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.</string>
 	<key>The CLIs and shells running in them will stop.</key>
@@ -2022,18 +2172,38 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>The Claude Code session file and its associated folder will move to the macOS Trash. This also removes its entry from Claude Code's local index.</string>
 	<key>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
 	<string>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</string>
+	<key>The OpenCode session database could not be read. Try again in a moment.</key>
+	<string>The OpenCode session database could not be read. Try again in a moment.</string>
 	<key>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
 	<string>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</string>
 	<key>The Pi session file and its associated folder will move to the macOS Trash.</key>
 	<string>The Pi session file and its associated folder will move to the macOS Trash.</string>
+	<key>The app could not listen for the login's questions.</key>
+	<string>The app could not listen for the login's questions.</string>
+	<key>The app could not make a private folder for the connection in /tmp.</key>
+	<string>The app could not make a private folder for the connection in /tmp.</string>
+	<key>The app could not start ssh.</key>
+	<string>The app could not start ssh.</string>
 	<key>The bottom of the sidebar shows a random tip about something you may not have tried. → shows another, and × hides it until JustSessions opens again.</key>
 	<string>The bottom of the sidebar shows a random tip about something you may not have tried. → shows another, and × hides it until JustSessions opens again.</string>
 	<key>The check of %@'s shell startup didn't finish.</key>
 	<string>The check of %@'s shell startup didn't finish.</string>
 	<key>The check's commands didn't run in %@'s login shell, so nothing else could be checked. The app's commands start the same way, so sessions there can't start either.</key>
 	<string>The check's commands didn't run in %@'s login shell, so nothing else could be checked. The app's commands start the same way, so sessions there can't start either.</string>
+	<key>The compressed session file is damaged or incomplete.</key>
+	<string>The compressed session file is damaged or incomplete.</string>
+	<key>The connection closed after logging in.</key>
+	<string>The connection closed after logging in.</string>
+	<key>The connection to %@ closed during the login, for example because the host stopped waiting for an answer. Try again.</key>
+	<string>The connection to %@ closed during the login, for example because the host stopped waiting for an answer. Try again.</string>
+	<key>The connection to %@ was lost, for example because the Mac slept or the network changed.</key>
+	<string>The connection to %@ was lost, for example because the Mac slept or the network changed.</string>
 	<key>The conversation itself isn't changed.</key>
 	<string>The conversation itself isn't changed.</string>
+	<key>The editor's command-line tool did not finish.</key>
+	<string>The editor's command-line tool did not finish.</string>
+	<key>The editor's command-line tool failed.</key>
+	<string>The editor's command-line tool failed.</string>
 	<key>The file %@ no longer exists.</key>
 	<string>The file %@ no longer exists.</string>
 	<key>The folder %@ no longer exists.</key>
@@ -2042,10 +2212,18 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>The folder is listed under %@ in the sidebar, ready for new sessions.</string>
 	<key>The host needs:</key>
 	<string>The host needs:</string>
+	<key>The other %lld are still listed.</key>
+	<string>The other %lld are still listed.</string>
+	<key>The other one is still listed.</key>
+	<string>The other one is still listed.</string>
+	<key>The pasted image couldn't be saved on this Mac to copy it to %@.</key>
+	<string>The pasted image couldn't be saved on this Mac to copy it to %@.</string>
 	<key>The phone asks to pair, and you allow it here.</key>
 	<string>The phone asks to pair, and you allow it here.</string>
 	<key>The phone disconnects now and has to pair again to use this Mac.</key>
 	<string>The phone disconnects now and has to pair again to use this Mac.</string>
+	<key>The project directory no longer exists: %@</key>
+	<string>The project directory no longer exists: %@</string>
 	<key>The project folder is no longer at %@. Move it back there to resume this session.</key>
 	<string>The project folder is no longer at %@. Move it back there to resume this session.</string>
 	<key>The project folder no longer exists</key>
@@ -2060,6 +2238,14 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>The prompt ends with these sections of the JustSessions guides:</string>
 	<key>The prompt is too long to send to %@. Leave out a guide section, or shorten the prompt.</key>
 	<string>The prompt is too long to send to %@. Leave out a guide section, or shorten the prompt.</string>
+	<key>The session changed while it was being read. Try loading it again.</key>
+	<string>The session changed while it was being read. Try loading it again.</string>
+	<key>The session file is no longer present. Refresh the conversation list.</key>
+	<string>The session file is no longer present. Refresh the conversation list.</string>
+	<key>The session file is outside the expected history folder. Refresh and try again.</key>
+	<string>The session file is outside the expected history folder. Refresh and try again.</string>
+	<key>The session file no longer matches this session. Refresh and try again.</key>
+	<string>The session file no longer matches this session. Refresh and try again.</string>
 	<key>The shell and anything still running in it will stop.</key>
 	<string>The shell and anything still running in it will stop.</string>
 	<key>The sidebar lists sessions from %@ by host and project. Search matches project names and paths, session titles and IDs, and message text.</key>
@@ -2068,6 +2254,12 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>The sign-in command ended with exit status %lld.</string>
 	<key>The sign-in command took longer than 5 minutes, so it was stopped.</key>
 	<string>The sign-in command took longer than 5 minutes, so it was stopped.</string>
+	<key>The start command can't contain %@. JustSessions adds its own arguments after it, so it has to be a single command; put anything more in a script and start that.</key>
+	<string>The start command can't contain %@. JustSessions adds its own arguments after it, so it has to be a single command; put anything more in a script and start that.</string>
+	<key>The start command doesn't name a program to run.</key>
+	<string>The start command doesn't name a program to run.</string>
+	<key>The tab stays in the other window. JustSessions couldn't confirm that tmux on %@ runs its CLI, and without tmux, closing the tab would end the CLI.</key>
+	<string>The tab stays in the other window. JustSessions couldn't confirm that tmux on %@ runs its CLI, and without tmux, closing the tab would end the CLI.</string>
 	<key>The terminal process will stop. Sessions saved by the CLI will appear in the project list after refresh.</key>
 	<string>The terminal process will stop. Sessions saved by the CLI will appear in the project list after refresh.</string>
 	<key>The tmux sessions the app starts on a host have no prefix key, so every key reaches the CLI. To use your own tmux prefix there, point at the host's heading, click its **⋯**, and choose **Use this host's tmux prefix**.</key>
@@ -2078,8 +2270,16 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>The usage counts couldn't be read or saved: %@</string>
 	<key>Theme</key>
 	<string>Theme</string>
+	<key>There is no folder %@ on this Mac.</key>
+	<string>There is no folder %@ on this Mac.</string>
 	<key>There is no folder %@ on this Mac. Check the path, or create the folder.</key>
 	<string>There is no folder %@ on this Mac. Check the path, or create the folder.</string>
+	<key>There is no program %@ on this Mac.</key>
+	<string>There is no program %@ on this Mac.</string>
+	<key>There is not enough memory to decompress the session file.</key>
+	<string>There is not enough memory to decompress the session file.</string>
+	<key>This Antigravity session is open in another process. Close its CLI before deleting it.</key>
+	<string>This Antigravity session is open in another process. Close its CLI before deleting it.</string>
 	<key>This Mac</key>
 	<string>This Mac</string>
 	<key>This Mac hasn't connected to this host before. Trust it only if the fingerprint matches the host's.</key>
@@ -2102,12 +2302,16 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>This button puts the panel below the terminal, or back at its right. Dragging the header's empty space to either edge does the same.</string>
 	<key>This changes the display name in JustSessions.</key>
 	<string>This changes the display name in JustSessions.</string>
+	<key>This editor can't open folders on SSH hosts.</key>
+	<string>This editor can't open folders on SSH hosts.</string>
 	<key>This file isn't an iTerm2 color preset.</key>
 	<string>This file isn't an iTerm2 color preset.</string>
 	<key>This folder is empty.</key>
 	<string>This folder is empty.</string>
 	<key>This project isn't in a Git repository.</key>
 	<string>This project isn't in a Git repository.</string>
+	<key>This record is too large to preview.</key>
+	<string>This record is too large to preview.</string>
 	<key>This session is open in another window.</key>
 	<string>This session is open in another window.</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -2160,6 +2364,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Unpin project</string>
 	<key>Unpin session</key>
 	<string>Unpin session</string>
+	<key>Untitled conversation</key>
+	<string>Untitled conversation</string>
 	<key>Upper tab group height</key>
 	<string>Upper tab group height</string>
 	<key>Usage couldn't be counted.</key>
@@ -2214,6 +2420,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Widen the panel to show the file list beside the file</string>
 	<key>Without a check command, sign in every</key>
 	<string>Without a check command, sign in every</string>
+	<key>Working</key>
+	<string>Working</string>
 	<key>Works once, for %@.</key>
 	<string>Works once, for %@.</string>
 	<key>Works with SSH keys, or with a password or code.</key>
@@ -2254,6 +2462,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>`ssh` asks this to log in. JustSessions keeps nothing you type.</string>
 	<key>`tmux`, so a CLI keeps running when the connection drops</key>
 	<string>`tmux`, so a CLI keeps running when the connection drops</string>
+	<key>exit status %d</key>
+	<string>exit status %d</string>
 	<key>iTerm2 Color Preset File…</key>
 	<string>iTerm2 Color Preset File…</string>
 	<key>iTerm2 Default Profile</key>
@@ -2266,20 +2476,46 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>macOS asks the first time JustSessions needs it.</string>
 	<key>macOS doesn't let apps check this. Look for JustSessions in System Settings.</key>
 	<string>macOS doesn't let apps check this. Look for JustSessions in System Settings.</string>
+	<key>none running</key>
+	<string>none running</string>
+	<key>now</key>
+	<string>now</string>
 	<key>python3 on %@ can't load its sqlite3 module, so sessions of %@ can't be copied.</key>
 	<string>python3 on %@ can't load its sqlite3 module, so sessions of %@ can't be copied.</string>
+	<key>rsync is not installed on %@. Install it there, then refresh.</key>
+	<string>rsync is not installed on %@. Install it there, then refresh.</string>
 	<key>rsync isn't installed on %@, or isn't on the PATH of commands run over ssh, so its sessions can't be copied to this Mac.</key>
 	<string>rsync isn't installed on %@, or isn't on the PATH of commands run over ssh, so its sessions can't be copied to this Mac.</string>
 	<key>ssh couldn't forward the port: %@</key>
 	<string>ssh couldn't forward the port: %@</string>
+	<key>ssh didn't answer.</key>
+	<string>ssh didn't answer.</string>
+	<key>ssh exited without saying why.</key>
+	<string>ssh exited without saying why.</string>
+	<key>synced %@</key>
+	<string>synced %@</string>
+	<key>synced %@ ago</key>
+	<string>synced %@ ago</string>
+	<key>synced just now</key>
+	<string>synced just now</string>
+	<key>the host didn't say where the file went.</key>
+	<string>the host didn't say where the file went.</string>
+	<key>they are from a newer version of JustSessions</key>
+	<string>they are from a newer version of JustSessions</string>
+	<key>this Mac</key>
+	<string>this Mac</string>
 	<key>tmux isn't installed on %@, so CLIs there run without it: closing a tab or losing the connection ends them.</key>
 	<string>tmux isn't installed on %@, so CLIs there run without it: closing a tab or losing the connection ends them.</string>
 	<key>tmux on %@ answered with an error.</key>
 	<string>tmux on %@ answered with an error.</string>
 	<key>·</key>
 	<string>·</string>
+	<key>“%@” has no saved messages yet.</key>
+	<string>“%@” has no saved messages yet.</string>
 	<key>“%@” wants to use this Mac</key>
 	<string>“%@” wants to use this Mac</string>
+	<key>“%@” was deleted with an error</key>
+	<string>“%@” was deleted with an error</string>
 	<key>⇧-click</key>
 	<string>⇧-click</string>
 	<key>⌘-click</key>

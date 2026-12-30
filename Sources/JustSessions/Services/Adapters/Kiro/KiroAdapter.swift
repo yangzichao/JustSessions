@@ -6,6 +6,7 @@ struct KiroAdapter: ConversationAdapter {
     let host: SessionHost
     let deletionExecutableURL: URL?
     var provider: ConversationProvider { .kiro }
+    var sessionLocations: [URL] { [sessionsDirectory] + [v3SessionsDirectory].compactMap(\.self) }
 
     static func standardSessionsDirectory(
         environment: [String: String] = ProcessInfo.processInfo.environment,

@@ -111,7 +111,8 @@ struct RemoteSessionMirror: Sendable {
         case _ where result.output.contains("rsync: command not found") || result.output.contains("rsync: not found"):
             throw RemoteSessionMirrorError.rsyncMissingOnHost(host: host)
         default:
-            let lastLine = result.output.split(separator: "\n").last.map(String.init) ?? "exit status \(result.exitStatus)"
+            let lastLine =
+                result.output.split(separator: "\n").last.map(String.init) ?? AppLocalization.string("exit status \(result.exitStatus)")
             throw RemoteSessionMirrorError.rsyncFailed(host: host, output: lastLine)
         }
     }

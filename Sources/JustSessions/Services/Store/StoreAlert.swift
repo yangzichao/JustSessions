@@ -1,7 +1,7 @@
 import Foundation
 
 struct StoreAlert: Identifiable, Equatable, Sendable {
-    static let defaultTitle = "Could not complete action"
+    static var defaultTitle: String { AppLocalization.string("Could not complete action") }
 
     let id = UUID()
     let title: String

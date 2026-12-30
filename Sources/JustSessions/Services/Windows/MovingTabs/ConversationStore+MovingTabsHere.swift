@@ -34,7 +34,9 @@ extension ConversationStore {
                 else { return }
                 guard runsInTmux else {
                     self.showError(
-                        "The tab stays in the other window. JustSessions couldn't confirm that tmux on \(tab.host.nameInSentence) runs its CLI, and without tmux, closing the tab would end the CLI."
+                        AppLocalization.string(
+                            "The tab stays in the other window. JustSessions couldn't confirm that tmux on \(tab.host.nameInSentence()) runs its CLI, and without tmux, closing the tab would end the CLI."
+                        )
                     )
                     return
                 }

@@ -24,26 +24,52 @@
 	<string>%@ 点按以检查 %@。</string>
 	<key>%@ Click to see what the check found.</key>
 	<string>%@ 点按以查看检查结果。</string>
+	<key>%@ Copying %@ sessions (%lld of %lld)…</key>
+	<string>%1$@正在复制 %2$@ 会话（%3$lld/%4$lld）…</string>
+	<key>%@ Disconnected.</key>
+	<string>%@已断开连接。</string>
+	<key>%@ Disconnected; last refreshed at %@.</key>
+	<string>%1$@已断开连接，上次刷新时间 %2$@。</string>
+	<key>%@ Refreshed at %@.</key>
+	<string>%1$@刷新时间 %2$@。</string>
+	<key>%@ Refreshing…</key>
+	<string>%@正在刷新…</string>
+	<key>%@ asks for a password, a passphrase, or a code. Click Connect… on its heading to log in.</key>
+	<string>%@ 要求输入密码、密钥口令或验证码。点按其标题上的“连接…”登录。</string>
+	<key>%@ asks for a password, a passphrase, or a code. Click Connect… to log in.</key>
+	<string>%@ 要求输入密码、密钥口令或验证码。点按“连接…”登录。</string>
 	<key>%@ could not be refreshed: %@</key>
 	<string>无法刷新 %@：%@</string>
+	<key>%@ couldn't be found. Check the host name and your network or VPN.</key>
+	<string>找不到 %@。请检查主机名以及网络或 VPN。</string>
+	<key>%@ couldn't be read on this Mac.</key>
+	<string>无法在此 Mac 上读取 %@。</string>
+	<key>%@ couldn't be written on %@. Its disk may be full.</key>
+	<string>无法将 %1$@ 写入 %2$@。它的磁盘可能已满。</string>
 	<key>%@ credits</key>
 	<string>%@ 积分</string>
 	<key>%@ deletes it permanently.</key>
 	<string>%@ 会永久删除它。</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
 	<string>%@ 未在 %lld 秒内回应其余检查，或连接已断开。</string>
+	<key>%@ didn't answer. Check your network or VPN.</key>
+	<string>%@ 没有响应。请检查网络或 VPN。</string>
 	<key>%@ didn't say how much is left</key>
 	<string>%@ 没有返回剩余额度</string>
 	<key>%@ doesn't allow forwarding to this port: %@</key>
 	<string>%1$@ 不允许转发到这个端口：%2$@</string>
 	<key>%@ has a problem: %@</key>
 	<string>%1$@ 有问题：%2$@</string>
+	<key>%@ has no room for dropped files: ~/%@ couldn't be made.</key>
+	<string>%1$@ 上没有存放拖入文件的位置：无法创建 ~/%2$@。</string>
 	<key>%@ has no tool that lists its ports. Type the port instead.</key>
 	<string>%@ 上没有能列出端口的工具。请直接输入端口。</string>
 	<key>%@ has not saved this session yet · click to open its terminal</key>
 	<string>%@ 尚未保存此会话 · 点击打开终端</string>
 	<key>%@ has tmux %@. JustSessions needs tmux 2.6 or later to pass Control-B to the CLI and to end a session before deleting it.</key>
 	<string>%@ 上的 tmux 版本为 %@。JustSessions 需要 tmux 2.6 或更高版本，才能把 Control-B 传给 CLI，并在删除会话前结束它。</string>
+	<key>%@ is a file, not a folder.</key>
+	<string>%@ 是文件，不是文件夹。</string>
 	<key>%@ is a folder on %@.</key>
 	<string>%@ 是 %@ 上的文件夹。</string>
 	<key>%@ is already added.</key>
@@ -64,6 +90,14 @@
 	<string>%@ 不在 %@ 登录 shell 的 PATH 中，因此这个会话无法启动。如果已安装，请在该 shell 读取的启动文件中把它所在的文件夹加入 PATH。</string>
 	<key>%@ printed:</key>
 	<string>%@ 输出：</string>
+	<key>%@ refused the SSH connection. Check that SSH is running on it.</key>
+	<string>%@ 拒绝了 SSH 连接。请检查它是否在运行 SSH 服务。</string>
+	<key>%@ refused the login. Check the password, passphrase, or code, then try again.</key>
+	<string>%@ 拒绝了登录。请检查密码、密钥口令或验证码，然后重试。</string>
+	<key>%@ runs Windows, which JustSessions doesn't support. Run your CLIs in WSL on it, and connect to WSL over SSH instead.</key>
+	<string>%@ 运行的是 Windows，JustSessions 不支持。请在它的 WSL 中运行 CLI，并改为通过 SSH 连接 WSL。</string>
+	<key>%@ stopped taking the file. Check the connection, then drop or paste it again.</key>
+	<string>%@ 中途停止接收文件。请检查连接，然后重新拖入或粘贴。</string>
 	<key>%@ tab group</key>
 	<string>%@ 标签组</string>
 	<key>%@ used</key>
@@ -78,8 +112,16 @@
 	<string>%1$@ · %2$@ 子代理 · %3$@ · %4$@</string>
 	<key>%@ · %@: %@</key>
 	<string>%1$@ · %2$@：%3$@</string>
+	<key>%@ · in tmux on %@, no tab open; click to reattach</key>
+	<string>%1$@ · 在 %2$@ 的 tmux 中，没有打开的标签；点击即可重新接入</string>
 	<key>%@ · ⌘-click to select multiple projects; Shift-click to select a range</key>
 	<string>%@ · 按住 ⌘ 点击选择多个项目；按住 Shift 点击选择一个范围</string>
+	<key>%@'s host key has changed. Check it with “ssh %@” in Terminal.</key>
+	<string>%1$@ 的主机密钥已更改。请在“终端”中用“ssh %2$@”确认。</string>
+	<key>%@'s host key isn't trusted yet, or has changed. Click Connect… on its heading to check it.</key>
+	<string>%@ 的主机密钥尚未受信任，或已更改。点按其标题上的“连接…”确认。</string>
+	<key>%@'s host key isn't trusted yet, or has changed. Click Connect… to check it.</key>
+	<string>%@ 的主机密钥尚未受信任，或已更改。点按“连接…”确认。</string>
 	<key>%@'s interactive startup files start another program, so CLIs start without them. A PATH set only in those files doesn't reach the CLIs.</key>
 	<string>%@ 的交互式启动文件会启动其他程序，因此 CLI 启动时不读取这些文件。只在这些文件中设置的 PATH 不会作用于 CLI。</string>
 	<key>%@'s shell startup starts another program before the app's commands run, so sessions open that program instead of their CLI.</key>
@@ -96,6 +138,8 @@
 	<string>%@，%@，终端已打开，尚未保存</string>
 	<key>%@, no commits yet</key>
 	<string>%@，尚无提交</string>
+	<key>%@.</key>
+	<string>%@。</string>
 	<key>%lld bookmarks</key>
 	<string>%lld 个书签</string>
 	<key>%lld bookmarks belong to sessions no host lists now.</key>
@@ -106,6 +150,8 @@
 	<string>未显示前面的 %lld 条记录。继续会话可查看全部内容。</string>
 	<key>%lld hours</key>
 	<string>%lld 小时</string>
+	<key>%lld idle</key>
+	<string>%lld 个空闲</string>
 	<key>%lld lines added, %lld removed</key>
 	<string>新增 %1$lld 行，删除 %2$lld 行</string>
 	<key>%lld matches</key>
@@ -116,6 +162,10 @@
 	<string>还有 %lld 个标签页</string>
 	<key>%lld more with less usage</key>
 	<string>还有 %lld 项用量更少</string>
+	<key>%lld need your input</key>
+	<string>%lld 个需要你的输入</string>
+	<key>%lld not seen yet</key>
+	<string>%lld 个还没看</string>
 	<key>%lld of %lld</key>
 	<string>%lld / %lld</string>
 	<key>%lld points</key>
@@ -124,22 +174,36 @@
 	<string>已选择 %lld 个项目</string>
 	<key>%lld pt</key>
 	<string>%lld 磅</string>
+	<key>%lld running</key>
+	<string>%lld 个运行中</string>
 	<key>%lld selected</key>
 	<string>已选择 %lld 项</string>
 	<key>%lld sessions</key>
 	<string>%lld 个会话</string>
 	<key>%lld sessions are still running: their tabs close and their CLIs end first.</key>
 	<string>有 %lld 个会话仍在运行：会先关闭它们的标签页并结束它们的 CLI。</string>
+	<key>%lld sessions on %@ may not have been deleted.</key>
+	<string>%2$@ 上的 %1$lld 个会话可能未被删除。</string>
+	<key>%lld sessions on %@ weren't deleted.</key>
+	<string>%2$@ 上的 %1$lld 个会话未被删除。</string>
 	<key>%lld sessions selected</key>
 	<string>已选择 %lld 个会话</string>
+	<key>%lld sessions weren't deleted</key>
+	<string>%lld 个会话未被删除</string>
 	<key>%lld sessions with open terminals will be skipped.</key>
 	<string>将跳过 %lld 个终端已打开的会话。</string>
+	<key>%lld sessions, including “%@” and “%@”</key>
+	<string>%1$lld 个会话，包括“%2$@”和“%3$@”</string>
+	<key>%lld sessions, “%@” and “%@”</key>
+	<string>%1$lld 个会话，“%2$@”和“%3$@”</string>
 	<key>%lld subagent sessions stay on disk.</key>
 	<string>%lld 个子代理会话将保留在磁盘上。</string>
 	<key>%lld tabs selected</key>
 	<string>已选择 %lld 个标签</string>
 	<key>%lld tool calls</key>
 	<string>%lld 次工具调用</string>
+	<key>%lld working</key>
+	<string>%lld 个工作中</string>
 	<key>%lld+ matches</key>
 	<string>%lld+ 个匹配项</string>
 	<key>**Files** browses this project, and **Changes** lists what Git sees changed, with each file's diff. ⌘-click a path in a terminal to open it here.</key>
@@ -154,6 +218,12 @@
 	<string>**⌘N** 可用任一已安装的 CLI 开始会话，或打开普通终端。标签页按项目分组，侧边栏的 **已打开** 会列出全部标签页。右键单击标签页或按 **⌥⌘N**，可将两个并排显示。</string>
 	<key>+%lld</key>
 	<string>+%lld</string>
+	<key>, </key>
+	<string>，</string>
+	<key>, archived</key>
+	<string>，已归档</string>
+	<key>, pinned</key>
+	<string>，已置顶</string>
 	<key>1 bookmark</key>
 	<string>1 个书签</string>
 	<key>1 bookmark belongs to a session no host lists now.</key>
@@ -176,14 +246,20 @@
 	<string>90 天</string>
 	<key>A CLI or a plain terminal's shell still running in tmux reattaches. Other sessions resume when you select their tab, including after a Mac restart, and other plain terminals open a new shell in their folder. With this off, quitting ends plain terminals' shells.</key>
 	<string>仍在 tmux 中运行的 CLI 和普通终端的 shell 会重新连接。其他会话在选中标签时继续，包括 Mac 重启后的会话；其他普通终端会在原文件夹打开新 shell。关闭此项时，退出应用会结束普通终端的 shell。</string>
+	<key>A Kiro CLI is still running this session. Quit it, then delete the session again.</key>
+	<string>仍有 Kiro CLI 在运行此会话。请先退出它，再删除此会话。</string>
 	<key>A blue dot means a CLI finished a turn you haven't seen yet.</key>
 	<string>蓝点表示 CLI 完成了一轮，你还没看。</string>
+	<key>A branch of this session still uses it. Delete its branches first, also those archived in Codex.</key>
+	<string>此会话的分支仍在使用它。请先删除它的分支，包括在 Codex 中归档的分支。</string>
 	<key>A name to know it by</key>
 	<string>起个好认的名称</string>
 	<key>A plain terminal has no conversation to bookmark.</key>
 	<string>普通终端没有可添加书签的对话。</string>
 	<key>A port goes in `~/.ssh/config`. Add these lines there, then enter %@.</key>
 	<string>端口要写在 `~/.ssh/config` 中。把下面几行加进去，再输入 %@。</string>
+	<key>A quote or parenthesis in the start command isn't closed.</key>
+	<string>启动命令中有引号或括号没有闭合。</string>
 	<key>A session whose subagents ran sessions of their own gets a chevron before its icon. Click it to list them under the session and read them. Kiro's aren't listed; on SSH hosts, only Codex's and Antigravity's are.</key>
 	<string>若会话的子代理运行了自己的会话，该会话图标前会出现一个箭头。点击它即可在该会话下列出并阅读这些会话。不列出 Kiro 的子代理会话；SSH 主机上仅列出 Codex 和 Antigravity 的。</string>
 	<key>A sleeping Mac can't answer the phone or send it notifications.</key>
@@ -272,12 +348,16 @@
 	<string>Agent 可以搜索和读取你以前的会话，不限 CLI。让它运行 **"$JUSTSESSIONS_CLI" --help** 即可。</string>
 	<key>An archived project is hidden from the sidebar. Its folder and sessions stay on disk, and restoring it lists them again. Starting a new session in its folder also restores it.</key>
 	<string>已归档的项目会从侧栏中隐藏。其文件夹和会话仍保留在磁盘上，恢复后会重新列出。在其文件夹中新建会话也会恢复该项目。</string>
+	<key>Another %lld sessions weren't deleted.</key>
+	<string>另有 %lld 个会话未被删除。</string>
 	<key>Another program on this Mac uses port %@. Choose another port on this Mac.</key>
 	<string>此 Mac 上的另一个程序正在使用端口 %@。请为此 Mac 选择其他端口。</string>
 	<key>Answer</key>
 	<string>回答</string>
 	<key>Antigravity and OpenCode need `python3`; deleting Antigravity sessions also needs `lsof`.</key>
 	<string>Antigravity 和 OpenCode 需要 `python3`；删除 Antigravity 会话还需要 `lsof`。</string>
+	<key>Antigravity session %@</key>
+	<string>Antigravity 会话 %@</string>
 	<key>Appearance</key>
 	<string>外观</string>
 	<key>Applies immediately to all terminals. Some CLI apps use their own colors.</key>
@@ -432,6 +512,10 @@
 	<string>正在查询套餐额度</string>
 	<key>Checking the folder on %@…</key>
 	<string>正在检查 %@ 上的文件夹…</string>
+	<key>Checking the start command did not finish within %lld seconds.</key>
+	<string>检查启动命令未能在 %lld 秒内完成。</string>
+	<key>Checking the start command on %@ did not finish within %lld seconds.</key>
+	<string>检查 %1$@ 上的启动命令未能在 %2$lld 秒内完成。</string>
 	<key>Checking the start command on %@…</key>
 	<string>正在检查 %@ 上的启动命令…</string>
 	<key>Checking the start command…</key>
@@ -442,6 +526,14 @@
 	<string>选择</string>
 	<key>Choose **Add SSH host…** at the bottom of the sidebar, then enter `user@hostname` or an alias from `~/.ssh/config`. Your code and CLIs run on the host; its history is cached on this Mac.</key>
 	<string>在侧边栏底部选择 **添加 SSH 主机…**，然后输入 `user@hostname` 或 `~/.ssh/config` 中的别名。代码和 CLI 在主机上运行，它的历史记录会缓存到这台 Mac。</string>
+	<key>Choose Try Again once %@ is reachable.</key>
+	<string>等 %@ 可以连接后，选择“重试”。</string>
+	<key>Choose Try Again once the hosts are reachable.</key>
+	<string>等这些主机可以连接后，选择“重试”。</string>
+	<key>Choose Try Again to retry them.</key>
+	<string>选择“重试”再试一次。</string>
+	<key>Choose a conversation to copy or export.</key>
+	<string>请选择要复制或导出的对话。</string>
 	<key>Choose a session in the sidebar to read its conversation.</key>
 	<string>在侧栏中选择一个会话，阅读其对话内容。</string>
 	<key>Choose a tab</key>
@@ -556,6 +648,8 @@
 	<string>关掉标签页，CLI 照常运行</string>
 	<key>Close the tab, or the window when no tabs are open</key>
 	<string>关闭标签页；没有标签页时关闭窗口</string>
+	<key>Close this conversation's terminal tab, or end it on its remote host, before deleting it.</key>
+	<string>请先关闭此对话的终端标签，或在远程主机上结束它，再删除。</string>
 	<key>Close this tab?</key>
 	<string>关闭此标签？</string>
 	<key>Close this terminal?</key>
@@ -572,8 +666,20 @@
 	<string>关闭标签</string>
 	<key>Closing the tab ends the CLI and deletes the session without asking again. Closing the window or quitting JustSessions keeps it until its tab closes. Keep session in the tab's menu keeps it after all.</key>
 	<string>关闭标签会结束 CLI 并删除会话，不再询问。关闭窗口或退出 JustSessions 会保留它，直到它的标签关闭。在标签菜单中选择“保留会话”即可改为保留。</string>
+	<key>Code</key>
+	<string>代码</string>
+	<key>Codex could not delete this session: %@</key>
+	<string>Codex 无法删除此会话：%@</string>
 	<key>Codex credits</key>
 	<string>Codex 积分</string>
+	<key>Codex did not finish deleting this session. Refresh and try again.</key>
+	<string>Codex 没有完成对此会话的删除。请刷新后重试。</string>
+	<key>Codex reported success, but the session file is still present. Refresh and try again.</key>
+	<string>Codex 报告删除成功，但会话文件仍然存在。请刷新后重试。</string>
+	<key>Collapse %@</key>
+	<string>折叠 %@</string>
+	<key>Collapse %@ — %@</key>
+	<string>折叠 %1$@ — %2$@</string>
 	<key>Collapse all groups</key>
 	<string>折叠所有标签组</string>
 	<key>Collapse group</key>
@@ -584,6 +690,8 @@
 	<string>已折叠</string>
 	<key>Collapsed folder</key>
 	<string>已折叠的文件夹</string>
+	<key>Collapsed, %lld tabs</key>
+	<string>已折叠，%lld 个标签</string>
 	<key>Color intensity</key>
 	<string>颜色浓淡</string>
 	<key>Color scheme</key>
@@ -678,8 +786,16 @@
 	<string>正在复制 %@ 会话（%lld/%lld）…</string>
 	<key>Copying dropped files to %@</key>
 	<string>正在将拖入的文件复制到 %@</string>
+	<key>Copying sessions from %@ did not start or took longer than 10 minutes.</key>
+	<string>从 %@ 复制会话未能开始，或用时超过 10 分钟。</string>
+	<key>Copying sessions from %@ failed: %@</key>
+	<string>从 %1$@ 复制会话失败：%2$@</string>
 	<key>Copying sessions…</key>
 	<string>正在复制会话…</string>
+	<key>Copying to %@ did not start.</key>
+	<string>未能开始复制到 %@。</string>
+	<key>Copying to %@ failed: %@</key>
+	<string>复制到 %1$@ 失败：%2$@</string>
 	<key>Copying to %@…</key>
 	<string>正在复制到 %@…</string>
 	<key>Cost</key>
@@ -688,12 +804,26 @@
 	<string>按 API 价格估算</string>
 	<key>Could not change launch at login: %@</key>
 	<string>无法更改开机启动设置：%@</string>
+	<key>Could not check whether Antigravity is using this session. Try deleting it after closing the CLI.</key>
+	<string>无法确认 Antigravity 是否正在使用此会话。请关闭该 CLI 后再删除。</string>
+	<key>Could not complete action</key>
+	<string>无法完成操作</string>
 	<key>Could not connect to %@. Check that `ssh %@` works in Terminal.</key>
 	<string>无法连接到 %1$@。请检查 `ssh %2$@` 在终端中能否正常使用。</string>
+	<key>Could not connect to %@. Check that `ssh %@` works in Terminal. If it asks for a password or a code, click Connect… on the host's heading first.</key>
+	<string>无法连接到 %1$@。请检查 `ssh %2$@` 能否在“终端”中使用。如果它要求输入密码或验证码，请先点按主机标题上的“连接…”。</string>
 	<key>Could not copy conversation</key>
 	<string>无法复制对话</string>
+	<key>Could not create the folder %@ on %@. Check that you can write to its parent folder.</key>
+	<string>无法在 %2$@ 上创建文件夹 %1$@。请检查你能否写入它的上层文件夹。</string>
+	<key>Could not create the folder %@. Check that you can write to its parent folder.</key>
+	<string>无法创建文件夹 %@。请检查你能否写入它的上层文件夹。</string>
+	<key>Could not delete the session on %@: %@</key>
+	<string>无法删除 %1$@ 上的会话：%2$@</string>
 	<key>Could not export conversation</key>
 	<string>无法导出对话</string>
+	<key>Could not find the %@ CLI in your shell PATH or common install locations. Install it, then check that `%@` runs in a new Terminal window.</key>
+	<string>在 shell 的 PATH 和常见安装位置中都找不到 %1$@ CLI。请安装它，然后检查 `%2$@` 能否在新的“终端”窗口中运行。</string>
 	<key>Could not list the folder on %@: %@</key>
 	<string>无法列出 %1$@ 上的文件夹：%2$@</string>
 	<key>Could not open %@ in %@: %@</key>
@@ -706,16 +836,30 @@
 	<string>无法读取此文件</string>
 	<key>Could not read this session</key>
 	<string>无法读取此会话</string>
+	<key>Could not read “%@”: %@</key>
+	<string>无法读取“%1$@”：%2$@</string>
+	<key>Could not snapshot Antigravity sessions. The SSH host needs python3 and readable session databases.</key>
+	<string>无法为 Antigravity 会话创建快照。SSH 主机需要 python3，且会话数据库可读取。</string>
+	<key>Could not snapshot OpenCode sessions. The SSH host needs python3 and a readable OpenCode database.</key>
+	<string>无法为 OpenCode 会话创建快照。SSH 主机需要 python3，且 OpenCode 数据库可读取。</string>
 	<key>Could not start session</key>
 	<string>无法启动会话</string>
+	<key>Could not write the conversation to the clipboard.</key>
+	<string>无法将对话写入剪贴板。</string>
 	<key>Couldn't ask %@ which ports it listens on. Type the port instead.</key>
 	<string>无法向 %@ 查询它在监听哪些端口。请直接输入端口。</string>
 	<key>Couldn't connect to %@.</key>
 	<string>无法连接到 %@。</string>
+	<key>Couldn't connect to %@: %@</key>
+	<string>无法连接到 %1$@：%2$@</string>
 	<key>Couldn't copy to %@</key>
 	<string>无法复制到 %@</string>
+	<key>Couldn't delete “%@”</key>
+	<string>无法删除“%@”</string>
 	<key>Couldn't find iTerm2's default profile. A dynamic profile can't be imported.</key>
 	<string>找不到 iTerm2 的默认 Profile。动态 Profile 无法导入。</string>
+	<key>Couldn't log in to %@</key>
+	<string>无法登录 %@</string>
 	<key>Couldn't sign in on %@</key>
 	<string>无法在 %@ 上验证身份</string>
 	<key>Couldn't start: %@</key>
@@ -762,18 +906,32 @@
 	<string>关闭标签时删除会话</string>
 	<key>Deleted</key>
 	<string>已删除</string>
+	<key>Deleted %lld of %lld sessions before you canceled.</key>
+	<string>在你取消之前，已删除 %1$lld 个会话，共 %2$lld 个。</string>
+	<key>Deleted %lld of %lld sessions.</key>
+	<string>已删除 %1$lld 个会话，共 %2$lld 个。</string>
 	<key>Deleted when its tab closes</key>
 	<string>标签关闭时将被删除</string>
 	<key>Delete…</key>
 	<string>删除…</string>
 	<key>Deleting %lld of %lld…</key>
 	<string>正在删除 %lld / %lld…</string>
+	<key>Deleting on %@ didn't start or didn't finish within a minute. Refresh to see whether the session being deleted is gone.</key>
+	<string>在 %@ 上的删除未能开始，或未能在一分钟内完成。请刷新，看看正在删除的会话是否已消失。</string>
 	<key>Deleting sessions</key>
 	<string>正在删除会话</string>
 	<key>Deleting when the tab closes</key>
 	<string>关闭标签时删除</string>
+	<key>Deletion failed and some session files remain in the Trash. Restore them before resuming this session.</key>
+	<string>删除失败，部分会话文件仍在废纸篓中。请先恢复这些文件，再继续此会话。</string>
+	<key>Deletion finished</key>
+	<string>删除已完成</string>
+	<key>Deletion finished with errors</key>
+	<string>删除已完成，但有错误</string>
 	<key>Deletion progress</key>
 	<string>删除进度</string>
+	<key>Deletion stopped</key>
+	<string>删除已停止</string>
 	<key>Deny</key>
 	<string>拒绝</string>
 	<key>Detached at %@</key>
@@ -806,6 +964,8 @@
 	<string>把 Finder 里的文件拖到本机终端上，就能输入它们的路径。</string>
 	<key>Each host has its own choice for tabs whose CLI can keep running in tmux there. A terminal's shell always ends with its tab. Don't ask again in the close dialog sets these too.</key>
 	<string>每台主机各有自己的选项，适用于 CLI 可在该主机的 tmux 中保持运行的标签。终端的 shell 总会随标签一起结束。关闭对话框中的“不再询问”也会设置这些选项。</string>
+	<key>Earlier messages were compacted</key>
+	<string>更早的消息已被压缩</string>
 	<key>Edit</key>
 	<string>编辑</string>
 	<key>Edit Bookmark…</key>
@@ -834,10 +994,16 @@
 	<string>只输入主机，例如 `devbox` 或 `me@devbox`。密钥、跳板机等选项写在 `~/.ssh/config` 中。</string>
 	<key>Every open tab in one list</key>
 	<string>所有标签页都在这里</string>
+	<key>Exit code %d</key>
+	<string>退出代码 %d</string>
 	<key>Exited (%d)</key>
 	<string>已退出（%d）</string>
 	<key>Exited (%d) right after starting</key>
 	<string>启动后立即退出（%d）</string>
+	<key>Expand %@</key>
+	<string>展开 %@</string>
+	<key>Expand %@ — %@</key>
+	<string>展开 %1$@ — %2$@</string>
 	<key>Expand all groups</key>
 	<string>展开所有标签组</string>
 	<key>Expand group</key>
@@ -850,6 +1016,8 @@
 	<string>已展开</string>
 	<key>Expanded folder</key>
 	<string>已展开的文件夹</string>
+	<key>Expanded, %lld tabs</key>
+	<string>已展开，%lld 个标签</string>
 	<key>Export</key>
 	<string>导出</string>
 	<key>Export %lld conversations</key>
@@ -904,6 +1072,10 @@
 	<string>正在查找最新消息…</string>
 	<key>Finished its turn</key>
 	<string>已完成一轮</string>
+	<key>Finished its turn, not seen yet</key>
+	<string>已完成一轮，你还没看</string>
+	<key>Finished, waiting for your next prompt</key>
+	<string>已完成，等待你的下一条提示</string>
 	<key>Finishes its turn</key>
 	<string>完成一轮任务</string>
 	<key>First message</key>
@@ -914,6 +1086,8 @@
 	<string>让代理修复…</string>
 	<key>Fixed</key>
 	<string>修复</string>
+	<key>Folders aren't copied to %@. Drop the files in %@ instead.</key>
+	<string>文件夹不会复制到 %1$@。请改为拖入 %2$@ 中的文件。</string>
 	<key>Follow System</key>
 	<string>跟随系统</string>
 	<key>Font</key>
@@ -1032,6 +1206,8 @@
 	<string>使用方式</string>
 	<key>How usage is counted</key>
 	<string>用量如何统计</string>
+	<key>Idle, waiting for your next prompt</key>
+	<string>空闲，等待你的下一条提示</string>
 	<key>If a session is missing</key>
 	<string>找不到会话时</string>
 	<key>If a session opens a shell instead of its CLI, the host's shell startup starts another program first, such as tmux or zsh. The app checks for this and works around it when it can; the host's **⋯** says what it found.</key>
@@ -1120,8 +1296,14 @@
 	<string>键盘与引擎</string>
 	<key>Keyboard shortcuts</key>
 	<string>键盘快捷键</string>
+	<key>Kiro CLI could not delete this session: %@</key>
+	<string>Kiro CLI 无法删除此会话：%@</string>
 	<key>Kiro CLI credits</key>
 	<string>Kiro CLI 积分</string>
+	<key>Kiro CLI did not finish deleting this session. Refresh and try again.</key>
+	<string>Kiro CLI 没有完成对此会话的删除。请刷新后重试。</string>
+	<key>Kiro CLI said it deleted this session but kept its files, as it does while a Kiro CLI runs the session. Quit that Kiro CLI, then delete the session again.</key>
+	<string>Kiro CLI 称已删除此会话，但保留了它的文件；有 Kiro CLI 正在运行该会话时就会这样。请退出那个 Kiro CLI，再删除此会话。</string>
 	<key>Label</key>
 	<string>名称</string>
 	<key>Label and tag the bookmark of the message you're reading</key>
@@ -1184,6 +1366,8 @@
 	<string>登录 shell</string>
 	<key>Looking up each CLI</key>
 	<string>正在查找各个 CLI</string>
+	<key>Looking up the folder on %@ did not finish within 30 seconds.</key>
+	<string>在 %@ 上查找文件夹未能在 30 秒内完成。</string>
 	<key>Looking up the ports %@ listens on…</key>
 	<string>正在查找 %@ 监听的端口…</string>
 	<key>Make text bigger or smaller with ⌘+ and ⌘−, in terminals and conversations.</key>
@@ -1256,12 +1440,16 @@
 	<string>需要我的输入，例如权限确认</string>
 	<key>Needs your input</key>
 	<string>需要你的输入</string>
+	<key>Needs your input (%@)</key>
+	<string>需要你的输入（%@）</string>
 	<key>Nerd Font icons</key>
 	<string>Nerd Font 图标</string>
 	<key>Never connected</key>
 	<string>从未连接</string>
 	<key>New</key>
 	<string>新增</string>
+	<key>New %@ session</key>
+	<string>新 %@ 会话</string>
 	<key>New Session…</key>
 	<string>新建会话…</string>
 	<key>New Tab…</key>
@@ -1366,12 +1554,18 @@
 	<string>没有匹配的标签、会话或项目</string>
 	<key>No usage in this period</key>
 	<string>这段时间没有用量</string>
+	<key>None of the %lld sessions were deleted before you canceled.</key>
+	<string>在你取消之前，%lld 个会话均未被删除。</string>
+	<key>None of the %lld sessions were deleted.</key>
+	<string>%lld 个会话均未被删除。</string>
 	<key>Not Now</key>
 	<string>以后再说</string>
 	<key>Not allowed</key>
 	<string>未允许</string>
 	<key>Not asked yet</key>
 	<string>尚未请求</string>
+	<key>Not attempted. %@</key>
+	<string>未尝试。%@</string>
 	<key>Not found on %@: %@.</key>
 	<string>%@ 上未找到：%@。</string>
 	<key>Not linked yet</key>
@@ -1396,6 +1590,8 @@
 	<string>对于 SSH 主机，检查 SSH 能否连接，或点按其标题上的 **连接…**，然后检查 rsync 以及主机上的 CLI。位于本地地址的主机还需要在权限中开启 **本地网络**。</string>
 	<key>Once Claude Code, Codex, or another supported CLI saves a conversation, it shows up here, grouped by project.</key>
 	<string>Claude Code、Codex 或其他支持的 CLI 保存对话后，它会按项目出现在这里。</string>
+	<key>Only part of %@ reached %@. Drop or paste it again.</key>
+	<string>%1$@ 只有一部分传到了 %2$@。请重新拖入或粘贴。</string>
 	<key>Only renames it in JustSessions. Leave empty to use the folder name (%@).</key>
 	<string>仅在 JustSessions 中重命名。留空可使用文件夹名称（%@）。</string>
 	<key>Only the first %@ of this diff shows.</key>
@@ -1462,6 +1658,14 @@
 	<string>在网站上打开反馈表单</string>
 	<key>Open the source code on GitHub</key>
 	<string>在 GitHub 上查看源代码</string>
+	<key>OpenCode could not delete this session: %@</key>
+	<string>OpenCode 无法删除此会话：%@</string>
+	<key>OpenCode did not finish deleting this session. Refresh and try again.</key>
+	<string>OpenCode 没有完成对此会话的删除。请刷新后重试。</string>
+	<key>OpenCode reported success, but the session is still in its database. Refresh and try again.</key>
+	<string>OpenCode 报告删除成功，但会话仍在其数据库中。请刷新后重试。</string>
+	<key>Operating system</key>
+	<string>操作系统</string>
 	<key>Option key</key>
 	<string>Option 键</string>
 	<key>Option with a key sends Esc and that key, which shells and CLIs read as Alt shortcuts. Turn it off to type the characters your keyboard layout keeps behind Option, such as brackets, braces, or the pipe. Open tabs follow the change.</key>
@@ -1662,6 +1866,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>重新打开最后关闭的标签页</string>
 	<key>Reopen the tabs that were open when JustSessions quit</key>
 	<string>重新打开上次退出 JustSessions 时的标签</string>
+	<key>Reopened from last time; starts when you select its tab</key>
+	<string>上次打开的标签；选中后开始运行</string>
 	<key>Reopening tabs</key>
 	<string>恢复标签</string>
 	<key>Report an issue</key>
@@ -1838,8 +2044,12 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>%1$@ 上的会话会打开 shell 而不是它们的 CLI，因为它的 shell 启动配置会先运行 %2$@。单击查看修复方法。</string>
 	<key>Sessions on %@ open a shell instead of their CLI, because its shell startup starts another program first. Click for how to fix it.</key>
 	<string>%@ 上的会话会打开 shell 而不是它们的 CLI，因为它的 shell 启动配置会先启动另一个程序。单击查看修复方法。</string>
+	<key>Sessions on %@, copied over SSH.</key>
+	<string>%@ 上的会话，通过 SSH 复制。</string>
 	<key>Sessions on other machines</key>
 	<string>其他机器上的会话</string>
+	<key>Sessions on this Mac.</key>
+	<string>此 Mac 上的会话。</string>
 	<key>Settings</key>
 	<string>设置</string>
 	<key>Settings (⌘,)</key>
@@ -2018,6 +2228,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>停止所选会话中正在运行的 CLI；之后仍可继续</string>
 	<key>Stopping deletion</key>
 	<string>正在停止删除</string>
+	<key>Stopping deletion after the current session</key>
+	<string>将在当前会话删除后停止</string>
 	<key>Stopping…</key>
 	<string>正在停止…</string>
 	<key>Subagent</key>
@@ -2072,6 +2284,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>终端配色</string>
 	<key>Terminal engine</key>
 	<string>终端引擎</string>
+	<key>Terminal · %@</key>
+	<string>终端 · %@</string>
 	<key>Text and accents</key>
 	<string>文字和强调色</string>
 	<key>Text can't stay readable on that color. Choose a darker one.</key>
@@ -2084,6 +2298,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>用鼠标在终端中选中文字，松开后即会复制。关闭后，只有按 ⌘C 才会复制。已打开的标签页也会随之更改。这台 Mac 上自行处理鼠标的 CLI 会自己复制，例如全屏模式下的 Claude Code、OpenCode 或 Pi；Claude Code 可在其 /config 中关闭。</string>
 	<key>That answer wasn't accepted. Try again.</key>
 	<string>这个回答未被接受。请重试。</string>
+	<key>The Antigravity conversation database could not be read or updated. Close its CLI and try again.</key>
+	<string>无法读取或更新 Antigravity 对话数据库。请关闭它的 CLI 后重试。</string>
 	<key>The Antigravity session database, associated folder, and annotations will move to the macOS Trash. This also removes its entry from Antigravity's local index.</key>
 	<string>Antigravity 会话数据库、关联文件夹和注释将移到 macOS 废纸篓，并从 Antigravity 本地索引中移除。</string>
 	<key>The CLIs and shells running in them will stop.</key>
@@ -2092,20 +2308,40 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>Claude Code 会话文件及其关联文件夹将移到 macOS 废纸篓，并从 Claude Code 本地索引中移除。</string>
 	<key>The Files panel shows code and text, Markdown, images, PDFs, and other files Quick Look can show, and plays audio and video. A web address always opens in your browser, and a folder in the Finder. An editor opens text files, such as code and Markdown, at the printed line when it's VS Code or an editor built on it; images, PDFs, and other files open in their default app. Right-click a link for every choice.</key>
 	<string>文件面板可以显示代码和文本、Markdown、图片、PDF 以及快速查看能显示的其他文件，也能播放音频和视频。网址总是在浏览器中打开，文件夹总是在 Finder 中打开。编辑器会打开代码、Markdown 等文本文件；VS Code 及基于它的编辑器会跳到输出里的行号。图片、PDF 和其他文件用默认 App 打开。右键单击链接可以看到所有选项。</string>
+	<key>The OpenCode session database could not be read. Try again in a moment.</key>
+	<string>无法读取 OpenCode 会话数据库。请稍后重试。</string>
 	<key>The Pi session file and its associated folder will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
 	<string>%@ 上的 Pi 会话文件及其关联文件夹将被永久删除。SSH 主机没有废纸篓，此操作无法撤销。</string>
 	<key>The Pi session file and its associated folder will move to the macOS Trash.</key>
 	<string>Pi 会话文件及其关联文件夹将移到 macOS 废纸篓。</string>
+	<key>The app could not listen for the login's questions.</key>
+	<string>App 无法接收登录过程中的提问。</string>
+	<key>The app could not make a private folder for the connection in /tmp.</key>
+	<string>App 无法在 /tmp 中为此连接创建私有文件夹。</string>
+	<key>The app could not start ssh.</key>
+	<string>App 无法启动 ssh。</string>
 	<key>The bottom of the sidebar shows a random tip about something you may not have tried. → shows another, and × hides it until JustSessions opens again.</key>
 	<string>侧栏底部会随机显示一条提示，介绍你可能还没用过的功能。→ 换一条，× 隐藏到下次打开 JustSessions。</string>
 	<key>The check of %@'s shell startup didn't finish.</key>
 	<string>%@ 的 shell 启动配置检查未完成。</string>
 	<key>The check's commands didn't run in %@'s login shell, so nothing else could be checked. The app's commands start the same way, so sessions there can't start either.</key>
 	<string>检查命令未能在 %@ 的登录 shell 中运行，因此无法检查其他项目。App 的命令以同样方式启动，所以那里的会话也无法启动。</string>
+	<key>The compressed session file is damaged or incomplete.</key>
+	<string>压缩的会话文件已损坏或不完整。</string>
+	<key>The connection closed after logging in.</key>
+	<string>登录后连接被关闭。</string>
+	<key>The connection to %@ closed during the login, for example because the host stopped waiting for an answer. Try again.</key>
+	<string>登录过程中，到 %@ 的连接被关闭，例如主机不再等待回答。请重试。</string>
+	<key>The connection to %@ was lost, for example because the Mac slept or the network changed.</key>
+	<string>到 %@ 的连接已断开，例如因为 Mac 进入睡眠或网络发生变化。</string>
 	<key>The conversation itself isn't changed.</key>
 	<string>对话本身不会改变。</string>
 	<key>The cost leaves out %@ tokens of models without a known price: %@</key>
 	<string>费用不包含 %1$@ 个 Token，它们所属的模型没有已知价格：%2$@</string>
+	<key>The editor's command-line tool did not finish.</key>
+	<string>编辑器的命令行工具没有运行完。</string>
+	<key>The editor's command-line tool failed.</key>
+	<string>编辑器的命令行工具运行失败。</string>
 	<key>The file %@ no longer exists.</key>
 	<string>文件 %@ 已不存在。</string>
 	<key>The folder %@ no longer exists.</key>
@@ -2114,10 +2350,18 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>该文件夹会列在侧边栏的 %@ 下，可直接在其中新建会话。</string>
 	<key>The host needs:</key>
 	<string>主机需要：</string>
+	<key>The other %lld are still listed.</key>
+	<string>其余 %lld 个仍在列表中。</string>
+	<key>The other one is still listed.</key>
+	<string>另外一个仍在列表中。</string>
+	<key>The pasted image couldn't be saved on this Mac to copy it to %@.</key>
+	<string>无法在此 Mac 上保存粘贴的图片，因此没有复制到 %@。</string>
 	<key>The phone asks to pair, and you allow it here.</key>
 	<string>手机发起配对后，在这里允许即可。</string>
 	<key>The phone disconnects now and has to pair again to use this Mac.</key>
 	<string>这台手机会立即断开，需要重新配对才能使用这台 Mac。</string>
+	<key>The project directory no longer exists: %@</key>
+	<string>项目文件夹已不存在：%@</string>
 	<key>The project folder is no longer at %@. Move it back there to resume this session.</key>
 	<string>项目文件夹已不在 %@。把它移回原处即可继续这个会话。</string>
 	<key>The project folder no longer exists</key>
@@ -2132,6 +2376,14 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>提示词末尾附有 JustSessions 指南中的以下章节：</string>
 	<key>The prompt is too long to send to %@. Leave out a guide section, or shorten the prompt.</key>
 	<string>提示词太长，无法发送到 %@。请去掉一个指南章节，或缩短提示词。</string>
+	<key>The session changed while it was being read. Try loading it again.</key>
+	<string>读取期间会话发生了变化。请重新载入。</string>
+	<key>The session file is no longer present. Refresh the conversation list.</key>
+	<string>会话文件已不存在。请刷新会话列表。</string>
+	<key>The session file is outside the expected history folder. Refresh and try again.</key>
+	<string>会话文件不在预期的历史记录文件夹中。请刷新后重试。</string>
+	<key>The session file no longer matches this session. Refresh and try again.</key>
+	<string>会话文件与此会话不再匹配。请刷新后重试。</string>
 	<key>The shell and anything still running in it will stop.</key>
 	<string>shell 及其中仍在运行的进程都会停止。</string>
 	<key>The sidebar lists sessions from %@ by host and project. Search matches project names and paths, session titles and IDs, and message text.</key>
@@ -2140,6 +2392,12 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>身份验证命令结束，退出状态为 %lld。</string>
 	<key>The sign-in command took longer than 5 minutes, so it was stopped.</key>
 	<string>身份验证命令运行超过 5 分钟，因此已被停止。</string>
+	<key>The start command can't contain %@. JustSessions adds its own arguments after it, so it has to be a single command; put anything more in a script and start that.</key>
+	<string>启动命令不能包含 %@。JustSessions 会在它后面添加自己的参数，所以它必须是单个命令；其他内容请写进脚本，再启动该脚本。</string>
+	<key>The start command doesn't name a program to run.</key>
+	<string>启动命令没有指定要运行的程序。</string>
+	<key>The tab stays in the other window. JustSessions couldn't confirm that tmux on %@ runs its CLI, and without tmux, closing the tab would end the CLI.</key>
+	<string>标签留在另一个窗口中。JustSessions 无法确认它的 CLI 是否在 %@ 的 tmux 中运行；如果没有 tmux，关闭标签会结束 CLI。</string>
 	<key>The terminal process will stop. Sessions saved by the CLI will appear in the project list after refresh.</key>
 	<string>终端进程会停止。CLI 已保存的会话将在刷新后出现在项目列表中。</string>
 	<key>The tmux sessions the app starts on a host have no prefix key, so every key reaches the CLI. To use your own tmux prefix there, point at the host's heading, click its **⋯**, and choose **Use this host's tmux prefix**.</key>
@@ -2150,12 +2408,24 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>无法读取或保存用量统计：%@</string>
 	<key>Theme</key>
 	<string>主题</string>
+	<key>There is no folder %@ on %@.</key>
+	<string>%2$@ 上没有文件夹 %1$@。</string>
 	<key>There is no folder %@ on %@. Check the path, or create the folder.</key>
 	<string>%2$@ 上没有文件夹 %1$@。请检查路径，或创建该文件夹。</string>
 	<key>There is no folder %@ on %@. Create it to add the project.</key>
 	<string>%2$@ 上没有文件夹 %1$@。创建它即可添加此项目。</string>
+	<key>There is no folder %@ on this Mac.</key>
+	<string>此 Mac 上没有文件夹 %@。</string>
 	<key>There is no folder %@ on this Mac. Check the path, or create the folder.</key>
 	<string>此 Mac 上没有文件夹 %@。请检查路径，或创建该文件夹。</string>
+	<key>There is no program %@ on %@.</key>
+	<string>%2$@ 上没有程序 %1$@。</string>
+	<key>There is no program %@ on this Mac.</key>
+	<string>此 Mac 上没有程序 %@。</string>
+	<key>There is not enough memory to decompress the session file.</key>
+	<string>内存不足，无法解压会话文件。</string>
+	<key>This Antigravity session is open in another process. Close its CLI before deleting it.</key>
+	<string>此 Antigravity 会话正由另一个进程打开。请先关闭它的 CLI，再删除。</string>
 	<key>This Mac</key>
 	<string>此 Mac</string>
 	<key>This Mac hasn't connected to this host before. Trust it only if the fingerprint matches the host's.</key>
@@ -2178,6 +2448,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>这个按钮把面板移到终端下方，或移回右侧。把标题栏的空白处拖到窗口底部或右侧边缘也可以。</string>
 	<key>This changes the display name in JustSessions.</key>
 	<string>仅修改 JustSessions 中的显示名称。</string>
+	<key>This editor can't open folders on SSH hosts.</key>
+	<string>此编辑器无法打开 SSH 主机上的文件夹。</string>
 	<key>This file is %@. Files on an SSH host preview up to %@.</key>
 	<string>此文件大小为 %1$@。SSH 主机上的文件最多可预览 %2$@。</string>
 	<key>This file isn't an iTerm2 color preset.</key>
@@ -2186,6 +2458,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>此文件夹为空。</string>
 	<key>This project isn't in a Git repository.</key>
 	<string>此项目不在 Git 仓库中。</string>
+	<key>This record is too large to preview.</key>
+	<string>此记录太大，无法预览。</string>
 	<key>This session is open in another window.</key>
 	<string>这个会话已在另一个窗口中打开。</string>
 	<key>This session will be permanently deleted on %@. SSH hosts have no Trash, so this cannot be undone.</key>
@@ -2216,6 +2490,12 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>信任并连接</string>
 	<key>Try Again</key>
 	<string>重试</string>
+	<key>Try Again retries the %lld sessions on %@ and %@.</key>
+	<string>“重试”会再次处理 %2$@ 和 %3$@ 上的 %1$lld 个会话。</string>
+	<key>Try Again retries the %lld sessions on %@.</key>
+	<string>“重试”会再次处理 %2$@ 上的 %1$lld 个会话。</string>
+	<key>Try Again retries the %lld sessions on %lld hosts.</key>
+	<string>“重试”会再次处理 %2$lld 台主机上的 %1$lld 个会话。</string>
 	<key>Try again</key>
 	<string>重试</string>
 	<key>Try another direction without touching the original: **Branch** a session.</key>
@@ -2240,6 +2520,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>取消置顶项目</string>
 	<key>Unpin session</key>
 	<string>取消置顶会话</string>
+	<key>Untitled conversation</key>
+	<string>未命名对话</string>
 	<key>Upper tab group height</key>
 	<string>上方标签组高度</string>
 	<key>Usage couldn't be counted.</key>
@@ -2294,6 +2576,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>加宽面板，即可在文件旁显示文件列表</string>
 	<key>Without a check command, sign in every</key>
 	<string>没有检查命令时，验证身份的频率</string>
+	<key>Working</key>
+	<string>工作中</string>
 	<key>Works once, for %@.</key>
 	<string>只能使用一次，剩余 %@。</string>
 	<key>Works with SSH keys, or with a password or code.</key>
@@ -2334,6 +2618,8 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>`ssh` 需要这些信息来登录。JustSessions 不会保存你输入的任何内容。</string>
 	<key>`tmux`, so a CLI keeps running when the connection drops</key>
 	<string>`tmux`，这样连接断开时 CLI 也会继续运行</string>
+	<key>exit status %d</key>
+	<string>退出状态 %d</string>
 	<key>iTerm2 Color Preset File…</key>
 	<string>iTerm2 配色预设文件…</string>
 	<key>iTerm2 Default Profile</key>
@@ -2346,20 +2632,46 @@ Codex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保�
 	<string>macOS 会在 JustSessions 第一次需要时询问。</string>
 	<key>macOS doesn't let apps check this. Look for JustSessions in System Settings.</key>
 	<string>macOS 不允许应用检查这项权限。请在系统设置中找到 JustSessions。</string>
+	<key>none running</key>
+	<string>没有运行中的会话</string>
+	<key>now</key>
+	<string>刚刚</string>
 	<key>python3 on %@ can't load its sqlite3 module, so sessions of %@ can't be copied.</key>
 	<string>%@ 上的 python3 无法加载 sqlite3 模块，因此无法复制 %@ 的会话。</string>
+	<key>rsync is not installed on %@. Install it there, then refresh.</key>
+	<string>%@ 上未安装 rsync。请在该主机安装后刷新。</string>
 	<key>rsync isn't installed on %@, or isn't on the PATH of commands run over ssh, so its sessions can't be copied to this Mac.</key>
 	<string>%@ 上未安装 rsync，或它不在通过 ssh 运行的命令的 PATH 中，因此无法将其会话复制到此 Mac。</string>
 	<key>ssh couldn't forward the port: %@</key>
 	<string>ssh 无法转发该端口：%@</string>
+	<key>ssh didn't answer.</key>
+	<string>ssh 没有响应。</string>
+	<key>ssh exited without saying why.</key>
+	<string>ssh 已退出，没有说明原因。</string>
+	<key>synced %@</key>
+	<string>%@同步</string>
+	<key>synced %@ ago</key>
+	<string>%@ 前同步</string>
+	<key>synced just now</key>
+	<string>刚刚同步</string>
+	<key>the host didn't say where the file went.</key>
+	<string>主机没有说明文件保存到了哪里。</string>
+	<key>they are from a newer version of JustSessions</key>
+	<string>它们来自较新版本的 JustSessions</string>
+	<key>this Mac</key>
+	<string>此 Mac</string>
 	<key>tmux isn't installed on %@, so CLIs there run without it: closing a tab or losing the connection ends them.</key>
 	<string>%@ 上未安装 tmux，因此那里的 CLI 不在 tmux 中运行：关闭标签页或连接断开都会结束它们。</string>
 	<key>tmux on %@ answered with an error.</key>
 	<string>%@ 上的 tmux 返回了错误。</string>
 	<key>tmux on %@ can't reach the tmux server running there, so its sessions can't be opened: %@</key>
 	<string>%1$@ 上的 tmux 无法连接到那里正在运行的 tmux 服务器，因此无法打开其中的会话：%2$@</string>
+	<key>“%@” has no saved messages yet.</key>
+	<string>“%@”还没有已保存的消息。</string>
 	<key>“%@” wants to use this Mac</key>
 	<string>“%@”想要使用这台 Mac</string>
+	<key>“%@” was deleted with an error</key>
+	<string>“%@”已删除，但出现错误</string>
 	<key>⇧-click</key>
 	<string>⇧ 点击</string>
 	<key>⌘-click</key>

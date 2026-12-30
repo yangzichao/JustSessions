@@ -40,7 +40,7 @@ struct PlanLimitRow: View {
 
     @ViewBuilder private var resetTime: some View {
         if let resetsAt = window.resetsAt {
-            Text("Resets \(PlanLimitResetFormat.text(for: resetsAt, locale: locale))")
+            Text("Resets \(PlanLimitResetFormat.text(for: resetsAt, locale: locale.withDateSettingsOfThisMac))")
         }
     }
 }

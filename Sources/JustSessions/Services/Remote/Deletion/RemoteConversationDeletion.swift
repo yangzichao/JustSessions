@@ -94,7 +94,8 @@ struct RemoteConversationDeletion: Sendable {
         case RemoteHostCommandRunner.connectionFailureExitStatus:
             throw RemoteConversationDeletionError.sshFailed(
                 host: host,
-                details: SSHConnectionProblem.tellingLine(inOutput: result.output) ?? "exit status \(result.exitStatus)"
+                details: SSHConnectionProblem.tellingLine(inOutput: result.output)
+                    ?? AppLocalization.string("exit status \(result.exitStatus)")
             )
         case Self.missingTranscriptExitStatus where [.claude, .kiro, .antigravity, .opencode, .pi].contains(conversation.provider):
             removeMirrorCopies(of: conversation)
@@ -107,7 +108,7 @@ struct RemoteConversationDeletion: Sendable {
             let details = TerminalEscapeSequences.removed(from: result.output).trimmingCharacters(in: .whitespacesAndNewlines)
             throw RemoteConversationDeletionError.failed(
                 host: host,
-                details: details.isEmpty ? "exit status \(result.exitStatus)" : String(details.suffix(500))
+                details: details.isEmpty ? AppLocalization.string("exit status \(result.exitStatus)") : String(details.suffix(500))
             )
         }
     }

@@ -66,6 +66,22 @@
 			<string>%lld more tabs</string>
 		</dict>
 	</dict>
+	<key>%lld need your input</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld needs your input</string>
+			<key>other</key>
+			<string>%lld need your input</string>
+		</dict>
+	</dict>
 	<key>%lld projects selected</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -98,6 +114,54 @@
 			<string>%lld sessions</string>
 		</dict>
 	</dict>
+	<key>%lld sessions on %@ may not have been deleted.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld session on %@ may not have been deleted.</string>
+			<key>other</key>
+			<string>%lld sessions on %@ may not have been deleted.</string>
+		</dict>
+	</dict>
+	<key>%lld sessions on %@ weren't deleted.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld session on %@ wasn't deleted.</string>
+			<key>other</key>
+			<string>%lld sessions on %@ weren't deleted.</string>
+		</dict>
+	</dict>
+	<key>%lld sessions weren't deleted</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld session wasn't deleted</string>
+			<key>other</key>
+			<string>%lld sessions weren't deleted</string>
+		</dict>
+	</dict>
 	<key>%lld tabs selected</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -112,6 +176,22 @@
 			<string>%lld tab selected</string>
 			<key>other</key>
 			<string>%lld tabs selected</string>
+		</dict>
+	</dict>
+	<key>Another %lld sessions weren't deleted.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Another %lld session wasn't deleted.</string>
+			<key>other</key>
+			<string>Another %lld sessions weren't deleted.</string>
 		</dict>
 	</dict>
 	<key>Archive %lld sessions</key>
@@ -194,6 +274,22 @@
 			<string>Close and delete %lld sessions</string>
 		</dict>
 	</dict>
+	<key>Collapsed, %lld tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Collapsed, %lld tab</string>
+			<key>other</key>
+			<string>Collapsed, %lld tabs</string>
+		</dict>
+	</dict>
 	<key>Copy %lld conversations</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -258,6 +354,22 @@
 			<string>End %lld sessions</string>
 		</dict>
 	</dict>
+	<key>Expanded, %lld tabs</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Expanded, %lld tab</string>
+			<key>other</key>
+			<string>Expanded, %lld tabs</string>
+		</dict>
+	</dict>
 	<key>Export %lld conversations</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -320,6 +432,22 @@
 			<string>Show %lld subagent session</string>
 			<key>other</key>
 			<string>Show %lld subagent sessions</string>
+		</dict>
+	</dict>
+	<key>Try Again retries the %lld sessions on %@.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Try Again retries the session on %2$@.</string>
+			<key>other</key>
+			<string>Try Again retries the %lld sessions on %@.</string>
 		</dict>
 	</dict>
 	<key>Unarchive %lld sessions</key>

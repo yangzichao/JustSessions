@@ -5,14 +5,14 @@ enum CompactRelativeTimeFormatter {
         for date: Date,
         relativeTo now: Date,
         calendar: Calendar = .autoupdatingCurrent,
-        locale: Locale = .autoupdatingCurrent
+        locale: Locale
     ) -> String {
         let elapsedSeconds = now.timeIntervalSince(date)
         let secondsPerMinute: TimeInterval = 60
         let secondsPerHour = 60 * secondsPerMinute
         let secondsPerDay = 24 * secondsPerHour
 
-        if elapsedSeconds < secondsPerMinute { return "now" }
+        if elapsedSeconds < secondsPerMinute { return AppLocalization.string("now", in: locale) }
         if elapsedSeconds < secondsPerHour { return "\(Int(elapsedSeconds / secondsPerMinute))m" }
         if elapsedSeconds < secondsPerDay { return "\(Int(elapsedSeconds / secondsPerHour))h" }
         if elapsedSeconds < 7 * secondsPerDay { return "\(Int(elapsedSeconds / secondsPerDay))d" }

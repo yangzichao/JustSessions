@@ -12,6 +12,7 @@ struct SidebarOpenTabGroupHeading: View {
     let onNewSession: (ConversationProvider) -> Void
     let menuItems: TabGroupMenuItems
 
+    @Environment(\.locale) private var locale
     @State private var isHovered = false
     var isHoveredForTests: Bool? = nil
     private var hovered: Bool { isHoveredForTests ?? isHovered }
@@ -43,7 +44,7 @@ struct SidebarOpenTabGroupHeading: View {
                     .truncationMode(.middle)
                     Spacer(minLength: 6)
                     if isCollapsed, let status = hiddenTabsActivity.mostPressingStatus {
-                        SessionStatusIndicator(status: status, description: hiddenTabsActivity.summary)
+                        SessionStatusIndicator(status: status, description: hiddenTabsActivity.summary(in: locale))
                     }
                 }
                 .padding(.leading, 10)
@@ -52,9 +53,12 @@ struct SidebarOpenTabGroupHeading: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(ThemePlainButtonStyle(showsHover: false))
-            .help("\(isCollapsed ? "Expand" : "Collapse") \(projectName) — \(location.copyablePath)")
+            .help(
+                isCollapsed
+                    ? "Expand \(projectName) — \(location.copyablePath)" : "Collapse \(projectName) — \(location.copyablePath)"
+            )
             .accessibilityLabel("\(projectName) tab group")
-            .accessibilityValue("\(isCollapsed ? "Collapsed" : "Expanded"), \(CountedNoun.phrase(count: tabCount, singular: "tab"))")
+            .accessibilityValue(isCollapsed ? "Collapsed, \(tabCount) tabs" : "Expanded, \(tabCount) tabs")
             .accessibilityAddTraits(.isHeader)
 
             tabCountOrHoverActions

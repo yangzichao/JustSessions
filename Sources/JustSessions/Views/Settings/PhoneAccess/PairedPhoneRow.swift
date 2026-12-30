@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PairedPhoneRow: View {
+    @Environment(\.locale) private var locale
     @ObservedObject var service: PhoneAccessService
     let phone: PairedPhone
     @State private var isConfirmingRemoval = false
@@ -49,6 +50,6 @@ struct PairedPhoneRow: View {
     private var caption: LocalizedStringKey {
         if isConnected { return "Connected" }
         guard let lastConnectedAt = phone.lastConnectedAt else { return "Never connected" }
-        return "Last connected \(lastConnectedAt.formatted(.relative(presentation: .named)))"
+        return "Last connected \(lastConnectedAt.formatted(.relative(presentation: .named).locale(locale)))"
     }
 }

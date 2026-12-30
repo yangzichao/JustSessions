@@ -4,11 +4,12 @@ struct ArchivedProjectsSheet: View {
     let store: ConversationStore
     let host: SessionHost
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let archivedProjectPaths = store.archivedProjectPaths(on: host)
         ThemeSheetLayout(
-            title: Text("Archived projects on \(host.nameInSentence)"),
+            title: Text("Archived projects on \(host.nameInSentence(in: locale))"),
             width: ThemeSheetMetrics.compactWidth
         ) {
             HelpPopoverButton(
