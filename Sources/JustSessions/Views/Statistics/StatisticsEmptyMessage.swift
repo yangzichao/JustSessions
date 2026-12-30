@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct StatisticsEmptyMessage: View {
+    private static let height: CGFloat = 240
+
     let isCounting: Bool
     let failure: String?
 
@@ -16,6 +18,6 @@ struct StatisticsEmptyMessage: View {
         }
         .font(ThemeFont.callout)
         .foregroundStyle(ThemePalette.secondaryText)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity, minHeight: InterfaceScale.points(Self.height))
     }
 }

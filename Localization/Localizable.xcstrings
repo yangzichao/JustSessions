@@ -166,6 +166,16 @@
         }
       }
     },
+    "%@ didn't say how much is left": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 没有返回剩余额度"
+          }
+        }
+      }
+    },
     "%@ doesn't allow forwarding to this port: %@": {
       "localizations": {
         "en": {
@@ -340,6 +350,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 标签组"
+          }
+        }
+      }
+    },
+    "%@ used": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用 %@"
           }
         }
       }
@@ -548,6 +568,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 个书签属于目前没有主机列出的会话。"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天"
           }
         }
       }
@@ -2278,6 +2326,16 @@
         }
       }
     },
+    "Check plan limits again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新查询套餐额度"
+          }
+        }
+      }
+    },
     "Check that the CLI runs in your usual terminal and has saved a conversation. **New session** offers only the CLIs it finds installed.": {
       "localizations": {
         "zh-Hans": {
@@ -2350,6 +2408,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在检查它的 shell 启动配置"
+          }
+        }
+      }
+    },
+    "Checking plan limits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在查询套餐额度"
           }
         }
       }
@@ -3922,16 +3990,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在统计… %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nClaude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\n如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
           }
         }
       }
@@ -7091,6 +7149,16 @@
         }
       }
     },
+    "No new answer. These are from %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有新结果，以上是 %@ 的数据"
+          }
+        }
+      }
+    },
     "No open tabs": {
       "localizations": {
         "zh-Hans": {
@@ -7927,6 +7995,16 @@
         }
       }
     },
+    "Plan limits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "套餐额度"
+          }
+        }
+      }
+    },
     "Port %@ on this Mac already forwards to port %@ on %@.": {
       "localizations": {
         "en": {
@@ -8619,6 +8697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "重置"
+          }
+        }
+      }
+    },
+    "Resets %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 重置"
           }
         }
       }
@@ -11701,6 +11789,16 @@
         }
       }
     },
+    "Week": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
+          }
+        }
+      }
+    },
     "What the tab showed when it ended:": {
       "localizations": {
         "zh-Hans": {
@@ -12166,6 +12264,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘ 单击可多选会话，一次全部继续或删除。"
+          }
+        }
+      }
+    },
+    "Plan limits are what each CLI's provider says now, for the account signed in on this Mac.\n\nCounts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.\n\nClaude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.\n\nCodex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.\n\nSessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "套餐额度是各 CLI 的提供商当前给出的数据，对应此 Mac 上登录的账号。\n\n统计来自各 CLI 保存的会话文件。费用是同样的 Token 按提供商的 API 价格计算的金额，CLI 自己保存了费用时则以其为准。使用订阅时不会按此收费。\n\n如果这台 Mac 上 Claude Code 自己的价格表比应用内的更新，Claude 的价格就取自它。其他价格核对于 %@。\n\nCodex 积分由同样的 Token 估算得出，Kiro CLI 积分则是它自己保存的数值。\n\n删除的会话仍会计入。SSH 主机上 Claude Code 和 OpenCode 的子代理，以及 Codex 中已归档的会话不计入。"
           }
         }
       }

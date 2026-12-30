@@ -12,7 +12,8 @@ struct JustSessionsApp: App {
     @StateObject private var languageStore = AppLanguageStore.shared
     @StateObject private var workspaceReads = WorkspaceReadService(
         usageStatistics: UsageStatisticsService(
-            ledger: UsageLedger(file: UsageLedgerLocation.standard), claudeCodePriceFile: .standard()))
+            ledger: UsageLedger(file: UsageLedgerLocation.standard), claudeCodePriceFile: .standard()),
+        planLimits: PlanLimitsService(ask: { PlanLimitsAsker().ask($0) }))
     // periphery:ignore - SwiftUI reads the adaptor to install the delegate.
     @NSApplicationDelegateAdaptor(JustSessionsAppDelegate.self) private var appDelegate
 

@@ -1,4 +1,3 @@
-import Darwin
 import Foundation
 
 /// Output goes to a temporary file instead of a pipe: a pipe can fill up and stall the process,
@@ -78,10 +77,10 @@ enum BoundedProcessRunner {
         let finished = DispatchSemaphore(value: 0)
         process.terminationHandler = { _ in finished.signal() }
         do { try process.run() } catch { return nil }
-        let leadsItsOwnProcessGroup = getpgid(process.processIdentifier) == process.processIdentifier
+        let leadsItsOwnProcessGroup = process.leadsItsOwnProcessGroup
         let stopped = !waitForExit(finished, timeout: timeout, cancelsWithTask: cancelsWithTask)
         if stopped {
-            killWithTheChildrenItStarted(process, leadsItsOwnProcessGroup: leadsItsOwnProcessGroup)
+            process.killWithTheChildrenItStarted(leadsItsOwnProcessGroup: leadsItsOwnProcessGroup)
             _ = finished.wait(timeout: .now() + longestWaitForTheKilledProcessToBeReaped)
         }
 
@@ -90,15 +89,6 @@ enum BoundedProcessRunner {
     }
 
     private static let longestWaitForTheKilledProcessToBeReaped: DispatchTimeInterval = .seconds(5)
-
-    private static func killWithTheChildrenItStarted(_ process: Process, leadsItsOwnProcessGroup: Bool) {
-        let processID = process.processIdentifier
-        if leadsItsOwnProcessGroup {
-            kill(-processID, SIGKILL)
-        } else if process.isRunning {
-            kill(processID, SIGKILL)
-        }
-    }
 
     private static func waitForExit(_ finished: DispatchSemaphore, timeout: TimeInterval, cancelsWithTask: Bool) -> Bool {
         let deadline = DispatchTime.now() + timeout

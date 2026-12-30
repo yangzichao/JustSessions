@@ -18,22 +18,30 @@ struct StatisticsSheet: View {
     @State private var summary: UsageSummary?
 
     private var statistics: UsageStatisticsService { store.usageStatistics }
+    private var planLimits: PlanLimitsService { store.planLimits }
 
     var body: some View {
         ThemeSheetLayout(title: Text("Statistics"), width: ThemeSheetMetrics.wideWidth) {
             StatisticsHelpButton()
         } content: {
-            VStack(alignment: .leading, spacing: ThemeSheetMetrics.sectionSpacing) {
-                StatisticsPeriodPicker(period: $period)
-                if let summary, summary.total.responseCount > 0 {
-                    StatisticsTotalsView(summary: summary)
-                    if period != .today { StatisticsChartSection(summary: summary, measure: $measure) }
-                    StatisticsBreakdownSection(summary: summary, store: store, measure: measure, breakdown: $breakdown)
-                } else {
-                    StatisticsEmptyMessage(isCounting: summary == nil || !statistics.hasFinishedAnUpdate, failure: statistics.failure)
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: ThemeSheetMetrics.sectionSpacing) {
+                    PlanLimitsSection(planLimits: planLimits, providers: store.newSessionProviders(on: .thisMac))
+                    StatisticsPeriodPicker(period: $period)
+                    if let summary, summary.total.responseCount > 0 {
+                        StatisticsTotalsView(summary: summary)
+                        if period != .today { StatisticsChartSection(summary: summary, measure: $measure) }
+                        StatisticsBreakdownSection(summary: summary, store: store, measure: measure, breakdown: $breakdown)
+                    } else {
+                        StatisticsEmptyMessage(
+                            isCounting: summary == nil || !statistics.hasFinishedAnUpdate, failure: statistics.failure)
+                    }
                 }
             }
-            .frame(height: InterfaceScale.points(Self.contentHeight), alignment: .top)
+            .scrollBounceBehavior(.basedOnSize)
+            .contentMargins(.horizontal, ThemeSheetMetrics.margin, for: .scrollContent)
+            .padding(.horizontal, -ThemeSheetMetrics.margin)
+            .frame(height: InterfaceScale.points(Self.contentHeight))
         } footer: {
             StatisticsUpdateStatus(statistics: statistics)
             Spacer()

@@ -21,6 +21,7 @@ final class ConversationStore {
     @ObservationIgnored var cachedFilteredSidebarProjection: FilteredSidebarProjection?
     var messageIndexer: SessionMessageIndexer { readService.messageIndexer }
     var usageStatistics: UsageStatisticsService { readService.usageStatistics }
+    var planLimits: PlanLimitsService { readService.planLimits }
     private(set) var alert: StoreAlert?
     var showsAllBookmarks = false
     var filesPanelPreviewRequest: FilesPanelPreviewRequest?

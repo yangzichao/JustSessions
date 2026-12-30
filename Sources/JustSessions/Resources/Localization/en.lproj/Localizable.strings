@@ -36,6 +36,8 @@
 	<string>%@ deletes it permanently.</string>
 	<key>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</key>
 	<string>%@ didn't answer the rest of the check within %lld seconds, or the connection dropped.</string>
+	<key>%@ didn't say how much is left</key>
+	<string>%@ didn't say how much is left</string>
 	<key>%@ has no tool that lists its ports. Type the port instead.</key>
 	<string>%@ has no tool that lists its ports. Type the port instead.</string>
 	<key>%@ has not saved this session yet · click to open its terminal</key>
@@ -62,6 +64,8 @@
 	<string>%@ printed:</string>
 	<key>%@ tab group</key>
 	<string>%@ tab group</string>
+	<key>%@ used</key>
+	<string>%@ used</string>
 	<key>%@ wasn't checked: the check can't pass a path with quotes, $, or backslashes to %@.</key>
 	<string>%@ wasn't checked: the check can't pass a path with quotes, $, or backslashes to %@.</string>
 	<key>%@ will permanently delete this session using its native CLI. This cannot be undone.</key>
@@ -380,6 +384,8 @@
 	<string>Check for updates</string>
 	<key>Check host</key>
 	<string>Check host</string>
+	<key>Check plan limits again</key>
+	<string>Check plan limits again</string>
 	<key>Check that the CLI runs in your usual terminal and has saved a conversation. **New session** offers only the CLIs it finds installed.</key>
 	<string>Check that the CLI runs in your usual terminal and has saved a conversation. **New session** offers only the CLIs it finds installed.</string>
 	<key>Check this host…</key>
@@ -392,6 +398,8 @@
 	<string>Checking %@…</string>
 	<key>Checking its shell startup</key>
 	<string>Checking its shell startup</string>
+	<key>Checking plan limits</key>
+	<string>Checking plan limits</string>
 	<key>Checking the folder on %@…</key>
 	<string>Checking the folder on %@…</string>
 	<key>Checking the start command on %@…</key>
@@ -668,20 +676,6 @@
 	<string>Couldn't start: %@</string>
 	<key>Counting your sessions…</key>
 	<string>Counting your sessions…</string>
-	<key>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
-
-Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
-
-Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
-
-Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
-	<string>Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
-
-Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
-
-Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
-
-Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</string>
 	<key>Create folder and add</key>
 	<string>Create folder and add</string>
 	<key>Create folder and open terminal</key>
@@ -1286,6 +1280,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>No messages in this session yet.</string>
 	<key>No messages yet</key>
 	<string>No messages yet</string>
+	<key>No new answer. These are from %@</key>
+	<string>No new answer. These are from %@</string>
 	<key>No open tabs</key>
 	<string>No open tabs</string>
 	<key>No project</key>
@@ -1450,6 +1446,26 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Place views side by side</string>
 	<key>Plain text (.txt)…</key>
 	<string>Plain text (.txt)…</string>
+	<key>Plan limits</key>
+	<string>Plan limits</string>
+	<key>Plan limits are what each CLI's provider says now, for the account signed in on this Mac.
+
+Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</key>
+	<string>Plan limits are what each CLI's provider says now, for the account signed in on this Mac.
+
+Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, unless the CLI saved its own cost. A subscription doesn't bill it.
+
+Claude prices come from Claude Code's own list on this Mac when that is newer than the app's. Other prices were checked on %@.
+
+Codex credits are estimated from the same tokens. Kiro CLI credits are the ones it saved.
+
+Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and OpenCode and archived Codex sessions aren't counted.</string>
 	<key>Port on %@</key>
 	<string>Port on %@</string>
 	<key>Port on the host</key>
@@ -1586,6 +1602,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Reporting the crash helps get it fixed. The report opens with the crash details filled in: add what you were doing, then send it. The crash report file shows in Finder, so you can attach it.</string>
 	<key>Reset</key>
 	<string>Reset</string>
+	<key>Resets %@</key>
+	<string>Resets %@</string>
 	<key>Restore</key>
 	<string>Restore</string>
 	<key>Restore %@</key>
@@ -2156,6 +2174,8 @@ Sessions you delete stay counted. For SSH hosts, subagents of Claude Code and Op
 	<string>Warning</string>
 	<key>Website</key>
 	<string>Website</string>
+	<key>Week</key>
+	<string>Week</string>
 	<key>What the tab showed when it ended:</key>
 	<string>What the tab showed when it ended:</string>
 	<key>When a CLI is off, its sessions leave the sidebar, search, and the filter menu, and New session stops offering it. Its open tabs stay, and its session files are kept.</key>

@@ -7,6 +7,8 @@ struct StatisticsHelpButton: View {
         HelpPopoverButton(
             title: "How usage is counted",
             explanation: """
+                Plan limits are what each CLI's provider says now, for the account signed in on this Mac.
+
                 Counts come from the session files each CLI saves. Cost is what the same tokens cost at the providers' API prices, \
                 unless the CLI saved its own cost. A subscription doesn't bill it.
 
