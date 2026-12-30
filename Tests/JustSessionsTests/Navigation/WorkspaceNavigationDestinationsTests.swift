@@ -37,7 +37,8 @@ struct WorkspaceNavigationDestinationsTests {
             shown: .conversation(listed.id),
             store: store,
             listedConversationIDs: listedConversationIDs,
-            go: { wentTo.append($0.location) }
+            go: { wentTo.append($0.location) },
+            openJumpPalette: {}
         )
 
         #expect(navigation.backDestinations.map(\.entryIndex) == [2])

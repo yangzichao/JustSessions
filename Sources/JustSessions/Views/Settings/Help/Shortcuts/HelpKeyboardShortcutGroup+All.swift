@@ -15,6 +15,7 @@ extension HelpKeyboardShortcutGroup {
                     HelpKeyboardShortcut(keys: "⇧⌘[", "⌃⇧Tab", action: "Previous tab"),
                     HelpKeyboardShortcut(keys: "⌘1–⌘8", action: "Go to a tab by its position"),
                     HelpKeyboardShortcut(keys: "⌘9", action: "Last tab"),
+                    HelpKeyboardShortcut(keys: "⌘K", action: "Go to a tab, session, or project by name"),
                     HelpKeyboardShortcut(keys: "⌘[", action: "Back to the tab or session shown before"),
                     HelpKeyboardShortcut(keys: "⌘]", action: "Forward again"),
                     HelpKeyboardShortcut(keys: "⌘B", action: "Hide or show the sidebar"),

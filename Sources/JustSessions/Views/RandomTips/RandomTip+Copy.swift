@@ -93,6 +93,8 @@ extension RandomTip {
             "Make the sidebar, tabs, and sheets bigger or smaller with **Interface size** in Settings → Appearance."
         case .statistics:
             "See the tokens and estimated cost of all your sessions, by day, project, or model: **JustSessions → Statistics…**."
+        case .goToByName:
+            "Press ⌘K and type part of a name to go to a tab, session, or project."
         }
     }
 }

@@ -1713,6 +1713,7 @@ Or open the trace in Instruments. Keep these points in mind:
   - `PointerMoveMeasurements`: what one move of the pointer costs over the sidebar, the tab bar, and the terminal (PERF-102).
   - `IdleSyncMeasurements`: the syncs that run once a second for tabs on this Mac, while nothing changes (PERF-103).
   - `WaitingTabMeasurements`: 20 reopened Ghostty tabs that nobody has shown yet: the main thread's time, threads, and memory they add, and showing one for the first time (PERF-98).
+  - `JumpPaletteMeasurements`: listing 2,000 and 10,000 sessions as ⌘K opens, then finding what matches each typed text (PERF-105).
   - `UsageStatisticsMeasurements`: counting usage in generated Claude Code sessions for the first time, again, and after one reply; and summaries of a ledger of 1,000,000 responses over 10 years (PERF-104).
 
 ## Measurement suites

@@ -15,7 +15,7 @@ struct ConversationBrowserView: View {
     @State var navigationHistory = WorkspaceNavigationHistory()
     @State private var messageSearch = SidebarMessageSearch()
     @State private var transcriptMatchReveal: TranscriptMatchReveal?
-    @State private var newSessionSheetHost: SessionHost?
+    @State private var newSessionSheetRequest: NewSessionSheetRequest?
     @State private var appWideSheet: AppWideSheet?
     @State private var closingTerminalID: UUID?
     @State private var closingSeveralTabs: SeveralTabsClosingRequest?
@@ -113,7 +113,7 @@ struct ConversationBrowserView: View {
                 archivedSessionCount: filteredProjection.archivedSessionCount,
                 messageMatches: messageMatches,
                 bookmarkMatches: bookmarkMatches,
-                onNewSession: { newSessionSheetHost = defaultNewSessionHost },
+                onNewSession: { newSessionSheetRequest = NewSessionSheetRequest(host: defaultNewSessionHost) },
                 onSelectConversation: {
                     selectConversation($0, bookmarkMatches: bookmarkMatches, messageMatches: messageMatches)
                 },
@@ -129,7 +129,7 @@ struct ConversationBrowserView: View {
                 store: store,
                 isSidebarHidden: isSidebarHidden,
                 onRenameConversation: onRename,
-                onNewSession: { newSessionSheetHost = defaultNewSessionHost },
+                onNewSession: { newSessionSheetRequest = NewSessionSheetRequest(host: defaultNewSessionHost) },
                 onCloseTerminal: { requestClosingTerminal($0) },
                 onDeleteConversation: { onRequestDeletion(.conversation($0)) },
                 onCloseTabGroup: { requestClosingTabs($0, subject: .group(projectName: $1)) }
@@ -142,7 +142,7 @@ struct ConversationBrowserView: View {
                         onRename: onRename,
                         onNewSessionInSplitChooser: { chooserID in
                             store.awaitNewTab(inSplitChooser: chooserID)
-                            newSessionSheetHost = defaultNewSessionHost
+                            newSessionSheetRequest = NewSessionSheetRequest(host: defaultNewSessionHost)
                         },
                         onCloseTerminal: { requestClosingTerminal($0) },
                         onDelete: { onRequestDeletion(.conversation($0)) }
@@ -181,19 +181,21 @@ struct ConversationBrowserView: View {
                 isSidebarHidden: $isSidebarHidden,
                 isFilesPanelShown: $isFilesPanelShown,
                 listedConversationIDs: filteredProjection.listedConversationIDs,
-                isEnabled: workspaceTabCommandsEnabled
+                isEnabled: workspaceTabCommandsEnabled,
+                onNewSession: { newSessionSheetRequest = NewSessionSheetRequest(host: $0.host, projectPath: $0.path) }
             )
         )
         .helpTagLayer()
         .focusedSceneValue(\.isSidebarHidden, $isSidebarHidden)
         .focusedSceneValue(\.isFilesPanelShown, $isFilesPanelShown)
         .background(SelectedTabTextZoomTarget(store: store))
-        .sheet(item: $newSessionSheetHost) { host in
+        .sheet(item: $newSessionSheetRequest) { sheetRequest in
             let startableProjects = startableProjects
             NewSessionSheet(
                 initialKind: newSessionKind,
-                initialHost: host,
-                initialProjectPath: newSessionProjectPath(on: host, startableProjects: startableProjects),
+                initialHost: sheetRequest.host,
+                initialProjectPath: sheetRequest.projectPath
+                    ?? newSessionProjectPath(on: sheetRequest.host, startableProjects: startableProjects),
                 hosts: store.hosts,
                 providersByHost: store.newSessionProvidersByHost,
                 recentProjects: startableProjects,
@@ -217,9 +219,10 @@ struct ConversationBrowserView: View {
                     )
                 }
             }
+            .appLanguage(from: .shared)
         }
-        .dismissesOnClickOutside(item: $newSessionSheetHost)
-        .onChange(of: newSessionSheetHost == nil) { _, isClosed in
+        .dismissesOnClickOutside(item: $newSessionSheetRequest)
+        .onChange(of: newSessionSheetRequest == nil) { _, isClosed in
             if isClosed { store.stopAwaitingNewTabInSplitChooser() }
         }
         .sheet(item: hostCheckBinding) { state in
@@ -231,7 +234,7 @@ struct ConversationBrowserView: View {
             WorkspaceTabActionsValue(
                 store: store,
                 isEnabled: workspaceTabCommandsEnabled,
-                newSession: { newSessionSheetHost = defaultNewSessionHost },
+                newSession: { newSessionSheetRequest = NewSessionSheetRequest(host: defaultNewSessionHost) },
                 requestClosingTab: { requestClosingTerminal($0) }
             )
         )
@@ -311,7 +314,7 @@ struct ConversationBrowserView: View {
     }
 
     var workspaceTabCommandsEnabled: Bool {
-        newSessionSheetHost == nil && appWideSheet == nil && closingTerminalID == nil && closingSeveralTabs == nil
+        newSessionSheetRequest == nil && appWideSheet == nil && closingTerminalID == nil && closingSeveralTabs == nil
             && store.hostCheck == nil && store.hostDisconnectQuestion == nil && !store.showsAllBookmarks
     }
 

@@ -44,4 +44,5 @@ enum RandomTip: String, CaseIterable {
     case copyOnSelect = "copyOnSelect"
     case interfaceSize = "interfaceSize"
     case statistics = "statistics"
+    case goToByName = "goToByName"
 }
