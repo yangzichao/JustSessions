@@ -14,6 +14,7 @@ struct RandomTipSavedValuesTests {
                 "filesPanelAtBottom", "reopenClosedTab", "splitRightOrDown", "bookmarks", "conversationMap",
                 "deleteWhenTabCloses", "searchNamesOnly", "hideCLISessions", "forwardPort", "pasteImage", "selectPrompt",
                 "optionAsMeta", "copyOnSelect", "interfaceSize", "statistics", "goToByName", "agentsFindSessions",
+                "keepOnTop",
             ])
     }
 }

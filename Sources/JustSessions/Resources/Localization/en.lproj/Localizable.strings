@@ -1162,6 +1162,10 @@
 	<string>JustSessions read the history your CLIs keep and grouped it by project. Nothing was imported or uploaded.</string>
 	<key>Keep Open</key>
 	<string>Keep Open</string>
+	<key>Keep a window above your other apps, even one with a single tab you dragged out: **Window → Keep on Top**.</key>
+	<string>Keep a window above your other apps, even one with a single tab you dragged out: **Window → Keep on Top**.</string>
+	<key>Keep on Top</key>
+	<string>Keep on Top</string>
 	<key>Keep running</key>
 	<string>Keep running</string>
 	<key>Keep running leaves the CLI running in tmux on %@; click the session to reattach. End session stops it.</key>

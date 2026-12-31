@@ -24,6 +24,7 @@ final class SessionReadingWindowManager {
             case let navigation?: controller.requests.request(navigation)
             case nil: break
             }
+            WindowsKeptOnTop.shared.broughtForwardFromFrontWindow(controller.readingWindow)
             controller.readingWindow.makeKeyAndOrderFront(nil)
             return controller.readingWindow
         }
@@ -37,6 +38,7 @@ final class SessionReadingWindowManager {
         if showingFind { controller.requests.requestFind() }
         if let navigation { controller.requests.request(navigation) }
         let window = controller.readingWindow
+        WindowsKeptOnTop.shared.windowOpened(window, as: .reading)
         window.makeKeyAndOrderFront(nil)
         return window
     }

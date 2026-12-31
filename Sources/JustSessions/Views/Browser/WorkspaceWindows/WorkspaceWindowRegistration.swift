@@ -25,6 +25,7 @@ final class WorkspaceWindowRegistrationView: NSView {
         super.viewDidMoveToWindow()
         guard let store else { return }
         store.windowRegistry.setWindowHandingOverItsFirstWindow(window, for: store)
+        if let window { WindowsKeptOnTop.shared.windowOpened(window, as: .workspace) }
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? { nil }

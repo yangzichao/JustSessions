@@ -46,4 +46,5 @@ enum RandomTip: String, CaseIterable {
     case statistics = "statistics"
     case goToByName = "goToByName"
     case agentsFindSessions = "agentsFindSessions"
+    case keepOnTop = "keepOnTop"
 }
