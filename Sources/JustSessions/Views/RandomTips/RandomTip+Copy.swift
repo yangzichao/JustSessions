@@ -97,6 +97,8 @@ extension RandomTip {
             "Press ⌘K and type part of a name to go to a tab, session, or project."
         case .agentsFindSessions:
             "An agent can search and read your past sessions, from any CLI. Tell it to run **\"$JUSTSESSIONS_CLI\" --help**."
+        case .keepOnTop:
+            "Keep a window above your other apps, even one with a single tab you dragged out: **Window → Keep on Top**."
         }
     }
 }

@@ -35,6 +35,7 @@ struct JustSessionsApp: App {
             FilesPanelCommands()
             ConversationMapCommands()
             TextZoomCommands()
+            KeepOnTopCommands()
             AppWideSheetCommands()
         }
     }

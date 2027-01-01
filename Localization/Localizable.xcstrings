@@ -7144,6 +7144,26 @@
         }
       }
     },
+    "Keep a window above your other apps, even one with a single tab you dragged out: **Window → Keep on Top**.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让窗口一直显示在其他 app 上面，拖出来的单个标签页也可以：选择 **窗口 → 始终置顶**。"
+          }
+        }
+      }
+    },
+    "Keep on Top": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终置顶"
+          }
+        }
+      }
+    },
     "Keep running": {
       "localizations": {
         "zh-Hans": {
