@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.7.2",
+    "publishedOn": "2026-12-31",
+    "title": {
+      "en": "Keep a window on top",
+      "zh-Hans": "窗口始终置顶"
+    },
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "Choose Window → Keep on Top to keep a window above your other apps, except ones in full screen.",
+            "zh-Hans": "选择“窗口 → 始终置顶”，让窗口保持在其他应用上方，但不会盖住全屏的应用。"
+          },
+          {
+            "en": "Each window has its own setting: drag a tab out to keep only that window on top.",
+            "zh-Hans": "每个窗口单独设置：把标签页拖出成新窗口，就可以只置顶那个窗口。"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.7.1",
     "publishedOn": "2026-12-30",
     "title": {

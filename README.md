@@ -76,6 +76,7 @@ The packaged app includes tmux for this Mac. Install tmux on each SSH host to su
 
 - Create, switch, and group tabs by project.
 - Use **Open tabs** for a vertical list of your terminals.
+- Keep a window above your other apps with **Window → Keep on Top**.
 - Automatically reopen tabs on launch.
 - Keep an agent and shell side by side; drag the divider to resize.
 - Press **⌥⌘N** to choose a tab to show beside the current one.
